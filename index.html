@@ -19,9 +19,6 @@
       --mal:#64748B; --mal-rgb:100,116,139; --mal-txt:#556070;
     }
 
-    /* Grosor de la línea de los sparklines */
-    .spark .ln{stroke-width:2px !important}
-
     /* Ajustes botones Pulso y Ayuda */
     .hd{position:relative;z-index:50}
     .hd-right{position:static;display:flex;align-items:center;gap:14px}
@@ -98,14 +95,59 @@
 
 
 
-    /* Card Narcotráfico: solo la línea de Cocaína, con las toneladas del primer y del último mes sobre la línea */
-    #sparkNarco{align-items:stretch}
-    .nv{width:100%;display:flex;flex-direction:column;justify-content:center}
-    .nv-main{display:flex;flex-direction:column;align-items:stretch}
-    .nv-lbl{font-size:11px;font-weight:600;color:#6f8695;line-height:1.1;text-align:left}
-    .nv-main svg{display:block;width:100%;height:auto;overflow:visible}
+    /* =========================================================
+       Estilo panel: 2 paneles (3 indicadores por fila) separados por una línea vertical.
+       Cada indicador: título, número grande (último mes), etiqueta y barras con línea (5 meses).
+       ========================================================= */
+    body.app .cats .cat{position:relative;overflow:hidden;background:rgba(255,255,255,.88);border:1px solid var(--borde-card);border-radius:var(--radius);box-shadow:var(--sombra)}
+    body.app .cats .cat::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--borde-top);z-index:1;pointer-events:none}
+    body.app .cats .cat .grid{gap:0 !important}
+    @media not all and (max-width:600px) and (orientation:portrait){
+      body.app .cats .cat .grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+    }
+
+    /* La card deja de ser una tarjeta: es una columna del panel */
+    body.app .cats .cat .card.glass{background:transparent;border:0;border-radius:0;box-shadow:none;height:auto;min-height:0;
+      padding:16px 16px 10px;align-items:stretch;justify-content:flex-start;transition:background .15s}
+    body.app .cats .cat .card.glass:hover{transform:none;box-shadow:none;background:rgba(18,48,61,.045)}
+    body.app .cats .cat .card::before{display:none}
+    /* Línea divisoria vertical entre columnas */
+    body.app .cats .cat .card + .card::before{display:block;content:"";position:absolute;left:0;right:auto;top:16px;bottom:12px;width:1px;height:auto;background:#d3dbe1}
+    body.app .cats .cat .go{color:#9db0bb;font-size:22px;width:22px;height:22px}
+
+    body.app .cats .cat .big{width:100%;text-align:center;font-size:46px;font-weight:800;line-height:1;color:#12303d;margin-top:10px}
+    body.app .cats .cat .unit{width:100%;text-align:center;font-size:15px;font-weight:700;line-height:1.1;color:#6f8695;margin-top:3px;min-height:1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    body.app .cats .cat .spark{margin-top:8px}
+
+    /* Gráfica: barras gris azulado (la última más oscura) + línea petróleo con valor sobre cada punto */
+    .spark .g-bar{fill:#cfdae1}
+    .spark .g-bar.g-last{fill:#5f8ba5}
+    .spark .g-eje{stroke:#dfe6eb;stroke-width:1}
+    .spark .g-ln{fill:none;stroke:#12303d;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+    .spark .g-pt{fill:#fff;stroke:#12303d;stroke-width:1.7}
+    .spark .g-pt.g-last{fill:#12303d}
+    .spark .g-v{font-size:11px;font-weight:800;fill:#12303d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+    .spark .g-m{font-size:10.5px;font-weight:600;fill:#7b95a4;text-anchor:middle}
+    .spark .g-m.g-last{fill:#12303d;font-weight:800}
+
+    /* Celular vertical: los 2 paneles van lado a lado y cada uno apila sus 3 indicadores, separados por línea horizontal */
     @media (max-width:600px) and (orientation:portrait){
-      .nv-lbl{font-size:9px}
+      body.app .cats .cat .card.glass{padding:8px 8px 6px}
+      body.app .cats .cat .card + .card::before{left:8px;right:8px;top:0;bottom:auto;width:auto;height:1px}
+      body.app .cats .cat .go{font-size:18px;width:18px;height:18px}
+      body.app .cats .cat .big{font-size:30px;margin-top:4px}
+      body.app .cats .cat .unit{font-size:11px;margin-top:2px}
+      body.app .cats .cat .spark{margin-top:3px}
+    }
+
+    /* Escritorio y tablet: más aire vertical entre título, número, etiqueta, gráfica y fuente */
+    @media not all and (max-width:600px) and (orientation:portrait){
+      body.app .cats .cat .card.glass{padding:24px 16px 18px}
+      body.app .cats .cat .card + .card::before{top:22px;bottom:18px}
+      body.app .cats .cat .big{margin-top:20px}
+      body.app .cats .cat .unit{margin-top:6px}
+      body.app .cats .cat .spark{margin-top:24px}
+      body.app .cats .cat .card .sub{margin-top:12px}
     }
 
     /* Footer: espacio de Aliado estratégico (igual que en Pulso) */
@@ -161,18 +203,24 @@
 
         <a class="card glass" id="cardInflacion" href="detalle/inflacion.html?ind=inflacion" data-dashboard aria-label="Costo de Vida">
           <div class="head"><h2>Costo de Vida</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="big" id="bigInflacion">–</div>
+          <div class="unit" id="unitInflacion"></div>
           <div class="spark" id="sparkInflacion"></div>
           <div class="sub">Fuente: Dane</div>
         </a>
 
         <a class="card glass" id="cardDesempleo" href="detalle/desempleo.html?ind=desempleo" data-dashboard aria-label="Desempleo">
           <div class="head"><h2>Desempleo</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="big" id="bigDesempleo">–</div>
+          <div class="unit" id="unitDesempleo"></div>
           <div class="spark" id="sparkDesempleo"></div>
           <div class="sub">Fuente: Dane</div>
         </a>
 
         <a class="card glass" id="cardEconomia" href="detalle/economia.html?ind=economia" data-dashboard aria-label="Economía">
           <div class="head"><h2>Economía</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="big" id="bigEconomia">–</div>
+          <div class="unit" id="unitEconomia"></div>
           <div class="spark" id="sparkEconomia"></div>
           <div class="sub">Fuente: Dane</div>
         </a>
@@ -184,18 +232,24 @@
 
         <a class="card glass" id="cardSeguridad" href="detalle/crimen.html?ind=crimen" data-dashboard aria-label="Criminalidad">
           <div class="head"><h2>Criminalidad</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="big" id="bigSeguridad">–</div>
+          <div class="unit" id="unitSeguridad"></div>
           <div class="spark" id="sparkSeguridad"></div>
           <div class="sub">Fuente: Policía Nal.</div>
         </a>
 
         <a class="card glass" id="cardNarco" href="detalle/narcotrafico.html?ind=narcotrafico" data-dashboard aria-label="Narcotráfico">
           <div class="head"><h2>Narcotráfico</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="big" id="bigNarco">–</div>
+          <div class="unit" id="unitNarco"></div>
           <div class="spark" id="sparkNarco"></div>
           <div class="sub" id="subNarco">Fuente: datos.gov.co</div>
         </a>
 
         <a class="card glass" id="cardTerrorismo" href="detalle/terrorismo.html?ind=terrorismo" data-dashboard aria-label="Terrorismo">
           <div class="head"><h2>Terrorismo</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="big" id="bigTerrorismo">–</div>
+          <div class="unit" id="unitTerrorismo"></div>
           <div class="spark" id="sparkTerrorismo"></div>
           <div class="sub">Fuente: Mindefensa / Policía Nal.</div>
         </a>
@@ -248,6 +302,6 @@
 })();
 </script>
 <script src="assets/js/background.js?v=1"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

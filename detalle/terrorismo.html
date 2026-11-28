@@ -27,8 +27,8 @@ body[data-av-vista="com"] .row.rw-dn{background:rgba(var(--ok-rgb),var(--a,.1))}
 }
 /* Nacional: el panel "Por tema" va a la derecha (escritorio). Se invierte el sentido de las columnas de .top y se restaura el normal en sus hijos */
 @media(min-width:601px){
-  body[data-av-vista="com"] .top{direction:rtl}
-  body[data-av-vista="com"] .top>*{direction:ltr}
+  body[data-av-vista="com"] .top,body[data-av-vista="gral"] .top{direction:rtl}
+  body[data-av-vista="com"] .top>*,body[data-av-vista="gral"] .top>*{direction:ltr}
 }
 /* Nacional: el panel del tema va en dos columnas. Izquierda: la cifra del mes y debajo "Vs. promedio" y "Promedio 12 meses previos".
    Derecha: los 4 meses previos (solo el valor) (lista .prev que arma asivamos.js con dims.com.prev) */
@@ -62,7 +62,8 @@ body[data-av-vista="com"] .top .hero:not(.gr) .prev .pr b{font-size:14px}
   </div>
   <div class="hd-title" id="hdTitle" aria-live="polite"></div>
   <nav class="hd-mid" aria-label="Vista">
-    <button type="button" class="vt" data-vista="com" aria-pressed="true">Nacional</button>
+    <button type="button" class="vt" data-vista="gral" aria-pressed="true">General</button>
+    <button type="button" class="vt" data-vista="com" aria-pressed="false">Por tema</button>
     <button type="button" class="vt" data-vista="dest" aria-pressed="false">Destacados</button>
     <button type="button" class="vt" data-vista="dep" aria-pressed="false">Dptos</button>
   </nav>
@@ -83,7 +84,7 @@ body[data-av-vista="com"] .top .hero:not(.gr) .prev .pr b{font-size:14px}
   </div>
 </footer>
 
-<script src="asivamos.js"></script>
+<script src="asivamos.js?v=gral4"></script>
 <script>
 const {fmt, sg, cls, flecha, vp, esc} = AV;
 const fm0 = n => fmt(n, 0);
@@ -152,12 +153,24 @@ const base = k => ({
     nota: d => `Cantidad del mes; debajo, variación frente a hace un año. La barra muestra su peso dentro de ${esc(d.nombre)}.`}
 });
 
+// Fila de un departamento (Dptos): hechos del mes, desglose por sigla bajo la barra y variación frente a hace un año
+const filaDep = x => ({valTxt: fm0(x.cantidad), delta: x.var_anual_pct,
+  sub: `${flecha(x.var_anual_pct)} ${x.var_anual_pct == null ? 'nuevo' : sg(x.var_anual_pct, 1) + ' %'}`,
+  det: `AFP ${fm0(fuenteVal(x, 'Afectación'))} · Ter ${fm0(fuenteVal(x, 'Terrorismo'))} · Mcre ${fm0(fuenteVal(x, 'Masacres'))}`});
+const LEY = 'AFP: afectación a la Fuerza Pública (afectados) · Ter: terrorismo (eventos) · Mcre: masacres (víctimas).';
+
 AV.init({
   ind: 'terrorismo', title: 'Terrorismo', docTitle: 'Terrorismo',
-  vista0: 'com', sinTotal: true,   // sin índice: no hay ficha Total; se abre en Nacional (los 3 temas)
+  vista0: 'gral', sinTotal: true,   // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
   pmov: {meses: 3, card: 'Trimestre móvil', ant: 'mismo trimestre del año anterior'},   // trimestre móvil (los últimos 3 meses, p. ej. Ago–Oct) de cada año
   aniosMov: ['dep'],   // Dptos: barras verticales, una por año con el trimestre móvil en el eje X, en suma de hechos (item.serie_anios, con 'temas' por fuente)
   deltaMes: () => null,   // sin índice no hay flecha de variación mensual en el título
+  // General: valor del mes de cada tema y % frente al promedio de 12 meses, trimestre móvil por año (una barra por tema) y top 5 de departamentos
+  general: {dim: 'com', orden: ['F', 'T', 'M'],
+    graf: 'Hechos por tema: trimestre móvil, por año',
+    card: x => ({nom: {F: 'Afectación Fuerza Pública (AFP)', T: 'Terrorismo (Ter)', M: 'Masacres (Mcre)'}[x.codigo] || x.nombre, big: fm0(x.cantidad), unit: und(x)}),
+    serie: x => ({nombre: {F: 'Afectación', T: 'Terrorismo', M: 'Masacres'}[x.codigo] || x.nombre, unidad: und(x), dec: 0}),
+    refHero: D => `Cantidad del mes en cada tema (terrorismo: eventos; masacres: víctimas; Fuerza Pública: afectados). Toca un tema para ver su detalle.`},
   // Gráficas: temas y departamentos en cantidades reales (con su propia unidad); los temas con el color según el promedio de 12 meses previos (banda ±hero.banda_pct).
   // Departamentos (por.dep): siguen contra el mismo mes del año anterior
   g: {dec: () => 0, unit: (ctx, D, s) => ' ' + ((s && s.d && und(s.d)) || 'hechos'), vd: 1, vs: ' %', vf: 'var_ref_pct', useBanda: true, refKey: 'ref_12m', refLbl: 'promedio 12 meses previos',
@@ -194,7 +207,7 @@ AV.init({
       ],
       hijos: {label: x => x.hijos_titulo || 'Detalle', get: hijosComp,
         nota: (d, D) => `Cantidad real del mes en cada categoría de ${esc(d.nombre.toLowerCase())}. A la derecha, su peso dentro del total (la barra muestra ese mismo peso); debajo, el cambio frente al promedio mensual de los 12 meses previos.`}},
-    dep: {...base('departamentos'), una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Hechos por departamento', hijos2: municipios}
+    dep: {...base('departamentos'), fila: filaDep, ref: D => `${LEY}<br>Hechos del mes en cada departamento; debajo, el valor de cada sigla y a la derecha la variación frente a hace un año. Toca un departamento para ver su detalle.`, una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Hechos por departamento', hijos2: municipios}
   }
 });
 </script>

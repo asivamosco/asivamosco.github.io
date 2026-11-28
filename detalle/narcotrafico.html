@@ -23,8 +23,8 @@ body.det .row.rw-dn{background:rgba(var(--mal-rgb,100,116,139),var(--a,.1))}
 }
 /* Nacional: el panel "Por tema" va a la derecha (escritorio). Se invierte el sentido de las columnas de .top y se restaura el normal en sus hijos */
 @media(min-width:601px){
-  body[data-av-vista="comp"] .top{direction:rtl}
-  body[data-av-vista="comp"] .top>*{direction:ltr}
+  body[data-av-vista="comp"] .top,body[data-av-vista="gral"] .top{direction:rtl}
+  body[data-av-vista="comp"] .top>*,body[data-av-vista="gral"] .top>*{direction:ltr}
 }
 /* Nacional: el panel del tema va en dos columnas. Izquierda: la cifra del mes y debajo "Vs. promedio" y "Promedio 12 meses previos".
    Derecha: los 4 meses previos (solo el valor) (lista .prev que arma asivamos.js con dims.com.prev) */
@@ -58,7 +58,8 @@ body[data-av-vista="com"] .top .hero:not(.gr) .prev .pr b{font-size:14px}
   </div>
   <div class="hd-title" id="hdTitle" aria-live="polite"></div>
   <nav class="hd-mid" aria-label="Vista">
-    <button type="button" class="vt" data-vista="comp" aria-pressed="true">Nacional</button>
+    <button type="button" class="vt" data-vista="gral" aria-pressed="true">General</button>
+    <button type="button" class="vt" data-vista="comp" aria-pressed="false">Por tema</button>
     <button type="button" class="vt" data-vista="dest" aria-pressed="false">Destacados</button>
     <button type="button" class="vt" data-vista="dep" aria-pressed="false">Dptos</button>
   </nav>
@@ -79,7 +80,7 @@ body[data-av-vista="com"] .top .hero:not(.gr) .prev .pr b{font-size:14px}
   </div>
 </footer>
 
-<script src="asivamos.js"></script>
+<script src="asivamos.js?v=gral4"></script>
 <script>
 const {fmt, sg, cls, flecha, vp, esc} = AV;
 // Unidad base: toneladas (sin índice; las cifras son reales)
@@ -143,13 +144,25 @@ const base = k => ({
   ord: (a, b) => a.puesto_cantidad - b.puesto_cantidad, serie: x => x.serie_12m, top: false
 });
 
+// Fila de un departamento (Dptos): % de las toneladas del mes; bajo la barra, las cantidades reales por sigla (IC, IBC, DI)
+const filaDep = x => ({valTxt: `${fmt(x.participacion_pct, 1)} %`, delta: 0, sub: '',
+  det: [x.cocaina_t > 0 ? `IC ${tq(x.cocaina_t)} t` : '', x.base_coca_t > 0 ? `IBC ${tq(x.base_coca_t)} t` : '', x.laboratorios > 0 ? `DI ${fmt(x.laboratorios, 0)}` : ''].filter(Boolean).join(' · ')});
+const LEY = 'IC: incautación de cocaína (t) · IBC: incautación de base de coca (t) · DI: destrucción de infraestructuras (und).';
+
 AV.init({
   ind: 'narcotrafico', title: 'Narcotráfico', docTitle: 'Narcotráfico',
-  vista0: 'comp', sinTotal: true,   // sin índice: no hay ficha Total; se abre en Nacional
+  vista0: 'gral', sinTotal: true,   // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
   pmov: {meses: 3, card: 'Trimestre móvil', ant: 'mismo trimestre del año anterior'},   // trimestre móvil (los últimos 3 meses, p. ej. Ago–Oct) de cada año
   aniosMov: ['dep'],   // Dptos: barras verticales por trimestre móvil en % de las toneladas (item.serie_anios, con 'temas' reales por variable)
   deltaMes: () => null,   // sin índice no hay flecha de variación mensual en el título
-  // Gráficas: temas en su unidad real (t o labs), con el color según el promedio de 12 meses; departamentos en % de las toneladas
+  // General: valor del mes de cada tema y % frente al promedio de 12 meses, trimestre móvil por año (una barra por tema, cada uno con su escala) y top 5 de departamentos
+  general: {dim: 'comp', orden: ['cocaina', 'base_coca', 'laboratorios'], escalaPropia: true,
+    graf: 'Incautaciones por variable: trimestre móvil, por año',
+    // Títulos propios de General (con sigla; la sigla es la que se usa en la lista del Top 5): IC, IBC y DI (laboratorios = infraestructuras destruidas)
+    card: x => ({nom: {cocaina: 'Incautación Cocaína (IC)', base_coca: 'Incautación Base de Coca (IBC)', laboratorios: 'Destrucción Infraestructuras (DI)'}[x.codigo] || x.nombre,
+      big: x.unidad_nativa === 'und' ? fmt(x.cantidad_nativa, 0) : tq(x.cantidad_nativa), unit: x.unidad_nativa === 'und' ? 'Infraestructuras' : 'Toneladas'}),
+    serie: (x, mx) => ({nombre: NCORTO[x.codigo] || x.nombre, unidad: x.unidad_nativa === 'und' ? 'infras' : 't', dec: x.unidad_nativa === 'und' ? 0 : tdec(mx)}),
+    refHero: D => `Cantidad del mes (cocaína y base de coca en toneladas, destrucción de infraestructuras en unidades). Toca un tema para ver su detalle.`},
   g: {dec: (d, ctx, s) => { const mx = Math.max(0, ...d.map(p => p.valor)); return s && s.tipo === 'comp' ? (s.d.unidad_nativa === 'und' ? 0 : tdec(mx)) : dq(mx); },
     unit: (ctx, D, s) => s && s.tipo === 'comp' ? (s.d.unidad_nativa === 'und' ? ' labs' : ' t') : s && s.tipo === 'dep' ? ' %' : ' ' + UN(D), vd: 1, vs: ' %', vf: 'var_ref_pct', useBanda: true, refKey: 'ref_12m', refLbl: 'promedio 12 meses previos',
     ley: '<span class="up">●</span> por encima del promedio de los 12 meses previos (fuera de la banda) &nbsp; <span class="dn">●</span> por debajo', nulo: x => x.estado ? 'nuevo' : '', calcMM: false,
@@ -185,8 +198,8 @@ AV.init({
       hijos2: {label: 'Países', get: paisesGet,
         nota: (d, D) => `Cantidad real por país del exterior; a la derecha, su peso dentro del exterior. La barra muestra ese mismo peso.`}},
     // Departamentos y municipios: solo informativos (cifra real + % de las toneladas del mes), sin comparación con el promedio de 12 meses
-    dep: {...base('departamentos'), vr: () => null, medida: () => '% de las toneladas incautadas · cantidades debajo',
-      ref: () => 'Cifras informativas, sin comparación con el promedio: cocaína y base de coca en toneladas, laboratorios en unidades. A la derecha, el % que aporta a las toneladas incautadas del mes (cocaína + base de coca, Colombia y exterior).',
+    dep: {...base('departamentos'), fila: filaDep, vr: () => null, medida: () => '% de las toneladas incautadas · cantidades debajo',
+      ref: () => `${LEY}<br>Cifras informativas, sin comparación con el promedio. A la derecha, el % que aporta cada departamento a las toneladas incautadas del mes (cocaína + base de coca, Colombia y exterior).`,
       valTxt: x => `${fmt(x.participacion_pct, 1)} %`, opt: x => `${fmt(x.participacion_pct, 1)} % · ${x.nombre}`, sub: x => desglose(x), una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Aporte por departamento',
       hero: (x, D) => heroEnt(x, D),
       hijos: {label: 'Municipios', get: hijosGet,

@@ -98,7 +98,7 @@ function init(cfg) {
       // Si el JSON no trae una dimensión (o no hay destacados), se oculta su pestaña del header
       document.querySelectorAll('[data-vista]').forEach(b => {
         const v = b.dataset.vista;
-        if ((dims[v] && !items(v).length) || (v === 'dest' && !hallaz().length) || (v === 'gen' && cfg.sinTotal)) b.style.display = 'none';
+        if ((dims[v] && !items(v).length) || (v === 'dest' && !hallaz().length) || (v === 'gen' && cfg.sinTotal) || (v === 'gral' && !cfg.general)) b.style.display = 'none';
       });
       render();
     })
@@ -164,8 +164,93 @@ function init(cfg) {
         </div></div>
       </div>`;
       lista();
-    } else if (cfg.custom && cfg.custom[v]) { cfg.custom[v](D); carNav(true); }
+    } else if (v === 'gral' && cfg.general) { general(); }
+    else if (cfg.custom && cfg.custom[v]) { cfg.custom[v](D); carNav(true); }
     if (v === 'gen' || dims[v]) { hero(); serie(); }
+  }
+
+  // Vista "General" (cfg.general, opcional; pestaña data-vista="gral"): resumen de los temas.
+  //  - Panel izquierdo: una tarjeta con 3 columnas (una por tema): valor del mes y variación frente al promedio de los 12 meses previos (var_ref_pct).
+  //  - Misma tarjeta: bajo cada KPI, mini-gráfica de los últimos 5 meses de ese tema, barras + línea de tendencia (serie_12m, escala propia).
+  //  - Sin Top: el listado de departamentos vive en la pestaña Dptos (dims.dep.fila).
+  // cfg.general = {dim, orden, escalaPropia, titulo, graf, refHero,
+  //   card: (x, D) => {nom, big, unit, ref}, serie: (x, max) => {nombre, unidad, dec}}
+  const GEN_CSS = `
+  body[data-av-vista="gral"] .top #hero{display:block!important}
+  .gk-wrap{container-type:inline-size;margin-top:10px}
+  /* Por defecto (tarjeta angosta): las 3 variables apiladas, una debajo de otra */
+  .gk-w{display:grid;grid-template-columns:minmax(0,1fr);row-gap:0}
+  .gk-col{min-width:0;display:flex;flex-direction:column;gap:6px}
+  .gk-col+.gk-col{border-top:1px solid #e5e7eb;margin-top:12px;padding-top:12px}
+  .gk{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
+  .gk .gn{font-weight:700;font-size:1em;line-height:1.25}
+  .gk-w .gk .big{display:block;text-align:left;font-size:clamp(28px,11cqw,42px);line-height:1.05}
+  .gk-w .gk .big span{display:block;margin:3px 0 0;font-size:clamp(13px,4cqw,17px);line-height:1.1;text-align:left}
+  .gk small{line-height:1.25}
+  .gk-mini{width:100%;height:auto;display:block;margin-top:auto;padding-top:6px}
+  .gk-mini text{font-family:inherit;fill:var(--ink,#12303d)}
+  .gk-mini .xl{font-size:11px;fill:#5b6f7a}
+  .gk-mini .v{font-size:11px;font-weight:700}
+  .gk-sub{margin:10px 0 0;font-size:.85em}
+  /* Tarjeta ancha (>= 560 px de ancho útil): 3 columnas con divisores verticales */
+  @container (min-width:400px){
+    .gk-w{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}
+    .gk-col+.gk-col{border-top:0;margin-top:0;padding-top:0;border-left:1px solid #e5e7eb;padding-left:14px}
+    .gk .gn{min-height:2.5em}
+    .gk-w .gk .big{font-size:clamp(26px,8cqw,42px)}
+    .gk-w .gk .big span{font-size:clamp(12px,3cqw,17px)}}
+  @media(max-width:600px){.gtop-d{display:none!important}}
+  @media(min-width:601px){
+    .gtop-m{display:none!important}
+    /* Escritorio: el contenedor se acomoda solo. Tarjeta a la izquierda (mínimo ~460 px para que quepan las 3 columnas) y Top 5 a la derecha;
+       si no caben lado a lado, el Top 5 baja debajo de la tarjeta (que ocupa todo el ancho). Sin breakpoints a ojo */
+    body[data-av-vista="gral"] .top{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;align-content:flex-start!important;gap:12px!important;direction:ltr!important;grid-template-columns:none!important}
+    body[data-av-vista="gral"] .top>*{direction:ltr!important;align-self:flex-start!important;margin-top:0!important}
+    body[data-av-vista="gral"] .top .carw{order:1!important;flex:1 1 470px!important;min-width:min(100%,470px)!important;width:auto!important;max-width:none!important;height:auto!important;display:block!important}
+    body[data-av-vista="gral"] .top .car{display:block!important;height:auto!important}
+    body[data-av-vista="gral"] .top .car>.card{margin-top:0!important}
+    body[data-av-vista="gral"] .top .cl{order:2!important;flex:0 1 270px!important;min-width:min(100%,250px)!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important}
+    body[data-av-vista="gral"] .top .cl .gwrap,body[data-av-vista="gral"] .top .cl .glist{max-height:none!important;height:auto!important;overflow:visible!important}}
+  .gk-w .gk .big{text-align:left!important;display:block!important}
+  .gk-w .gk .big span{display:block!important;text-align:left!important}`;
+  if (Object.values(dims).some(d => d.fila) && !document.getElementById('avListCss')) { const st1 = document.createElement('style'); st1.id = 'avListCss';
+    st1.textContent = '.lrow{background:transparent;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.lrow[aria-pressed="true"]{background:rgba(18,48,61,.08)}.lrow:hover{background:rgba(18,48,61,.05)}'; document.head.appendChild(st1); }
+  if (cfg.general && !document.getElementById('avGenCss')) { const st0 = document.createElement('style'); st0.id = 'avGenCss'; st0.textContent = GEN_CSS; document.head.appendChild(st0); }
+
+  function general() {
+    const g = cfg.general, per = D.periodo, todas = items(g.dim);
+    const ts = (g.orden || []).map(k => todas.find(x => x.codigo === k)).filter(Boolean), lst = ts.length ? ts : ord(g.dim);
+    const colV = x => x.estado === 'linea' || x.var_ref_pct == null ? 'var(--ink)' : x.var_ref_pct > 0 ? 'var(--up-t)' : 'var(--dn-t)';
+    const NM = 5;   // meses que muestra la mini-gráfica (los últimos NM, incluido el actual)
+    // Mini-gráfica de un tema: barras y línea de tendencia de los últimos NM meses (incluido el actual), con su propia escala
+    const mini = (x, m) => { const d = (x.serie_12m || []).slice(-NM).filter(p => p.valor != null); if (d.length < 2) return '';
+      const W = 200, H = 130, T = 26, B = 22, mxv = Math.max(...d.map(p => p.valor), 1e-9), slot = W / d.length, bw = Math.min(30, slot * .62), y = v => T + (H - T - B) * (1 - v / mxv), cx = i => (i + .5) * slot;
+      const bars = d.map((p, i) => { const last = i === d.length - 1, yv = y(p.valor);
+        return `<g><title>${esc(p.mes)} ${p.anio}: ${fmt(p.valor, m.dec)} ${esc(m.unidad || '')}</title>`
+          + `<rect x="${cx(i) - bw / 2}" y="${yv}" width="${bw}" height="${Math.max(0, H - B - yv)}" rx="2" fill="${last ? '#5f8da3' : '#cfdce3'}"/>`
+          + `<text class="xl" x="${cx(i)}" y="${H - 6}" text-anchor="middle">${esc(String(p.mes).slice(0, 3))}</text></g>`; }).join('');
+      // Línea de tendencia sobre el tope de las barras, con un punto por mes y el valor encima; el mes actual con el punto relleno
+      const linea = `<polyline points="${d.map((p, i) => `${cx(i)},${y(p.valor)}`).join(' ')}" fill="none" stroke="#12303d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`
+        + d.map((p, i) => `<circle cx="${cx(i)}" cy="${y(p.valor)}" r="${i === d.length - 1 ? 4.2 : 3}" fill="${i === d.length - 1 ? '#12303d' : '#fff'}" stroke="#12303d" stroke-width="2"/><text class="v" x="${cx(i)}" y="${y(p.valor) - 9}" text-anchor="middle">${fmt(p.valor, m.dec)}</text>`).join('');
+      return `<svg class="gk-mini" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.nombre)}: últimos ${NM} meses"><line x1="0" y1="${H - B}" x2="${W}" y2="${H - B}" stroke="#dfe6ea" stroke-width="1.5"/>${bars}${linea}</svg>`; };
+    const celdas = lst.map((x, j) => { const h = g.card(x, D), v = x.var_ref_pct, m = g.serie(x, Math.max(0, ...(x.serie_12m || []).slice(-NM).map(p => p.valor || 0)));
+      return `<div class="gk-col"><button type="button" class="gk" data-e="${todas.indexOf(x)}" data-v="${g.dim}" title="Ver ${esc(h.nom)} en detalle"><span class="gn">${esc(h.nom)}</span>`
+        + `<div class="big">${h.big}${h.unit ? `<span>${esc(h.unit)}</span>` : ''}</div>`
+        + `${h.ref ? `<small class="mute">${esc(h.ref)}</small>` : ''}</button>${mini(x, m)}</div>`; }).join('');
+    $('#app').innerHTML = `
+      <div class="top" id="top">
+        <div class="cnav" id="cnav"></div>
+        <div class="carw"><div class="car">
+          <section class="card hero" id="hero" data-lbl="General" aria-label="General">
+            <div class="kick kv"><span class="kk">General</span><span class="kc">${esc(per.mes_nombre)}</span></div>
+            <div class="ttl">${esc(per.mes_nombre)}</div>
+            <p class="mute gk-sub">Últimos ${NM} meses, hasta ${esc(per.mes_nombre)}</p>
+            <div class="gk-wrap"><div class="gk-w">${celdas}</div></div>
+            <small class="mute src">${g.refHero ? g.refHero(D) + '<br>' : ''}${esc(`${per.etiqueta} · Fuente: ${D.fuente}`)}</small>
+          </section>
+        </div></div>
+      </div>`;
+    carNav(true);
   }
 
   function hero() {
@@ -227,6 +312,14 @@ function init(cfg) {
   function lista() {
     const v = st.vista, c = dims[v], todas = items(v), its = ord(v), sel = st.sel[v].d;
     const ts = its.map(x => c.val(x) || 0), mx = Math.max(...ts), mn = Math.min(...ts), l = $('#lista'), G = Gt(v);
+    // c.fila (opcional): (x, D) => {valTxt, det, sub, delta}. Pinta la lista con el estilo "Top": ranking, nombre, barra, detalle bajo la barra y valor a la derecha (sin fondo de color)
+    if (c.fila) { const mxv = Math.max(...its.map(x => c.val(x) || 0), .01);
+      l.innerHTML = its.map((x, i) => { const r = c.fila(x, D);
+        return `<button type="button" class="tr g lrow" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.nom(x))}" aria-pressed="${sel === x}">
+          <span class="rk">${i + 1}</span>
+          <span class="nm"><span class="wrap">${esc(c.nom(x))}</span><span class="bar"><b class="${cls(r.delta)}" style="width:${100 * (c.val(x) || 0) / mxv}%"></b></span>${r.det ? `<small class="mute">${esc(r.det)}</small>` : ''}</span>
+          <span class="vl"><strong>${r.valTxt}</strong><small class="${cls(r.delta)}">${r.sub || ''}</small></span></button>`; }).join('');
+    } else
     l.innerHTML = its.map((x, i) => {
       // c.alfa (opcional): intensidad 0..1 absoluta; c.rowCls (opcional): clase extra de la fila (p. ej. para pintarla distinto según la dirección)
       const a = c.alfa ? .08 + .52 * Math.min(1, Math.max(0, c.alfa(x) || 0)) : .08 + .52 * ((c.val(x) || 0) - mn) / ((mx - mn) || 1), vr = c.vr(x), rc = c.rowCls ? c.rowCls(x) : '';
