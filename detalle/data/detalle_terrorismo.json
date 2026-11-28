@@ -1,13 +1,8 @@
 {
   "hero": {
-    "estado": "linea",
     "hechos": 117,
     "unidad": "hechos",
-    "ref_12m": 131.5,
-    "banda_pct": 15.0,
     "metodologia": "datos-reales",
-    "var_ref_abs": -14.5,
-    "var_ref_pct": -11.03,
     "direccion_mes": "baja",
     "var_anual_pct": 27.17,
     "hechos_hace_12": 92,
@@ -16,9 +11,8 @@
     "hechos_anterior": 118,
     "var_mensual_pct": -0.85,
     "masacres_victimas": 18,
-    "comentario_popular": "En octubre se registraron 117 hechos (11,03 % menos que el promedio de los 12 meses previos).",
+    "comentario_popular": "En octubre se registraron 117 hechos (27,17 % más que hace un año).",
     "terrorismo_eventos": 28,
-    "meses_seguidos_estado": 2,
     "fuerza_publica_afectados": 71
   },
   "serie": {
@@ -26,36 +20,26 @@
       {
         "anio": 2022,
         "valor": 77,
-        "ref_12m": null,
-        "var_ref_pct": null,
         "var_anual_pct": null
       },
       {
         "anio": 2023,
         "valor": 56,
-        "ref_12m": 88.5833,
-        "var_ref_pct": -36.78,
         "var_anual_pct": -27.27
       },
       {
         "anio": 2024,
         "valor": 145,
-        "ref_12m": 87.75,
-        "var_ref_pct": 65.24,
         "var_anual_pct": 158.93
       },
       {
         "anio": 2025,
         "valor": 92,
-        "ref_12m": 130.25,
-        "var_ref_pct": -29.37,
         "var_anual_pct": -36.55
       },
       {
         "anio": 2026,
         "valor": 117,
-        "ref_12m": 131.5,
-        "var_ref_pct": -11.03,
         "var_anual_pct": 27.17
       }
     ],
@@ -64,8 +48,6 @@
         "mes": "Nov",
         "anio": 2025,
         "valor": 92,
-        "ref_12m": 125.8333,
-        "var_ref_pct": -26.89,
         "valor_hace_12": 106,
         "var_anual_pct": -13.21
       },
@@ -73,8 +55,6 @@
         "mes": "Dic",
         "anio": 2025,
         "valor": 109,
-        "ref_12m": 124.6667,
-        "var_ref_pct": -12.57,
         "valor_hace_12": 113,
         "var_anual_pct": -3.54
       },
@@ -82,8 +62,6 @@
         "mes": "Ene",
         "anio": 2026,
         "valor": 113,
-        "ref_12m": 124.3333,
-        "var_ref_pct": -9.12,
         "valor_hace_12": 122,
         "var_anual_pct": -7.38
       },
@@ -91,8 +69,6 @@
         "mes": "Feb",
         "anio": 2026,
         "valor": 116,
-        "ref_12m": 123.5833,
-        "var_ref_pct": -6.14,
         "valor_hace_12": 135,
         "var_anual_pct": -14.07
       },
@@ -100,8 +76,6 @@
         "mes": "Mar",
         "anio": 2026,
         "valor": 165,
-        "ref_12m": 122.0,
-        "var_ref_pct": 35.25,
         "valor_hace_12": 132,
         "var_anual_pct": 25.0
       },
@@ -109,8 +83,6 @@
         "mes": "Abr",
         "anio": 2026,
         "valor": 156,
-        "ref_12m": 124.75,
-        "var_ref_pct": 25.05,
         "valor_hace_12": 147,
         "var_anual_pct": 6.12
       },
@@ -118,8 +90,6 @@
         "mes": "May",
         "anio": 2026,
         "valor": 184,
-        "ref_12m": 125.5,
-        "var_ref_pct": 46.61,
         "valor_hace_12": 119,
         "var_anual_pct": 54.62
       },
@@ -127,8 +97,6 @@
         "mes": "Jun",
         "anio": 2026,
         "valor": 99,
-        "ref_12m": 130.9167,
-        "var_ref_pct": -24.38,
         "valor_hace_12": 127,
         "var_anual_pct": -22.05
       },
@@ -136,8 +104,6 @@
         "mes": "Jul",
         "anio": 2026,
         "valor": 138,
-        "ref_12m": 128.5833,
-        "var_ref_pct": 7.32,
         "valor_hace_12": 126,
         "var_anual_pct": 9.52
       },
@@ -145,8 +111,6 @@
         "mes": "Ago",
         "anio": 2026,
         "valor": 196,
-        "ref_12m": 129.5833,
-        "var_ref_pct": 51.25,
         "valor_hace_12": 172,
         "var_anual_pct": 13.95
       },
@@ -154,8 +118,6 @@
         "mes": "Sep",
         "anio": 2026,
         "valor": 118,
-        "ref_12m": 131.5833,
-        "var_ref_pct": -10.32,
         "valor_hace_12": 119,
         "var_anual_pct": -0.84
       },
@@ -163,8 +125,6 @@
         "mes": "Oct",
         "anio": 2026,
         "valor": 117,
-        "ref_12m": 131.5,
-        "var_ref_pct": -11.03,
         "valor_hace_12": 92,
         "var_anual_pct": 27.17
       }
@@ -180,8 +140,8 @@
   "hallazgos": [
     {
       "tipo": "indicador",
-      "texto": "En octubre se registraron 117 hechos (eventos de terrorismo, víctimas de masacres y uniformados afectados), en línea con el promedio de los 12 meses previos (131,5; −11,03 %).",
-      "valor": -11.03,
+      "texto": "En octubre se registraron 117 hechos, 27,17 % más que en octubre de 2025.",
+      "valor": 27.17,
       "titulo": "Hechos del mes",
       "unidad": "%"
     },
@@ -196,13 +156,6 @@
       "tipo": "record_serie",
       "texto": "El menor número de hechos en un mes desde junio de 2026.",
       "titulo": "Frente a toda la serie"
-    },
-    {
-      "tipo": "tema_bajo",
-      "texto": "Masacres: 38,46 % menos que su promedio de los 12 meses previos (18 víctimas en el mes frente a 29,3 en promedio).",
-      "valor": -38.46,
-      "titulo": "Tema más por debajo de su promedio",
-      "unidad": "%"
     },
     {
       "tipo": "masacres",
@@ -290,19 +243,14 @@
             }
           ],
           "codigo": "F",
-          "estado": "linea",
           "nombre": "Afectación a la Fuerza Pública",
           "unidad": "afectados",
-          "dif_ref": -2.8333,
-          "ref_12m": 73.8333,
           "cantidad": 71,
           "serie_12m": [
             {
               "mes": "Nov",
               "anio": 2025,
               "valor": 42,
-              "ref_12m": 80.0,
-              "var_ref_pct": -47.5,
               "valor_hace_12": 58,
               "var_anual_pct": -27.59
             },
@@ -310,8 +258,6 @@
               "mes": "Dic",
               "anio": 2025,
               "valor": 66,
-              "ref_12m": 78.6667,
-              "var_ref_pct": -16.1,
               "valor_hace_12": 67,
               "var_anual_pct": -1.49
             },
@@ -319,8 +265,6 @@
               "mes": "Ene",
               "anio": 2026,
               "valor": 49,
-              "ref_12m": 78.5833,
-              "var_ref_pct": -37.65,
               "valor_hace_12": 54,
               "var_anual_pct": -9.26
             },
@@ -328,8 +272,6 @@
               "mes": "Feb",
               "anio": 2026,
               "valor": 68,
-              "ref_12m": 78.1667,
-              "var_ref_pct": -13.01,
               "valor_hace_12": 87,
               "var_anual_pct": -21.84
             },
@@ -337,8 +279,6 @@
               "mes": "Mar",
               "anio": 2026,
               "valor": 85,
-              "ref_12m": 76.5833,
-              "var_ref_pct": 10.99,
               "valor_hace_12": 101,
               "var_anual_pct": -15.84
             },
@@ -346,8 +286,6 @@
               "mes": "Abr",
               "anio": 2026,
               "valor": 63,
-              "ref_12m": 75.25,
-              "var_ref_pct": -16.28,
               "valor_hace_12": 105,
               "var_anual_pct": -40.0
             },
@@ -355,8 +293,6 @@
               "mes": "May",
               "anio": 2026,
               "valor": 116,
-              "ref_12m": 71.75,
-              "var_ref_pct": 61.67,
               "valor_hace_12": 81,
               "var_anual_pct": 43.21
             },
@@ -364,8 +300,6 @@
               "mes": "Jun",
               "anio": 2026,
               "valor": 55,
-              "ref_12m": 74.6667,
-              "var_ref_pct": -26.34,
               "valor_hace_12": 84,
               "var_anual_pct": -34.52
             },
@@ -373,8 +307,6 @@
               "mes": "Jul",
               "anio": 2026,
               "valor": 84,
-              "ref_12m": 72.25,
-              "var_ref_pct": 16.26,
               "valor_hace_12": 81,
               "var_anual_pct": 3.7
             },
@@ -382,8 +314,6 @@
               "mes": "Ago",
               "anio": 2026,
               "valor": 123,
-              "ref_12m": 72.5,
-              "var_ref_pct": 69.66,
               "valor_hace_12": 92,
               "var_anual_pct": 33.7
             },
@@ -391,8 +321,6 @@
               "mes": "Sep",
               "anio": 2026,
               "valor": 70,
-              "ref_12m": 75.0833,
-              "var_ref_pct": -6.77,
               "valor_hace_12": 85,
               "var_anual_pct": -17.65
             },
@@ -400,19 +328,10 @@
               "mes": "Oct",
               "anio": 2026,
               "valor": 71,
-              "ref_12m": 73.8333,
-              "var_ref_pct": -3.84,
               "valor_hace_12": 65,
               "var_anual_pct": 9.23
             }
           ],
-          "trimestre": {
-            "etq": "Ago–Oct 26",
-            "valor": 264,
-            "etq_ant": "May–Jul 26",
-            "var_pct": 3.53,
-            "valor_ant": 255
-          },
           "diferencia": 6,
           "puesto_var": 2,
           "serie_anios": [
@@ -457,7 +376,6 @@
               "var_anual_pct": 9.09
             }
           ],
-          "var_ref_pct": -3.84,
           "hijos_titulo": "Acciones",
           "var_anual_pct": 9.23,
           "direccion_anual": "sube",
@@ -466,43 +384,32 @@
             {
               "anio": 2022,
               "valor": 35,
-              "ref_12m": null,
-              "var_ref_pct": null,
               "var_anual_pct": null
             },
             {
               "anio": 2023,
               "valor": 21,
-              "ref_12m": 44.0,
-              "var_ref_pct": -52.27,
               "var_anual_pct": -40.0
             },
             {
               "anio": 2024,
               "valor": 71,
-              "ref_12m": 38.8333,
-              "var_ref_pct": 82.83,
               "var_anual_pct": 238.1
             },
             {
               "anio": 2025,
               "valor": 65,
-              "ref_12m": 80.5,
-              "var_ref_pct": -19.25,
               "var_anual_pct": -8.45
             },
             {
               "anio": 2026,
               "valor": 71,
-              "ref_12m": 73.8333,
-              "var_ref_pct": -3.84,
               "var_anual_pct": 9.23
             }
           ],
           "cantidad_hace_12": 65,
           "participacion_pct": 60.68,
-          "comentario_popular": "71 afectados en octubre (3,84 % menos que el promedio de los 12 meses previos).",
-          "meses_seguidos_estado": 2
+          "comentario_popular": "71 afectados en octubre (9,23 % más que hace un año)."
         },
         {
           "hijos": [
@@ -557,19 +464,14 @@
             }
           ],
           "codigo": "T",
-          "estado": "linea",
           "nombre": "Terrorismo",
           "unidad": "eventos",
-          "dif_ref": -0.4167,
-          "ref_12m": 28.4167,
           "cantidad": 28,
           "serie_12m": [
             {
               "mes": "Nov",
               "anio": 2025,
               "valor": 24,
-              "ref_12m": 18.75,
-              "var_ref_pct": 28.0,
               "valor_hace_12": 17,
               "var_anual_pct": 41.18
             },
@@ -577,8 +479,6 @@
               "mes": "Dic",
               "anio": 2025,
               "valor": 24,
-              "ref_12m": 19.3333,
-              "var_ref_pct": 24.14,
               "valor_hace_12": 22,
               "var_anual_pct": 9.09
             },
@@ -586,8 +486,6 @@
               "mes": "Ene",
               "anio": 2026,
               "valor": 24,
-              "ref_12m": 19.5,
-              "var_ref_pct": 23.08,
               "valor_hace_12": 32,
               "var_anual_pct": -25.0
             },
@@ -595,8 +493,6 @@
               "mes": "Feb",
               "anio": 2026,
               "valor": 30,
-              "ref_12m": 18.8333,
-              "var_ref_pct": 59.29,
               "valor_hace_12": 33,
               "var_anual_pct": -9.09
             },
@@ -604,8 +500,6 @@
               "mes": "Mar",
               "anio": 2026,
               "valor": 31,
-              "ref_12m": 18.5833,
-              "var_ref_pct": 66.82,
               "valor_hace_12": 11,
               "var_anual_pct": 181.82
             },
@@ -613,8 +507,6 @@
               "mes": "Abr",
               "anio": 2026,
               "valor": 30,
-              "ref_12m": 20.25,
-              "var_ref_pct": 48.15,
               "valor_hace_12": 17,
               "var_anual_pct": 76.47
             },
@@ -622,8 +514,6 @@
               "mes": "May",
               "anio": 2026,
               "valor": 40,
-              "ref_12m": 21.3333,
-              "var_ref_pct": 87.5,
               "valor_hace_12": 13,
               "var_anual_pct": 207.69
             },
@@ -631,8 +521,6 @@
               "mes": "Jun",
               "anio": 2026,
               "valor": 21,
-              "ref_12m": 23.5833,
-              "var_ref_pct": -10.95,
               "valor_hace_12": 25,
               "var_anual_pct": -16.0
             },
@@ -640,8 +528,6 @@
               "mes": "Jul",
               "anio": 2026,
               "valor": 39,
-              "ref_12m": 23.25,
-              "var_ref_pct": 67.74,
               "valor_hace_12": 16,
               "var_anual_pct": 143.75
             },
@@ -649,8 +535,6 @@
               "mes": "Ago",
               "anio": 2026,
               "valor": 43,
-              "ref_12m": 25.1667,
-              "var_ref_pct": 70.86,
               "valor_hace_12": 16,
               "var_anual_pct": 168.75
             },
@@ -658,8 +542,6 @@
               "mes": "Sep",
               "anio": 2026,
               "valor": 25,
-              "ref_12m": 27.4167,
-              "var_ref_pct": -8.81,
               "valor_hace_12": 13,
               "var_anual_pct": 92.31
             },
@@ -667,19 +549,10 @@
               "mes": "Oct",
               "anio": 2026,
               "valor": 28,
-              "ref_12m": 28.4167,
-              "var_ref_pct": -1.47,
               "valor_hace_12": 10,
               "var_anual_pct": 180.0
             }
           ],
-          "trimestre": {
-            "etq": "Ago–Oct 26",
-            "valor": 96,
-            "etq_ant": "May–Jul 26",
-            "var_pct": -4.0,
-            "valor_ant": 100
-          },
           "diferencia": 18,
           "puesto_var": 1,
           "serie_anios": [
@@ -724,7 +597,6 @@
               "var_anual_pct": 146.15
             }
           ],
-          "var_ref_pct": -1.47,
           "hijos_titulo": "Armas y medios",
           "var_anual_pct": 180.0,
           "direccion_anual": "sube",
@@ -733,43 +605,32 @@
             {
               "anio": 2022,
               "valor": 21,
-              "ref_12m": null,
-              "var_ref_pct": null,
               "var_anual_pct": null
             },
             {
               "anio": 2023,
               "valor": 8,
-              "ref_12m": 18.25,
-              "var_ref_pct": -56.16,
               "var_anual_pct": -61.9
             },
             {
               "anio": 2024,
               "valor": 27,
-              "ref_12m": 24.75,
-              "var_ref_pct": 9.09,
               "var_anual_pct": 237.5
             },
             {
               "anio": 2025,
               "valor": 10,
-              "ref_12m": 20.1667,
-              "var_ref_pct": -50.41,
               "var_anual_pct": -62.96
             },
             {
               "anio": 2026,
               "valor": 28,
-              "ref_12m": 28.4167,
-              "var_ref_pct": -1.47,
               "var_anual_pct": 180.0
             }
           ],
           "cantidad_hace_12": 10,
           "participacion_pct": 23.93,
-          "comentario_popular": "28 eventos en octubre (1,47 % menos que el promedio de los 12 meses previos).",
-          "meses_seguidos_estado": 2
+          "comentario_popular": "28 eventos en octubre (180,00 % más que hace un año)."
         },
         {
           "hijos": [
@@ -803,19 +664,14 @@
             }
           ],
           "codigo": "M",
-          "estado": "debajo",
           "nombre": "Masacres",
           "unidad": "víctimas",
-          "dif_ref": -11.25,
-          "ref_12m": 29.25,
           "cantidad": 18,
           "serie_12m": [
             {
               "mes": "Nov",
               "anio": 2025,
               "valor": 26,
-              "ref_12m": 27.0833,
-              "var_ref_pct": -4.0,
               "valor_hace_12": 31,
               "var_anual_pct": -16.13
             },
@@ -823,8 +679,6 @@
               "mes": "Dic",
               "anio": 2025,
               "valor": 19,
-              "ref_12m": 26.6667,
-              "var_ref_pct": -28.75,
               "valor_hace_12": 24,
               "var_anual_pct": -20.83
             },
@@ -832,8 +686,6 @@
               "mes": "Ene",
               "anio": 2026,
               "valor": 40,
-              "ref_12m": 26.25,
-              "var_ref_pct": 52.38,
               "valor_hace_12": 36,
               "var_anual_pct": 11.11
             },
@@ -841,8 +693,6 @@
               "mes": "Feb",
               "anio": 2026,
               "valor": 18,
-              "ref_12m": 26.5833,
-              "var_ref_pct": -32.29,
               "valor_hace_12": 15,
               "var_anual_pct": 20.0
             },
@@ -850,8 +700,6 @@
               "mes": "Mar",
               "anio": 2026,
               "valor": 49,
-              "ref_12m": 26.8333,
-              "var_ref_pct": 82.61,
               "valor_hace_12": 20,
               "var_anual_pct": 145.0
             },
@@ -859,8 +707,6 @@
               "mes": "Abr",
               "anio": 2026,
               "valor": 63,
-              "ref_12m": 29.25,
-              "var_ref_pct": 115.38,
               "valor_hace_12": 25,
               "var_anual_pct": 152.0
             },
@@ -868,8 +714,6 @@
               "mes": "May",
               "anio": 2026,
               "valor": 28,
-              "ref_12m": 32.4167,
-              "var_ref_pct": -13.62,
               "valor_hace_12": 25,
               "var_anual_pct": 12.0
             },
@@ -877,8 +721,6 @@
               "mes": "Jun",
               "anio": 2026,
               "valor": 23,
-              "ref_12m": 32.6667,
-              "var_ref_pct": -29.59,
               "valor_hace_12": 18,
               "var_anual_pct": 27.78
             },
@@ -886,8 +728,6 @@
               "mes": "Jul",
               "anio": 2026,
               "valor": 15,
-              "ref_12m": 33.0833,
-              "var_ref_pct": -54.66,
               "valor_hace_12": 29,
               "var_anual_pct": -48.28
             },
@@ -895,8 +735,6 @@
               "mes": "Ago",
               "anio": 2026,
               "valor": 30,
-              "ref_12m": 31.9167,
-              "var_ref_pct": -6.01,
               "valor_hace_12": 64,
               "var_anual_pct": -53.13
             },
@@ -904,8 +742,6 @@
               "mes": "Sep",
               "anio": 2026,
               "valor": 23,
-              "ref_12m": 29.0833,
-              "var_ref_pct": -20.92,
               "valor_hace_12": 21,
               "var_anual_pct": 9.52
             },
@@ -913,19 +749,10 @@
               "mes": "Oct",
               "anio": 2026,
               "valor": 18,
-              "ref_12m": 29.25,
-              "var_ref_pct": -38.46,
               "valor_hace_12": 17,
               "var_anual_pct": 5.88
             }
           ],
-          "trimestre": {
-            "etq": "Ago–Oct 26",
-            "valor": 71,
-            "etq_ant": "May–Jul 26",
-            "var_pct": 7.58,
-            "valor_ant": 66
-          },
           "diferencia": 1,
           "puesto_var": 3,
           "serie_anios": [
@@ -970,7 +797,6 @@
               "var_anual_pct": -30.39
             }
           ],
-          "var_ref_pct": -38.46,
           "hijos_titulo": "Departamentos",
           "var_anual_pct": 5.88,
           "direccion_anual": "sube",
@@ -979,49 +805,38 @@
             {
               "anio": 2022,
               "valor": 21,
-              "ref_12m": null,
-              "var_ref_pct": null,
               "var_anual_pct": null
             },
             {
               "anio": 2023,
               "valor": 27,
-              "ref_12m": 26.3333,
-              "var_ref_pct": 2.53,
               "var_anual_pct": 28.57
             },
             {
               "anio": 2024,
               "valor": 47,
-              "ref_12m": 24.1667,
-              "var_ref_pct": 94.48,
               "var_anual_pct": 74.07
             },
             {
               "anio": 2025,
               "valor": 17,
-              "ref_12m": 29.5833,
-              "var_ref_pct": -42.54,
               "var_anual_pct": -63.83
             },
             {
               "anio": 2026,
               "valor": 18,
-              "ref_12m": 29.25,
-              "var_ref_pct": -38.46,
               "var_anual_pct": 5.88
             }
           ],
           "cantidad_hace_12": 17,
           "participacion_pct": 15.38,
-          "comentario_popular": "18 víctimas en octubre (38,46 % menos que el promedio de los 12 meses previos).",
-          "meses_seguidos_estado": 2
+          "comentario_popular": "18 víctimas en octubre (5,88 % más que hace un año)."
         }
       ],
       "referencias": [
         {
           "nombre": "Total de hechos",
-          "var_ref_pct": -11.03
+          "var_anual_pct": 27.17
         }
       ]
     },
@@ -10213,5 +10028,5 @@
     },
     "unidad_cantidad": "hechos"
   },
-  "generado_en": "2026-11-27T19:57:33+00:00"
+  "generado_en": "2026-11-28T19:51:06+00:00"
 }

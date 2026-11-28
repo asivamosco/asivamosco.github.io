@@ -553,10 +553,18 @@ main{row-gap:0!important}
 @media(max-width:760px){
   .bc .bm{display:inline}.bc .bm2{display:none}
   .pitem,.bc{order:var(--o,0)}
+  /* Título a la izquierda y "↓ menos mejor" a la derecha, en la misma línea (ahorra alto) */
+  .bc{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:4px;row-gap:2px}
+  .bc .bt{grid-column:1;grid-row:1;text-align:left}
+  .bc .bh{grid-column:2;grid-row:1;align-self:center;text-align:right;font-size:9.5px}
+  .bc .bh .es{display:none}
+  .bc .bw{grid-column:1/-1;grid-row:2}
+  .bc .bp{grid-column:1/-1;grid-row:3}
   .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   /* misma altura que las cards de Pulso %: la card se estira y las barras quedan centradas, con su grosor fijo */
   .bc{min-height:calc(88px + var(--t,88px)*.3)}
 }
+@media(max-width:380px){.bc .bh{font-size:9px}}
 @media(min-width:761px){
   .bc .bi{height:56px}
   .bc .bp{min-height:56px}
@@ -731,7 +739,7 @@ const ordenTema = q => { const t = (q.t + ' ' + (q.c || '')).normalize('NFD').re
 function drawBarras(){
   const cuerpo = IND.map((q, i) => {
     const m = mx(q);
-    if (m < 1) return `<button class="bc" data-i="${i}" style="--w:#a9bac4;--wt:#f1f4f6;--o:${ordenTema(q)}" title="Sin datos"><span class="bt">${q.c}</span><span class="bh">${q.mejor === 'bajar' ? '↓ menos es mejor' : '↑ más es mejor'}</span><div class="bp" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Sin datos aún</div><div class="bn"><span class="p">Petro</span><span class="a">Abelardo</span></div></button>`;
+    if (m < 1) return `<button class="bc" data-i="${i}" style="--w:#a9bac4;--wt:#f1f4f6;--o:${ordenTema(q)}" title="Sin datos"><span class="bt">${q.c}</span><span class="bh">${q.mejor === 'bajar' ? '↓ menos<span class="es"> es</span> mejor' : '↑ más<span class="es"> es</span> mejor'}</span><div class="bp" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Sin datos aún</div><div class="bn"><span class="p">Petro</span><span class="a">Abelardo</span></div></button>`;
     const dp = q.P[m] - q.P[0], da = q.A[m] - q.A[0], v = veredicto(q);
     const lo = Math.min(0, dp, da), hi = Math.max(0, dp, da), span = (hi - lo || 1) / .9, zb = -lo / span * 100;
     const bar = (d, k, s) => {
@@ -744,7 +752,7 @@ function drawBarras(){
     const lp = Math.max(40, Math.round(Math.max(nch(dp), nch(da)) * 6.4 + 12));
     const ganador = v === 'e' ? 'Empate' : 'Mejor ' + (v === 'a' ? 'Abelardo' : 'Petro');
     return `<button class="bc${lo < 0 ? ' hn' : ''}${hi > 0 ? ' hp' : ''}" data-i="${i}" style="--w:${COL[v]};--wt:${TINT[v]};--o:${ordenTema(q)};--lp:${lp}px" title="${ganador}" aria-label="${q.t}: Petro ${sg(dp, q.d)}${q.du}, Abelardo ${sg(da, q.d)}${q.du}. ${ganador}. Ver serie">` +
-      `<span class="bt">${q.c}</span><span class="pwin bw">${capW(v)}<span class="bm"> · a ${etq(m)}</span></span><span class="bh">${q.mejor === 'bajar' ? '↓ menos es mejor' : '↑ más es mejor'}<span class="bm2">${' · a ' + etq(m)}</span></span>` +
+      `<span class="bt">${q.c}</span><span class="pwin bw">${capW(v)}<span class="bm"> · a ${etq(m)}</span></span><span class="bh">${q.mejor === 'bajar' ? '↓ menos<span class="es"> es</span> mejor' : '↑ más<span class="es"> es</span> mejor'}<span class="bm2">${' · a ' + etq(m)}</span></span>` +
       `<div class="bp"><div class="bi"><div class="bz" style="bottom:${zb}%;--zl:${zb}%"></div>${bar(dp, 'p', q.P)}${bar(da, 'a', q.A)}</div></div>` +
       `<div class="bn"><span class="p">Petro</span><span class="a">Abelardo</span></div></button>`;
   }).join('');

@@ -2,7 +2,7 @@
   "indicador": "narcotrafico",
   "alcance": "Colombia y exterior",
   "fuente": "Datos Abiertos Colombia - Mindefensa (26zg-9p9r, nxbk-nikm, s29y-2xjd)",
-  "generado_en": "2026-11-27T19:57:33+00:00",
+  "generado_en": "2026-11-28T19:51:06+00:00",
   "fecha_corte": "2026-11-27",
   "periodo": {
     "anio": 2026,
@@ -12,29 +12,28 @@
   },
   "hero": {
     "unidad": "t",
-    "banda_pct": 15.0,
     "metodologia": "datos-reales"
   },
   "hallazgos": [
     {
       "tipo": "variable_baja",
       "titulo": "Cocaína incautada",
-      "texto": "Se incautaron 50,5 t de cocaína en octubre, -37,70 % frente al promedio mensual de los 12 meses previos (81,1 t).",
-      "valor": -37.7,
+      "texto": "Se incautaron 50,5 t de cocaína en octubre, -41,76 % frente al mismo mes del año anterior (86,8 t).",
+      "valor": -41.76,
       "unidad": "%"
     },
     {
       "tipo": "variable_baja",
       "titulo": "Base de coca incautada",
-      "texto": "Se incautaron 3,07 t de base de coca en octubre, -27,80 % frente al promedio mensual de los 12 meses previos (4,25 t).",
-      "valor": -27.8,
+      "texto": "Se incautaron 3,07 t de base de coca en octubre, -13,84 % frente al mismo mes del año anterior (3,56 t).",
+      "valor": -13.84,
       "unidad": "%"
     },
     {
-      "tipo": "variable_linea",
+      "tipo": "variable_alta",
       "titulo": "Laboratorios",
-      "texto": "Se destruyeron 454 laboratorios en octubre, +1,64 % frente al promedio mensual de los 12 meses previos (447 laboratorios).",
-      "valor": 1.64,
+      "texto": "Se destruyeron 454 laboratorios en octubre, +14,94 % frente al mismo mes del año anterior (395 laboratorios).",
+      "valor": 14.94,
       "unidad": "%"
     },
     {
@@ -102,7 +101,6 @@
             }
           ],
           "codigo": "cocaina",
-          "estado": "debajo",
           "nombre": "Cocaína incautada",
           "paises": [
             {
@@ -142,18 +140,14 @@
               "participacion_pct": 0.22
             }
           ],
-          "dif_ref": -30.5722,
-          "ref_12m": 81.1034,
           "cantidad": 50.5311,
           "serie_12m": [
             {
               "mes": "Nov",
               "anio": 2025,
               "valor": 78.8204,
-              "ref_12m": 82.3926,
               "colombia": 43.8409,
               "exterior": 34.9794,
-              "var_ref_pct": -4.34,
               "valor_hace_12": 68.38,
               "var_anual_pct": 15.27
             },
@@ -161,10 +155,8 @@
               "mes": "Dic",
               "anio": 2025,
               "valor": 37.1078,
-              "ref_12m": 83.2626,
               "colombia": 12.4424,
               "exterior": 24.6655,
-              "var_ref_pct": -55.43,
               "valor_hace_12": 51.7339,
               "var_anual_pct": -28.27
             },
@@ -172,10 +164,8 @@
               "mes": "Ene",
               "anio": 2026,
               "valor": 74.4477,
-              "ref_12m": 82.0438,
               "colombia": 16.139,
               "exterior": 58.3086,
-              "var_ref_pct": -9.26,
               "valor_hace_12": 93.4468,
               "var_anual_pct": -20.33
             },
@@ -183,10 +173,8 @@
               "mes": "Feb",
               "anio": 2026,
               "valor": 123.349,
-              "ref_12m": 80.4605,
               "colombia": 40.0068,
               "exterior": 83.3422,
-              "var_ref_pct": 53.3,
               "valor_hace_12": 69.6163,
               "var_anual_pct": 77.18
             },
@@ -194,10 +182,8 @@
               "mes": "Mar",
               "anio": 2026,
               "valor": 96.1506,
-              "ref_12m": 84.9383,
               "colombia": 35.729,
               "exterior": 60.4216,
-              "var_ref_pct": 13.2,
               "valor_hace_12": 97.4224,
               "var_anual_pct": -1.31
             },
@@ -205,10 +191,8 @@
               "mes": "Abr",
               "anio": 2026,
               "valor": 73.6142,
-              "ref_12m": 84.8323,
               "colombia": 26.8763,
               "exterior": 46.7379,
-              "var_ref_pct": -13.22,
               "valor_hace_12": 68.115,
               "var_anual_pct": 8.07
             },
@@ -216,10 +200,8 @@
               "mes": "May",
               "anio": 2026,
               "valor": 95.5197,
-              "ref_12m": 85.2905,
               "colombia": 31.733,
               "exterior": 63.7866,
-              "var_ref_pct": 11.99,
               "valor_hace_12": 96.1231,
               "var_anual_pct": -0.63
             },
@@ -227,10 +209,8 @@
               "mes": "Jun",
               "anio": 2026,
               "valor": 72.124,
-              "ref_12m": 85.2403,
               "colombia": 34.0874,
               "exterior": 38.0366,
-              "var_ref_pct": -15.39,
               "valor_hace_12": 110.2365,
               "var_anual_pct": -34.57
             },
@@ -238,10 +218,8 @@
               "mes": "Jul",
               "anio": 2026,
               "valor": 82.826,
-              "ref_12m": 82.0642,
               "colombia": 35.6013,
               "exterior": 47.2247,
-              "var_ref_pct": 0.93,
               "valor_hace_12": 82.425,
               "var_anual_pct": 0.49
             },
@@ -249,10 +227,8 @@
               "mes": "Ago",
               "anio": 2026,
               "valor": 91.8571,
-              "ref_12m": 82.0976,
               "colombia": 18.5044,
               "exterior": 73.3527,
-              "var_ref_pct": 11.89,
               "valor_hace_12": 76.4106,
               "var_anual_pct": 20.22
             },
@@ -260,10 +236,8 @@
               "mes": "Sep",
               "anio": 2026,
               "valor": 60.6657,
-              "ref_12m": 83.3848,
               "colombia": 22.2038,
               "exterior": 38.4619,
-              "var_ref_pct": -27.25,
               "valor_hace_12": 88.043,
               "var_anual_pct": -31.1
             },
@@ -271,23 +245,13 @@
               "mes": "Oct",
               "anio": 2026,
               "valor": 50.5311,
-              "ref_12m": 81.1034,
               "colombia": 40.8516,
               "exterior": 9.6796,
-              "var_ref_pct": -37.7,
               "valor_hace_12": 86.7586,
               "var_anual_pct": -41.76
             }
           ],
-          "trimestre": {
-            "etq": "Ago–Oct 26",
-            "valor": 203.0539,
-            "etq_ant": "May–Jul 26",
-            "var_pct": -18.93,
-            "valor_ant": 250.4696
-          },
           "diferencia": -36.2275,
-          "ref_nativa": 81.1034,
           "serie_anios": [
             {
               "mes": "Ago–Oct 22",
@@ -330,7 +294,6 @@
               "var_anual_pct": -19.17
             }
           ],
-          "var_ref_pct": -37.7,
           "unidad_nativa": "t",
           "var_anual_pct": -41.76,
           "cantidad_nativa": 50.5311,
@@ -339,41 +302,30 @@
             {
               "anio": 2022,
               "valor": 40.389,
-              "ref_12m": 57.0907,
-              "var_ref_pct": -29.25,
               "var_anual_pct": -38.1
             },
             {
               "anio": 2023,
               "valor": 70.5715,
-              "ref_12m": 58.0631,
-              "var_ref_pct": 21.54,
               "var_anual_pct": 74.73
             },
             {
               "anio": 2024,
               "valor": 84.2876,
-              "ref_12m": 72.0229,
-              "var_ref_pct": 17.03,
               "var_anual_pct": 19.44
             },
             {
               "anio": 2025,
               "valor": 86.7586,
-              "ref_12m": 82.1867,
-              "var_ref_pct": 5.56,
               "var_anual_pct": 2.93
             },
             {
               "anio": 2026,
               "valor": 50.5311,
-              "ref_12m": 81.1034,
-              "var_ref_pct": -37.7,
               "var_anual_pct": -41.76
             }
           ],
           "comentario_popular": null,
-          "meses_seguidos_estado": 2,
           "cantidad_nativa_hace_12": 86.7586
         },
         {
@@ -400,21 +352,16 @@
             }
           ],
           "codigo": "base_coca",
-          "estado": "debajo",
           "nombre": "Base de coca incautada",
           "paises": [],
-          "dif_ref": -1.1806,
-          "ref_12m": 4.2475,
           "cantidad": 3.0669,
           "serie_12m": [
             {
               "mes": "Nov",
               "anio": 2025,
               "valor": 1.4286,
-              "ref_12m": 6.2863,
               "colombia": 1.4286,
               "exterior": 0.0,
-              "var_ref_pct": -77.27,
               "valor_hace_12": 4.9855,
               "var_anual_pct": -71.35
             },
@@ -422,10 +369,8 @@
               "mes": "Dic",
               "anio": 2025,
               "valor": 1.576,
-              "ref_12m": 5.9899,
               "colombia": 1.576,
               "exterior": 0.0,
-              "var_ref_pct": -73.69,
               "valor_hace_12": 4.2815,
               "var_anual_pct": -63.19
             },
@@ -433,10 +378,8 @@
               "mes": "Ene",
               "anio": 2026,
               "valor": 6.0569,
-              "ref_12m": 5.7644,
               "colombia": 6.0569,
               "exterior": 0.0,
-              "var_ref_pct": 5.07,
               "valor_hace_12": 9.3043,
               "var_anual_pct": -34.9
             },
@@ -444,10 +387,8 @@
               "mes": "Feb",
               "anio": 2026,
               "valor": 3.0319,
-              "ref_12m": 5.4938,
               "colombia": 3.0319,
               "exterior": 0.0,
-              "var_ref_pct": -44.81,
               "valor_hace_12": 8.6027,
               "var_anual_pct": -64.76
             },
@@ -455,10 +396,8 @@
               "mes": "Mar",
               "anio": 2026,
               "valor": 3.7984,
-              "ref_12m": 5.0296,
               "colombia": 3.4404,
               "exterior": 0.358,
-              "var_ref_pct": -24.48,
               "valor_hace_12": 9.6349,
               "var_anual_pct": -60.58
             },
@@ -466,10 +405,8 @@
               "mes": "Abr",
               "anio": 2026,
               "valor": 4.3141,
-              "ref_12m": 4.5432,
               "colombia": 2.2211,
               "exterior": 2.093,
-              "var_ref_pct": -5.04,
               "valor_hace_12": 8.0512,
               "var_anual_pct": -46.42
             },
@@ -477,10 +414,8 @@
               "mes": "May",
               "anio": 2026,
               "valor": 2.1132,
-              "ref_12m": 4.2318,
               "colombia": 2.1132,
               "exterior": 0.0,
-              "var_ref_pct": -50.06,
               "valor_hace_12": 5.5949,
               "var_anual_pct": -62.23
             },
@@ -488,10 +423,8 @@
               "mes": "Jun",
               "anio": 2026,
               "valor": 6.7906,
-              "ref_12m": 3.9416,
               "colombia": 3.9826,
               "exterior": 2.808,
-              "var_ref_pct": 72.28,
               "valor_hace_12": 4.2698,
               "var_anual_pct": 59.04
             },
@@ -499,10 +432,8 @@
               "mes": "Jul",
               "anio": 2026,
               "valor": 4.1311,
-              "ref_12m": 4.1517,
               "colombia": 3.9521,
               "exterior": 0.179,
-              "var_ref_pct": -0.5,
               "valor_hace_12": 10.8356,
               "var_anual_pct": -61.87
             },
@@ -510,10 +441,8 @@
               "mes": "Ago",
               "anio": 2026,
               "valor": 1.0273,
-              "ref_12m": 3.593,
               "colombia": 1.0273,
               "exterior": 0.0,
-              "var_ref_pct": -71.41,
               "valor_hace_12": 1.8232,
               "var_anual_pct": -43.66
             },
@@ -521,10 +450,8 @@
               "mes": "Sep",
               "anio": 2026,
               "valor": 13.1423,
-              "ref_12m": 3.5267,
               "colombia": 3.2333,
               "exterior": 9.909,
-              "var_ref_pct": 272.66,
               "valor_hace_12": 4.4924,
               "var_anual_pct": 192.55
             },
@@ -532,23 +459,13 @@
               "mes": "Oct",
               "anio": 2026,
               "valor": 3.0669,
-              "ref_12m": 4.2475,
               "colombia": 3.0669,
               "exterior": 0.0,
-              "var_ref_pct": -27.8,
               "valor_hace_12": 3.5594,
               "var_anual_pct": -13.84
             }
           ],
-          "trimestre": {
-            "etq": "Ago–Oct 26",
-            "valor": 17.2364,
-            "etq_ant": "May–Jul 26",
-            "var_pct": 32.23,
-            "valor_ant": 13.0349
-          },
           "diferencia": -0.4926,
-          "ref_nativa": 4.2475,
           "serie_anios": [
             {
               "mes": "Ago–Oct 22",
@@ -591,7 +508,6 @@
               "var_anual_pct": 74.55
             }
           ],
-          "var_ref_pct": -27.8,
           "unidad_nativa": "t",
           "var_anual_pct": -13.84,
           "cantidad_nativa": 3.0669,
@@ -600,41 +516,30 @@
             {
               "anio": 2022,
               "valor": 7.6029,
-              "ref_12m": 8.9616,
-              "var_ref_pct": -15.16,
               "var_anual_pct": -8.37
             },
             {
               "anio": 2023,
               "valor": 14.3384,
-              "ref_12m": 6.2224,
-              "var_ref_pct": 130.43,
               "var_anual_pct": 88.59
             },
             {
               "anio": 2024,
               "valor": 3.1551,
-              "ref_12m": 8.6175,
-              "var_ref_pct": -63.39,
               "var_anual_pct": -78.0
             },
             {
               "anio": 2025,
               "valor": 3.5594,
-              "ref_12m": 6.2526,
-              "var_ref_pct": -43.07,
               "var_anual_pct": 12.81
             },
             {
               "anio": 2026,
               "valor": 3.0669,
-              "ref_12m": 4.2475,
-              "var_ref_pct": -27.8,
               "var_anual_pct": -13.84
             }
           ],
           "comentario_popular": null,
-          "meses_seguidos_estado": 1,
           "cantidad_nativa_hace_12": 3.5594
         },
         {
@@ -661,21 +566,16 @@
             }
           ],
           "codigo": "laboratorios",
-          "estado": "linea",
           "nombre": "Laboratorios",
           "paises": [],
-          "dif_ref": 7.3333,
-          "ref_12m": 446.6667,
           "cantidad": 454.0,
           "serie_12m": [
             {
               "mes": "Nov",
               "anio": 2025,
               "valor": 346.0,
-              "ref_12m": 474.9167,
               "colombia": 346.0,
               "exterior": 0.0,
-              "var_ref_pct": -27.15,
               "valor_hace_12": 565.0,
               "var_anual_pct": -38.76
             },
@@ -683,10 +583,8 @@
               "mes": "Dic",
               "anio": 2025,
               "valor": 298.0,
-              "ref_12m": 456.6667,
               "colombia": 298.0,
               "exterior": 0.0,
-              "var_ref_pct": -34.74,
               "valor_hace_12": 334.0,
               "var_anual_pct": -10.78
             },
@@ -694,10 +592,8 @@
               "mes": "Ene",
               "anio": 2026,
               "valor": 423.0,
-              "ref_12m": 453.6667,
               "colombia": 423.0,
               "exterior": 0.0,
-              "var_ref_pct": -6.76,
               "valor_hace_12": 915.0,
               "var_anual_pct": -53.77
             },
@@ -705,10 +601,8 @@
               "mes": "Feb",
               "anio": 2026,
               "valor": 351.0,
-              "ref_12m": 412.6667,
               "colombia": 351.0,
               "exterior": 0.0,
-              "var_ref_pct": -14.94,
               "valor_hace_12": 422.0,
               "var_anual_pct": -16.82
             },
@@ -716,10 +610,8 @@
               "mes": "Mar",
               "anio": 2026,
               "valor": 775.0,
-              "ref_12m": 406.75,
               "colombia": 774.0,
               "exterior": 1.0,
-              "var_ref_pct": 90.53,
               "valor_hace_12": 470.0,
               "var_anual_pct": 64.89
             },
@@ -727,10 +619,8 @@
               "mes": "Abr",
               "anio": 2026,
               "valor": 618.0,
-              "ref_12m": 432.1667,
               "colombia": 617.0,
               "exterior": 1.0,
-              "var_ref_pct": 43.0,
               "valor_hace_12": 829.0,
               "var_anual_pct": -25.45
             },
@@ -738,10 +628,8 @@
               "mes": "May",
               "anio": 2026,
               "valor": 348.0,
-              "ref_12m": 414.5833,
               "colombia": 348.0,
               "exterior": 0.0,
-              "var_ref_pct": -16.06,
               "valor_hace_12": 389.0,
               "var_anual_pct": -10.54
             },
@@ -749,10 +637,8 @@
               "mes": "Jun",
               "anio": 2026,
               "valor": 649.0,
-              "ref_12m": 411.1667,
               "colombia": 623.0,
               "exterior": 26.0,
-              "var_ref_pct": 57.84,
               "valor_hace_12": 310.0,
               "var_anual_pct": 109.35
             },
@@ -760,10 +646,8 @@
               "mes": "Jul",
               "anio": 2026,
               "valor": 439.0,
-              "ref_12m": 439.4167,
               "colombia": 439.0,
               "exterior": 0.0,
-              "var_ref_pct": -0.09,
               "valor_hace_12": 416.0,
               "var_anual_pct": 5.53
             },
@@ -771,10 +655,8 @@
               "mes": "Ago",
               "anio": 2026,
               "valor": 370.0,
-              "ref_12m": 441.3333,
               "colombia": 370.0,
               "exterior": 0.0,
-              "var_ref_pct": -16.16,
               "valor_hace_12": 261.0,
               "var_anual_pct": 41.76
             },
@@ -782,10 +664,8 @@
               "mes": "Sep",
               "anio": 2026,
               "valor": 348.0,
-              "ref_12m": 450.4167,
               "colombia": 326.0,
               "exterior": 22.0,
-              "var_ref_pct": -22.74,
               "valor_hace_12": 393.0,
               "var_anual_pct": -11.45
             },
@@ -793,23 +673,13 @@
               "mes": "Oct",
               "anio": 2026,
               "valor": 454.0,
-              "ref_12m": 446.6667,
               "colombia": 454.0,
               "exterior": 0.0,
-              "var_ref_pct": 1.64,
               "valor_hace_12": 395.0,
               "var_anual_pct": 14.94
             }
           ],
-          "trimestre": {
-            "etq": "Ago–Oct 26",
-            "valor": 1172.0,
-            "etq_ant": "May–Jul 26",
-            "var_pct": -18.38,
-            "valor_ant": 1436.0
-          },
           "diferencia": 59.0,
-          "ref_nativa": 446.6667,
           "serie_anios": [
             {
               "mes": "Ago–Oct 22",
@@ -852,7 +722,6 @@
               "var_anual_pct": 11.73
             }
           ],
-          "var_ref_pct": 1.64,
           "unidad_nativa": "und",
           "var_anual_pct": 14.94,
           "cantidad_nativa": 454.0,
@@ -861,41 +730,30 @@
             {
               "anio": 2022,
               "valor": 680.0,
-              "ref_12m": 377.1667,
-              "var_ref_pct": 80.29,
               "var_anual_pct": 80.37
             },
             {
               "anio": 2023,
               "valor": 531.0,
-              "ref_12m": 425.0,
-              "var_ref_pct": 24.94,
               "var_anual_pct": -21.91
             },
             {
               "anio": 2024,
               "valor": 444.0,
-              "ref_12m": 445.5833,
-              "var_ref_pct": -0.36,
               "var_anual_pct": -16.38
             },
             {
               "anio": 2025,
               "valor": 395.0,
-              "ref_12m": 479.0,
-              "var_ref_pct": -17.54,
               "var_anual_pct": -11.04
             },
             {
               "anio": 2026,
               "valor": 454.0,
-              "ref_12m": 446.6667,
-              "var_ref_pct": 1.64,
               "var_anual_pct": 14.94
             }
           ],
           "comentario_popular": null,
-          "meses_seguidos_estado": 1,
           "cantidad_nativa_hace_12": 395.0
         }
       ]

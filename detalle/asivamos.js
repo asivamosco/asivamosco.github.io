@@ -141,7 +141,7 @@ function init(cfg) {
     } else if (dims[v]) {
       const c = dims[v];
       $('#app').innerHTML = `
-      <div class="top" id="top">
+      <div class="top${c.combo ? ' cbx' : ''}" id="top">
         <section class="card cl" aria-label="${esc(tit0(c))}">
           <div class="head"><h2>${esc(tit0(c))}</h2><small class="mute">${med(c)}</small></div>
           <div class="clfoot"><small class="mute clm">${med(c)}</small><p class="ref">${c.ref(D)}</p></div>
@@ -150,7 +150,8 @@ function init(cfg) {
         </section>
         <div class="cnav" id="cnav"></div>
         <div class="carw"><div class="car">
-          <section class="card hero" id="hero" aria-label="Indicador"></section>${c.hijos ? `
+          ${c.combo ? `<section class="card cg cgx" id="cTop" data-lbl="${esc(c.graficas[0].lbl)}" aria-label="${esc(c.graficas[0].lbl)}"><div class="tabs htabs gtabs" id="cTabs" role="group" aria-label="Contenido"></div><div id="cTopB"></div></section>
+          <section class="card cg" id="cLow" data-lbl="${esc(c.graficas[1].lbl)}" aria-label="${esc(c.graficas[1].lbl)}"><div id="cLowB"></div></section>` : `<section class="card hero" id="hero" aria-label="Indicador"></section>${c.hijos ? `
           <section class="card hero gr cacts" id="heroHijos" data-lbl="${esc(hlab(c.hijos, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos, st.sel[v].d))}"></section>` : ''}${c.hijos2 ? `
           <section class="card hero gr cacts" id="heroMun" data-lbl="${esc(hlab(c.hijos2, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos2, st.sel[v].d))}"></section>` : ''}
           ${c.graficas ? `<section class="card cg" data-lbl="Gráficas" aria-label="Gráficas">
@@ -160,7 +161,7 @@ function init(cfg) {
           </section>` : `<section class="card cg" data-lbl="${am(v) ? PM.card : 'Últimos 12 meses'}" aria-label="Serie">
             <div class="head"><h2 id="serieT"></h2></div>
             <div id="chart"></div>
-          </section>`}
+          </section>`}`}
         </div></div>
       </div>`;
       lista();
@@ -170,7 +171,7 @@ function init(cfg) {
   }
 
   // Vista "General" (cfg.general, opcional; pestaña data-vista="gral"): resumen de los temas.
-  //  - Panel izquierdo: una tarjeta con 3 columnas (una por tema): valor del mes y variación frente al promedio de los 12 meses previos (var_ref_pct).
+  //  - Panel izquierdo: una tarjeta con 3 columnas (una por tema): valor del mes (cifra real).
   //  - Misma tarjeta: bajo cada KPI, mini-gráfica de los últimos 5 meses de ese tema, barras + línea de tendencia (serie_12m, escala propia).
   //  - Sin Top: el listado de departamentos vive en la pestaña Dptos (dims.dep.fila).
   // cfg.general = {dim, orden, escalaPropia, titulo, graf, refHero,
@@ -215,12 +216,19 @@ function init(cfg) {
   .gk-w .gk .big span{display:block!important;text-align:left!important}`;
   if (Object.values(dims).some(d => d.fila) && !document.getElementById('avListCss')) { const st1 = document.createElement('style'); st1.id = 'avListCss';
     st1.textContent = '.lrow{background:transparent;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.lrow[aria-pressed="true"]{background:rgba(18,48,61,.08)}.lrow:hover{background:rgba(18,48,61,.05)}'; document.head.appendChild(st1); }
+  // Disposición combo (escritorio): las dos tarjetas del carrusel van una debajo de la otra; en celular siguen siendo carrusel
+  if (Object.values(dims).some(d => d.combo) && !document.getElementById('avComboCss')) { const st2 = document.createElement('style'); st2.id = 'avComboCss';
+    st2.textContent = `@media(min-width:601px){
+      .top.cbx .carw{display:block!important;grid-column:2 / -1!important;grid-row:1!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important}
+      .top.cbx .car{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+      .top.cbx .car>.card{order:0!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin-top:0!important}}
+      .top.cbx .gwrap .glist{max-height:420px;overflow-y:auto}`;
+    document.head.appendChild(st2); }
   if (cfg.general && !document.getElementById('avGenCss')) { const st0 = document.createElement('style'); st0.id = 'avGenCss'; st0.textContent = GEN_CSS; document.head.appendChild(st0); }
 
   function general() {
     const g = cfg.general, per = D.periodo, todas = items(g.dim);
     const ts = (g.orden || []).map(k => todas.find(x => x.codigo === k)).filter(Boolean), lst = ts.length ? ts : ord(g.dim);
-    const colV = x => x.estado === 'linea' || x.var_ref_pct == null ? 'var(--ink)' : x.var_ref_pct > 0 ? 'var(--up-t)' : 'var(--dn-t)';
     const NM = 5;   // meses que muestra la mini-gráfica (los últimos NM, incluido el actual)
     // Mini-gráfica de un tema: barras y línea de tendencia de los últimos NM meses (incluido el actual), con su propia escala
     const mini = (x, m) => { const d = (x.serie_12m || []).slice(-NM).filter(p => p.valor != null); if (d.length < 2) return '';
@@ -233,7 +241,7 @@ function init(cfg) {
       const linea = `<polyline points="${d.map((p, i) => `${cx(i)},${y(p.valor)}`).join(' ')}" fill="none" stroke="#12303d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`
         + d.map((p, i) => `<circle cx="${cx(i)}" cy="${y(p.valor)}" r="${i === d.length - 1 ? 4.2 : 3}" fill="${i === d.length - 1 ? '#12303d' : '#fff'}" stroke="#12303d" stroke-width="2"/><text class="v" x="${cx(i)}" y="${y(p.valor) - 9}" text-anchor="middle">${fmt(p.valor, m.dec)}</text>`).join('');
       return `<svg class="gk-mini" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.nombre)}: últimos ${NM} meses"><line x1="0" y1="${H - B}" x2="${W}" y2="${H - B}" stroke="#dfe6ea" stroke-width="1.5"/>${bars}${linea}</svg>`; };
-    const celdas = lst.map((x, j) => { const h = g.card(x, D), v = x.var_ref_pct, m = g.serie(x, Math.max(0, ...(x.serie_12m || []).slice(-NM).map(p => p.valor || 0)));
+    const celdas = lst.map((x, j) => { const h = g.card(x, D), m = g.serie(x, Math.max(0, ...(x.serie_12m || []).slice(-NM).map(p => p.valor || 0)));
       return `<div class="gk-col"><button type="button" class="gk" data-e="${todas.indexOf(x)}" data-v="${g.dim}" title="Ver ${esc(h.nom)} en detalle"><span class="gn">${esc(h.nom)}</span>`
         + `<div class="big">${h.big}${h.unit ? `<span>${esc(h.unit)}</span>` : ''}</div>`
         + `${h.ref ? `<small class="mute">${esc(h.ref)}</small>` : ''}</button>${mini(x, m)}</div>`; }).join('');
@@ -253,7 +261,26 @@ function init(cfg) {
     carNav(true);
   }
 
+  // dims[v].combo (opcional): sin panel de tema. Tarjeta superior = pestañas [graficas[0] | hijos (n) | hijos2 (n)]; tarjeta inferior = graficas[1] (p. ej. trimestre móvil).
+  // Requiere dims[v].graficas con al menos 2 elementos; las demás gráficas no se usan.
+  const esCombo = () => !!(dims[st.vista] && dims[st.vista].combo);
+  function comboPaint() {
+    const s = cur(), c = dims[s.tipo], d = s.d, gs = c.graficas, hj = !!c.hijos, hj2 = !!c.hijos2 && c.hijos2.get(d).length > 0;
+    const nH = hj ? c.hijos.get(d).length : 0, n2 = hj2 ? c.hijos2.get(d).length : 0, lb = hj ? hlab(c.hijos, d) : '', lb2 = c.hijos2 ? hlab(c.hijos2, d) : '';
+    let ct = st.ctab || 'serie'; if ((ct === 'hijos' && !hj) || (ct === 'mun' && !hj2)) ct = 'serie'; st.ctab = ct;
+    const g0 = gs[0], g1 = gs[1], ttl = x => `<div class="head"><h2><span class="serTx">${esc(x)}</span></h2></div>`;
+    $('#cTabs').innerHTML = `<button data-ctab="serie" aria-pressed="${ct === 'serie'}">${esc(g0.lbl)}</button>`
+      + (hj ? `<button data-ctab="hijos" aria-pressed="${ct === 'hijos'}">${lb}${nH ? ` (${nH})` : ''}</button>` : '')
+      + (hj2 ? `<button data-ctab="mun" aria-pressed="${ct === 'mun'}">${lb2} (${n2})</button>` : '');
+    $('#cTopB').innerHTML = ct === 'hijos' ? ttl(`${lb}${nH ? ` (${nH})` : ''}`) + hijosHtml(d, c)
+      : ct === 'mun' ? ttl(`${lb2} (${n2})`) + hijosHtml(d, c, c.hijos2)
+      : ttl(typeof g0.titulo === 'function' ? g0.titulo(D, s) : g0.titulo) + graf(g0.datos(d) || [], !!g0.mm, 'ent', !!g0.anual, g0.ov);
+    $('#cLowB').innerHTML = ttl(typeof g1.titulo === 'function' ? g1.titulo(D, s) : g1.titulo) + graf(g1.datos(d) || [], !!g1.mm, 'ent', !!g1.anual, g1.ov);
+    carNav(true);
+  }
+
   function hero() {
+    if (esCombo()) return comboPaint();
     const s = cur(), per = D.periodo, c = dims[s.tipo], enE = !!c, h = enE ? c.hero(s.d, D) : cfg.nac(D);
     const src = h.src || `${per.etiqueta} · Fuente: ${D.fuente}`;
     let prev = '';
@@ -360,6 +387,7 @@ function init(cfg) {
   }
 
   function serie() {
+    if (esCombo()) return;
     const s = cur();
     const anual = !!(s.anios && s.anios.length > 1), dat = anual ? s.anios : s.datos || [];   // años móviles si hay al menos 2
     if (st.vista === 'gen') { $('#c12').innerHTML = graf(dat, false, 'nac', anual); $('#cmm').innerHTML = graf(D.serie.mismo_mes || [], true, 'nac'); return; }
@@ -449,19 +477,20 @@ function init(cfg) {
 
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !D) return;
-    if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; render(); $('#app').scrollTo({top: 0}); return; }
+    if (b.dataset.ctab != null) { st.ctab = b.dataset.ctab; comboPaint(); return; }   // pestañas de la tarjeta superior (combo)
+    if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; st.ctab = 'serie'; render(); $('#app').scrollTo({top: 0}); return; }
     if (b.dataset.gtab != null) { st.gtab = +b.dataset.gtab; serie(); return; }   // pestañas de gráficas
     if (b.dataset.htab) { st.htab = b.dataset.htab; hero(); const c = $('.car'); if (c) c.scrollTo({left: 0, behavior: 'smooth'}); return; }
     if (b.dataset.e != null) {
       const v = b.dataset.v || st.vista;   // desde los Top de Nacional se abre el detalle en la pestaña de esa dimensión
-      st.sel[v] = entSerie(v, items(v)[b.dataset.e]); st.htab = 'ent';
+      st.sel[v] = entSerie(v, items(v)[b.dataset.e]); st.htab = 'ent'; st.ctab = 'serie';
       if (st.vista !== v) { st.vista = v; render(); $('#app').scrollTo({top: 0}); return; }
     } else return;
     marcar(); hero(); serie();
   });
   document.addEventListener('change', e => {
     if (!D || e.target.id !== 'selLista' || !dims[st.vista]) return;
-    const v = st.vista; st.sel[v] = entSerie(v, items(v)[e.target.value]); st.htab = 'ent';
+    const v = st.vista; st.sel[v] = entSerie(v, items(v)[e.target.value]); st.htab = 'ent'; st.ctab = 'serie';
     marcar(); hero(); serie();
   });
 }

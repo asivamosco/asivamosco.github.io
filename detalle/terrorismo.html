@@ -14,7 +14,7 @@
 .tr .nm{min-width:0}
 .glist{overflow-x:hidden}
 .tr .nm>small{font-size:12px;line-height:1.2}
-/* Nacional: la fila de un tema por encima (o en línea con) su promedio de 12 meses se pinta en el gris de "malo"; por debajo, en ámbar (la intensidad sigue cuánto se aleja).
+/* Nacional: la fila de un tema que subió frente al mismo mes del año anterior se pinta en el gris de "malo"; si bajó, en ámbar (la intensidad sigue cuánto se aleja).
    Solo en Nacional: en Dptos las filas siguen el color por defecto (variación frente al mismo mes del año anterior) */
 body[data-av-vista="com"] .row{background:rgba(var(--mal-rgb,100,116,139),var(--a,.1))}
 body[data-av-vista="com"] .row.rw-dn{background:rgba(var(--ok-rgb),var(--a,.1))}
@@ -30,24 +30,7 @@ body[data-av-vista="com"] .row.rw-dn{background:rgba(var(--ok-rgb),var(--a,.1))}
   body[data-av-vista="com"] .top,body[data-av-vista="gral"] .top{direction:rtl}
   body[data-av-vista="com"] .top>*,body[data-av-vista="gral"] .top>*{direction:ltr}
 }
-/* Nacional: el panel del tema va en dos columnas. Izquierda: la cifra del mes y debajo "Vs. promedio" y "Promedio 12 meses previos".
-   Derecha: los 4 meses previos (solo el valor) (lista .prev que arma asivamos.js con dims.com.prev) */
-@media(min-width:601px){
-  body[data-av-vista="com"] .top .hero.wt:not(.gr){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:20px!important;grid-template-areas:"tabs tabs" "ttl ttl" "big prev" "vars prev" "src src"!important}
-}
-@media(max-width:600px){
-  body[data-av-vista="com"] .top .hero:not(.gr){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"kick kick" "big prev" "vars prev" "src src"!important}
-}
-body[data-av-vista="com"] .top .hero:not(.gr) .vars{grid-template-columns:1fr!important;align-self:start}
-body[data-av-vista="com"] .top .hero:not(.gr) .prev{align-self:start;margin-top:0}
-body[data-av-vista="com"] .top .hero:not(.gr) .prev .pr{gap:6px;font-size:13px}
-body[data-av-vista="com"] .top .hero:not(.gr) .prev .pr b{font-size:14px}
-/* Pantallas muy angostas: la lista de meses previos pasa a todo el ancho, debajo de la cifra y las variaciones */
-@media(max-width:380px){
-  body[data-av-vista="com"] .top .hero:not(.gr){grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"kick kick" "big vars" "prev prev" "src src"!important}
-  body[data-av-vista="com"] .top .hero:not(.gr) .vars{grid-template-columns:1fr 1fr!important}
-}
-/* Pestañas de las gráficas (12 meses / mismo mes / trimestre). :where() deja especificidad 0: si shell.css ya estiliza .tabs/.htabs, manda shell.css */
+/* Pestañas de la tarjeta superior de Por tema y de las gráficas. :where() deja especificidad 0: si shell.css ya estiliza .tabs/.htabs, manda shell.css */
 :where(.gtabs){display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 :where(.gtabs) button{flex:1 1 0;min-width:0;padding:4px 8px;border:1px solid #c9d4da;border-radius:999px;background:#fff;color:#12303f;font:inherit;font-size:.85em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :where(.gtabs) button[aria-pressed="true"]{background:#12303f;border-color:#12303f;color:#fff}
@@ -96,12 +79,8 @@ const und = x => x.unidad || 'hechos';
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 // Nombres cortos solo en la lista de Nacional; en los demás paneles se dejan largos (clave: codigo del tema)
 const NCORTO = {T: 'Terrorismo', M: 'Masacres', F: 'Fuerza Pública'};
-// Estado frente al promedio mensual de los 12 meses previos (el mes actual no entra en el promedio). "En línea" = dentro de la banda (hero.banda_pct)
-const EST = {encima: 'Por encima', linea: 'En línea', debajo: 'Por debajo'};
-const estFrase = e => ({encima: 'Por encima', linea: 'En línea con', debajo: 'Por debajo'})[e] + ' del promedio mensual de los 12 meses previos';
-const refTxt = r => (r || []).map(x => `${esc(x.nombre)}: ${sg(x.var_ref_pct)} % vs. promedio de los 12 meses previos`).join(' · ');
-// Promedio de hechos: 1 decimal (es un promedio de conteos)
-const prom = x => x.ref_12m == null ? '—' : `${fmt(x.ref_12m, 1)} ${esc(und(x))}`;
+// Cantidad del mismo mes del año anterior
+const hace12 = x => x.cantidad_hace_12 == null ? '—' : `${fm0(x.cantidad_hace_12)} ${esc(und(x))}`;
 const TOP_REF = 'Variación porcentual de los hechos frente al mismo mes de hace un año; debajo, el cambio en número de hechos (terrorismo: eventos; masacres: víctimas; Fuerza Pública: afectados). Toca un departamento para ver su detalle.';
 
 // Panel de un departamento: hechos del mes, el valor de cada fuente (afectación a la Fuerza Pública, terrorismo y masacres) y su % del total nacional.
@@ -114,22 +93,15 @@ const heroEnt = (x, D) => ({
     + celda('Masacres', fm0(fuenteVal(x, 'Masacres')))
     + celda('Del total de hechos', `${fmt(x.participacion_pct, 1)} %`)});
 
-// Panel de un tema (terrorismo, masacres, fuerza pública): cantidad real del mes frente al promedio de 12 meses previos
-const heroComp = (x, D) => ({
-  ttl: x.nombre, big: fm0(x.cantidad), unit: esc(und(x)), com: x.comentario_popular, src: SRC(D),
-  extra: x.estado ? `${esc(estFrase(x.estado))} (en línea: ±${fmt((D.hero || {}).banda_pct, 0)} %)` : '',
-  filas: vp('Vs. promedio 12 meses', x.var_ref_pct, pct(x.var_ref_pct))
-    + celda('Promedio 12 meses previos', prom(x))});
-
 // Hijos de un departamento (las 3 fuentes), ordenados por cantidad; la barra es su peso dentro del departamento
 const hijosGet = x => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h.participacion_pct || 0), .01);
   return hs.map(h => ({nombre: h.nombre, valTxt: fm0(h.cantidad), delta: h.var_anual_pct,
     sub: `${flecha(h.var_anual_pct)} ${h.var_anual_pct == null ? 'nuevo' : sg(h.var_anual_pct, 1) + ' %'}`, w: 100 * (h.participacion_pct || 0) / mx})); };
 
-// Hijos de un tema (armas y medios / departamentos de masacres / acciones): cantidad real; a la derecha su peso dentro del tema; debajo, el cambio frente al promedio mensual de los 12 meses previos
+// Hijos de un tema (armas y medios / departamentos de masacres / acciones): cantidad real; a la derecha su peso dentro del tema; debajo, el cambio frente al mismo mes del año anterior
 const hijosComp = x => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h.participacion_pct || 0), .01);
   return hs.map(h => ({nombre: h.nombre, valTxt: fm0(h.cantidad), delta: 0,
-    det: h.var_ref_pct == null ? '' : `${pct(h.var_ref_pct, 1)} vs. promedio 12 meses previos`,
+    det: h.var_anual_pct == null ? '' : `${pct(h.var_anual_pct, 1)} vs. hace un año`,
     sub: `${fmt(h.participacion_pct, 1)} %`, w: 100 * (h.participacion_pct || 0) / mx})); };
 
 // Municipios del departamento elegido: total de hechos y, debajo, el valor de cada una de las 3 fuentes (sin municipios con hechos: ni pestaña ni ficha)
@@ -165,18 +137,16 @@ AV.init({
   pmov: {meses: 3, card: 'Trimestre móvil', ant: 'mismo trimestre del año anterior'},   // trimestre móvil (los últimos 3 meses, p. ej. Ago–Oct) de cada año
   aniosMov: ['dep'],   // Dptos: barras verticales, una por año con el trimestre móvil en el eje X, en suma de hechos (item.serie_anios, con 'temas' por fuente)
   deltaMes: () => null,   // sin índice no hay flecha de variación mensual en el título
-  // General: valor del mes de cada tema y % frente al promedio de 12 meses, trimestre móvil por año (una barra por tema) y top 5 de departamentos
+  // General: valor del mes de cada tema, trimestre móvil por año (una barra por tema) y top 5 de departamentos
   general: {dim: 'com', orden: ['F', 'T', 'M'],
     graf: 'Hechos por tema: trimestre móvil, por año',
     card: x => ({nom: {F: 'Afectación Fuerza Pública (AFP)', T: 'Terrorismo (Ter)', M: 'Masacres (Mcre)'}[x.codigo] || x.nombre, big: fm0(x.cantidad), unit: und(x)}),
     serie: x => ({nombre: {F: 'Afectación', T: 'Terrorismo', M: 'Masacres'}[x.codigo] || x.nombre, unidad: und(x), dec: 0}),
     refHero: D => `Cantidad del mes en cada tema (terrorismo: eventos; masacres: víctimas; Fuerza Pública: afectados). Toca un tema para ver su detalle.`},
-  // Gráficas: temas y departamentos en cantidades reales (con su propia unidad); los temas con el color según el promedio de 12 meses previos (banda ±hero.banda_pct).
-  // Departamentos (por.dep): siguen contra el mismo mes del año anterior
-  g: {dec: () => 0, unit: (ctx, D, s) => ' ' + ((s && s.d && und(s.d)) || 'hechos'), vd: 1, vs: ' %', vf: 'var_ref_pct', useBanda: true, refKey: 'ref_12m', refLbl: 'promedio 12 meses previos',
-    ley: '<span class="up">●</span> por encima del promedio de los 12 meses previos (fuera de la banda) &nbsp; <span class="dn">●</span> por debajo',
-    nulo: () => '', calcMM: false, mmNota: 'Cifra sobre cada punto: valor del mes · debajo: variación frente al promedio mensual de los 12 meses previos a ese mes',
-    por: {dep: {barras: 'suma', vf: 'var_anual_pct', useBanda: false, refKey: 'valor_hace_12', refLbl: undefined, ley: undefined, nulo: x => x.cantidad > 0 ? 'nuevo' : '—'},
+  // Gráficas: temas y departamentos en cantidades reales (con su propia unidad); todo contra el mismo mes del año anterior (temas y departamentos).
+  g: {dec: () => 0, unit: (ctx, D, s) => ' ' + ((s && s.d && und(s.d)) || 'hechos'), vd: 1, vs: ' %', vf: 'var_anual_pct', useBanda: false,
+    nulo: () => '', calcMM: false, mmNota: 'Cifra sobre cada punto: valor del mes · debajo: variación frente al mismo mes del año anterior',
+    por: {dep: {barras: 'suma', nulo: x => x.cantidad > 0 ? 'nuevo' : '—'},
           comp: {barras: true}}},   // Temas: la gráfica de trimestre móvil también son barras
   tit: {ent: (D, s) => s && s.tipo === 'dep' ? (((s.d.serie_anios || [])[0] || {}).temas ? 'Hechos por tema: trimestre móvil, por año' : 'Hechos del trimestre móvil, por año') : 'Hechos por mes: últimos 12 meses'},
   // No hay indicador principal: todos los destacados se muestran
@@ -185,28 +155,25 @@ AV.init({
   dims: {
     com: {...base('componentes'), una: 'Tema', plural: 'Temas', ning: 'Ningún tema', titulo: D => D.periodo.mes_nombre, kick: 'Tema',   // el panel lleva el mes reciente (p. ej. Octubre)
       medida: () => '',   // sin subtítulo: el mes ya va en el título
-      ref: D => `Cantidades del mes: eventos de terrorismo, víctimas de masacres y uniformados afectados. A la derecha, la variación frente al promedio mensual de los 12 meses previos (en línea: ±${fmt((D.hero || {}).banda_pct, 0)} %).`,
-      val: x => Math.abs(x.var_ref_pct || 0),
-      vr: x => x.var_ref_pct,
-      // Color de la fila: gris si está por encima o en línea, ámbar si está por debajo; intensidad = cuánto se aleja del promedio (50 % o más = máxima)
-      rowCls: x => x.estado === 'debajo' ? 'rw-dn' : '',
-      alfa: x => Math.abs(x.var_ref_pct || 0) / 50,
-      top: false, topOk: x => !!x.estado && x.estado !== 'linea',
+      ref: D => `Cantidades del mes: eventos de terrorismo, víctimas de masacres y uniformados afectados. A la derecha, la variación frente al mismo mes del año anterior.`,
+      val: x => Math.abs(x.var_anual_pct || 0),
+      vr: x => x.var_anual_pct,
+      // Color de la fila: gris si subió frente al mismo mes del año anterior, ámbar si bajó; intensidad = cuánto se aleja (50 % o más = máxima)
+      rowCls: x => x.var_anual_pct < 0 ? 'rw-dn' : '',
+      alfa: x => Math.abs(x.var_anual_pct || 0) / 50,
+      top: false,
       nom: x => NCORTO[x.codigo] || x.nombre,
       valTxt: x => `${fm0(x.cantidad)} ${und(x)}`,
       opt: x => `${fm0(x.cantidad)} ${und(x)} · ${NCORTO[x.codigo] || x.nombre}`,
-      sub: x => x.ref_12m == null ? '' : `Prom. 12 meses: ${prom(x)}`,
-      hero: (x, D) => heroComp(x, D),
-      prev: {titulo: (D, d) => `Meses anteriores (${und(d)})`},   // los 4 meses previos, solo su valor (columna derecha del panel)
-      // Tres gráficas por tema: últimos 12 meses, mismo mes por año y trimestre móvil por año (el mismo formato de Dptos)
+      sub: x => x.cantidad_hace_12 == null ? '' : `Hace un año: ${hace12(x)}`,
+      combo: true,   // sin panel de tema: arriba [Últimos 12 meses | hijos], abajo el trimestre móvil
+      // combo: graficas[0] va arriba (con las pestañas de hijos) y graficas[1] abajo
       graficas: [
         {lbl: 'Últimos 12 meses', titulo: (D, s) => `${cap(und(s.d))} por mes: últimos 12 meses`, datos: d => d.serie_12m},
-        {lbl: 'Mismo mes por año', titulo: (D, s) => `${cap(und(s.d))}: ${D.periodo.mes_nombre.toLowerCase()} de cada año`, datos: d => d.serie_mismo_mes, mm: true,
-          ov: {vf: 'var_anual_pct', useBanda: false, mmNota: 'Cifra sobre cada punto: valor del mes · debajo: variación frente al mismo mes del año anterior'}},
         {lbl: 'Trimestre móvil', titulo: (D, s) => `${cap(und(s.d))}: trimestre móvil, por año`, datos: d => d.serie_anios, anual: true}
       ],
       hijos: {label: x => x.hijos_titulo || 'Detalle', get: hijosComp,
-        nota: (d, D) => `Cantidad real del mes en cada categoría de ${esc(d.nombre.toLowerCase())}. A la derecha, su peso dentro del total (la barra muestra ese mismo peso); debajo, el cambio frente al promedio mensual de los 12 meses previos.`}},
+        nota: (d, D) => `Cantidad real del mes en cada categoría de ${esc(d.nombre.toLowerCase())}. A la derecha, su peso dentro del total (la barra muestra ese mismo peso); debajo, el cambio frente al mismo mes del año anterior.`}},
     dep: {...base('departamentos'), fila: filaDep, ref: D => `${LEY}<br>Hechos del mes en cada departamento; debajo, el valor de cada sigla y a la derecha la variación frente a hace un año. Toca un departamento para ver su detalle.`, una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Hechos por departamento', hijos2: municipios}
   }
 });
