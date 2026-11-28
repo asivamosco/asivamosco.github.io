@@ -424,6 +424,14 @@ main.vp .mid{align-self:start}
 .ptit{font-weight:800;font-size:14px;line-height:1.15}
 .pwin{font-size:13px;font-weight:400;line-height:1.15;color:var(--mute);white-space:nowrap}
 .pwin b{font-weight:800}.pwin .wp{color:var(--cPt)}.pwin .wa{color:var(--cA)}
+/* Cápsula "Mejor Petro / Mejor Abelardo": fondo claro del color de cada uno, borde y texto en su tono (contraste >5:1) */
+.wcap{display:inline-flex;align-items:center;justify-content:center;gap:.28em;padding:2px 10px 3px;border-radius:999px;border:1px solid transparent;font-weight:600;line-height:1.15;white-space:nowrap}
+.wcap b{font-weight:800}
+.wcap.p{background:var(--tP);border-color:var(--cP);color:var(--cPt)}
+.wcap.a{background:var(--tA);border-color:var(--cA);color:var(--cA)}
+.wcap.e{background:#eef2f4;border-color:#a9bac4;color:#3f5764}
+.bc .bw .wcap{margin:5px 0}   /* Barras: aire entre el título de arriba y la línea "menos es mejor · a mes" de abajo */
+@media(max-width:760px){.wcap{padding:1px 8px 2px}.bc .bw .wcap{margin:4px 0}}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;row-gap:6px;align-items:center}
 .ppct{font:400 24px/1 Anton,Impact,sans-serif}
 .ppct.p{color:var(--cPt)}.ppct.a{color:var(--cA);text-align:right}
@@ -736,7 +744,7 @@ function drawBarras(){
     const lp = Math.max(40, Math.round(Math.max(nch(dp), nch(da)) * 6.4 + 12));
     const ganador = v === 'e' ? 'Empate' : 'Mejor ' + (v === 'a' ? 'Abelardo' : 'Petro');
     return `<button class="bc${lo < 0 ? ' hn' : ''}${hi > 0 ? ' hp' : ''}" data-i="${i}" style="--w:${COL[v]};--wt:${TINT[v]};--o:${ordenTema(q)};--lp:${lp}px" title="${ganador}" aria-label="${q.t}: Petro ${sg(dp, q.d)}${q.du}, Abelardo ${sg(da, q.d)}${q.du}. ${ganador}. Ver serie">` +
-      `<span class="bt">${q.c}</span><span class="pwin bw">${v === 'p' ? 'Mejor <b class="wp">Petro</b>' : v === 'a' ? 'Mejor <b class="wa">Abelardo</b>' : 'Empate'}<span class="bm"> · a ${etq(m)}</span></span><span class="bh">${q.mejor === 'bajar' ? '↓ menos es mejor' : '↑ más es mejor'}<span class="bm2">${' · a ' + etq(m)}</span></span>` +
+      `<span class="bt">${q.c}</span><span class="pwin bw">${capW(v)}<span class="bm"> · a ${etq(m)}</span></span><span class="bh">${q.mejor === 'bajar' ? '↓ menos es mejor' : '↑ más es mejor'}<span class="bm2">${' · a ' + etq(m)}</span></span>` +
       `<div class="bp"><div class="bi"><div class="bz" style="bottom:${zb}%;--zl:${zb}%"></div>${bar(dp, 'p', q.P)}${bar(da, 'a', q.A)}</div></div>` +
       `<div class="bn"><span class="p">Petro</span><span class="a">Abelardo</span></div></button>`;
   }).join('');
@@ -757,11 +765,18 @@ function repartoPct(q){
   return {p: 100 - a, a};
 }
 
+// Cápsula del ganador: tinte claro + borde y texto en el tono petróleo de cada uno
+function capW(v){
+  return v === 'p' ? '<span class="wcap p">Mejor <b>Petro</b></span>'
+       : v === 'a' ? '<span class="wcap a">Mejor <b>Abelardo</b></span>'
+       : '<span class="wcap e">Empate</span>';
+}
+
 function drawPulsoPct(){
   const filas = IND.map((q, i) => {
     const m = mx(q), r = repartoPct(q);
     if (!r) return `<button class="pitem" data-i="${i}" style="--o:${ordenTema(q)}"><span class="phead"><span class="ptit">${q.t}</span><span class="pwin">Sin datos aún</span></span></button>`;
-    const v = veredicto(q), W = v === 'p' ? 'Mejor <b class="wp">Petro</b>' : v === 'a' ? 'Mejor <b class="wa">Abelardo</b>' : 'Empate', dp = q.P[m] - q.P[0], da = q.A[m] - q.A[0];
+    const v = veredicto(q), W = capW(v), dp = q.P[m] - q.P[0], da = q.A[m] - q.A[0];
     // Escritorio: "Aumentó +2,69 pp"; celular: "▲ +2,69 pp"
     const dv = (d, s) => { const z = Math.abs(d) < eps(q.d); return `<span class="${cls(q, s)}">${z ? 'Sin cambio' : `<span class="dw">${d > 0 ? 'Aumentó' : 'Decreció'} </span><span class="da">${d > 0 ? '▲' : '▼'} </span>${sg(d, q.d)}${q.du}`}</span>`; };
     return `<button class="pitem" data-i="${i}" style="--w:${COL[v]};--o:${ordenTema(q)}" aria-label="${q.t}: ${W.replace(/<[^>]+>/g, '')}. Petro ${r.p}%, Abelardo ${r.a}%. Ver serie">` +
