@@ -134,7 +134,7 @@ function renderizarIndicador(cfg, data) {
    ========================================================= */
 const NARCO = {
   archivo: 'detalle/data/detalle_narcotrafico.json',
-  principal: { codigo: 'cocaina', etiqueta: 'Incautación Cocaína', unidad: 'toneladas de cocaína' }
+  principal: { codigo: 'cocaina', etiqueta: 'Incautación Cocaína', unidad: 'Toneladas incautadas' }
 };
 
 function cargarNarco() {

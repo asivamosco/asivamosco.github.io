@@ -28,7 +28,7 @@
     header.hd .pulse-btn{
       display:inline-flex !important;align-items:center;justify-content:center;
       height:34px;padding:0 10px !important;margin:0 !important;
-      background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 48%,rgba(0,0,0,.2) 100%),linear-gradient(90deg,#D9822B 50%,#3F4E59 50%) !important;color:#fff !important;
+      background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 48%,rgba(0,0,0,.2) 100%),linear-gradient(90deg,#168A9B 50%,#143A4A 50%) !important;color:#fff !important;
       border:0 !important;border-radius:6px !important;
       /* relieve: brillo arriba, sombra interna abajo y borde inferior que lo despega del header */
       box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.28),0 2px 0 rgba(0,0,0,.4),0 5px 9px rgba(0,0,0,.35) !important;
@@ -139,6 +139,10 @@
       body.app .cats .cat .unit{font-size:11px;margin-top:2px}
       body.app .cats .cat .spark{margin-top:3px}
       body.app .cats .cat .card .sub{display:none}   /* sin "Fuente" en celular para dar más aire */
+      body.app .cats .cat #cardNarco h2{font-size:12.5px}   /* "Narcotráfico (Cocaína)" es largo: cabe junto a la flecha */
+    }
+    @media (max-width:340px) and (orientation:portrait){
+      body.app .cats .cat #cardNarco h2{font-size:11px}
     }
 
     /* Escritorio y tablet: más aire vertical entre título, número, etiqueta, gráfica y fuente */
@@ -244,7 +248,7 @@
         </a>
 
         <a class="card glass" id="cardNarco" href="detalle/narcotrafico.html?ind=narcotrafico" data-dashboard aria-label="Narcotráfico">
-          <div class="head"><h2>Narcotráfico</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="head"><h2>Narcotráfico (Cocaína)</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="big" id="bigNarco">–</div>
           <div class="unit" id="unitNarco"></div>
           <div class="spark" id="sparkNarco"></div>
