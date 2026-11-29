@@ -377,6 +377,26 @@
             }
           ],
           "hijos_titulo": "Acciones",
+          "serie_periodo": [
+            {
+              "mes": "May–Jul 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "May–Jul 26",
+              "valor": 255,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago–Oct 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "Ago–Oct 26",
+              "valor": 264,
+              "valor_hace_12": 255,
+              "var_anual_pct": 3.53
+            }
+          ],
           "var_anual_pct": 9.23,
           "direccion_anual": "sube",
           "puesto_cantidad": 1,
@@ -598,6 +618,26 @@
             }
           ],
           "hijos_titulo": "Armas y medios",
+          "serie_periodo": [
+            {
+              "mes": "May–Jul 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "May–Jul 26",
+              "valor": 100,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago–Oct 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "Ago–Oct 26",
+              "valor": 96,
+              "valor_hace_12": 100,
+              "var_anual_pct": -4.0
+            }
+          ],
           "var_anual_pct": 180.0,
           "direccion_anual": "sube",
           "puesto_cantidad": 2,
@@ -798,6 +838,26 @@
             }
           ],
           "hijos_titulo": "Departamentos",
+          "serie_periodo": [
+            {
+              "mes": "May–Jul 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "May–Jul 26",
+              "valor": 66,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago–Oct 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "Ago–Oct 26",
+              "valor": 71,
+              "valor_hace_12": 66,
+              "var_anual_pct": 7.58
+            }
+          ],
           "var_anual_pct": 5.88,
           "direccion_anual": "sube",
           "puesto_cantidad": 3,
@@ -10028,5 +10088,5 @@
     },
     "unidad_cantidad": "hechos"
   },
-  "generado_en": "2026-11-28T19:51:06+00:00"
+  "generado_en": "2026-11-29T12:08:02+00:00"
 }

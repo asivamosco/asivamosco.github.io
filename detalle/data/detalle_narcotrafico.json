@@ -2,7 +2,7 @@
   "indicador": "narcotrafico",
   "alcance": "Colombia y exterior",
   "fuente": "Datos Abiertos Colombia - Mindefensa (26zg-9p9r, nxbk-nikm, s29y-2xjd)",
-  "generado_en": "2026-11-28T19:51:06+00:00",
+  "generado_en": "2026-11-29T12:08:02+00:00",
   "fecha_corte": "2026-11-27",
   "periodo": {
     "anio": 2026,
@@ -294,6 +294,26 @@
               "var_anual_pct": -19.17
             }
           ],
+          "serie_periodo": [
+            {
+              "mes": "May–Jul 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "May–Jul 26",
+              "valor": 250.4696,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago–Oct 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "Ago–Oct 26",
+              "valor": 203.0539,
+              "valor_hace_12": 250.4696,
+              "var_anual_pct": -18.93
+            }
+          ],
           "unidad_nativa": "t",
           "var_anual_pct": -41.76,
           "cantidad_nativa": 50.5311,
@@ -508,6 +528,26 @@
               "var_anual_pct": 74.55
             }
           ],
+          "serie_periodo": [
+            {
+              "mes": "May–Jul 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "May–Jul 26",
+              "valor": 13.0349,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago–Oct 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "Ago–Oct 26",
+              "valor": 17.2364,
+              "valor_hace_12": 13.0349,
+              "var_anual_pct": 32.23
+            }
+          ],
           "unidad_nativa": "t",
           "var_anual_pct": -13.84,
           "cantidad_nativa": 3.0669,
@@ -720,6 +760,26 @@
               "valor": 1172.0,
               "valor_hace_12": 1049.0,
               "var_anual_pct": 11.73
+            }
+          ],
+          "serie_periodo": [
+            {
+              "mes": "May–Jul 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "May–Jul 26",
+              "valor": 1436.0,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago–Oct 26",
+              "anio": 2026,
+              "meses": 3,
+              "rango": "Ago–Oct 26",
+              "valor": 1172.0,
+              "valor_hace_12": 1436.0,
+              "var_anual_pct": -18.38
             }
           ],
           "unidad_nativa": "und",

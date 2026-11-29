@@ -131,6 +131,14 @@ const filaDep = x => ({valTxt: fm0(x.cantidad), delta: x.var_anual_pct,
   det: `AFP ${fm0(fuenteVal(x, 'Afectación'))} · Ter ${fm0(fuenteVal(x, 'Terrorismo'))} · Mcre ${fm0(fuenteVal(x, 'Masacres'))}`});
 const LEY = 'AFP: afectación a la Fuerza Pública (afectados) · Ter: terrorismo (eventos) · Mcre: masacres (víctimas).';
 
+// Título de la gráfica "Desde agosto": 1.ª línea = tema; 2.ª línea (debajo) = inicio del periodo vs. el mismo periodo anterior (los meses ya van en las barras)
+const MES_L = {Ene: 'Enero', Feb: 'Febrero', Mar: 'Marzo', Abr: 'Abril', May: 'Mayo', Jun: 'Junio', Jul: 'Julio', Ago: 'Agosto', Sep: 'Septiembre', Oct: 'Octubre', Nov: 'Noviembre', Dic: 'Diciembre'};
+// 'Ago–Oct 26' -> 'Agosto 26'; 'Ago 26–Ene 27' -> 'Agosto 26'
+const desde = r => { const [a, b] = String(r).split('–'), pa = a.trim().split(' '), y = pa[1] || b.trim().split(' ').pop(); return `${MES_L[pa[0]] || pa[0]} ${y}`; };
+const TIT_PER = {F: 'Afectados fuerza pública', T: 'Terrorismo Eventos', M: 'Masacres víctimas'};
+const tituloPeriodo = (D, s) => { const sp = s.d.serie_periodo || [], t = TIT_PER[s.d.codigo] || s.d.nombre;
+  return [t, sp.length > 1 ? `desde ${desde(sp[1].rango)} vs Mismo Periodo Anterior` : 'vs Mismo Periodo Anterior']; };
+
 AV.init({
   ind: 'terrorismo', title: 'Terrorismo', docTitle: 'Terrorismo',
   vista0: 'gral', sinTotal: true,   // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
@@ -166,12 +174,17 @@ AV.init({
       valTxt: x => `${fm0(x.cantidad)} ${und(x)}`,
       opt: x => `${fm0(x.cantidad)} ${und(x)} · ${NCORTO[x.codigo] || x.nombre}`,
       sub: x => x.cantidad_hace_12 == null ? '' : `Hace un año: ${hace12(x)}`,
-      combo: true,   // sin panel de tema: arriba [Últimos 12 meses | hijos], abajo el trimestre móvil
-      // combo: graficas[0] va arriba (con las pestañas de hijos) y graficas[1] abajo
+      combo: true,   // sin panel de tema: arriba [Desde agosto | Trimestre móvil | hijos] (abre en Desde agosto); abajo, los últimos 12 meses
+      // combo: graficas[arriba[0]] es la activa al abrir y las otras de "arriba" son pestañas de esa misma tarjeta; graficas[abajo] va en la tarjeta de abajo
       graficas: [
-        {lbl: 'Últimos 12 meses', titulo: (D, s) => `${cap(und(s.d))} por mes: últimos 12 meses`, datos: d => d.serie_12m},
-        {lbl: 'Trimestre móvil', titulo: (D, s) => `${cap(und(s.d))}: trimestre móvil, por año`, datos: d => d.serie_anios, anual: true}
+        // Periodo desde Ago 26 hasta el último mes cargado vs. el periodo anterior de la misma duración (d.serie_periodo, lo arma kpi.vw_terrorismo_detalle con par.f_ini); cantidades reales
+        {lbl: 'Desde agosto', anual: true, datos: d => d.serie_periodo,
+         titulo: tituloPeriodo,
+         ov: {barras: true, refLbl: 'periodo anterior', ley: '<span class="up">●</span> por encima del periodo anterior &nbsp; <span class="dn">●</span> por debajo'}},
+        {lbl: 'Trimestre móvil', titulo: (D, s) => `${cap(und(s.d))}: trimestre móvil, por año`, datos: d => d.serie_anios, anual: true},
+        {lbl: 'Últimos 12 meses', titulo: (D, s) => `${cap(und(s.d))} por mes: últimos 12 meses`, datos: d => d.serie_12m}
       ],
+      arriba: [0, 1], abajo: 2,
       hijos: {label: x => x.hijos_titulo || 'Detalle', get: hijosComp,
         nota: (d, D) => `Cantidad real del mes en cada categoría de ${esc(d.nombre.toLowerCase())}. A la derecha, su peso dentro del total (la barra muestra ese mismo peso); debajo, el cambio frente al mismo mes del año anterior.`}},
     dep: {...base('departamentos'), fila: filaDep, ref: D => `${LEY}<br>Hechos del mes en cada departamento; debajo, el valor de cada sigla y a la derecha la variación frente a hace un año. Toca un departamento para ver su detalle.`, una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Hechos por departamento', hijos2: municipios}

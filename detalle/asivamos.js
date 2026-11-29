@@ -150,8 +150,8 @@ function init(cfg) {
         </section>
         <div class="cnav" id="cnav"></div>
         <div class="carw"><div class="car">
-          ${c.combo ? `<section class="card cg cgx" id="cTop" data-lbl="${esc(c.graficas[0].lbl)}" aria-label="${esc(c.graficas[0].lbl)}"><div class="tabs htabs gtabs" id="cTabs" role="group" aria-label="Contenido"></div><div id="cTopB"></div></section>
-          <section class="card cg" id="cLow" data-lbl="${esc(c.graficas[1].lbl)}" aria-label="${esc(c.graficas[1].lbl)}"><div id="cLowB"></div></section>` : `<section class="card hero" id="hero" aria-label="Indicador"></section>${c.hijos ? `
+          ${c.combo ? `<section class="card cg cgx" id="cTop" data-lbl="${esc(c.graficas[comboIdx(c).top[0]].lbl)}" aria-label="${esc(c.graficas[comboIdx(c).top[0]].lbl)}"><div class="tabs htabs gtabs" id="cTabs" role="group" aria-label="Contenido"></div><div id="cTopB"></div></section>
+          <section class="card cg" id="cLow" data-lbl="${esc(c.graficas[comboIdx(c).low].lbl)}" aria-label="${esc(c.graficas[comboIdx(c).low].lbl)}"><div id="cLowB"></div></section>` : `<section class="card hero" id="hero" aria-label="Indicador"></section>${c.hijos ? `
           <section class="card hero gr cacts" id="heroHijos" data-lbl="${esc(hlab(c.hijos, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos, st.sel[v].d))}"></section>` : ''}${c.hijos2 ? `
           <section class="card hero gr cacts" id="heroMun" data-lbl="${esc(hlab(c.hijos2, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos2, st.sel[v].d))}"></section>` : ''}
           ${c.graficas ? `<section class="card cg" data-lbl="Gráficas" aria-label="Gráficas">
@@ -261,21 +261,33 @@ function init(cfg) {
     carNav(true);
   }
 
-  // dims[v].combo (opcional): sin panel de tema. Tarjeta superior = pestañas [graficas[0] | hijos (n) | hijos2 (n)]; tarjeta inferior = graficas[1] (p. ej. trimestre móvil).
-  // Requiere dims[v].graficas con al menos 2 elementos; las demás gráficas no se usan.
+  // dims[v].combo (opcional): sin panel de tema. Requiere dims[v].graficas (al menos 2).
+  // Tarjeta superior = pestañas [graficas listadas en dims[v].arriba | hijos (n) | hijos2 (n)]; la primera de arriba es la activa al abrir.
+  // Tarjeta inferior = la gráfica dims[v].abajo. Por defecto (sin arriba / abajo): arriba = [0] y abajo = 1.
+  // El titulo de una gráfica puede devolver [texto, subtexto]: el subtexto se dibuja debajo del título.
   const esCombo = () => !!(dims[st.vista] && dims[st.vista].combo);
+  function comboIdx(c) {
+    const n = (c.graficas || []).length, ok = i => Number.isInteger(i) && i >= 0 && i < n;
+    const top = (Array.isArray(c.arriba) ? c.arriba : [0]).filter(ok);
+    return {top: top.length ? top : [0], low: ok(c.abajo) ? c.abajo : 1};
+  }
   function comboPaint() {
-    const s = cur(), c = dims[s.tipo], d = s.d, gs = c.graficas, hj = !!c.hijos, hj2 = !!c.hijos2 && c.hijos2.get(d).length > 0;
+    const s = cur(), c = dims[s.tipo], d = s.d, gs = c.graficas, ix = comboIdx(c), hj = !!c.hijos, hj2 = !!c.hijos2 && c.hijos2.get(d).length > 0;
     const nH = hj ? c.hijos.get(d).length : 0, n2 = hj2 ? c.hijos2.get(d).length : 0, lb = hj ? hlab(c.hijos, d) : '', lb2 = c.hijos2 ? hlab(c.hijos2, d) : '';
-    let ct = st.ctab || 'serie'; if ((ct === 'hijos' && !hj) || (ct === 'mun' && !hj2)) ct = 'serie'; st.ctab = ct;
-    const g0 = gs[0], g1 = gs[1], ttl = x => `<div class="head"><h2><span class="serTx">${esc(x)}</span></h2></div>`;
-    $('#cTabs').innerHTML = `<button data-ctab="serie" aria-pressed="${ct === 'serie'}">${esc(g0.lbl)}</button>`
+    const topK = ix.top.map(i => 'g' + i);
+    let ct = st.ctab === 'serie' ? topK[0] : st.ctab || topK[0];   // 'serie' = pestaña por defecto (se reinicia al cambiar de vista o de elemento)
+    if (!topK.includes(ct) && !(ct === 'hijos' && hj) && !(ct === 'mun' && hj2)) ct = topK[0]; st.ctab = ct;
+    // x = texto, o [texto, subtexto] (el subtexto va debajo, p. ej. los meses comparados)
+    const ttl = x => { const [t, sub] = Array.isArray(x) ? x : [x];
+      return `<div class="head"><h2><span class="serTx">${esc(t)}</span></h2></div>` + (sub ? `<p class="ref" style="margin:2px 0 6px;font-size:13px">${esc(sub)}</p>` : ''); };
+    const gx = g => ttl(typeof g.titulo === 'function' ? g.titulo(D, s) : g.titulo) + graf(g.datos(d) || [], !!g.mm, 'ent', !!g.anual, g.ov);
+    $('#cTabs').innerHTML = ix.top.map(i => `<button data-ctab="g${i}" aria-pressed="${ct === 'g' + i}">${esc(gs[i].lbl)}</button>`).join('')
       + (hj ? `<button data-ctab="hijos" aria-pressed="${ct === 'hijos'}">${lb}${nH ? ` (${nH})` : ''}</button>` : '')
       + (hj2 ? `<button data-ctab="mun" aria-pressed="${ct === 'mun'}">${lb2} (${n2})</button>` : '');
     $('#cTopB').innerHTML = ct === 'hijos' ? ttl(`${lb}${nH ? ` (${nH})` : ''}`) + hijosHtml(d, c)
       : ct === 'mun' ? ttl(`${lb2} (${n2})`) + hijosHtml(d, c, c.hijos2)
-      : ttl(typeof g0.titulo === 'function' ? g0.titulo(D, s) : g0.titulo) + graf(g0.datos(d) || [], !!g0.mm, 'ent', !!g0.anual, g0.ov);
-    $('#cLowB').innerHTML = ttl(typeof g1.titulo === 'function' ? g1.titulo(D, s) : g1.titulo) + graf(g1.datos(d) || [], !!g1.mm, 'ent', !!g1.anual, g1.ov);
+      : gx(gs[+ct.slice(1)]);
+    $('#cLowB').innerHTML = gx(gs[ix.low]);
     carNav(true);
   }
 

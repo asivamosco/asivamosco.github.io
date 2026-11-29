@@ -121,6 +121,14 @@ const filaDep = x => ({valTxt: `${fmt(x.participacion_pct, 1)} %`, delta: 0, sub
   det: [x.cocaina_t > 0 ? `IC ${tq(x.cocaina_t)} t` : '', x.base_coca_t > 0 ? `IBC ${tq(x.base_coca_t)} t` : '', x.laboratorios > 0 ? `DI ${fmt(x.laboratorios, 0)}` : ''].filter(Boolean).join(' · ')});
 const LEY = 'IC: incautación de cocaína (t) · IBC: incautación de base de coca (t) · DI: destrucción de infraestructuras (und).';
 
+// Título de la gráfica "Desde agosto": 1.ª línea = tema; 2.ª línea (debajo) = inicio del periodo vs. el mismo periodo anterior (los meses ya van en las barras)
+const MES_L = {Ene: 'Enero', Feb: 'Febrero', Mar: 'Marzo', Abr: 'Abril', May: 'Mayo', Jun: 'Junio', Jul: 'Julio', Ago: 'Agosto', Sep: 'Septiembre', Oct: 'Octubre', Nov: 'Noviembre', Dic: 'Diciembre'};
+// 'Ago–Oct 26' -> 'Agosto 26'; 'Ago 26–Ene 27' -> 'Agosto 26'
+const desde = r => { const [a, b] = String(r).split('–'), pa = a.trim().split(' '), y = pa[1] || b.trim().split(' ').pop(); return `${MES_L[pa[0]] || pa[0]} ${y}`; };
+const TIT_PER = {cocaina: 'Toneladas Incautadas', base_coca: 'Toneladas Incautadas', laboratorios: 'Laboratorios destruidos'};
+const tituloPeriodo = (D, s) => { const sp = s.d.serie_periodo || [], t = TIT_PER[s.d.codigo] || s.d.nombre;
+  return [t, sp.length > 1 ? `desde ${desde(sp[1].rango)} vs Mismo Periodo Anterior` : 'vs Mismo Periodo Anterior']; };
+
 AV.init({
   ind: 'narcotrafico', title: 'Narcotráfico', docTitle: 'Narcotráfico',
   vista0: 'gral', sinTotal: true,   // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
@@ -156,12 +164,17 @@ AV.init({
       valTxt: x => natTxt(x.cantidad_nativa, x, true),
       opt: x => `${natTxt(x.cantidad_nativa, x, true)} · ${NCORTO[x.codigo] || x.nombre}`,
       sub: x => x.cantidad_nativa_hace_12 == null ? '' : `Hace un año: ${natTxt(x.cantidad_nativa_hace_12, x, true)}`,
-      combo: true,   // sin panel de tema: arriba [Últimos 12 meses | Dónde se incautó | Países], abajo el trimestre móvil
-      // combo: graficas[0] va arriba (con las pestañas de hijos) y graficas[1] abajo
+      combo: true,   // sin panel de tema: arriba [Desde agosto | Trimestre móvil | Dónde se incautó | Países] (abre en Desde agosto); abajo, los últimos 12 meses
+      // combo: graficas[arriba[0]] es la activa al abrir y las otras de "arriba" son pestañas de esa misma tarjeta; graficas[abajo] va en la tarjeta de abajo
       graficas: [
-        {lbl: 'Últimos 12 meses', titulo: (D, s) => `${nomUn(s.d)} por mes: últimos 12 meses`, datos: d => d.serie_12m},
-        {lbl: 'Trimestre móvil', titulo: (D, s) => `${nomUn(s.d)}: trimestre móvil, por año`, datos: d => d.serie_anios, anual: true}
+        // Periodo desde Ago 26 hasta el último mes cargado vs. el periodo anterior de la misma duración (d.serie_periodo, lo arma kpi.vw_narcotrafico_detalle con cfg.gob_ini); cantidades reales
+        {lbl: 'Desde agosto', anual: true, datos: d => d.serie_periodo,
+         titulo: tituloPeriodo,
+         ov: {barras: true, refLbl: 'periodo anterior', ley: '<span class="up">●</span> por encima del periodo anterior &nbsp; <span class="dn">●</span> por debajo'}},
+        {lbl: 'Trimestre móvil', titulo: (D, s) => `${nomUn(s.d)}: trimestre móvil, por año`, datos: d => d.serie_anios, anual: true},
+        {lbl: 'Últimos 12 meses', titulo: (D, s) => `${nomUn(s.d)} por mes: últimos 12 meses`, datos: d => d.serie_12m}
       ],
+      arriba: [0, 1], abajo: 2,
       hijos: {label: x => x.codigo === 'laboratorios' ? 'Dónde se destruyeron' : 'Dónde se incautó', get: hijosComp,
         nota: (d, D) => `Cantidad real en Colombia y en el exterior; ambas suman el total de ${esc(d.nombre.toLowerCase())}. A la derecha, su peso dentro del total (la barra muestra ese mismo peso); debajo, el cambio frente al mismo mes del año anterior.`},
       hijos2: {label: 'Países', get: paisesGet,
