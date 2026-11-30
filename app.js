@@ -122,7 +122,7 @@ const claseSentido = (s, bajaEsBuena) => (s === 0 || typeof bajaEsBuena !== 'boo
 
 /* ---------- Gráfica: barras + línea con el valor sobre cada punto + flecha bajo cada mes ---------- */
 /* previo: valor del mes anterior al primero de la gráfica (null si no hay) para la flecha del primer mes */
-function grafico(vals, meses, dec, redondear, previo, bajaEsBuena) {
+function grafico(vals, meses, dec, redondear, previo, bajaEsBuena, tono) {
   const W = 200, H = 98, yTop = 22, yBase = 70, yMes = 83, yFl = 95, bw = 24;
   const cx = i => 22 + i * 39;               // centros de las 5 barras (margen de 10 a cada lado)
 
@@ -135,10 +135,13 @@ function grafico(vals, meses, dec, redondear, previo, bajaEsBuena) {
   const pts = vals.map((v, i) => [cx(i), y(v)]);
 
   const barras = pts.map((p, i) =>
-    `<rect class="g-bar${i === ult ? ' g-last' : ''}" x="${f(p[0] - bw / 2)}" y="${f(p[1])}" width="${bw}" height="${f(yBase - p[1])}" rx="1.5"/>`).join('');
-  const linea = `<polyline class="g-ln" points="${pts.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}"/>`;
+    `<rect class="g-bar${tono ? ' ' + tono : ''}" x="${f(p[0] - bw / 2)}" y="${f(p[1])}" width="${bw}" height="${f(yBase - p[1])}" rx="1.5"/>`).join('');
+  // Color de línea y puntos = color de la cifra principal (verde mejora, rojo deterioro); sin estado definido se queda el color base del CSS
+  const col = tono === 'ok' ? '#2E7D67' : tono === 'mal' ? '#9E3B33' : '';
+  const stL = col ? ` style="stroke:${col}"` : '';
+  const linea = `<polyline class="g-ln"${stL} points="${pts.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}"/>`;
   const puntos = pts.map((p, i) =>
-    `<circle class="g-pt${i === ult ? ' g-last' : ''}" cx="${f(p[0])}" cy="${f(p[1])}" r="${i === ult ? 4.2 : 3.2}"/>`).join('');
+    `<circle class="g-pt${i === ult ? ' g-last' : ''}"${col ? ` style="stroke:${col}${i === ult ? ';fill:' + col : ''}"` : ''} cx="${f(p[0])}" cy="${f(p[1])}" r="${i === ult ? 4.2 : 3.2}"/>`).join('');
   const valores = pts.map((p, i) =>
     `<text class="g-v" x="${f(p[0])}" y="${f(p[1] - 8)}">${fmt(vals[i], dec, redondear)}</text>`).join('');
   const etiquetas = pts.map((p, i) =>
@@ -177,8 +180,11 @@ function pintarCard(id, vals, meses, dec, redondear, o) {
   const cifra = (s > 0 ? '+' : s < 0 ? '-' : '') + txt;
   const flecha = s > 0 ? '↗' : s < 0 ? '↘' : '→';
 
+  // Tono de la tendencia de la card: 'ok' (mejora, verde), 'mal' (deterioro, rojo) o '' (sin estado definido)
+  const cc = claseSentido(s, o.bajaEsBuena);
+
   const sp = $('spark');
-  if (sp) sp.innerHTML = grafico(vals, meses, dec, redondear, o.previo, o.bajaEsBuena);
+  if (sp) sp.innerHTML = grafico(vals, meses, dec, redondear, o.previo, o.bajaEsBuena, cc);
 
   // Frase descriptiva (visible solo con el interruptor DESCRIPCIÓN activo)
   const ds = $('desc');
@@ -188,7 +194,7 @@ function pintarCard(id, vals, meses, dec, redondear, o) {
   if (big) {
     big.innerHTML = `${cifra}${o.pct ? '<span class="big-pct">%</span>' : ''}<span class="big-ar" aria-hidden="true">${flecha}</span>`;
     big.classList.remove('ok', 'mal');
-    const cc = claseSentido(s, o.bajaEsBuena); if (cc) big.classList.add(cc);
+    if (cc) big.classList.add(cc);
   }
   // Rango de meses de la gráfica (primer–último), debajo de la cifra grande
   const rango = `${mesCorto(meses[0])}–${mesCorto(meses[n - 1])}`;

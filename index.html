@@ -123,13 +123,15 @@
     body.app .cats .cat .tend-lbl{width:100%;text-align:center;font-size:12px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#6f8695;margin-top:8px}
     body.app .cats .cat .rango{width:100%;text-align:center;font-size:13px;font-weight:600;line-height:1.1;color:#4f6876;margin-top:3px;min-height:1.1em;white-space:nowrap}
 
-    /* Gráfica: barras gris azulado (la última más oscura) + línea petróleo con valor sobre cada punto */
+    /* Gráfica: todas las barras con el mismo tono suave del color de tendencia de la card (verde mejora / rojo deterioro; gris azulado si no hay estado) + línea con valor sobre cada punto */
     .spark .g-bar{fill:#B8C6D0}
-    .spark .g-bar.g-last{fill:#1D3B4A}
+    .spark .g-bar.ok{fill:rgba(46,125,103,.22)}
+    .spark .g-bar.mal{fill:rgba(158,59,51,.22)}
     .spark .g-eje{stroke:#dfe6eb;stroke-width:1}
-    .spark .g-ln{fill:none;stroke:#E07A1F;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
-    .spark .g-pt{fill:#fff;stroke:#E07A1F;stroke-width:1.9}
-    .spark .g-pt.g-last{fill:#E07A1F}
+    /* Color base (cards sin estado); en las demás app.js asigna el color de tendencia en línea */
+    .spark .g-ln{fill:none;stroke:#12303D;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+    .spark .g-pt{fill:#fff;stroke:#12303D;stroke-width:1.9}
+    .spark .g-pt.g-last{fill:#12303D}
     .spark .g-v{font-size:11px;font-weight:800;fill:#12303d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
     .spark .g-m{font-size:10.5px;font-weight:600;fill:#7b95a4;text-anchor:middle}
     .spark .g-m.g-last{fill:#12303d;font-weight:800}
