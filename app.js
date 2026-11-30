@@ -135,7 +135,7 @@ function grafico(vals, meses, dec, redondear, previo, bajaEsBuena, tono) {
   const pts = vals.map((v, i) => [cx(i), y(v)]);
 
   const barras = pts.map((p, i) =>
-    `<rect class="g-bar${tono ? ' ' + tono : ''}" x="${f(p[0] - bw / 2)}" y="${f(p[1])}" width="${bw}" height="${f(yBase - p[1])}" rx="1.5"/>`).join('');
+    `<rect class="g-bar" x="${f(p[0] - bw / 2)}" y="${f(p[1])}" width="${bw}" height="${f(yBase - p[1])}" rx="1.5"/>`).join('');
   // Color de línea y puntos = color de la cifra principal (verde mejora, rojo deterioro); sin estado definido se queda el color base del CSS
   const col = tono === 'ok' ? '#2E7D67' : tono === 'mal' ? '#9E3B33' : '';
   const stL = col ? ` style="stroke:${col}"` : '';

@@ -123,10 +123,8 @@
     body.app .cats .cat .tend-lbl{width:100%;text-align:center;font-size:12px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#6f8695;margin-top:8px}
     body.app .cats .cat .rango{width:100%;text-align:center;font-size:13px;font-weight:600;line-height:1.1;color:#4f6876;margin-top:3px;min-height:1.1em;white-space:nowrap}
 
-    /* Gráfica: todas las barras con el mismo tono suave del color de tendencia de la card (verde mejora / rojo deterioro; gris azulado si no hay estado) + línea con valor sobre cada punto */
-    .spark .g-bar{fill:#B8C6D0}
-    .spark .g-bar.ok{fill:rgba(46,125,103,.22)}
-    .spark .g-bar.mal{fill:rgba(158,59,51,.22)}
+    /* Gráfica: todas las barras con el mismo gris neutro suave (sin color de tendencia ni destacar el último mes); la línea y los puntos llevan el color de tendencia desde app.js */
+    .spark .g-bar{fill:rgba(100,116,139,.14)}
     .spark .g-eje{stroke:#dfe6eb;stroke-width:1}
     /* Color base (cards sin estado); en las demás app.js asigna el color de tendencia en línea */
     .spark .g-ln{fill:none;stroke:#12303D;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
