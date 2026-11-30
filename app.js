@@ -1,24 +1,38 @@
 /* =========================================================
    Así Vamos · Estado de la Nación
-   6 indicadores: número grande (último mes) + barras con línea de los últimos 5 meses.
+   6 indicadores. Cada card muestra la PENDIENTE MENSUAL de los últimos 5 meses (regresión lineal por mínimos cuadrados), en % por mes respecto al promedio del tramo:
+   etiqueta "Tendencia", número grande con signo, % y flecha, rango de meses "<MesIni>–<MesFin>", y en la gráfica (barras + línea con el valor
+   de cada mes) una flecha ▲/▼ bajo cada mes (frente al mes anterior). Con el interruptor DESCRIPCIÓN activo, cada card muestra
+   además una frase corta y neutral con el movimiento de sus 5 meses.
    ========================================================= */
 
 const N_PUNTOS = 5;        // meses mostrados
 const RANGO_MIN = 0.10;    // la escala Y nunca muestra menos del 10 % del promedio
 
-/* 'etiqueta' es el texto gris que va debajo del número grande (ajústalo aquí) */
+/* Por indicador:
+   dec         decimales de los valores que se ven en la gráfica
+   decPend     decimales de la pendiente (cifra grande)
+   unidad      solo va en el aria-label ("<unidad> por mes"); con pct: true es '%'
+   pct         true: la pendiente se expresa en % por mes (pendiente / promedio de los 5 meses x 100) en vez de en la unidad de la serie; hoy lo usan los 6 indicadores
+   bajaEsBuena true: que baje es mejora (verde --ok); false: que suba es mejora; sin definir: la cifra y las flechas quedan sin color de mejora/deterioro
+   sufijo      (opcional) va pegado a los valores de la frase descriptiva (ej. ' %', ' t') */
 const INDICADORES = [
   // --- Impacto cotidiano (datos reales en JSON) ---
-  { id: 'Inflacion', archivo: 'inflacion_anual_dane.json',      campo: 'var_anual',      dec: 2, etiqueta: '% inflación anual' },
+  // Los 5 meses salen de serie.doce_meses del detalle (si no está, se usa el archivo de 'archivo').
+  { id: 'Inflacion', archivo: 'inflacion_anual_dane.json',      campo: 'var_anual',      dec: 2, decPend: 2, unidad: '%', pct: true, bajaEsBuena: true, sufijo: ' %',
+    detalle: 'detalle/data/detalle_inflacion.json' },
   // Desempleo (GEIH): generado por load_desempleo.py. TD nacional (serie original), redondeada como la publica el DANE y la reportan los medios.
-  { id: 'Desempleo', archivo: 'desempleo_historico_dane.json', campo: 'tasa_desempleo', dec: 1, redondear: true, etiqueta: '% de desempleo' },
-  { id: 'Seguridad', archivo: 'crimen_historico.json',         campo: 'indice',         dec: 1, etiqueta: 'índice' },
+  { id: 'Desempleo', archivo: 'desempleo_historico_dane.json', campo: 'tasa_desempleo', dec: 1, decPend: 2, unidad: '%', pct: true, bajaEsBuena: true, sufijo: ' %', redondear: true,
+    detalle: 'detalle/data/detalle_desempleo.json' },
+  { id: 'Seguridad', archivo: 'crimen_historico.json',         campo: 'indice',         dec: 1, decPend: 2, unidad: '%', pct: true, bajaEsBuena: true },
 
   // --- Ámbito nacional ---
   // Economía (ISE): generado por load_economia.py. Muestra el índice del ISE (serie original) tal como lo publica el DANE.
-  { id: 'Economia', archivo: 'economia_historico.json', campo: 'indice', dec: 2, redondear: true, etiqueta: 'índice ISE' },
-  // Narcotráfico: se pinta con renderizarNarco() desde detalle/data/detalle_narcotrafico.json
-  { id: 'Terrorismo', archivo: 'terrorismo_historico.json', campo: 'valor', dec: 1, etiqueta: 'índice de hechos' }
+  // Los 5 meses salen del campo 'indice' de serie.doce_meses (ahí 'valor' es la variación anual).
+  { id: 'Economia', archivo: 'economia_historico.json', campo: 'indice', dec: 2, decPend: 2, unidad: '%', pct: true, bajaEsBuena: false, redondear: true,
+    detalle: 'detalle/data/detalle_economia.json', detalleCampo: 'indice' },
+  // Narcotráfico: se pinta con renderizarNarco() desde detalle/data/detalle_narcotrafico.json (más abajo). bajaEsBuena: false: más incautación de cocaína es mejora, menos es deterioro.
+  { id: 'Terrorismo', archivo: 'terrorismo_historico.json', campo: 'valor', dec: 1, decPend: 2, unidad: '%', pct: true, bajaEsBuena: true }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -28,10 +42,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ---------- Carga de datos ---------- */
 function cargarIndicador(cfg) {
-  fetch(`data/${cfg.archivo}?v=${Date.now()}`, { cache: 'no-store' })
+  const legado = () => fetch(`data/${cfg.archivo}?v=${Date.now()}`, { cache: 'no-store' })
     .then(res => res.json())
-    .then(data => renderizarIndicador(cfg, data))
-    .catch(err => console.error(`Error ${cfg.id}:`, err));
+    .then(data => listo(cfg, data));
+  if (!cfg.detalle) return legado().catch(err => console.error(`Error ${cfg.id}:`, err));
+  fetch(`${cfg.detalle}?v=${Date.now()}`, { cache: 'no-store' })
+    .then(res => res.json())
+    .then(d => {
+      const doce = d && d.serie && d.serie.doce_meses;
+      if (!Array.isArray(doce) || doce.length < 3) throw new Error('sin serie.doce_meses');
+      listo(cfg, doce.map(r => ({ mes: r.mes, anio: r.anio, [cfg.campo]: r[cfg.detalleCampo || 'valor'] })));
+    })
+    .catch(() => legado().catch(err => console.error(`Error ${cfg.id}:`, err)));   // detalle ausente: archivo de siempre
+}
+
+function listo(cfg, filas) {
+  renderizarIndicador(cfg, filas);
 }
 
 /* ---------- Utilidades ---------- */
@@ -59,13 +85,8 @@ function fmt(v, dec, redondear = false) {
   return s;
 }
 
-/* ---------- Gráfica: barras + línea con el valor sobre cada punto ---------- */
-function grafico(vals, meses, dec, redondear) {
-  const W = 200, H = 96, yTop = 24, yBase = 76, yMes = 90, bw = 24;
-  const cx = i => 22 + i * 39;               // centros de las 5 barras (margen de 10 a cada lado)
-
-  /* Escala común para barras y línea. Rango mínimo del 10 % del promedio (para no exagerar variaciones mínimas).
-     La base de las barras es 0 cuando la variación es grande; si es pequeña se sube para que las barras no queden iguales. */
+/* Escala Y común de barras y línea (la usa la gráfica de 5 meses) */
+function escalaY(vals, yTop, yBase) {
   const prom = vals.reduce((a, b) => a + b, 0) / vals.length;
   let min = Math.min(...vals), max = Math.max(...vals);
   if (max - min < Math.abs(prom) * RANGO_MIN) {
@@ -75,7 +96,39 @@ function grafico(vals, meses, dec, redondear) {
   let base = min - (max - min) * 0.8;
   if (min >= 0) base = Math.max(0, base);
   const span = (max - base) || 1;
-  const y = v => yBase - (v - base) / span * (yBase - yTop);
+  return v => yBase - (v - base) / span * (yBase - yTop);
+}
+
+/* ---------- Pendiente de los últimos meses ---------- */
+/* El valor tal como se ve en la gráfica (truncado o redondeado a 'dec'): así la pendiente respalda al 100 % lo que se lee en pantalla */
+const visto = (v, dec, redondear) => {
+  const f = Math.pow(10, dec);
+  return redondear ? Number(v.toFixed(dec)) : Math.trunc(v * f) / f;
+};
+
+/* Recta de mínimos cuadrados sobre los n meses (x = 0..n-1): m = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)². Su pendiente es la cifra grande (no se dibuja). */
+function tendencia(vals, dec, redondear) {
+  const v = vals.map(x => visto(x, dec, redondear)), n = v.length, xm = (n - 1) / 2, ym = v.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0;
+  v.forEach((y, i) => { sxy += (i - xm) * (y - ym); sxx += (i - xm) * (i - xm); });
+  const m = sxx ? sxy / sxx : 0;
+  return { m, ym };
+}
+
+/* Sentido de un cambio d con 'dec' decimales: 1 sube, -1 baja, 0 sin cambio visible */
+const sentido = (d, dec) => Math.abs(d) < Math.pow(10, -dec) / 2 ? 0 : (d > 0 ? 1 : -1);
+/* Color: 'ok' si va en el buen sentido, 'mal' si no; '' si no hay cambio o el indicador no define qué es bueno */
+const claseSentido = (s, bajaEsBuena) => (s === 0 || typeof bajaEsBuena !== 'boolean') ? '' : ((s < 0) === bajaEsBuena ? 'ok' : 'mal');
+
+/* ---------- Gráfica: barras + línea con el valor sobre cada punto + flecha bajo cada mes ---------- */
+/* previo: valor del mes anterior al primero de la gráfica (null si no hay) para la flecha del primer mes */
+function grafico(vals, meses, dec, redondear, previo, bajaEsBuena) {
+  const W = 200, H = 98, yTop = 22, yBase = 70, yMes = 83, yFl = 95, bw = 24;
+  const cx = i => 22 + i * 39;               // centros de las 5 barras (margen de 10 a cada lado)
+
+  /* Escala común para barras y línea. Rango mínimo del 10 % del promedio (para no exagerar variaciones mínimas).
+     La base de las barras es 0 cuando la variación es grande; si es pequeña se sube para que las barras no queden iguales. */
+  const y = escalaY(vals, yTop, yBase);
 
   const f = n => n.toFixed(1);
   const ult = vals.length - 1;
@@ -90,40 +143,85 @@ function grafico(vals, meses, dec, redondear) {
     `<text class="g-v" x="${f(p[0])}" y="${f(p[1] - 8)}">${fmt(vals[i], dec, redondear)}</text>`).join('');
   const etiquetas = pts.map((p, i) =>
     `<text class="g-m${i === ult ? ' g-last' : ''}" x="${f(p[0])}" y="${yMes}">${mesCorto(meses[i])}</text>`).join('');
+  // Flecha bajo cada mes: ▲ si ese mes quedó por encima del mes anterior, ▼ si por debajo (con los valores que se ven); '–' si no cambió o no hay mes anterior
+  const flechas = vals.map((v, i) => {
+    const ant = i === 0 ? previo : vals[i - 1];
+    const s = ant == null ? 0 : sentido(visto(v, dec, redondear) - visto(ant, dec, redondear), dec);
+    return `<text class="g-ar ${claseSentido(s, bajaEsBuena) || 'nu'}" x="${f(cx(i))}" y="${yFl}">${s > 0 ? '▲' : s < 0 ? '▼' : '–'}</text>`;
+  }).join('');
 
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">` +
-         `${barras}<line class="g-eje" x1="4" x2="196" y1="${yBase}" y2="${yBase}"/>${linea}${puntos}${valores}${etiquetas}</svg>`;
+         `${barras}<line class="g-eje" x1="4" x2="196" y1="${yBase}" y2="${yBase}"/>${linea}${puntos}${valores}${etiquetas}${flechas}</svg>`;
 }
 
-/* Pinta una card: número grande (último valor), etiqueta y gráfica */
-function pintarCard(id, vals, meses, dec, redondear, etiqueta) {
-  const $ = pref => document.getElementById(pref + id);
-  const sp = $('spark');
-  if (sp) sp.innerHTML = grafico(vals, meses, dec, redondear);
+/* Frase corta, objetiva y neutral del tramo de 5 meses: primer y último valor y cuántos meses subió o bajó (mismos criterios que las flechas) */
+function descripcion(vals, meses, dec, redondear, sufijo) {
+  const n = vals.length, v = vals.map(x => visto(x, dec, redondear));
+  let up = 0, dn = 0, eq = 0;
+  for (let i = 1; i < n; i++) {
+    const s = sentido(v[i] - v[i - 1], dec);
+    if (s > 0) up++; else if (s < 0) dn++; else eq++;
+  }
+  const m = k => k === 1 ? 'mes' : 'meses';
+  return `De ${fmt(vals[0], dec, redondear)}${sufijo} (${mesCorto(meses[0])}) a ${fmt(vals[n - 1], dec, redondear)}${sufijo} (${mesCorto(meses[n - 1])}): ` +
+         `${up} ${m(up)} al alza, ${dn} a la baja` + (eq ? `, ${eq} sin cambio` : '') + '.';
+}
 
-  const ultimo = fmt(vals[vals.length - 1], dec, redondear);
+/* Pinta una card: pendiente mensual (cifra grande con signo y flecha), rango de meses y gráfica. o = { decPend, unidad, pct, bajaEsBuena, sufijo, previo } */
+function pintarCard(id, vals, meses, dec, redondear, o) {
+  const $ = pref => document.getElementById(pref + id);
+  const n = vals.length, t = tendencia(vals, dec, redondear);
+  const d = o.pct ? (t.ym ? t.m / Math.abs(t.ym) * 100 : 0) : t.m;   // % por mes: pendiente relativa al promedio de los meses
+  const txt = Math.abs(d).toFixed(o.decPend), r = Number(txt) * (d < 0 ? -1 : 1);
+  const s = sentido(r, o.decPend);
+  const cifra = (s > 0 ? '+' : s < 0 ? '-' : '') + txt;
+  const flecha = s > 0 ? '↗' : s < 0 ? '↘' : '→';
+
+  const sp = $('spark');
+  if (sp) sp.innerHTML = grafico(vals, meses, dec, redondear, o.previo, o.bajaEsBuena);
+
+  // Frase descriptiva (visible solo con el interruptor DESCRIPCIÓN activo)
+  const ds = $('desc');
+  if (ds) ds.textContent = descripcion(vals, meses, dec, redondear, o.sufijo || '');
+
   const big = $('big');
-  if (big) big.textContent = ultimo;
-  const un = $('unit');
-  if (un) un.textContent = etiqueta || '';
-  return ultimo;
+  if (big) {
+    big.innerHTML = `${cifra}${o.pct ? '<span class="big-pct">%</span>' : ''}<span class="big-ar" aria-hidden="true">${flecha}</span>`;
+    big.classList.remove('ok', 'mal');
+    const cc = claseSentido(s, o.bajaEsBuena); if (cc) big.classList.add(cc);
+  }
+  // Rango de meses de la gráfica (primer–último), debajo de la cifra grande
+  const rango = `${mesCorto(meses[0])}–${mesCorto(meses[n - 1])}`;
+  const rg = $('rango');
+  if (rg) rg.textContent = rango;
+  return { cifra, unidad: `${o.unidad} por mes`, rango, n };
+}
+
+/* Texto para lectores de pantalla de una card */
+function resumenCard(r, vals, dec, redondear) {
+  return `Tendencia mensual (${r.rango}): ${r.cifra} ${r.unidad}; último valor ${fmt(vals[vals.length - 1], dec, redondear)}`;
 }
 
 /* ---------- Render de una tarjeta ---------- */
 function renderizarIndicador(cfg, data) {
   if (!Array.isArray(data) || data.length < 3) return;
 
-  const serie = data.slice(-N_PUNTOS)
-    .map(r => ({ mes: r.mes, v: parseFloat(r[cfg.campo]) / (cfg.escala || 1) }))
-    .filter(r => !isNaN(r.v));
+  const filas = data.map(r => ({ mes: r.mes, v: parseFloat(r[cfg.campo]) / (cfg.escala || 1) }));
+  const ventana = filas.slice(-N_PUNTOS);
+  const serie = ventana.filter(r => !isNaN(r.v));
   if (serie.length < 3) return;
+  // Mes anterior al primero de la gráfica (para su flecha); solo si los 5 meses están completos
+  const ant = filas.length > N_PUNTOS ? filas[filas.length - N_PUNTOS - 1].v : NaN;
+  const previo = serie.length === ventana.length && !isNaN(ant) ? ant : null;
 
-  const ultimo = pintarCard(cfg.id, serie.map(r => r.v), serie.map(r => r.mes), cfg.dec, cfg.redondear, cfg.etiqueta);
+  const vals = serie.map(r => r.v);
+  const r = pintarCard(cfg.id, vals, serie.map(r => r.mes), cfg.dec, cfg.redondear,
+    { decPend: cfg.decPend, unidad: cfg.unidad, pct: cfg.pct, bajaEsBuena: cfg.bajaEsBuena, sufijo: cfg.sufijo, previo });
 
   const card = document.getElementById(`card${cfg.id}`);
   if (card) {
     const titulo = card.querySelector('h2').innerText;
-    card.setAttribute('aria-label', `${titulo}: último valor ${ultimo} ${cfg.etiqueta || ''}`.trim());
+    card.setAttribute('aria-label', `${titulo}: ${resumenCard(r, vals, cfg.dec, cfg.redondear)}`);
   }
 }
 
@@ -134,7 +232,8 @@ function renderizarIndicador(cfg, data) {
    ========================================================= */
 const NARCO = {
   archivo: 'detalle/data/detalle_narcotrafico.json',
-  principal: { codigo: 'cocaina', etiqueta: 'Incautación Cocaína', unidad: 'Toneladas incautadas' }
+  principal: { codigo: 'cocaina', etiqueta: 'Incautación Cocaína' },
+  unidad: '%'                    // la tendencia se expresa en "% por mes" (pct: true), igual que el resto
 };
 
 function cargarNarco() {
@@ -154,16 +253,18 @@ function renderizarNarco(data) {
 
   const pri = items.find(x => x.codigo === NARCO.principal.codigo);
   if (!pri) return;
-  const serie = (pri.serie_12m || []).slice(-N_PUNTOS)
-    .map(r => ({ mes: r.mes, v: parseFloat(r.valor) }))
-    .filter(r => !isNaN(r.v));
+  const filas = (pri.serie_12m || []).map(r => ({ mes: r.mes, v: parseFloat(r.valor) }));
+  const ventana = filas.slice(-N_PUNTOS);
+  const serie = ventana.filter(r => !isNaN(r.v));
   if (serie.length < 3) return;
+  const ant = filas.length > N_PUNTOS ? filas[filas.length - N_PUNTOS - 1].v : NaN;
+  const previo = serie.length === ventana.length && !isNaN(ant) ? ant : null;
 
   const vals = serie.map(r => r.v);
-  pintarCard('Narco', vals, serie.map(r => r.mes), 1, true, NARCO.principal.unidad);
+  const r = pintarCard('Narco', vals, serie.map(r => r.mes), 1, true, { decPend: 1, unidad: NARCO.unidad, pct: true, bajaEsBuena: false, sufijo: ' t', previo });
 
   const pct = parseFloat(pri.var_ref_pct);
-  const resumen = `${NARCO.principal.etiqueta} ${txtTon(vals[vals.length - 1])}` + (isNaN(pct) ? '' : ` (${textoPct(pct)} vs. promedio 12 meses)`);
+  const resumen = `${resumenCard(r, vals, 1, true)} (${NARCO.principal.etiqueta} ${txtTon(vals[vals.length - 1])}` + (isNaN(pct) ? '' : `, ${textoPct(pct)} vs. promedio 12 meses`) + ')';
   const card = document.getElementById('cardNarco');
   if (card) card.setAttribute('aria-label', `Narcotráfico${data.periodo && data.periodo.etiqueta ? ' (' + data.periodo.etiqueta + ')' : ''}: ${resumen}`);
 }

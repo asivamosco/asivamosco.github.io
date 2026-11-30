@@ -7,16 +7,16 @@
   <link rel="icon" href="assets/img/asi-vamos-icono.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;600;700&family=Montserrat:wght@700;800&family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=90">
   <link rel="stylesheet" href="assets/css/shell.css?v=1">
   <link rel="stylesheet" href="assets/css/background.css?v=2">
 
   <style>
-    /* Colores de mejora (ámbar) / empeora (gris) del index */
+    /* Colores de mejora (verde) / deterioro (rojo) del index: cifra grande y flechas bajo cada mes */
     :root{
-      --ok:#E3A02B;  --ok-rgb:227,160,43;  --ok-txt:#B7791F;
-      --mal:#64748B; --mal-rgb:100,116,139; --mal-txt:#556070;
+      --ok:#2E7D67;  --ok-rgb:46,125,103;  --ok-txt:#2E7D67;
+      --mal:#9E3B33; --mal-rgb:158,59,51;  --mal-txt:#9E3B33;
     }
 
     /* Ajustes botones Pulso y Ayuda */
@@ -115,9 +115,13 @@
     body.app .cats .cat .card + .card::before{display:block;content:"";position:absolute;left:0;right:auto;top:16px;bottom:12px;width:1px;height:auto;background:#d3dbe1}
     body.app .cats .cat .go{color:#9db0bb;font-size:22px;width:22px;height:22px}
 
-    body.app .cats .cat .big{width:100%;text-align:center;font-size:46px;font-weight:800;line-height:1;color:#12303d;margin-top:10px}
-    body.app .cats .cat .unit{width:100%;text-align:center;font-size:15px;font-weight:700;line-height:1.1;color:#6f8695;margin-top:3px;min-height:1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    body.app .cats .cat .big{width:100%;text-align:center;font-size:clamp(32px,5.4vw,46px);font-weight:800;line-height:1;color:#12303d;margin-top:4px;white-space:nowrap}
+    body.app .cats .cat .big-pct{font-size:.65em;font-weight:700;margin-left:1px}
     body.app .cats .cat .spark{margin-top:8px}
+
+    /* Etiqueta "Tendencia" (arriba de la cifra) y rango de meses (debajo de la cifra) */
+    body.app .cats .cat .tend-lbl{width:100%;text-align:center;font-size:12px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#6f8695;margin-top:8px}
+    body.app .cats .cat .rango{width:100%;text-align:center;font-size:13px;font-weight:600;line-height:1.1;color:#4f6876;margin-top:3px;min-height:1.1em;white-space:nowrap}
 
     /* Gráfica: barras gris azulado (la última más oscura) + línea petróleo con valor sobre cada punto */
     .spark .g-bar{fill:#B8C6D0}
@@ -135,28 +139,79 @@
       body.app .cats .cat .card.glass{padding:8px 8px 6px}
       body.app .cats .cat .card + .card::before{left:8px;right:8px;top:0;bottom:auto;width:auto;height:1px}
       body.app .cats .cat .go{font-size:18px;width:18px;height:18px}
-      body.app .cats .cat .big{font-size:30px;margin-top:4px}
-      body.app .cats .cat .unit{font-size:11px;margin-top:2px}
-      body.app .cats .cat .spark{margin-top:3px}
+      body.app .cats .cat .tend-lbl{font-size:10px;margin-top:4px;letter-spacing:.06em}
+      body.app .cats .cat .big{font-size:clamp(24px,7.4vw,30px);margin-top:2px}
+      body.app .cats .cat .rango{font-size:10.5px;margin-top:1px}
+      body.app .cats .cat .spark{margin-top:5px}
       body.app .cats .cat .card .sub{display:none}   /* sin "Fuente" en celular para dar más aire */
-      body.app .cats .cat #cardNarco h2{font-size:12.5px}   /* "Narcotráfico (Cocaína)" es largo: cabe junto a la flecha */
+      body.app .cats .cat #cardNarco h2{font-size:12.5px}   /* "Incautación Cocaína" es largo: cabe junto a la flecha */
     }
     @media (max-width:340px) and (orientation:portrait){
       body.app .cats .cat #cardNarco h2{font-size:11px}
     }
 
-    /* Escritorio y tablet: más aire vertical entre título, número, etiqueta, gráfica y fuente */
+    /* Escritorio y tablet: más aire vertical entre título, número, rango, gráfica y fuente */
     @media not all and (max-width:600px) and (orientation:portrait){
-      body.app .cats .cat .card.glass{padding:18px 16px 12px}
+      body.app .cats .cat .card.glass{padding:16px 16px 10px}
       body.app .cats .cat .card + .card::before{top:16px;bottom:12px}
-      body.app .cats .cat .big{margin-top:12px}
-      body.app .cats .cat .unit{margin-top:4px}
-      body.app .cats .cat .spark{margin-top:14px}
+      body.app .cats .cat .big{margin-top:4px}
+      body.app .cats .cat .spark{margin-top:12px}
       body.app .cats .cat .card .sub{margin-top:6px}
       /* Menos espacio entre header, paneles y footer para evitar el scroll */
       body.app .page > header.hd{margin-bottom:8px}
       body.app .cats .cat{margin-bottom:10px}
       body.app footer.site-foot{margin-top:6px}
+    }
+
+
+    /* Cifra grande y flechas bajo cada mes: mismo criterio de color.
+       Verde (--ok) = va en el sentido de mejora, rojo (--mal) = va en el sentido de deterioro; sin color (.nu / sin clase) cuando el indicador no define qué es bueno (bajaEsBuena sin definir). */
+    .spark .g-ar{font-size:8px;text-anchor:middle}
+    .spark .g-ar.ok{fill:var(--ok-txt)}
+    .spark .g-ar.mal{fill:var(--mal-txt)}
+    .spark .g-ar.nu{fill:#7b95a4}
+    body.app .cats .cat .big.ok{color:var(--ok-txt)}
+    body.app .cats .cat .big.mal{color:var(--mal-txt)}
+
+    /* Frase descriptiva de cada card: oculta por defecto; el interruptor DESCRIPCIÓN del header la muestra */
+    .frase-desc{display:none}
+    body.con-desc .cats .cat .frase-desc{display:block;width:100%;margin-top:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:#4f6876;text-align:center;overflow-wrap:anywhere}
+    @media (max-width:600px) and (orientation:portrait){
+      body.con-desc .cats .cat .frase-desc{margin-top:5px;font-size:10.5px;line-height:1.25}
+    }
+
+    /* Interruptor DESCRIPCIÓN: mismo formato que el botón PETRO | ABELARDO (34 px, esquinas de 6 px, relieve) con una perilla que se desliza
+       y pone la pista en naranja del site al activarse (role="switch", aria-checked). */
+    .desc-btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      height:34px;padding:0 9px 0 12px;margin:0;border:0;border-radius:6px;cursor:pointer;
+      font:inherit;font-size:14px;font-weight:700;line-height:1;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#fff;
+      background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 48%,rgba(0,0,0,.2) 100%),#2F5568;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.28),0 2px 0 rgba(0,0,0,.4),0 5px 9px rgba(0,0,0,.35);
+      transition:filter .15s,transform .1s,box-shadow .1s;
+    }
+    .desc-btn:hover{filter:brightness(1.08)}
+    .desc-btn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.28),0 1px 0 rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.35)}
+    .desc-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    .desc-txt{display:block;margin-right:9px}
+    .desc-sw{position:relative;display:block;flex:none;width:34px;height:18px;border-radius:9px;background:#7f93a1;
+      box-shadow:inset 0 1px 3px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.18);transition:background-color .18s}
+    .desc-sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;
+      box-shadow:0 1px 2px rgba(0,0,0,.55);transition:transform .18s}
+    .desc-btn[aria-checked="true"] .desc-sw{background:#E07A1F}
+    .desc-btn[aria-checked="true"] .desc-sw i{transform:translateX(16px)}
+    @media (max-width:600px){
+      .desc-btn{height:30px;padding:0 7px 0 8px;font-size:9.5px;letter-spacing:.02em;border-radius:5px}
+      .desc-txt{margin-right:6px}
+      .desc-sw{width:28px;height:16px;border-radius:8px}
+      .desc-sw i{width:12px;height:12px}
+      .desc-btn[aria-checked="true"] .desc-sw i{transform:translateX(12px)}
+    }
+    @media (max-width:380px){
+      .desc-btn{padding:0 5px 0 6px;font-size:8.5px;letter-spacing:0}
+      .desc-txt{margin-right:4px}
+      .desc-sw{width:24px}
+      .desc-btn[aria-checked="true"] .desc-sw i{transform:translateX(8px)}
     }
 
     /* Footer: espacio de Aliado estratégico (igual que en Pulso) */
@@ -195,6 +250,9 @@
       <h1 class="brand" aria-label="Así Vamos"><span class="brand-col"><span class="brand-txt" aria-hidden="true"><span class="b1">Así</span> <span class="b2">Vamos</span><svg class="brand-ico" viewBox="4 7 39.5 38.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="33" width="6.5" height="11"/><rect x="15" y="26" width="7" height="18"/><rect x="24.5" y="29" width="7.5" height="15"/><rect x="34.5" y="21" width="7" height="23"/><polyline points="8,21 18,14 28,18 38,11"/><g fill="#12303d"><circle cx="8" cy="21" r="2.8"/><circle cx="18" cy="14" r="2.8"/><circle cx="28" cy="18" r="2.8"/><circle cx="38" cy="11" r="2.8"/></g></svg></span><span class="brand-sub" aria-hidden="true">COLOMBIA</span></span></h1>
     </div>
     <div class="hd-right">
+      <div class="btn-group btn-desc" data-tip="Mostrar una frase descriptiva en cada tarjeta">
+        <button type="button" class="desc-btn" id="btnDesc" role="switch" aria-checked="false" aria-label="Descripción: mostrar en cada tarjeta una frase breve sobre los últimos 5 meses"><span class="desc-txt">Descripción</span><span class="desc-sw" aria-hidden="true"><i></i></span></button>
+      </div>
       <div class="btn-group btn-pulso" data-tip="Comparación desempeño">
         <a class="pulse-btn" href="pulso/index.html" aria-label="Comparación desempeño" title="Comparación desempeño"><span class="pulse-txt"><span>PETRO</span><svg class="pulse-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-4"/><path d="M13 17V7"/><path d="M18 17v-7"/></svg><span>ABELARDO</span></span><span class="chev" aria-hidden="true">›</span></a>
       </div>
@@ -212,25 +270,31 @@
 
         <a class="card glass" id="cardInflacion" href="detalle/inflacion.html?ind=inflacion" data-dashboard aria-label="Costo de Vida">
           <div class="head"><h2>Costo de Vida</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="tend-lbl">Tendencia</div>
           <div class="big" id="bigInflacion">–</div>
-          <div class="unit" id="unitInflacion"></div>
+          <div class="rango" id="rangoInflacion"></div>
           <div class="spark" id="sparkInflacion"></div>
+          <div class="frase-desc" id="descInflacion"></div>
           <div class="sub">Fuente: Dane</div>
         </a>
 
         <a class="card glass" id="cardDesempleo" href="detalle/desempleo.html?ind=desempleo" data-dashboard aria-label="Desempleo">
           <div class="head"><h2>Desempleo</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="tend-lbl">Tendencia</div>
           <div class="big" id="bigDesempleo">–</div>
-          <div class="unit" id="unitDesempleo"></div>
+          <div class="rango" id="rangoDesempleo"></div>
           <div class="spark" id="sparkDesempleo"></div>
+          <div class="frase-desc" id="descDesempleo"></div>
           <div class="sub">Fuente: Dane</div>
         </a>
 
         <a class="card glass" id="cardEconomia" href="detalle/economia.html?ind=economia" data-dashboard aria-label="Economía">
           <div class="head"><h2>Economía</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="tend-lbl">Tendencia</div>
           <div class="big" id="bigEconomia">–</div>
-          <div class="unit" id="unitEconomia"></div>
+          <div class="rango" id="rangoEconomia"></div>
           <div class="spark" id="sparkEconomia"></div>
+          <div class="frase-desc" id="descEconomia"></div>
           <div class="sub">Fuente: Dane</div>
         </a>
 
@@ -241,25 +305,31 @@
 
         <a class="card glass" id="cardSeguridad" href="detalle/crimen.html?ind=crimen" data-dashboard aria-label="Criminalidad">
           <div class="head"><h2>Criminalidad</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="tend-lbl">Tendencia</div>
           <div class="big" id="bigSeguridad">–</div>
-          <div class="unit" id="unitSeguridad"></div>
+          <div class="rango" id="rangoSeguridad"></div>
           <div class="spark" id="sparkSeguridad"></div>
+          <div class="frase-desc" id="descSeguridad"></div>
           <div class="sub">Fuente: Policía Nal.</div>
         </a>
 
         <a class="card glass" id="cardNarco" href="detalle/narcotrafico.html?ind=narcotrafico" data-dashboard aria-label="Narcotráfico">
-          <div class="head"><h2>Narcotráfico (Cocaína)</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="head"><h2>Incautación Cocaína</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="tend-lbl">Tendencia</div>
           <div class="big" id="bigNarco">–</div>
-          <div class="unit" id="unitNarco"></div>
+          <div class="rango" id="rangoNarco"></div>
           <div class="spark" id="sparkNarco"></div>
+          <div class="frase-desc" id="descNarco"></div>
           <div class="sub" id="subNarco">Fuente: datos.gov.co</div>
         </a>
 
         <a class="card glass" id="cardTerrorismo" href="detalle/terrorismo.html?ind=terrorismo" data-dashboard aria-label="Terrorismo">
           <div class="head"><h2>Terrorismo</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="tend-lbl">Tendencia</div>
           <div class="big" id="bigTerrorismo">–</div>
-          <div class="unit" id="unitTerrorismo"></div>
+          <div class="rango" id="rangoTerrorismo"></div>
           <div class="spark" id="sparkTerrorismo"></div>
+          <div class="frase-desc" id="descTerrorismo"></div>
           <div class="sub">Fuente: Mindefensa / Policía Nal.</div>
         </a>
 
@@ -311,6 +381,17 @@
 })();
 </script>
 <script src="assets/js/background.js?v=1"></script>
-<script src="app.js?v=3"></script>
+<script>
+/* Interruptor DESCRIPCIÓN: por defecto apagado (cards limpias); encendido muestra la frase de cada card */
+(function(){
+  var b=document.getElementById('btnDesc'); if(!b) return;
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-checked')!=='true';
+    b.setAttribute('aria-checked',on?'true':'false');
+    document.body.classList.toggle('con-desc',on);
+  });
+})();
+</script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

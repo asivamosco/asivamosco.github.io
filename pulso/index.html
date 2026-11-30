@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../assets/css/shell.css?v=1">
 <style>
 :root{--bg:#e9ebef;--card:#fff;--ink:#12303d;--mute:#6f8695;--line:#e1e7ea;--acc:#0f6b7a;
-  --ok-t:#0b8577;--mal-t:#c4412b;--cA:#143A4A;--cP:#168A9B;--cPt:#0F6B7A;--tA:#E3E9ED;--tP:#E3F2F4;
+  --ok-t:#0b8577;--mal-t:#c4412b;--cA:#143A4A;--cP:#6B93A3;--cPt:#3E6878;--tA:#E3E9ED;--tP:#E6EEF1;
   --r:6px;--sh:0 1px 2px rgba(18,48,61,.06),0 10px 26px rgba(18,48,61,.09);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#12303d}
 *{box-sizing:border-box}
@@ -207,10 +207,10 @@ dialog button{border:0;background:#12303d;color:#fff;border-radius:var(--r);padd
 /* ===== Tabla: temas sin card, cuadros claros con letra oscura, marcador bajo cada mes ===== */
 .tt{border:0;border-radius:0;background:transparent;box-shadow:none;padding:6px 2px;min-height:34px;font-weight:600}
 .tt:hover{background:transparent;text-decoration:underline}
-.sq.p{background:transparent;color:#0F6B7A}
+.sq.p{background:transparent;color:#3E6878}
 .sq.a{background:transparent;color:#143A4A}
 .sq.e{background:transparent;color:#5b7381}
-.lg b.p{background:transparent;color:#0F6B7A}.lg b.a{background:transparent;color:#143A4A}.lg b.e{background:transparent;color:#5b7381}
+.lg b.p{background:transparent;color:#3E6878}.lg b.a{background:transparent;color:#143A4A}.lg b.e{background:transparent;color:#5b7381}
 .tb .th{align-self:end}
 @media(max-width:480px){.tt{padding:5px 2px;border-left-width:0}}
 
@@ -703,7 +703,7 @@ const veredicto = ind => veredictoM(ind, mx(ind));
 const cls = (ind, s) => { const m = mejora(ind, s); return Math.abs(m) < eps(ind.d) ? 'neu' : m > 0 ? 'ok' : 'mal'; };
 const flecha = dl => Math.abs(dl) < 1e-9 ? '■' : dl > 0 ? '▲' : '▼';
 const COL = {a:'var(--cA)', p:'var(--cP)', e:'#a9bac4'};
-const TINT = {a:'#e3e9ed', p:'#e4f3f5', e:'#f1f4f6', n:'#f1f4f6'};   // fondo muy claro del color del ganador
+const TINT = {a:'#e3e9ed', p:'#e6eef1', e:'#f1f4f6', n:'#f1f4f6'};   // fondo muy claro del color del ganador
 
 function drawChart(ind){
   if (!ind) return;

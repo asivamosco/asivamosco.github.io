@@ -1,7 +1,7 @@
 {
   "indicador": "inflacion",
   "fuente": "Dane",
-  "generado_en": "2026-11-29T12:08:02+00:00",
+  "generado_en": "2026-11-29T22:43:23+00:00",
   "periodo": {
     "anio": 2026,
     "mes_num": 10,
@@ -192,6 +192,25 @@
               "valor_hace_12": 7.61
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.0738,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.8423,
+              "valor_hace_12": 1.0738,
+              "var_anual_pct": -0.2315,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.9628,
+              "var_vs_anio_ant_pp": -0.1205
+            }
+          ],
           "grupos": [
             {
               "codigo": "11100000",
@@ -332,6 +351,25 @@
               "var_mensual": 0.0,
               "var_anual_pp": 0.1,
               "valor_hace_12": 7.34
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.0,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.4503,
+              "valor_hace_12": 0.0,
+              "var_anual_pct": 1.4503,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 1.5827,
+              "var_vs_anio_ant_pp": -0.1324
             }
           ],
           "grupos": [
@@ -500,6 +538,25 @@
               "valor_hace_12": 6.5
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.2955,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.7818,
+              "valor_hace_12": 1.2955,
+              "var_anual_pct": -0.5137,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 1.7197,
+              "var_vs_anio_ant_pp": -0.9378
+            }
+          ],
           "grupos": [
             {
               "codigo": "06200000",
@@ -654,6 +711,25 @@
               "valor_hace_12": 6.64
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.519,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.6884,
+              "valor_hace_12": 0.519,
+              "var_anual_pct": 1.1694,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.2786,
+              "var_vs_anio_ant_pp": 1.4098
+            }
+          ],
           "grupos": [
             {
               "codigo": "01100000",
@@ -794,6 +870,25 @@
               "var_mensual": -0.03,
               "var_anual_pp": 3.11,
               "valor_hace_12": 3.49
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.0333,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.6007,
+              "valor_hace_12": 1.0333,
+              "var_anual_pct": -0.4325,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.3303,
+              "var_vs_anio_ant_pp": 0.2704
             }
           ],
           "grupos": [
@@ -986,6 +1081,25 @@
               "valor_hace_12": 6.56
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.0233,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.802,
+              "valor_hace_12": 1.0233,
+              "var_anual_pct": -0.2213,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 2.0425,
+              "var_vs_anio_ant_pp": -1.2405
+            }
+          ],
           "grupos": [
             {
               "codigo": "02200000",
@@ -1126,6 +1240,25 @@
               "var_mensual": 0.3,
               "var_anual_pp": 0.32,
               "valor_hace_12": 5.3
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.9421,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.9933,
+              "valor_hace_12": 1.9421,
+              "var_anual_pct": -0.9488,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.7817,
+              "var_vs_anio_ant_pp": 0.2115
             }
           ],
           "grupos": [
@@ -1304,6 +1437,25 @@
               "var_mensual": 0.13,
               "var_anual_pp": 0.71,
               "valor_hace_12": 4.66
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.4101,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.701,
+              "valor_hace_12": 0.4101,
+              "var_anual_pct": 0.2909,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 1.2653,
+              "var_vs_anio_ant_pp": -0.5643
             }
           ],
           "grupos": [
@@ -1496,6 +1648,25 @@
               "valor_hace_12": 5.21
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.3786,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.2001,
+              "valor_hace_12": 0.3786,
+              "var_anual_pct": -0.1785,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.2201,
+              "var_vs_anio_ant_pp": -0.02
+            }
+          ],
           "grupos": [
             {
               "codigo": "07300000",
@@ -1648,6 +1819,25 @@
               "var_mensual": 0.44,
               "var_anual_pp": 1.78,
               "valor_hace_12": 2.74
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.7195,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.1211,
+              "valor_hace_12": 0.7195,
+              "var_anual_pct": 0.4016,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.3468,
+              "var_vs_anio_ant_pp": 0.7744
             }
           ],
           "grupos": [
@@ -1828,6 +2018,25 @@
               "valor_hace_12": 0.69
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.27,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.7898,
+              "valor_hace_12": 0.27,
+              "var_anual_pct": 0.5198,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 1.2576,
+              "var_vs_anio_ant_pp": -0.4678
+            }
+          ],
           "grupos": [
             {
               "codigo": "08300000",
@@ -1968,6 +2177,25 @@
               "var_mensual": 0.24,
               "var_anual_pp": 0.89,
               "valor_hace_12": 2.25
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.1644,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.1998,
+              "valor_hace_12": 1.1644,
+              "var_anual_pct": -0.9647,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.4304,
+              "var_vs_anio_ant_pp": -0.2307
             }
           ],
           "grupos": [
@@ -2116,6 +2344,25 @@
               "var_mensual": 0.36,
               "var_anual_pp": 1.6,
               "valor_hace_12": 5.69
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.9628,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.2548,
+              "valor_hace_12": 0.9628,
+              "var_anual_pct": 0.2919,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.5307,
+              "var_vs_anio_ant_pp": 0.7241
             }
           ],
           "divisiones": [
@@ -2296,6 +2543,25 @@
               "valor_hace_12": 6.17
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.6311,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.3153,
+              "valor_hace_12": 0.6311,
+              "var_anual_pct": 0.6842,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.9629,
+              "var_vs_anio_ant_pp": 0.3524
+            }
+          ],
           "divisiones": [
             {
               "division": "Restaurantes Y Hoteles",
@@ -2472,6 +2738,25 @@
               "var_mensual": 0.22,
               "var_anual_pp": 1.67,
               "valor_hace_12": 5.44
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.224,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.8825,
+              "valor_hace_12": 1.224,
+              "var_anual_pct": -0.3415,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.7216,
+              "var_vs_anio_ant_pp": 0.161
             }
           ],
           "divisiones": [
@@ -2652,6 +2937,25 @@
               "valor_hace_12": 4.06
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.7095,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.982,
+              "valor_hace_12": 1.7095,
+              "var_anual_pct": -0.7275,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": -0.82,
+              "var_vs_anio_ant_pp": 1.802
+            }
+          ],
           "divisiones": [
             {
               "division": "Recreación Y Cultura",
@@ -2828,6 +3132,25 @@
               "var_mensual": 0.13,
               "var_anual_pp": 0.8,
               "valor_hace_12": 6.02
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.1039,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.5708,
+              "valor_hace_12": 1.1039,
+              "var_anual_pct": -0.533,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.4707,
+              "var_vs_anio_ant_pp": 0.1002
             }
           ],
           "divisiones": [
@@ -3008,6 +3331,25 @@
               "valor_hace_12": 5.99
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.7003,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.9101,
+              "valor_hace_12": 0.7003,
+              "var_anual_pct": 1.2098,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.7914,
+              "var_vs_anio_ant_pp": 1.1187
+            }
+          ],
           "divisiones": [
             {
               "division": "Restaurantes Y Hoteles",
@@ -3184,6 +3526,25 @@
               "var_mensual": 0.12,
               "var_anual_pp": 1.53,
               "valor_hace_12": 5.18
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.8116,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.2242,
+              "valor_hace_12": 0.8116,
+              "var_anual_pct": 0.4126,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.0398,
+              "var_vs_anio_ant_pp": 1.1844
             }
           ],
           "divisiones": [
@@ -3364,6 +3725,25 @@
               "valor_hace_12": 5.05
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.1838,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.0436,
+              "valor_hace_12": 1.1838,
+              "var_anual_pct": -0.1402,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.7918,
+              "var_vs_anio_ant_pp": 0.2517
+            }
+          ],
           "divisiones": [
             {
               "division": "Alimentos Y Bebidas No Alcohólicas",
@@ -3540,6 +3920,25 @@
               "var_mensual": 0.59,
               "var_anual_pp": 1.0,
               "valor_hace_12": 5.4
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.9525,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.2247,
+              "valor_hace_12": 0.9525,
+              "var_anual_pct": 0.2722,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.8623,
+              "var_vs_anio_ant_pp": 0.3624
             }
           ],
           "divisiones": [
@@ -3720,6 +4119,25 @@
               "valor_hace_12": 5.08
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.4669,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.8824,
+              "valor_hace_12": 1.4669,
+              "var_anual_pct": -0.5844,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.7009,
+              "var_vs_anio_ant_pp": 0.1815
+            }
+          ],
           "divisiones": [
             {
               "division": "Educación",
@@ -3896,6 +4314,25 @@
               "var_mensual": 0.06,
               "var_anual_pp": 1.49,
               "valor_hace_12": 4.85
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.1635,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.1234,
+              "valor_hace_12": 1.1635,
+              "var_anual_pct": -0.0401,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.2,
+              "var_vs_anio_ant_pp": 0.9234
             }
           ],
           "divisiones": [
@@ -4076,6 +4513,25 @@
               "valor_hace_12": 4.59
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.0533,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.3659,
+              "valor_hace_12": 1.0533,
+              "var_anual_pct": 0.3126,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.6413,
+              "var_vs_anio_ant_pp": 0.7247
+            }
+          ],
           "divisiones": [
             {
               "division": "Recreación Y Cultura",
@@ -4252,6 +4708,25 @@
               "var_mensual": 0.29,
               "var_anual_pp": 0.95,
               "valor_hace_12": 5.33
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.8121,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.4063,
+              "valor_hace_12": 0.8121,
+              "var_anual_pct": 0.5942,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 1.0233,
+              "var_vs_anio_ant_pp": 0.383
             }
           ],
           "divisiones": [
@@ -4432,6 +4907,25 @@
               "valor_hace_12": 5.1
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.7918,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.8922,
+              "valor_hace_12": 0.7918,
+              "var_anual_pct": 0.1004,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.5007,
+              "var_vs_anio_ant_pp": 0.3915
+            }
+          ],
           "divisiones": [
             {
               "division": "Restaurantes Y Hoteles",
@@ -4608,6 +5102,25 @@
               "var_mensual": 0.18,
               "var_anual_pp": 0.62,
               "valor_hace_12": 5.4
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.1342,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.0029,
+              "valor_hace_12": 1.1342,
+              "var_anual_pct": -0.1312,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.0786,
+              "var_vs_anio_ant_pp": 0.9243
             }
           ],
           "divisiones": [
@@ -4788,6 +5301,25 @@
               "valor_hace_12": 5.22
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.6513,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.7016,
+              "valor_hace_12": 0.6513,
+              "var_anual_pct": 0.0503,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.5409,
+              "var_vs_anio_ant_pp": 0.1608
+            }
+          ],
           "divisiones": [
             {
               "division": "Restaurantes Y Hoteles",
@@ -4964,6 +5496,25 @@
               "var_mensual": 0.41,
               "var_anual_pp": 1.31,
               "valor_hace_12": 4.63
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.1946,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.4468,
+              "valor_hace_12": 1.1946,
+              "var_anual_pct": 0.2522,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.6313,
+              "var_vs_anio_ant_pp": 0.8155
             }
           ],
           "divisiones": [
@@ -5144,6 +5695,25 @@
               "valor_hace_12": 5.8
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.9629,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 0.8321,
+              "valor_hace_12": 0.9629,
+              "var_anual_pct": -0.1307,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.7718,
+              "var_vs_anio_ant_pp": 0.0603
+            }
+          ],
           "divisiones": [
             {
               "division": "Restaurantes Y Hoteles",
@@ -5320,6 +5890,25 @@
               "var_mensual": 0.46,
               "var_anual_pp": 0.96,
               "valor_hace_12": 4.61
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.681,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.2754,
+              "valor_hace_12": 0.681,
+              "var_anual_pct": 0.5944,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.8823,
+              "var_vs_anio_ant_pp": 0.3931
             }
           ],
           "divisiones": [
@@ -5500,6 +6089,25 @@
               "valor_hace_12": 4.94
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.1239,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.124,
+              "valor_hace_12": 1.1239,
+              "var_anual_pct": 0.0001,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.6413,
+              "var_vs_anio_ant_pp": 0.4827
+            }
+          ],
           "divisiones": [
             {
               "division": "Restaurantes Y Hoteles",
@@ -5678,6 +6286,25 @@
               "valor_hace_12": 4.61
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 0.862,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": 1.3858,
+              "valor_hace_12": 0.862,
+              "var_anual_pct": 0.5238,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.1,
+              "var_vs_anio_ant_pp": 1.2859
+            }
+          ],
           "divisiones": [
             {
               "division": "Recreación Y Cultura",
@@ -5854,6 +6481,25 @@
               "var_mensual": -1.32,
               "var_anual_pp": -0.49,
               "valor_hace_12": 4.51
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 1.1642,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Oct 26",
+              "anio": 2026,
+              "valor": -0.2811,
+              "valor_hace_12": 1.1642,
+              "var_anual_pct": -1.4454,
+              "rango_anio_ant": "Ago–Oct 25",
+              "valor_anio_ant": 0.8121,
+              "var_vs_anio_ant_pp": -1.0932
             }
           ],
           "divisiones": [
@@ -6060,6 +6706,25 @@
         "anio": 2026,
         "valor": 6.3,
         "var_mensual": 0.2
+      }
+    ],
+    "serie_periodo": [
+      {
+        "rango": "May–Jul 26",
+        "anio": 2026,
+        "valor": 1.0333,
+        "valor_hace_12": null,
+        "var_anual_pct": null
+      },
+      {
+        "rango": "Ago–Oct 26",
+        "anio": 2026,
+        "valor": 0.963,
+        "valor_hace_12": 1.0333,
+        "var_anual_pct": -0.0703,
+        "rango_anio_ant": "Ago–Oct 25",
+        "valor_anio_ant": 0.6915,
+        "var_vs_anio_ant_pp": 0.2714
       }
     ]
   }

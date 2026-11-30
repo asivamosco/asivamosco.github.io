@@ -132,7 +132,7 @@ function init(cfg) {
         <div class="cnav" id="cnav"></div>
         <div class="carw"><div class="car">
           <section class="card hero" id="hero" aria-label="Indicador"></section>
-          <section class="card cg cs1" data-lbl="Últimos 12 meses" aria-label="Últimos 12 meses"><h3 class="cgt">${tit('c12', 'Últimos 12 meses')}</h3><div class="gch" id="c12"></div></section>
+          <section class="card cg cs1" data-lbl="${esc(cfg.tabsGen ? cfg.tabsGen[0].lbl : 'Últimos 12 meses')}" aria-label="Últimos 12 meses">${cfg.tabsGen ? `<div class="tabs htabs gtabs" role="group" aria-label="Gráfica">${cfg.tabsGen.map((t, i) => `<button data-gn="${i}" aria-pressed="${(st.gn || 0) === i}">${esc(t.lbl)}</button>`).join('')}</div>` : ''}<h3 class="cgt" id="c12T">${tit('c12', 'Últimos 12 meses')}</h3><div class="gch" id="c12"></div></section>
           <section class="card cg cs2" data-lbl="Mismo mes por año" aria-label="Mismo mes por año"><h3 class="cgt">${tit('cmm', 'Mismo mes por año')}</h3><div class="gch" id="cmm"></div></section>${tops}
         </div></div>
       </div>`;
@@ -402,7 +402,16 @@ function init(cfg) {
     if (esCombo()) return;
     const s = cur();
     const anual = !!(s.anios && s.anios.length > 1), dat = anual ? s.anios : s.datos || [];   // años móviles si hay al menos 2
-    if (st.vista === 'gen') { $('#c12').innerHTML = graf(dat, false, 'nac', anual); $('#cmm').innerHTML = graf(D.serie.mismo_mes || [], true, 'nac'); return; }
+    if (st.vista === 'gen') {
+      // cfg.tabsGen (opcional): pestañas en la primera tarjeta de Nacional. [{lbl, titulo: D => texto, datos: D => puntos, anual?, ov?: obj | D => obj}]; una sin 'datos' deja la gráfica de 12 meses de siempre
+      const tg = cfg.tabsGen, gi = tg ? Math.min(st.gn || 0, tg.length - 1) : 0, t = tg && tg[gi], h = $('#c12T');
+      if (tg) document.querySelectorAll('[data-gn]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.gn === gi));
+      if (t && t.datos) {
+        if (h) h.textContent = typeof t.titulo === 'function' ? t.titulo(D) : t.titulo;
+        $('#c12').innerHTML = graf(t.datos(D) || [], false, 'nac', !!t.anual, typeof t.ov === 'function' ? t.ov(D) : t.ov);
+      } else { if (h) h.innerHTML = tit('c12', 'Últimos 12 meses'); $('#c12').innerHTML = graf(dat, false, 'nac', anual); }
+      $('#cmm').innerHTML = graf(D.serie.mismo_mes || [], true, 'nac'); return;
+    }
     // dims[v].graficas (opcional): varias gráficas por elemento en UNA tarjeta con pestañas
     // [{lbl, titulo: (D, s) => texto, datos: d => puntos, mm?, anual?, ov?}]
     const gs = dims[st.vista] && dims[st.vista].graficas;
@@ -410,7 +419,7 @@ function init(cfg) {
       const gi = Math.min(st.gtab || 0, gs.length - 1), g = gs[gi];
       document.querySelectorAll('[data-gtab]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.gtab === gi));
       $('#serieT').innerHTML = `<span class="serTx">${esc(typeof g.titulo === 'function' ? g.titulo(D, s) : g.titulo)}</span>`;
-      $('#chart').innerHTML = graf(g.datos(s.d) || [], !!g.mm, 'ent', !!g.anual, g.ov);
+      $('#chart').innerHTML = graf(g.datos(s.d) || [], !!g.mm, 'ent', !!g.anual, typeof g.ov === 'function' ? g.ov(s.d) : g.ov);
       return;
     }
     $('#serieT').innerHTML = `<span class="serTx">${tit('ent', anual ? PM.card : 'Últimos 12 meses')}</span>`;
@@ -491,6 +500,7 @@ function init(cfg) {
     const b = e.target.closest('button'); if (!b || !D) return;
     if (b.dataset.ctab != null) { st.ctab = b.dataset.ctab; comboPaint(); return; }   // pestañas de la tarjeta superior (combo)
     if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; st.ctab = 'serie'; render(); $('#app').scrollTo({top: 0}); return; }
+    if (b.dataset.gn != null) { st.gn = +b.dataset.gn; serie(); return; }   // pestañas de la primera tarjeta de Nacional
     if (b.dataset.gtab != null) { st.gtab = +b.dataset.gtab; serie(); return; }   // pestañas de gráficas
     if (b.dataset.htab) { st.htab = b.dataset.htab; hero(); const c = $('.car'); if (c) c.scrollTo({left: 0, behavior: 'smooth'}); return; }
     if (b.dataset.e != null) {

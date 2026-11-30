@@ -41,11 +41,26 @@
 <script>
 const {fmt, sg, cls, flecha, nm, vp, esc} = AV;
 const pp = v => vp('', v, '').replace('<span class="mute"></span>', '');
+
+// ── Periodo de gobierno (desde ago-2026) ─────────────────────────────────────────────────────
+// Lo calcula la vista SQL (serie_periodo): acumulado encadenado desde agosto vs. los mismos meses anteriores (pp)
+// y vs. el mismo tramo del año anterior. Aquí solo se dibuja; [] o ausente = sin datos suficientes.
+const gobPts = sp => Array.isArray(sp) && sp.length > 1 ? sp : null;
+const gobOv = sp => { const r = gobPts(sp) && sp[1];
+  return {barras: true, vd: 2, refLbl: 'periodo anterior',
+    ley: r ? `<span class="up">●</span> por encima del periodo anterior &nbsp; <span class="dn">●</span> por debajo`
+      + (r.valor_anio_ant != null ? `<br>Mismo periodo del año anterior (${r.rango_anio_ant}): ${fmt(r.valor_anio_ant)} % · hoy ${sg(r.var_vs_anio_ant_pp)} pp` : '') : ''}; };
+const gobTit = 'Inflación acumulada desde agosto 2026 · vs. periodo anterior';
 AV.init({
   ind: 'inflacion', title: 'Costo de Vida', docTitle: 'Inflación', nacTitle: 'Nacional',
   deltaMes: D => D.hero.cambio_mes_pp,
   g: {dec: 2, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: true},
   prevTitle: 'Inflación de meses anteriores · vs. hace un año',
+  // Primera tarjeta de Nacional con pestañas: acumulado desde ago-26 (por defecto) | últimos 12 meses
+  tabsGen: [
+    {lbl: 'Desde ago', titulo: gobTit, datos: D => gobPts(D.serie.serie_periodo), anual: true, ov: D => gobOv(D.serie.serie_periodo)},
+    {lbl: 'Últimos 12 meses'}
+  ],
   nota: 'Variaciones en pp = puntos porcentuales',
   esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*(inflaci[oó]n|costo de vida)\s+nacional\b/i.test(x.titulo || ''),
   esVarMes: x => /(variacion|var)_(del_)?(mes|mensual)|^mensual$/i.test(x.tipo || '') || /^\s*variaci[oó]n\s+(del\s+)?mes\b/i.test(x.titulo || ''),
@@ -64,6 +79,10 @@ AV.init({
         filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
           + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
           + vp('Frente al total nacional', x.brecha_vs_total, sg(x.brecha_vs_total))}),
+      graficas: [
+        {lbl: 'Desde ago', titulo: gobTit, datos: d => gobPts(d.serie_periodo), anual: true, ov: d => gobOv(d.serie_periodo)},
+        {lbl: 'Últimos 12 meses', titulo: 'Últimos 12 meses', datos: d => d.serie_12m}
+      ],
       top: true,
       hijos: {label: 'Grupos', nota: 'Variación anual de cada grupo; debajo, cambio frente a hace un año en pp (puntos porcentuales).',
         get: x => { const gs = [...(x.grupos || [])].sort((a, b) => b.var_anual - a.var_anual), mx = Math.max(...gs.map(g => Math.abs(g.var_anual)), .01);
@@ -78,6 +97,10 @@ AV.init({
         filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
           + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
           + vp('Frente al total nacional', x.brecha_vs_nacional, sg(x.brecha_vs_nacional))}),
+      graficas: [
+        {lbl: 'Desde ago', titulo: gobTit, datos: d => gobPts(d.serie_periodo), anual: true, ov: d => gobOv(d.serie_periodo)},
+        {lbl: 'Últimos 12 meses', titulo: 'Últimos 12 meses', datos: d => d.serie_12m}
+      ],
       top: true,
       // Dato que ya venía en el JSON y no se mostraba: la inflación de cada división dentro de la ciudad
       hijos: {label: 'Divisiones', nota: 'Inflación anual de cada división de gasto en la ciudad; debajo, la variación del mes.',

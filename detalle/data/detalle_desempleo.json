@@ -1,7 +1,7 @@
 {
   "indicador": "desempleo",
   "fuente": "Dane",
-  "generado_en": "2026-11-29T12:08:02+00:00",
+  "generado_en": "2026-11-29T22:43:23+00:00",
   "periodo": {
     "anio": 2026,
     "mes_num": 9,
@@ -154,6 +154,28 @@
               "var_anual_pp": 0.4258,
               "valor_hace_12": 9.6394
             }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "Jun–Jul 26",
+              "anio": 2026,
+              "valor": 9.9644,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Sep 26",
+              "anio": 2026,
+              "valor": 10.8335,
+              "valor_hace_12": 9.9644,
+              "var_anual_pct": 0.8691,
+              "metodo": "promedio_mensual",
+              "meses_gobierno": 2,
+              "meses_previos": 0,
+              "rango_anio_ant": "Ago–Sep 25",
+              "valor_anio_ant": 10.406,
+              "var_vs_anio_ant_pp": 0.4275
+            }
           ]
         },
         {
@@ -252,6 +274,28 @@
               "valor": 6.477,
               "var_anual_pp": -0.5947,
               "valor_hace_12": 7.0717
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "Jun–Jul 26",
+              "anio": 2026,
+              "valor": 6.6262,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Ago–Sep 26",
+              "anio": 2026,
+              "valor": 7.0723,
+              "valor_hace_12": 6.6262,
+              "var_anual_pct": 0.4461,
+              "metodo": "promedio_mensual",
+              "meses_gobierno": 2,
+              "meses_previos": 0,
+              "rango_anio_ant": "Ago–Sep 25",
+              "valor_anio_ant": 6.8935,
+              "var_vs_anio_ant_pp": 0.1788
             }
           ]
         }
@@ -373,6 +417,28 @@
               "valor_hace_12": 8.0602
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 8.0474,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 7.6338,
+              "valor_hace_12": 8.0474,
+              "var_anual_pct": -0.4136,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 8.0602,
+              "var_vs_anio_ant_pp": -0.4264
+            }
+          ],
           "puesto_cantidad": 1,
           "puesto_tasa": 23,
           "puesto_variacion": 21,
@@ -480,6 +546,28 @@
               "valor": 7.7605,
               "var_anual_pp": 1.3643,
               "valor_hace_12": 6.3962
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 6.9693,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 7.7605,
+              "valor_hace_12": 6.9693,
+              "var_anual_pct": 0.7912,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 6.3962,
+              "var_vs_anio_ant_pp": 1.3643
             }
           ],
           "puesto_cantidad": 2,
@@ -591,6 +679,28 @@
               "valor_hace_12": 8.1393
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 8.8936,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 9.5925,
+              "valor_hace_12": 8.8936,
+              "var_anual_pct": 0.6989,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 8.1393,
+              "var_vs_anio_ant_pp": 1.4532
+            }
+          ],
           "puesto_cantidad": 3,
           "puesto_tasa": 14,
           "puesto_variacion": 4,
@@ -698,6 +808,28 @@
               "valor": 10.1765,
               "var_anual_pp": 0.5358,
               "valor_hace_12": 9.6407
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 8.5998,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 10.1765,
+              "valor_hace_12": 8.5998,
+              "var_anual_pct": 1.5767,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 9.6407,
+              "var_vs_anio_ant_pp": 0.5358
             }
           ],
           "puesto_cantidad": 4,
@@ -809,6 +941,28 @@
               "valor_hace_12": 9.6702
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 13.5865,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 13.6795,
+              "valor_hace_12": 13.5865,
+              "var_anual_pct": 0.093,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 9.6702,
+              "var_vs_anio_ant_pp": 4.0093
+            }
+          ],
           "puesto_cantidad": 5,
           "puesto_tasa": 2,
           "puesto_variacion": 1,
@@ -916,6 +1070,28 @@
               "valor": 8.4758,
               "var_anual_pp": 0.1613,
               "valor_hace_12": 8.3145
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 7.2392,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 8.4758,
+              "valor_hace_12": 7.2392,
+              "var_anual_pct": 1.2366,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 8.3145,
+              "var_vs_anio_ant_pp": 0.1613
             }
           ],
           "puesto_cantidad": 6,
@@ -1027,6 +1203,28 @@
               "valor_hace_12": 10.3073
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 9.6398,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 10.3907,
+              "valor_hace_12": 9.6398,
+              "var_anual_pct": 0.7509,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 10.3073,
+              "var_vs_anio_ant_pp": 0.0834
+            }
+          ],
           "puesto_cantidad": 7,
           "puesto_tasa": 10,
           "puesto_variacion": 19,
@@ -1134,6 +1332,28 @@
               "valor": 9.7395,
               "var_anual_pp": 1.3873,
               "valor_hace_12": 8.3522
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 7.4849,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 9.7395,
+              "valor_hace_12": 7.4849,
+              "var_anual_pct": 2.2546,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 8.3522,
+              "var_vs_anio_ant_pp": 1.3873
             }
           ],
           "puesto_cantidad": 8,
@@ -1245,6 +1465,28 @@
               "valor_hace_12": 11.4044
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 12.7493,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 11.1414,
+              "valor_hace_12": 12.7493,
+              "var_anual_pct": -1.6079,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 11.4044,
+              "var_vs_anio_ant_pp": -0.263
+            }
+          ],
           "puesto_cantidad": 9,
           "puesto_tasa": 6,
           "puesto_variacion": 20,
@@ -1352,6 +1594,28 @@
               "valor": 8.5717,
               "var_anual_pp": 0.389,
               "valor_hace_12": 8.1826
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 8.3291,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 8.5717,
+              "valor_hace_12": 8.3291,
+              "var_anual_pct": 0.2426,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 8.1826,
+              "var_vs_anio_ant_pp": 0.3891
             }
           ],
           "puesto_cantidad": 10,
@@ -1463,6 +1727,28 @@
               "valor_hace_12": 9.3869
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 11.2232,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 11.3108,
+              "valor_hace_12": 11.2232,
+              "var_anual_pct": 0.0876,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 9.3869,
+              "var_vs_anio_ant_pp": 1.9239
+            }
+          ],
           "puesto_cantidad": 11,
           "puesto_tasa": 5,
           "puesto_variacion": 3,
@@ -1570,6 +1856,28 @@
               "valor": 10.0268,
               "var_anual_pp": 0.3293,
               "valor_hace_12": 9.6975
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 9.7536,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 10.0268,
+              "valor_hace_12": 9.7536,
+              "var_anual_pct": 0.2732,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 9.6975,
+              "var_vs_anio_ant_pp": 0.3293
             }
           ],
           "puesto_cantidad": 12,
@@ -1681,6 +1989,28 @@
               "valor_hace_12": 6.5957
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 8.0575,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 7.7136,
+              "valor_hace_12": 8.0575,
+              "var_anual_pct": -0.3439,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 6.5957,
+              "var_vs_anio_ant_pp": 1.1179
+            }
+          ],
           "puesto_cantidad": 13,
           "puesto_tasa": 22,
           "puesto_variacion": 9,
@@ -1788,6 +2118,28 @@
               "valor": 8.7608,
               "var_anual_pp": 0.1721,
               "valor_hace_12": 8.5887
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 8.8726,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 8.7608,
+              "valor_hace_12": 8.8726,
+              "var_anual_pct": -0.1118,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 8.5887,
+              "var_vs_anio_ant_pp": 0.1721
             }
           ],
           "puesto_cantidad": 14,
@@ -1899,6 +2251,28 @@
               "valor_hace_12": 9.4229
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 9.7694,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 10.4779,
+              "valor_hace_12": 9.7694,
+              "var_anual_pct": 0.7085,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 9.4229,
+              "var_vs_anio_ant_pp": 1.055
+            }
+          ],
           "puesto_cantidad": 15,
           "puesto_tasa": 8,
           "puesto_variacion": 10,
@@ -2006,6 +2380,28 @@
               "valor": 12.665,
               "var_anual_pp": 1.1972,
               "valor_hace_12": 11.4678
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 12.9655,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 12.665,
+              "valor_hace_12": 12.9655,
+              "var_anual_pct": -0.3005,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 11.4678,
+              "var_vs_anio_ant_pp": 1.1972
             }
           ],
           "puesto_cantidad": 16,
@@ -2117,6 +2513,28 @@
               "valor_hace_12": 9.0596
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 8.5139,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 10.4602,
+              "valor_hace_12": 8.5139,
+              "var_anual_pct": 1.9463,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 9.0596,
+              "var_vs_anio_ant_pp": 1.4006
+            }
+          ],
           "puesto_cantidad": 17,
           "puesto_tasa": 9,
           "puesto_variacion": 5,
@@ -2224,6 +2642,28 @@
               "valor": 9.2083,
               "var_anual_pp": 0.7512,
               "valor_hace_12": 8.4571
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 9.7432,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 9.2083,
+              "valor_hace_12": 9.7432,
+              "var_anual_pct": -0.5349,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 8.4571,
+              "var_vs_anio_ant_pp": 0.7512
             }
           ],
           "puesto_cantidad": 18,
@@ -2335,6 +2775,28 @@
               "valor_hace_12": 9.0348
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 8.1976,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 9.217,
+              "valor_hace_12": 8.1976,
+              "var_anual_pct": 1.0194,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 9.0348,
+              "var_vs_anio_ant_pp": 0.1822
+            }
+          ],
           "puesto_cantidad": 19,
           "puesto_tasa": 15,
           "puesto_variacion": 16,
@@ -2442,6 +2904,28 @@
               "valor": 13.1602,
               "var_anual_pp": 3.9179,
               "valor_hace_12": 9.2423
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 12.4288,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 13.1602,
+              "valor_hace_12": 12.4288,
+              "var_anual_pct": 0.7314,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 9.2423,
+              "var_vs_anio_ant_pp": 3.9179
             }
           ],
           "puesto_cantidad": 20,
@@ -2553,6 +3037,28 @@
               "valor_hace_12": 23.9679
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 22.9594,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 23.373,
+              "valor_hace_12": 22.9594,
+              "var_anual_pct": 0.4136,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 23.9679,
+              "var_vs_anio_ant_pp": -0.5949
+            }
+          ],
           "puesto_cantidad": 21,
           "puesto_tasa": 1,
           "puesto_variacion": 22,
@@ -2662,6 +3168,28 @@
               "valor_hace_12": 14.2415
             }
           ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 11.7969,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 10.8213,
+              "valor_hace_12": 11.7969,
+              "var_anual_pct": -0.9756,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 14.2415,
+              "var_vs_anio_ant_pp": -3.4202
+            }
+          ],
           "puesto_cantidad": 22,
           "puesto_tasa": 7,
           "puesto_variacion": 23,
@@ -2769,6 +3297,28 @@
               "valor": 8.237,
               "var_anual_pp": 0.6775,
               "valor_hace_12": 7.5594
+            }
+          ],
+          "serie_periodo": [
+            {
+              "rango": "May–Jul 26",
+              "anio": 2026,
+              "valor": 8.0609,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "rango": "Jul–Sep 26",
+              "anio": 2026,
+              "valor": 8.237,
+              "valor_hace_12": 8.0609,
+              "var_anual_pct": 0.1761,
+              "metodo": "trimestre_movil",
+              "meses_gobierno": 2,
+              "meses_previos": 1,
+              "rango_anio_ant": "Jul–Sep 25",
+              "valor_anio_ant": 7.5594,
+              "var_vs_anio_ant_pp": 0.6776
             }
           ],
           "puesto_cantidad": 23,
@@ -2910,6 +3460,28 @@
       {
         "anio": 2026,
         "valor": 8.017
+      }
+    ],
+    "serie_periodo": [
+      {
+        "rango": "Jun–Jul 26",
+        "anio": 2026,
+        "valor": 8.0658,
+        "valor_hace_12": null,
+        "var_anual_pct": null
+      },
+      {
+        "rango": "Ago–Sep 26",
+        "anio": 2026,
+        "valor": 8.6903,
+        "valor_hace_12": 8.0658,
+        "var_anual_pct": 0.6246,
+        "metodo": "promedio_mensual",
+        "meses_gobierno": 2,
+        "meses_previos": 0,
+        "rango_anio_ant": "Ago–Sep 25",
+        "valor_anio_ant": 8.386,
+        "var_vs_anio_ant_pp": 0.3044
       }
     ]
   }
