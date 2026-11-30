@@ -1,6 +1,6 @@
 /* =========================================================
    Así Vamos · Estado de la Nación
-   6 indicadores. Cada card muestra la PENDIENTE MENSUAL de los últimos 5 meses (regresión lineal por mínimos cuadrados), en % por mes respecto al promedio del tramo:
+   6 indicadores (todos leen sus 5 meses del JSON de detalle correspondiente). Cada card muestra la PENDIENTE MENSUAL de los últimos 5 meses (pendiente de Theil-Sen: mediana de las pendientes entre todos los pares de meses), en % por mes respecto al promedio del tramo:
    etiqueta "Tendencia", número grande con signo, % y flecha, rango de meses "<MesIni>–<MesFin>", y en la gráfica (barras + línea con el valor
    de cada mes) una flecha ▲/▼ bajo cada mes (frente al mes anterior). Con el interruptor DESCRIPCIÓN activo, cada card muestra
    además una frase corta y neutral con el movimiento de sus 5 meses.
@@ -15,7 +15,10 @@ const RANGO_MIN = 0.10;    // la escala Y nunca muestra menos del 10 % del prome
    unidad      solo va en el aria-label ("<unidad> por mes"); con pct: true es '%'
    pct         true: la pendiente se expresa en % por mes (pendiente / promedio de los 5 meses x 100) en vez de en la unidad de la serie; hoy lo usan los 6 indicadores
    bajaEsBuena true: que baje es mejora (verde --ok); false: que suba es mejora; sin definir: la cifra y las flechas quedan sin color de mejora/deterioro
-   sufijo      (opcional) va pegado a los valores de la frase descriptiva (ej. ' %', ' t') */
+   sufijo      (opcional) va pegado a los valores de la frase descriptiva (ej. ' %', ' t')
+   detalle     ruta del JSON de detalle del que salen los 5 meses (los 6 indicadores lo usan)
+   serie       (opcional) función que, dado el JSON de detalle, devuelve el arreglo de 12 meses; por defecto serie.doce_meses
+   archivo     (opcional) JSON de respaldo en data/ si el detalle no está disponible; Narcotráfico ya no lo tiene */
 const INDICADORES = [
   // --- Impacto cotidiano (datos reales en JSON) ---
   // Los 5 meses salen de serie.doce_meses del detalle (si no está, se usa el archivo de 'archivo').
@@ -24,33 +27,52 @@ const INDICADORES = [
   // Desempleo (GEIH): generado por load_desempleo.py. TD nacional (serie original), redondeada como la publica el DANE y la reportan los medios.
   { id: 'Desempleo', archivo: 'desempleo_historico_dane.json', campo: 'tasa_desempleo', dec: 1, decPend: 2, unidad: '%', pct: true, bajaEsBuena: true, sufijo: ' %', redondear: true,
     detalle: 'detalle/data/detalle_desempleo.json' },
-  { id: 'Seguridad', archivo: 'crimen_historico.json',         campo: 'indice',         dec: 1, decPend: 2, unidad: '%', pct: true, bajaEsBuena: true },
+  // Criminalidad: índice de criminalidad (hero.indice) en serie.doce_meses[].valor de detalle_crimen.json.
+  { id: 'Seguridad', archivo: 'crimen_historico.json',         campo: 'indice',         dec: 1, decPend: 2, unidad: '%', pct: true, bajaEsBuena: true,
+    detalle: 'detalle/data/detalle_crimen.json' },
 
   // --- Ámbito nacional ---
   // Economía (ISE): generado por load_economia.py. Muestra el índice del ISE (serie original) tal como lo publica el DANE.
   // Los 5 meses salen del campo 'indice' de serie.doce_meses (ahí 'valor' es la variación anual).
   { id: 'Economia', archivo: 'economia_historico.json', campo: 'indice', dec: 2, decPend: 2, unidad: '%', pct: true, bajaEsBuena: false, redondear: true,
     detalle: 'detalle/data/detalle_economia.json', detalleCampo: 'indice' },
-  // Narcotráfico: se pinta con renderizarNarco() desde detalle/data/detalle_narcotrafico.json (más abajo). bajaEsBuena: false: más incautación de cocaína es mejora, menos es deterioro.
-  { id: 'Terrorismo', archivo: 'terrorismo_historico.json', campo: 'valor', dec: 1, decPend: 2, unidad: '%', pct: true, bajaEsBuena: true }
+  // Terrorismo: solo los hechos de terrorismo (componente 'T' de detalle_terrorismo.json, su serie_12m[].valor), no el total combinado
+  // con Fuerza Pública y Masacres. Si el detalle falla, se usa el histórico de siempre.
+  { id: 'Terrorismo', archivo: 'terrorismo_historico.json', campo: 'valor', dec: 0, decPend: 2, unidad: '%', pct: true, bajaEsBuena: true,
+    detalle: 'detalle/data/detalle_terrorismo.json',
+    serie: d => {
+      const items = d && d.dimensiones && d.dimensiones.componentes && d.dimensiones.componentes.items;
+      const t = Array.isArray(items) && items.find(x => x.codigo === 'T');
+      return t && t.serie_12m;
+    } },
+
+  // Narcotráfico (card "Incautación Cocaína"): toneladas de cocaína, serie_12m del componente 'cocaina' de detalle_narcotrafico.json.
+  // bajaEsBuena: false: más incautación de cocaína es mejora, menos es deterioro. Sin archivo de respaldo.
+  { id: 'Narco', campo: 'valor', dec: 1, decPend: 1, unidad: '%', pct: true, bajaEsBuena: false, sufijo: ' t', redondear: true,
+    detalle: 'detalle/data/detalle_narcotrafico.json',
+    serie: d => {
+      const items = d && d.dimensiones && d.dimensiones.componentes && d.dimensiones.componentes.items;
+      const coc = Array.isArray(items) && items.find(x => x.codigo === 'cocaina');
+      return coc && coc.serie_12m;
+    } }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
   INDICADORES.forEach(cargarIndicador);
-  cargarNarco();
 });
 
 /* ---------- Carga de datos ---------- */
 function cargarIndicador(cfg) {
-  const legado = () => fetch(`data/${cfg.archivo}?v=${Date.now()}`, { cache: 'no-store' })
-    .then(res => res.json())
-    .then(data => listo(cfg, data));
+  const legado = () => !cfg.archivo ? Promise.reject(new Error('sin detalle ni archivo de respaldo'))
+    : fetch(`data/${cfg.archivo}?v=${Date.now()}`, { cache: 'no-store' })
+        .then(res => res.json())
+        .then(data => listo(cfg, data));
   if (!cfg.detalle) return legado().catch(err => console.error(`Error ${cfg.id}:`, err));
   fetch(`${cfg.detalle}?v=${Date.now()}`, { cache: 'no-store' })
     .then(res => res.json())
     .then(d => {
-      const doce = d && d.serie && d.serie.doce_meses;
-      if (!Array.isArray(doce) || doce.length < 3) throw new Error('sin serie.doce_meses');
+      const doce = cfg.serie ? cfg.serie(d) : d && d.serie && d.serie.doce_meses;
+      if (!Array.isArray(doce) || doce.length < 3) throw new Error('sin serie de 12 meses');
       listo(cfg, doce.map(r => ({ mes: r.mes, anio: r.anio, [cfg.campo]: r[cfg.detalleCampo || 'valor'] })));
     })
     .catch(() => legado().catch(err => console.error(`Error ${cfg.id}:`, err)));   // detalle ausente: archivo de siempre
@@ -106,12 +128,14 @@ const visto = (v, dec, redondear) => {
   return redondear ? Number(v.toFixed(dec)) : Math.trunc(v * f) / f;
 };
 
-/* Recta de mínimos cuadrados sobre los n meses (x = 0..n-1): m = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)². Su pendiente es la cifra grande (no se dibuja). */
+/* Pendiente de Theil-Sen sobre los n meses (x = 0..n-1): mediana de las pendientes (v[j]−v[i])/(j−i) de todos los pares i<j.
+   Es la cifra grande (no se dibuja); resiste mejor un mes atípico que los mínimos cuadrados. ym = promedio de los valores vistos. */
 function tendencia(vals, dec, redondear) {
-  const v = vals.map(x => visto(x, dec, redondear)), n = v.length, xm = (n - 1) / 2, ym = v.reduce((a, b) => a + b, 0) / n;
-  let sxy = 0, sxx = 0;
-  v.forEach((y, i) => { sxy += (i - xm) * (y - ym); sxx += (i - xm) * (i - xm); });
-  const m = sxx ? sxy / sxx : 0;
+  const v = vals.map(x => visto(x, dec, redondear)), n = v.length, ym = v.reduce((a, b) => a + b, 0) / n;
+  const pend = [];
+  for (let i = 0; i < n - 1; i++) for (let j = i + 1; j < n; j++) pend.push((v[j] - v[i]) / (j - i));
+  const ord = pend.sort((a, b) => a - b), k = ord.length;
+  const m = k === 0 ? 0 : (k % 2 ? ord[Math.floor(k / 2)] : (ord[k / 2 - 1] + ord[k / 2]) / 2);
   return { m, ym };
 }
 
@@ -229,50 +253,6 @@ function renderizarIndicador(cfg, data) {
     const titulo = card.querySelector('h2').innerText;
     card.setAttribute('aria-label', `${titulo}: ${resumenCard(r, vals, cfg.dec, cfg.redondear)}`);
   }
-}
-
-/* =========================================================
-   Narcotráfico: card con la serie de Cocaína
-   Lee detalle/data/detalle_narcotrafico.json (el mismo del detalle,
-   así la card y la página interna nunca se contradicen).
-   ========================================================= */
-const NARCO = {
-  archivo: 'detalle/data/detalle_narcotrafico.json',
-  principal: { codigo: 'cocaina', etiqueta: 'Incautación Cocaína' },
-  unidad: '%'                    // la tendencia se expresa en "% por mes" (pct: true), igual que el resto
-};
-
-function cargarNarco() {
-  if (!document.getElementById('sparkNarco')) return;
-  fetch(`${NARCO.archivo}?v=${Date.now()}`, { cache: 'no-store' })
-    .then(res => res.json())
-    .then(renderizarNarco)
-    .catch(err => console.error('Error Narco:', err));
-}
-
-const txtTon = v => fmt(v, 1, true) + ' t';   // toneladas con 1 decimal
-const textoPct = pct => (pct > 0 ? '+' : '') + fmt(pct, 1, true) + ' %';
-
-function renderizarNarco(data) {
-  const items = data && data.dimensiones && data.dimensiones.componentes && data.dimensiones.componentes.items;
-  if (!Array.isArray(items) || !document.getElementById('sparkNarco')) return;
-
-  const pri = items.find(x => x.codigo === NARCO.principal.codigo);
-  if (!pri) return;
-  const filas = (pri.serie_12m || []).map(r => ({ mes: r.mes, v: parseFloat(r.valor) }));
-  const ventana = filas.slice(-N_PUNTOS);
-  const serie = ventana.filter(r => !isNaN(r.v));
-  if (serie.length < 3) return;
-  const ant = filas.length > N_PUNTOS ? filas[filas.length - N_PUNTOS - 1].v : NaN;
-  const previo = serie.length === ventana.length && !isNaN(ant) ? ant : null;
-
-  const vals = serie.map(r => r.v);
-  const r = pintarCard('Narco', vals, serie.map(r => r.mes), 1, true, { decPend: 1, unidad: NARCO.unidad, pct: true, bajaEsBuena: false, sufijo: ' t', previo });
-
-  const pct = parseFloat(pri.var_ref_pct);
-  const resumen = `${resumenCard(r, vals, 1, true)} (${NARCO.principal.etiqueta} ${txtTon(vals[vals.length - 1])}` + (isNaN(pct) ? '' : `, ${textoPct(pct)} vs. promedio 12 meses`) + ')';
-  const card = document.getElementById('cardNarco');
-  if (card) card.setAttribute('aria-label', `Narcotráfico${data.periodo && data.periodo.etiqueta ? ' (' + data.periodo.etiqueta + ')' : ''}: ${resumen}`);
 }
 
 /* =========================================================
