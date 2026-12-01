@@ -49,7 +49,10 @@ function init(cfg) {
   const esNac = cfg.esNac || (() => false), esVarMes = cfg.esVarMes || (() => false);
   let D, st = {vista: cfg.vista0 || 'gen', g: null, sel: {}, htab: 'ent'};   // cfg.vista0 (opcional): vista inicial, p. ej. 'comp' cuando no hay Total
   const items = v => ((D.dimensiones || {})[dims[v].k] || {}).items || [];
-  const ord = v => [...items(v)].sort(dims[v].ord);
+  // dims[v].orden (opcional): lista de códigos que fija el orden de los elementos (p. ej. ['cocaina','base_coca','laboratorios']); el resto va después, con dims[v].ord
+  const ord = v => { const c = dims[v], its = c.filtro ? items(v).filter(c.filtro) : items(v);   // dims[v].filtro (opcional): oculta del selector los elementos que no lo cumplen
+    if (c.orden) { const f = c.orden.map(k => its.find(x => x.codigo === k)).filter(Boolean); if (f.length) return [...f, ...its.filter(x => !f.includes(x)).sort(c.ord)]; }
+    return [...its].sort(c.ord); };
   const cur = () => st.vista === 'gen' ? st.g : st.sel[st.vista];
   // cfg.aniosMov (opcional) = lista de dimensiones (p. ej. ['dep']) cuya gráfica usa 4 años móviles de 12 meses (item.serie_anios) en lugar de los últimos 12 meses
   const am = k => Array.isArray(cfg.aniosMov) && cfg.aniosMov.includes(k);
@@ -76,7 +79,7 @@ function init(cfg) {
   const graf = (d, mm, ctx, anual, ov) => (cfg.graf && cfg.graf(d, mm, ctx)) || grafica(d, mm, ctx, anual, ov);
   // Formatos opcionales de G: dec (número o (serie, ctx) => número), unit (texto o (ctx, D) => texto), vd (decimales de las variaciones), nulo (texto cuando no hay variación)
   const dcv = (d, ctx) => typeof G.dec === 'function' ? G.dec(d, ctx, cur()) : G.dec;
-  const ucv = ctx => typeof G.unit === 'function' ? G.unit(ctx, D, cur()) : G.unit;
+  const ucv = (ctx, d) => typeof G.unit === 'function' ? G.unit(ctx, D, cur(), d) : G.unit;   // d (opcional): puntos de la serie, para unidades que cambian por serie
   // Títulos opcionales de las fichas: cfg.tit = {c12, cmm, ent}, texto o D => texto
   const tit = (k, def) => { const v = cfg.tit && cfg.tit[k]; return esc(typeof v === 'function' ? v(D, cur()) : v || def); };
   const cl = k => k ? ` class="${k}"` : '';
@@ -138,10 +141,12 @@ function init(cfg) {
       </div>`;
     } else if (v === 'dest') {
       $('#app').innerHTML = `<section class="card cdest" aria-label="Destacados"><h2>Destacados</h2>${hallazgosHtml()}</section>`;
+    } else if (dims[v] && dims[v].foco) { focoRender();
+    } else if (dims[v] && dims[v].tres) { tresRender();
     } else if (dims[v]) {
       const c = dims[v];
       $('#app').innerHTML = `
-      <div class="top${c.combo ? ' cbx' : ''}" id="top">
+      <div class="top${c.combo ? ' cbx' : ''}${c.selDer ? ' sel-der' : ''}" id="top">
         <section class="card cl" aria-label="${esc(tit0(c))}">
           <div class="head"><h2>${esc(tit0(c))}</h2><small class="mute">${med(c)}</small></div>
           <div class="clfoot"><small class="mute clm">${med(c)}</small><p class="ref">${c.ref(D)}</p></div>
@@ -215,7 +220,7 @@ function init(cfg) {
   .gk-w .gk .big{text-align:left!important;display:block!important}
   .gk-w .gk .big span{display:block!important;text-align:left!important}`;
   if (Object.values(dims).some(d => d.fila) && !document.getElementById('avListCss')) { const st1 = document.createElement('style'); st1.id = 'avListCss';
-    st1.textContent = '.lrow{background:transparent;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.lrow[aria-pressed="true"]{background:rgba(18,48,61,.08)}.lrow:hover{background:rgba(18,48,61,.05)}'; document.head.appendChild(st1); }
+    st1.textContent = '.lrow{background:transparent;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.lrow[aria-pressed="true"]{background:rgba(18,48,61,.08)}.lrow.solo{display:flex;align-items:center;gap:10px;padding:10px 12px}.lrow.solo .nm{flex:1 1 auto;min-width:0}.lrow.solo .wrap{white-space:normal;overflow-wrap:anywhere}.lrow:hover{background:rgba(18,48,61,.05)}.lrow.solo .vl{flex:none;text-align:right;white-space:nowrap}'; document.head.appendChild(st1); }
   // Disposición combo (escritorio): las dos tarjetas del carrusel van una debajo de la otra; en celular siguen siendo carrusel
   if (Object.values(dims).some(d => d.combo) && !document.getElementById('avComboCss')) { const st2 = document.createElement('style'); st2.id = 'avComboCss';
     st2.textContent = `@media(min-width:601px){
@@ -224,11 +229,150 @@ function init(cfg) {
       .top.cbx .car>.card{order:0!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin-top:0!important}}
       .top.cbx .gwrap .glist{max-height:420px;overflow-y:auto}`;
     document.head.appendChild(st2); }
+  // dim.selDer (opcional): en escritorio invierte el sentido de las columnas de .top (la lista/selector pasa a la derecha) y restaura el normal en sus hijos.
+  // Es el mismo mecanismo que usa la vista General: no toca tamaños ni posiciones, solo el orden de las columnas. En celular no cambia
+  if (Object.values(dims).some(d => d.selDer) && !document.getElementById('avSelDerCss')) { const st3 = document.createElement('style'); st3.id = 'avSelDerCss';
+    st3.textContent = `@media(min-width:601px){
+      body .top.sel-der{direction:rtl}
+      body .top.sel-der>*{direction:ltr}
+      /* Mismo espacio entre la barra de pestañas y los paneles que en Por tema (#app: margen 0 + 12 px de padding; .top y sus columnas sin margen ni padding superior) */
+      #app:has(>.top.sel-der){margin-top:0!important;padding-top:12px!important;box-sizing:border-box}
+      body .top.sel-der{margin-top:0!important;padding-top:0!important}
+      body .top.sel-der>.cl,body .top.sel-der>.carw{margin-top:0!important}}`;
+    document.head.appendChild(st3); }
   if (cfg.general && !document.getElementById('avGenCss')) { const st0 = document.createElement('style'); st0.id = 'avGenCss'; st0.textContent = GEN_CSS; document.head.appendChild(st0); }
+
+  // ---- Tarjetas de tendencia (cfg.general.tendencia): misma lógica que las cards del index ----
+  // Pendiente mensual de Theil-Sen de los últimos n meses, en % por mes respecto al promedio; cifra con signo, flecha y color;
+  // rango de meses y gráfica de barras + línea con el valor de cada mes y una flecha ▲/▼ bajo cada mes (frente al mes anterior).
+  // cfg.general.tendencia = {n: 5, decPend: 1, bajaEsBuena: false}; la unidad y los decimales de cada tema salen de cfg.general.serie(x, max).
+  const RANGO_MIN = 0.10;   // la escala Y nunca muestra menos del 10 % del promedio
+  const T_MESES = {ene: 'Ene', feb: 'Feb', mar: 'Mar', abr: 'Abr', may: 'May', jun: 'Jun', jul: 'Jul', ago: 'Ago', sep: 'Sep', oct: 'Oct', nov: 'Nov', dic: 'Dic'};
+  const tMes = m => { const s = String(m || '').trim(), k = s.slice(0, 3).toLowerCase(); return T_MESES[k] || (s ? s.charAt(0).toUpperCase() + s.slice(1, 3).toLowerCase() : '--'); };
+  // Valor tal como se ve en la gráfica (redondeado a 'dec'): la pendiente respalda lo que se lee en pantalla
+  const tVisto = (v, dec) => Number(v.toFixed(dec));
+  const tFmt = (v, dec) => { let s = v.toFixed(dec); if (Number(s) === 0) s = s.replace('-', ''); if (dec === 0) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return s; };
+  const tSent = (d, dec) => Math.abs(d) < Math.pow(10, -dec) / 2 ? 0 : (d > 0 ? 1 : -1);
+  // Más es mejora (bajaEsBuena false): 'ok' si sube, 'mal' si baja; '' si no hay cambio
+  const tClase = (s, bajaEsBuena) => (s === 0 || typeof bajaEsBuena !== 'boolean') ? '' : ((s < 0) === bajaEsBuena ? 'ok' : 'mal');
+  function tTend(vals, dec) {
+    const v = vals.map(x => tVisto(x, dec)), n = v.length, ym = v.reduce((a, b) => a + b, 0) / n, pend = [];
+    for (let i = 0; i < n - 1; i++) for (let j = i + 1; j < n; j++) pend.push((v[j] - v[i]) / (j - i));
+    const ord = pend.sort((a, b) => a - b), k = ord.length;
+    return {m: k === 0 ? 0 : (k % 2 ? ord[Math.floor(k / 2)] : (ord[k / 2 - 1] + ord[k / 2]) / 2), ym};
+  }
+  function tEscalaY(vals, yTop, yBase) {
+    const prom = vals.reduce((a, b) => a + b, 0) / vals.length;
+    let min = Math.min(...vals), max = Math.max(...vals);
+    if (max - min < Math.abs(prom) * RANGO_MIN) { const c = (max + min) / 2, h = Math.abs(prom) * RANGO_MIN / 2; min = c - h; max = c + h; }
+    let base = min - (max - min) * 0.8;
+    if (min >= 0) base = Math.max(0, base);
+    const span = (max - base) || 1;
+    return v => yBase - (v - base) / span * (yBase - yTop);
+  }
+  function tGrafico(vals, meses, dec, previo, bajaEsBuena, tono) {
+    const W = 200, H = 98, yTop = 22, yBase = 70, yMes = 83, yFl = 95, bw = 24, cx = i => 22 + i * 39, y = tEscalaY(vals, yTop, yBase), f = n => n.toFixed(1), ult = vals.length - 1;
+    const pts = vals.map((v, i) => [cx(i), y(v)]);
+    const col = tono === 'ok' ? 'var(--gt-ok)' : tono === 'mal' ? 'var(--gt-mal)' : '';
+    const barras = pts.map(p => `<rect class="g-bar" x="${f(p[0] - bw / 2)}" y="${f(p[1])}" width="${bw}" height="${f(yBase - p[1])}" rx="1.5"/>`).join('');
+    const linea = `<polyline class="g-ln"${col ? ` style="stroke:${col}"` : ''} points="${pts.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}"/>`;
+    const puntos = pts.map((p, i) => `<circle class="g-pt${i === ult ? ' g-last' : ''}"${col ? ` style="stroke:${col}${i === ult ? ';fill:' + col : ''}"` : ''} cx="${f(p[0])}" cy="${f(p[1])}" r="${i === ult ? 4.2 : 3.2}"/>`).join('');
+    const valores = pts.map((p, i) => `<text class="g-v" x="${f(p[0])}" y="${f(p[1] - 8)}">${tFmt(vals[i], dec)}</text>`).join('');
+    const etiquetas = pts.map((p, i) => `<text class="g-m${i === ult ? ' g-last' : ''}" x="${f(p[0])}" y="${yMes}">${esc(tMes(meses[i]))}</text>`).join('');
+    const flechas = vals.map((v, i) => {
+      const ant = i === 0 ? previo : vals[i - 1], s = ant == null ? 0 : tSent(tVisto(v, dec) - tVisto(ant, dec), dec);
+      return `<text class="g-ar ${tClase(s, bajaEsBuena) || 'nu'}" x="${f(cx(i))}" y="${yFl}">${s > 0 ? '▲' : s < 0 ? '▼' : '–'}</text>`;
+    }).join('');
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${barras}<line class="g-eje" x1="4" x2="196" y1="${yBase}" y2="${yBase}"/>${linea}${puntos}${valores}${etiquetas}${flechas}</svg>`;
+  }
+  // Una tarjeta INDEPENDIENTE por tema (section.card con su propio título .head > h2): x = ítem de componentes, g = cfg.general, idx = posición en items()
+  function tarjetaT(x, g, idx) {
+    const T = g.tendencia, N = T.n || 5, decPend = T.decPend != null ? T.decPend : 1, h = g.card(x, D);
+    const filas = (x.serie_12m || []).map(p => ({mes: p.mes, v: p.valor == null ? NaN : parseFloat(p.valor)})), vent = filas.slice(-N), ser = vent.filter(r => !isNaN(r.v));
+    const m = g.serie(x, Math.max(0, ...ser.map(r => r.v))), dec = m.dec, un = m.unidad || '';
+    const abre = `<section class="card gt-card" data-lbl="${esc(h.nom)}" aria-label="${esc(h.nom)}"><div class="head"><h2 class="gt-nm">${esc(h.nom)}</h2>${h.sub ? `<div class="gt-un">${esc(h.sub)}</div>` : ''}</div>`;
+    // Botón transparente que cubre toda la tarjeta: al tocarla abre el detalle del tema (lo atiende el click global con data-e / data-v)
+    const hit = al => `<button type="button" class="gt-hit" data-e="${idx}" data-v="${g.dim}" aria-label="${esc(al)}" title="Ver ${esc(h.nom)} en detalle"></button>`;
+    if (ser.length < 3) return `${abre}<div class="gt-rg">Sin datos suficientes</div>${hit(h.nom + ': sin datos suficientes')}</section>`;
+    const ant = filas.length > N ? filas[filas.length - N - 1].v : NaN, previo = ser.length === vent.length && !isNaN(ant) ? ant : null;   // mes anterior al primero, para su flecha
+    const vals = ser.map(r => r.v), meses = ser.map(r => r.mes), n = vals.length, t = tTend(vals, dec);
+    const d = t.ym ? t.m / Math.abs(t.ym) * 100 : 0, txt = Math.abs(d).toFixed(decPend), r = Number(txt) * (d < 0 ? -1 : 1), s = tSent(r, decPend);
+    const cifra = (s > 0 ? '+' : s < 0 ? '-' : '') + txt, flecha = s > 0 ? '↗' : s < 0 ? '↘' : '→', cc = tClase(s, T.bajaEsBuena);
+    const rango = `${tMes(meses[0])}–${tMes(meses[n - 1])}`, ultimo = `${tFmt(vals[n - 1], dec)} ${un}`;
+    return `${abre}<div class="gt-tend"><div class="gt-tl">Tendencia</div>`
+      + `<div class="gt-big${cc ? ' ' + cc : ''}">${cifra}<span class="gt-pct">%</span><span class="gt-ar" aria-hidden="true">${flecha}</span></div>`
+      + `<div class="gt-rg">${rango}</div></div>`
+      + `<div class="gt-sp">${tGrafico(vals, meses, dec, previo, T.bajaEsBuena, cc)}</div>`
+      + hit(`${h.nom}: tendencia mensual (${rango}) ${cifra} % por mes; último mes ${ultimo}. Ver detalle`) + `</section>`;
+  }
+  // Vista General con tendencia: solo las 3 tarjetas (sin tarjeta contenedora) en un grid, y una nota debajo
+  function generalT(g, lst, todas, per) {
+    $('#app').innerHTML = `
+      <div class="top" id="top">
+        <div class="carw">
+          <div class="car gt-grid">${lst.map(x => tarjetaT(x, g, todas.indexOf(x))).join('')}</div>
+          <p class="gt-note mute">${g.refHero ? g.refHero(D) + '<br>' : ''}${esc(`${per.etiqueta} · Fuente: ${D.fuente}`)}</p>
+        </div>
+      </div>`;
+  }
+  const TEND_CSS = `
+  /* Cada tarjeta es una section.card: fondo, radio y sombra vienen de shell.css (.card) y el borde superior grueso de main section.card.
+     Verde = mejora, rojo = deterioro, igual que el index (para el ámbar/gris de esta página: --gt-ok:var(--ok-txt); --gt-mal:var(--mal-txt)) */
+  .gt-card{--gt-ok:#2E7D67;--gt-mal:#9E3B33;position:relative;box-sizing:border-box;height:auto;min-width:0;min-height:0;padding:14px 16px 10px;border:1px solid #d3dbe1;container-type:inline-size;transition:background .15s}
+  .gt-card:hover{background:#f6f9fb}
+  .gt-card .head{display:block;grid-area:nm;margin:0 0 4px;text-align:left}
+  .gt-card .head h2{display:block;margin:0;text-align:left;font-size:1.05em;font-weight:700;line-height:1.2;visibility:visible}
+  .gt-hit{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer;z-index:2;appearance:none}
+  .gt-hit:focus-visible{outline:2px solid #12303d;outline-offset:2px}
+  .gt-tend{display:contents}
+  .gt-un{grid-area:un;font-size:12px;font-weight:500;line-height:1.1;color:#8a9ea9;margin:2px 0 0;text-align:left}
+  .gt-tl{grid-area:tl;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6f8695;line-height:1;text-align:center;margin-top:8px}
+  .gt-big{grid-area:big;font-size:clamp(24px,17cqw,42px);font-weight:800;line-height:1;color:#12303d;white-space:nowrap;text-align:center;margin-top:4px}
+  .gt-pct{font-size:.65em;font-weight:700;margin-left:1px}
+  .gt-ar{font-size:.55em;margin-left:3px}
+  .gt-big.ok{color:var(--gt-ok)} .gt-big.mal{color:var(--gt-mal)}
+  .gt-rg{grid-area:rg;font-size:13px;font-weight:600;line-height:1.1;color:#4f6876;margin-top:3px;text-align:center;white-space:nowrap}
+  .gt-sp{grid-area:sp;min-width:0;margin-top:12px}
+  .gt-sp svg{display:block;width:100%;height:auto}
+  .gt-sp .g-bar{fill:rgba(100,116,139,.14)}
+  .gt-sp .g-eje{stroke:#dfe6eb;stroke-width:1}
+  .gt-sp .g-ln{fill:none;stroke:#12303D;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+  .gt-sp .g-pt{fill:#fff;stroke:#12303D;stroke-width:1.9}
+  .gt-sp .g-pt.g-last{fill:#12303D}
+  .gt-sp .g-v{font-size:11px;font-weight:800;fill:#12303d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+  .gt-sp .g-m{font-size:10.5px;font-weight:600;fill:#7b95a4;text-anchor:middle}
+  .gt-sp .g-m.g-last{fill:#12303d;font-weight:800}
+  .gt-sp .g-ar{font-size:8px;text-anchor:middle}
+  .gt-sp .g-ar.ok{fill:var(--gt-ok)} .gt-sp .g-ar.mal{fill:var(--gt-mal)} .gt-sp .g-ar.nu{fill:#7b95a4}
+  .gt-note{margin:12px 2px 0;font-size:.85em;line-height:1.3}
+  /* Escritorio (> 600 px): 3 tarjetas independientes en un grid de 3 columnas con gap de 16 px, igual que el index; cada tarjeta en vertical */
+  @media(min-width:601px){
+    body[data-av-vista="gral"] .top .car.gt-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;height:auto!important;overflow:visible!important}
+    body[data-av-vista="gral"] .top .car.gt-grid>.gt-card{display:flex;flex-direction:column;width:auto!important;max-width:none!important;margin:0!important}
+    .gt-card .head{min-height:54px}}
+  /* Celular (<= 600 px): sin carrusel; las 3 tarjetas independientes en una columna (gap 10 px), compactas: cifra a la izquierda y gráfica a la derecha */
+  @media(max-width:600px){
+    body[data-av-vista="gral"] .top .carw{height:auto!important;max-height:none!important;overflow:visible!important}
+    body[data-av-vista="gral"] .top .car.gt-grid{display:grid!important;grid-template-columns:1fr;gap:8px;height:auto!important;overflow:visible!important;scroll-snap-type:none!important}
+    body[data-av-vista="gral"] .top .car.gt-grid>.gt-card{display:grid;grid-template-columns:minmax(96px,36%) minmax(0,1fr);grid-template-areas:"nm nm" "un sp" "blk sp";column-gap:4px;align-content:start;width:100%!important;max-width:none!important;margin:0!important;padding:6px 10px 3px}
+    .gt-card .head{display:contents}
+    .gt-nm{grid-area:nm;margin:0 0 2px!important}
+    .gt-card .head h2{font-size:13px;line-height:1.15}
+    .gt-un{font-size:10.5px;margin:0!important}
+    /* Bloque Tendencia (etiqueta + cifra + rango) centrado en horizontal y en vertical junto a la gráfica */
+    .gt-tend{display:flex;flex-direction:column;align-items:center;justify-content:center;grid-area:blk;text-align:center;align-self:stretch;min-width:0}
+    .gt-tl{font-size:9.5px;text-align:center;margin:0;align-self:auto}
+    .gt-big{font-size:25px;text-align:center;margin:2px 0 0}
+    .gt-rg{font-size:11px;text-align:center;margin:3px 0 0}
+    .gt-sp{margin-top:0;align-self:center}
+    .gt-sp svg{max-width:185px;margin:0 auto}
+    .gt-note{margin-top:8px;font-size:.78em}}`;
+  if (cfg.general && cfg.general.tendencia && !document.getElementById('avTendCss')) { const st3 = document.createElement('style'); st3.id = 'avTendCss'; st3.textContent = TEND_CSS; document.head.appendChild(st3); }
 
   function general() {
     const g = cfg.general, per = D.periodo, todas = items(g.dim);
     const ts = (g.orden || []).map(k => todas.find(x => x.codigo === k)).filter(Boolean), lst = ts.length ? ts : ord(g.dim);
+    if (g.tendencia) return generalT(g, lst, todas, per);
     const NM = 5;   // meses que muestra la mini-gráfica (los últimos NM, incluido el actual)
     // Mini-gráfica de un tema: barras y línea de tendencia de los últimos NM meses (incluido el actual), con su propia escala
     const mini = (x, m) => { const d = (x.serie_12m || []).slice(-NM).filter(p => p.valor != null); if (d.length < 2) return '';
@@ -291,7 +435,402 @@ function init(cfg) {
     carNav(true);
   }
 
+  // ---- Vista con foco (dims[v].foco, opcional): reorganiza el detalle en 3 bloques ----
+  //  1) Selector de elemento (tarjeta derecha en escritorio): cada uno con su tendencia mensual de los últimos n meses (Theil-Sen, misma lógica de General).
+  //  2) Foco del mes (tarjeta superior izquierda): dim.foco(x, D) => {kick, kc, ttl, big, unit, filas, src}; debajo, dim.hijos y dim.hijos2 (solo los que traen elementos).
+  //  3) Trayectoria temporal (tarjeta inferior izquierda): pestañas = dim.graficas en el orden dim.tray (la primera está activa al abrir).
+  //  dim.orden fija el orden del selector; dim.selSub(x) = unidad bajo el nombre; dim.selNota(D) = nota al pie del selector. En celular: selector, foco y trayectoria, en una columna.
+  const esFoco = () => !!(dims[st.vista] && dims[st.vista].foco);
+  function tendInfo(x) {
+    const g = cfg.general; if (!g || !g.tendencia || !g.serie) return null;
+    const T = g.tendencia, N = T.n || 5, decPend = T.decPend != null ? T.decPend : 1;
+    const ser = (x.serie_12m || []).map(p => ({mes: p.mes, v: p.valor == null ? NaN : parseFloat(p.valor)})).slice(-N).filter(r => !isNaN(r.v));
+    if (ser.length < 3) return null;
+    const vals = ser.map(r => r.v), n = vals.length, dec = g.serie(x, Math.max(0, ...vals)).dec, t = tTend(vals, dec);
+    const d = t.ym ? t.m / Math.abs(t.ym) * 100 : 0, txt = Math.abs(d).toFixed(decPend), r = Number(txt) * (d < 0 ? -1 : 1), s = tSent(r, decPend);
+    return {cifra: (s > 0 ? '+' : s < 0 ? '-' : '') + txt, flecha: s > 0 ? '↗' : s < 0 ? '↘' : '→', cc: tClase(s, T.bajaEsBuena), rango: `${tMes(ser[0].mes)}–${tMes(ser[n - 1].mes)}`, n};
+  }
+  function focoRender() {
+    const v = st.vista, c = dims[v], its = ord(v), todas = items(v), sel = st.sel[v].d, N = (cfg.general && cfg.general.tendencia && cfg.general.tendencia.n) || 5;
+    const tds = its.map(tendInfo), rg = (tds.find(Boolean) || {}).rango;
+    const opts = its.map((x, i) => { const t = tds[i], sub = c.selSub ? c.selSub(x) : '';
+      // dim.selLimpio (opcional): cápsula simple = título arriba; debajo, rango y tendencia. Sin número ni unidad
+      if (c.selLimpio) return `<button type="button" class="fx-opt fx-lim" data-e="${todas.indexOf(x)}" data-v="${v}" aria-pressed="${x === sel}" title="Ver ${esc(c.nom(x))}">
+        <span class="fx-nm"><b>${esc(c.nom(x))}</b></span>
+        <span class="fx-tr">${t ? `<small>${esc(t.rango)}</small><b class="${t.cc}">${t.cifra}%/mes ${t.flecha}</b>` : '<small>Sin datos suficientes</small>'}</span></button>`;
+      return `<button type="button" class="fx-opt" data-e="${todas.indexOf(x)}" data-v="${v}" aria-pressed="${x === sel}" title="Ver ${esc(c.nom(x))}">
+        <span class="fx-rk">${i + 1}</span>
+        <span class="fx-nm"><b>${esc(c.nom(x))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>
+        <span class="fx-tr">${t ? `<b class="${t.cc}">${t.cifra}%/mes ${t.flecha}</b><small>${esc(t.rango)}</small>` : '<small>Sin datos suficientes</small>'}</span></button>`; }).join('');
+    const nota = typeof c.selNota === 'function' ? c.selNota(D) : c.selNota || '';
+    $('#app').innerHTML = `
+      <div class="top fx${c.fxTop != null ? ' fx-m' : ''}" id="top">
+        <section class="card fx-sel" id="fxSel" data-lbl="${esc(tit0(c))}" aria-label="${esc(tit0(c))}">
+          ${c.fxTop != null ? '<div class="tabs htabs gtabs fx-tabs" id="fxVtabs" role="group" aria-label="Vista del panel"></div>' : ''}
+          <div class="head"><h2>${esc(tit0(c))}</h2>${c.selLimpio ? '<div class="fx-cols mute"><small>Periodo</small><small>Tendencia</small></div>' : `<small class="mute">Tendencia mensual${rg ? ` · últimos ${N} meses (${esc(rg)})` : ''}</small>`}</div>
+          <div class="fx-opts" role="group" aria-label="${esc(c.una)}">${opts}</div>
+          ${nota ? `<p class="ref fx-note">${nota}</p>` : ''}
+        </section>
+        <section class="card fx-foco" id="fxFoco" aria-label="${c.fxTop != null ? 'Últimos 12 meses y foco del mes' : 'Foco del mes'}">${c.fxTop != null
+          ? `<div id="fxV12" hidden></div><div id="fxVmes"><div class="fx-hero2" id="fxHero"></div><div id="fxGeo"></div><div id="fxDep"></div><div id="fxPais"></div></div>`
+          : `<div class="${c.focoLimpio ? 'fx-hero2' : 'hero fx-hero'}" id="fxHero"></div><div id="fxGeo"></div>`}</section>
+        <section class="card cg fx-tray" id="fxTray" aria-label="${c.fxTop != null ? 'Trimestre móvil' : 'Trayectoria temporal'}">${c.fxTop != null ? '' : '<div class="head"><h2 class="fx-th">Trayectoria temporal</h2></div>'}${c.fxTop != null ? '' : '<div class="tabs htabs gtabs fx-tabs" id="fxTabs" role="group" aria-label="Trayectoria temporal"></div>'}<div id="fxTrayB"></div></section>
+      </div>`;
+  }
+  function focoPaint() {
+    const s = cur(), v = st.vista, c = dims[v], d = s.d, h = c.foco(d, D);
+    document.querySelectorAll('#fxSel [data-e]').forEach(b => b.setAttribute('aria-pressed', items(v)[b.dataset.e] === d));
+    $('#fxFoco').classList.remove('fx-vpais', 'fx-vext');   // al cambiar de tema se vuelve a la vista normal de cifras
+    // Desglose geográfico: solo los que traen elementos (sin listas ni pestañas vacías)
+    // Encabezado del listado. hj.unidad y hj.subCab (opcionales; texto o (d, D) => texto) van a la derecha, encima de la columna de valores (cifra / segunda línea),
+    // para no repetirlos en cada fila. hj.conteo === false oculta el "(n)" del título
+    const cab = (hj, t, n) => { const v = k => hj && (typeof hj[k] === 'function' ? hj[k](d, D) : hj[k]), cols = [v('unidad'), v('subCab')].filter(Boolean),
+        cnt = hj && hj.conteo === false ? '' : ` <small class="mute">(${n})</small>`;
+      return cols.length ? `<h3 class="fx-h fx-hrow"><span>${esc(t)}${cnt}</span><span class="fx-hc">${cols.map(x => `<b>${esc(x)}</b>`).join('')}</span></h3>` : `<h3 class="fx-h">${esc(t)}${cnt}</h3>`; };
+    const geo = (hj, xc = '') => { if (!hj) return ''; const n = hj.get(d).length; if (!n) return '';
+      const t = typeof hj.titulo === 'function' ? hj.titulo(d) : hj.titulo || hlab(hj, d);
+      return `<div class="fx-geo${xc}">${cab(hj, t, n)}${hijosHtml(d, c, hj)}</div>`; };
+    // dim.focoLimpio (opcional): título "Mes - Tema"; cifra del mes a la izquierda y, enfrente, las comparativas (h.cmp); markup y estilos propios (no dependen de shell.css)
+    if (c.focoLimpio) {
+      const nPais = c.hijos2 ? c.hijos2.get(d).length : 0, xt = c.fxTop != null, xn = c.fxExt || 'Exterior';
+      // Con fxTop: la tarjeta 'Exterior' (c.fxExt) solo aparece si tiene valor (o.val > 0) y, si hay países, ES el botón que cambia la lista de abajo entre Departamentos y Países
+      const xc = c.fxCol || 'Colombia', hs = c.hijos ? c.hijos.get(d) : [];
+      // 'Tiene valor' = número > 0. Se descartan 0, null/undefined, '' (vacío), NaN y texto no numérico
+      const conVal = v => v != null && String(v).trim() !== '' && Number(v) > 0;
+      // Colombia y Exterior son selectores simétricos SOLO si Exterior tiene valor (y hay países que listar): Colombia -> Departamentos (por defecto), Exterior -> Países del exterior.
+      const extVal = hs.some(o => o.nombre === xn && conVal(o.val)), extOk = xt && nPais > 0 && extVal;
+      // Con fxTop y sin valor en Exterior, Colombia repetiría la cifra total que ya se ve arriba: no se muestra ninguna tarjeta de origen (ni Colombia ni Exterior)
+      const orig = (xt && !extVal ? [] : hs).map(o => {
+        const inner = `<span class="mute">${esc(o.nombre)}</span><b>${o.valTxt}</b><small>${o.sub || ''}</small>`;
+        if (extOk && o.nombre === xn) return `<button type="button" class="fx-o fx-o-btn" data-xsel="ext" aria-pressed="false" aria-controls="fxPais" title="Ver países del exterior" aria-label="${esc(o.nombre)}: ver países del exterior">${inner}</button>`;
+        if (extOk && o.nombre === xc) return `<button type="button" class="fx-o fx-o-btn" data-xsel="col" aria-pressed="true" aria-controls="fxDep" title="Ver departamentos" aria-label="${esc(o.nombre)}: ver departamentos">${inner}</button>`;
+        return `<div class="fx-o">${inner}</div>`; }).join('');
+      $('#fxHero').innerHTML = `<div class="fx-thead"><h3 class="fx-t2">${esc(h.ttl)}</h3>${nPais && !xt ? `<button type="button" class="fx-back" data-pback hidden>← Volver a ${esc(h.kick || 'el mes')}</button>` : ''}</div>
+        <div class="fx-top2"><div class="fx-big2">${h.big}${h.unit ? `<span>${esc(h.unit)}</span>` : ''}</div>
+          ${orig ? `<div class="fx-orig" role="group" aria-label="${esc(c.hijos && typeof c.hijos.titulo === 'function' ? c.hijos.titulo(d) : 'Origen')}">${orig}</div>` : ''}</div>`;
+    } else
+    $('#fxHero').innerHTML = `<div class="kick kv"><span class="kk">${esc(h.kick)}</span><span class="kc">${esc(h.kc || h.ttl)}</span></div>
+      <div class="ttl">${esc(h.ttl)}</div>
+      <div class="big">${h.big}${h.unit ? `<span>${h.unit}</span>` : ''}</div>
+      <div class="vars">${h.filas}</div>
+      <small class="mute src">${esc(h.src || '')}</small>`;
+    // dim.focoLimpio: la lista de países (hijos2) va colapsada con botón; sin países no hay botón ni lista
+    const geoPais = hj => { if (!hj) return ''; const n = hj.get(d).length; if (!n) return '';
+      const t = typeof hj.titulo === 'function' ? hj.titulo(d) : hj.titulo || hlab(hj, d), lb = t.charAt(0).toLowerCase() + t.slice(1);
+      return `<div class="fx-geo fx-pais"><button type="button" class="fx-tog" data-ptog="${esc(lb)}" data-n="${n}" aria-expanded="false" aria-controls="fxPaisBody">Ver ${esc(lb)} (${n})</button>
+        <div class="fx-pais-body" id="fxPaisBody" hidden>${hijosHtml(d, c, hj)}</div></div>`; };
+    $('#fxGeo').innerHTML = c.focoLimpio ? (c.fxTop != null ? '' : geoPais(c.hijos2)) : geo(c.hijos) + geo(c.hijos2);
+    // dim.fxDep (opcional) = {label, titulo, get: (d, D) => filas, nota}: desglose por departamento del mes (solo en el panel del mes, con fxTop)
+    const px = $('#fxPais');   // lista de países del exterior (se ve al tocar la tarjeta Exterior; reemplaza a Departamentos)
+    if (px) { const np = c.hijos2 ? c.hijos2.get(d).length : 0, t = np && (typeof c.hijos2.titulo === 'function' ? c.hijos2.titulo(d) : c.hijos2.titulo || hlab(c.hijos2, d));
+      px.innerHTML = np ? `<div class="fx-geo">${cab(c.hijos2, t, np)}${hijosHtml(d, c, c.hijos2)}</div>` : ''; }
+    const dp = $('#fxDep');
+    if (dp) dp.innerHTML = c.fxDep ? geo({...c.fxDep, get: x => c.fxDep.get(x, D)}) + (c.fxDep.nota ? `<p class="ref fx-note">${typeof c.fxDep.nota === 'function' ? c.fxDep.nota(d, D) : c.fxDep.nota}</p>` : '') : '';
+    $('#fxFoco').dataset.lbl = 'Foco';
+    focoTop(h);
+    focoTray();
+    fxAlign();
+  }
+  // Las columnas del encabezado quedan justo encima de los valores: se descuenta el ancho de la barra de desplazamiento (si la hay) y el padding de la fila
+  function fxAlign() {
+    document.querySelectorAll('#fxFoco .fx-geo').forEach(g => { const l = g.querySelector('.glist'), hc = g.querySelector('.fx-hc');
+      if (l && hc && l.offsetParent) hc.style.paddingRight = (6 + l.offsetWidth - l.clientWidth) + 'px'; });
+  }
+  // Panel superior con pestañas (dim.fxTop = índice de la gráfica de 12 meses en dim.graficas): [Últimos 12 meses | <Mes>]; abre en 12 meses
+  const trayBody = (g, sinTit) => { const s = cur(), d = s.d, t = typeof g.titulo === 'function' ? g.titulo(D, s) : g.titulo, [tt, sub] = Array.isArray(t) ? t : [t];
+    // sinTit: la pestaña ya nombra la gráfica; solo queda la referencia breve (unidad)
+    return (sinTit ? '' : `<div class="head"><h2><span class="serTx">${esc(tt)}</span></h2></div>`) + (sub ? `<p class="ref" style="margin:${sinTit ? '0 0 4px' : '2px 0 6px'};font-size:13px">${esc(sub)}</p>` : '')
+      + graf(g.datos(d) || [], !!g.mm, 'ent', !!g.anual, typeof g.ov === 'function' ? g.ov(d) : g.ov); };
+  function focoTop(h) {
+    const s = cur(), c = dims[s.tipo]; if (c.fxTop == null) return;
+    const g = c.graficas[c.fxTop], v = st.fxv === 'mes' ? 'mes' : '12m';
+    // dim.fxTrayLbl (opcional): nombre del botón principal de la trayectoria (p. ej. 'Trayectoria'); el otro botón es el mes. Con él, la gráfica de 12 meses conserva su título
+    $('#fxVtabs').innerHTML = [['12m', c.fxTrayLbl || g.lbl], ['mes', (h && h.kick) || 'Mes']].map(([k, l]) => `<button type="button" data-fvt="${k}" aria-pressed="${k === v}">${esc(l)}</button>`).join('');
+    $('#fxV12').innerHTML = trayBody(g, !c.fxTrayLbl);
+    $('#fxV12').hidden = v !== '12m'; $('#fxVmes').hidden = v !== 'mes';
+    // Trayectoria = 12 meses (arriba) + la gráfica inferior fija (debajo); en el mes, la tarjeta inferior se oculta
+    if (c.fxTrayLbl) { $('#fxTray').style.display = v === '12m' ? '' : 'none'; const tp = $('#top'); if (tp) tp.classList.toggle('fx-sin-tray', v !== '12m'); }
+  }
+  function focoTray() {
+    const s = cur(), c = dims[s.tipo], d = s.d, gs = c.graficas;
+    if (c.fxTray != null) { $('#fxTrayB').innerHTML = trayBody(gs[c.fxTray]); $('#fxTray').dataset.lbl = gs[c.fxTray].lbl; return; }   // panel inferior fijo (sin pestañas)
+    const ordn = (c.tray || gs.map((_, i) => i)).filter(i => gs[i]);
+    const k = Math.max(0, Math.min(st.fxt || 0, ordn.length - 1)), g = gs[ordn[k]];
+    $('#fxTabs').innerHTML = ordn.map((i, j) => `<button type="button" data-ftab="${j}" aria-pressed="${j === k}">${esc(gs[i].lbl)}</button>`).join('');
+    const t = typeof g.titulo === 'function' ? g.titulo(D, s) : g.titulo, [tt, sub] = Array.isArray(t) ? t : [t];
+    $('#fxTrayB').innerHTML = `<div class="head"><h2><span class="serTx">${esc(tt)}</span></h2></div>` + (sub ? `<p class="ref" style="margin:2px 0 6px;font-size:13px">${esc(sub)}</p>` : '')
+      + graf(g.datos(d) || [], !!g.mm, 'ent', !!g.anual, typeof g.ov === 'function' ? g.ov(d) : g.ov);
+    $('#fxTray').dataset.lbl = g.lbl;
+  }
+  const FOCO_CSS = `
+  body .top.fx{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"sel" "foco" "tray"!important;gap:12px!important;direction:ltr!important;align-items:start!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  body .top.fx>*{direction:ltr!important;margin:0!important;min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;box-sizing:border-box}
+  body .top.fx>.fx-sel{grid-area:sel!important}
+  body .top.fx>.fx-foco{grid-area:foco!important}
+  /* El hero (div.hero dentro de la tarjeta) usa la grilla de shell.css; el desglose geográfico va fuera de él, debajo.
+     Escritorio: la tarjeta es angosta, así que cifra grande arriba y las 2 variaciones debajo en 2 columnas. Celular: lo deja como shell.css (cifra a la izquierda, variaciones a la derecha) */
+  @media(min-width:601px){
+    body .top.fx .fx-hero{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"ttl" "big" "vars" "src"!important;row-gap:8px!important}
+    body .top.fx .fx-hero .vars{grid-template-columns:1fr 1fr!important}}
+  body .top.fx>.fx-tray{grid-area:tray!important}
+  /* Escritorio: foco y trayectoria a la izquierda (una debajo de otra); el selector de tema a la derecha */
+  @media(min-width:601px){
+    body .top.fx{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;grid-template-areas:"foco sel" "tray sel"!important;gap:14px!important;align-items:stretch!important}
+    /* En la vista del mes la tarjeta de trayectoria se oculta: sin fila vacía (su separación descuadraría el borde inferior) */
+    body .top.fx.fx-sin-tray{grid-template-areas:"foco sel"!important;grid-template-rows:auto!important}}
+  /* Celular (<= 600 px): una sola columna. 1) selector con tendencia, 2) foco del mes, 3) trayectoria */
+  @media(max-width:600px){
+    body .top.fx{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"sel" "foco" "tray"!important;gap:10px!important}}
+  /* Botones principales (dim.fxTop): dentro de la tarjeta Tema, justo sobre su título; nunca se desbordan */
+  .fx-sel .fx-tabs{margin:0 0 12px!important;flex-wrap:nowrap;width:100%;box-sizing:border-box}
+  body .top.fx .fx-sel .fx-tabs button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:6px 8px!important}
+  @media(max-width:600px){
+    body .top.fx.fx-m{overflow-x:hidden!important}
+    body .top.fx .fx-sel .fx-tabs button{font-size:.95em}}
+  .fx-sel .head{display:block;margin:0 0 10px;text-align:left}
+  .fx-cols{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:0 12px;font-size:.8em;line-height:1.2}
+  .fx-sel .head h2{margin:0 0 2px;font-size:1.05em;font-weight:700;line-height:1.2}
+  .fx-opts{display:flex;flex-direction:column;gap:8px}
+  .fx-opt{--gt-ok:#2E7D67;--gt-mal:#9E3B33;appearance:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:center;width:100%;margin:0;padding:10px 12px;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid #d3dbe1;border-radius:10px;cursor:pointer;transition:background .15s}
+  .fx-opt:hover{background:#f6f9fb}
+  .fx-opt:focus-visible{outline:2px solid #12303d;outline-offset:2px}
+  .fx-opt[aria-pressed="true"]{background:rgba(18,48,61,.08);border-color:#12303d;box-shadow:inset 3px 0 0 #12303d}
+  .fx-rk{font-weight:800;color:#6f8695;min-width:1ch}
+  .fx-nm{min-width:0}
+  .fx-nm b{display:block;font-size:1.02em;line-height:1.2}
+  .fx-nm small{display:block;margin-top:2px;font-size:.8em;color:#6f8695}
+  .fx-tr{text-align:right}
+  .fx-tr b{display:block;font-weight:800;font-size:1.05em;line-height:1.15;white-space:nowrap;color:#12303d}
+  .fx-tr b.ok{color:var(--gt-ok)} .fx-tr b.mal{color:var(--gt-mal)}
+  .fx-tr small{display:block;margin-top:2px;font-size:.8em;color:#6f8695;white-space:nowrap}
+  .fx-th{margin:0 0 8px!important;font-size:17px!important}
+  /* Panel angosto (1/3 en escritorio): la tendencia va debajo del nombre, en una fila; en celular (tarjeta ancha) queda al lado */
+  .fx-sel{container-type:inline-size}
+  @container (max-width:280px){
+    .fx-opt{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"rk nm" "tr tr";row-gap:5px}
+    .fx-rk{grid-area:rk} .fx-nm{grid-area:nm}
+    .fx-tr{grid-area:tr;display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;padding-top:5px;border-top:1px solid #e5e7eb}
+    .fx-opt{padding:9px 10px}
+    .fx-tr b,.fx-tr small{display:inline;margin:0}
+    .fx-tr b{font-size:.95em}
+    .fx-tr small{font-size:.75em}}
+  /* Cápsula limpia (dim.selLimpio): una columna, sin número ni unidad; selección sutil con borde fino uniforme y fondo suave */
+  .fx-opt.fx-lim{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:10px 12px}
+  .fx-opt.fx-lim .fx-nm b{font-size:1.02em}
+  .fx-opt.fx-lim .fx-tr{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;padding:0;border:0}
+  .fx-opt.fx-lim .fx-tr b,.fx-opt.fx-lim .fx-tr small{display:inline;margin:0}
+  .fx-opt.fx-lim .fx-tr b{font-size:.95em}
+  .fx-opt.fx-lim .fx-tr small{font-size:.8em}
+  .fx-opt.fx-lim[aria-pressed="true"]{background:rgba(18,48,61,.05);border-color:#9fb1bc;box-shadow:none}
+  /* Foco limpio (dim.focoLimpio): cifra del mes a la izquierda y las dos comparativas enfrente; estilos propios */
+  .fx-hero2{display:block}
+  .fx-t2{margin:0 0 10px;font-size:1.05em;font-weight:700;line-height:1.25}
+  .fx-top2{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}
+  .fx-top2:not(:has(.fx-orig)){grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}   /* sin Exterior: cifra grande (y su unidad) centrada */
+  .fx-big2{font-weight:800;font-size:clamp(1.8rem,7vw,2.4rem);line-height:1;color:#12303d;white-space:nowrap}
+  .fx-big2 span{display:block;margin:6px 0 0;font-size:.45em;line-height:1.1;font-weight:700;color:#6f8695}
+  .fx-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;min-width:0}
+  .fx-c{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .fx-c span{font-size:.8em;line-height:1.25}
+  .fx-c b{font-size:1.02em;line-height:1.2;white-space:nowrap}
+  /* Origen (Colombia | Exterior) lado a lado; se apilan solas cuando no caben (celular) */
+  .fx-orig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;min-width:0}
+  .fx-o{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;min-width:0;padding:8px 10px;border:1px solid #e5e7eb;border-radius:10px}
+  .fx-o span{font-size:.8em;line-height:1.25;font-weight:600}
+  .fx-o b{font-size:1.1em;line-height:1.2;white-space:nowrap;color:#12303d}
+  .fx-o small{font-size:.85em;line-height:1.2;color:#6f8695;white-space:nowrap}
+  @media(max-width:600px){.fx-top2{column-gap:10px}.fx-orig{gap:8px}.fx-o{padding:6px 8px}.fx-o b{font-size:1em;white-space:normal}}
+  @media(min-width:601px){
+    body .top.fx{gap:8px!important}
+    body .top.fx>.fx-foco,body .top.fx>.fx-tray{padding-top:10px!important;padding-bottom:10px!important}
+    .fx-foco .fx-tabs{margin:0 0 6px}
+    .fx-tray .head{margin-bottom:2px}
+    .fx-th{margin:0 0 4px!important}
+    .fx-foco .gf,.fx-tray .gf{margin-top:0}}
+  /* Por tema: paneles más cerca de la barra de pestañas (sin hueco superior) y tarjeta inferior con aire abajo, sin recorte, antes del bloque publicitario */
+  @media(min-width:601px){
+    body[data-av-vista="comp"] #app{margin-top:0!important;padding-top:12px!important;padding-bottom:32px!important;box-sizing:border-box}
+    body[data-av-vista="comp"] .top.fx{margin-top:0!important;padding-top:0!important;margin-bottom:28px!important}
+    body[data-av-vista="comp"] .top.fx>.fx-foco,body[data-av-vista="comp"] .top.fx>.fx-sel{margin-top:0!important}
+    body[data-av-vista="comp"] .top.fx>.fx-tray{padding-bottom:20px!important;overflow:visible!important}
+    body[data-av-vista="comp"] .fx-tray svg{overflow:visible}}
+  .fx-thead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 10px}
+  .fx-thead .fx-t2{margin:0;min-width:0}
+  .fx-back{appearance:none;margin:0;padding:5px 12px;font:inherit;font-weight:600;font-size:.88em;color:#12303d;background:#fff;border:1px solid #d3dbe1;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .fx-back[hidden]{display:none}
+  .fx-back:hover{background:#f6f9fb}
+  .fx-back:focus-visible{outline:2px solid #12303d;outline-offset:2px}
+  /* Vista de países: solo título + volver + lista; se ocultan cifras de octubre, comparativas, fuente y origen */
+  .fx-o-btn{appearance:none;margin:0;font:inherit;color:inherit;text-align:center;background:#fff;cursor:pointer;transition:background .15s,border-color .15s}
+  .fx-o-btn:hover{background:#f6f9fb}
+  .fx-o-btn[aria-pressed="true"]{background:rgba(18,48,61,.06);border-color:#9fb1bc}
+  .fx-o-btn:focus-visible{outline:2px solid #12303d;outline-offset:2px}
+  .fx-orig .fx-o:only-child{grid-column:1 / -1}
+  #fxPais{display:none}
+  .fx-vext #fxPais{display:block}
+  .fx-vext #fxDep{display:none}
+  .fx-phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 6px}
+  .fx-phead .fx-h{margin:0}
+  #fxPais:not(:empty){margin-top:2px}
+  .fx-vpais .fx-top2,.fx-vpais .fx-src2,.fx-vpais .fx-tog,.fx-vpais #fxDep{display:none!important}
+  #fxDep:not(:empty){margin-top:2px}
+  #fxDep .fx-note{margin:6px 2px 0}
+  .fx-vpais .fx-pais{margin-top:0;padding-top:0;border-top:0}
+  .fx-src2{display:block;margin-top:10px;font-size:.78em;line-height:1.3}
+  .fx-tog{appearance:none;display:block;width:100%;margin:0;padding:8px 12px;font:inherit;font-weight:600;font-size:.92em;text-align:left;color:#12303d;background:#fff;border:1px solid #d3dbe1;border-radius:10px;cursor:pointer}
+  .fx-tog:hover{background:#f6f9fb}
+  .fx-tog:focus-visible{outline:2px solid #12303d;outline-offset:2px}
+  .fx-tog::after{content:'▸';float:right;color:#6f8695}
+  .fx-pais-body{margin-top:8px}
+  .fx-pais-body[hidden]{display:none}
+  .fx-note{margin:12px 2px 0;font-size:.82em;line-height:1.3}
+  #fxGeo:not(:empty){margin-top:2px}
+  .fx-geo{margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb}
+  /* Mismo ancho en Departamentos y Países: se reserva siempre el espacio de la barra de desplazamiento (la lista de países es más corta y, sin esto, el panel y las filas se ensanchan al quitarse la barra);
+     y las listas nunca empujan el ancho de la tarjeta */
+  #app{scrollbar-gutter:stable}
+  #fxDep,#fxPais,.fx-geo{min-width:0;max-width:100%}
+  .fx-geo .glist{scrollbar-gutter:stable;overflow-x:hidden}
+  .fx-geo .tr.g .nm{min-width:0}
+  .fx-h{margin:0 0 6px;font-size:1em;font-weight:700;line-height:1.2}
+  .fx-hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .fx-hc{display:flex;flex-direction:column;align-items:flex-end;flex:none;font-size:.78em;line-height:1.25;color:#6f8695;text-align:right;white-space:nowrap}
+  .fx-hc b{font-weight:600}
+  .fx-geo .glist{max-height:340px;overflow-y:auto}
+  .fx-geo .gwrap>.ref{display:none}
+  .fx-geo .tr.g{padding:5px 6px;gap:2px 10px}
+  .fx-geo .tr.g .vl strong{font-size:16px}
+  .fx-geo .tr.g .nm{gap:3px}
+  .fx-geo .tr.g .nm>small{font-size:11.5px}
+  /* Pestañas de la trayectoria: sin recortar el texto (se parte en dos líneas si hace falta) */
+  .fx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  body .top.fx .fx-tabs button{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2!important;padding:5px 10px!important;text-align:center}`;
+  if (Object.values(dims).some(d => d.foco) && !document.getElementById('avFocoCss')) { const sf = document.createElement('style'); sf.id = 'avFocoCss'; sf.textContent = FOCO_CSS; document.head.appendChild(sf); }
+
+  // ---- Vista departamental en bloques (dim.tres, opcional) ----
+  // dim.tres = {resumen: (x, D) => {kick, ttl, big, unit, cel: [{l, v, u}], src}, graficas: (x, D) => [{lbl, titulo, sub, datos, ov}]}
+  // Arriba: resumen del elemento (nombre, cifra grande y cantidades por tema) y, dentro del mismo panel, su lista dim.hijos (p. ej. municipios) con scroll interno.
+  // Debajo: una gráfica de barras independiente por cada elemento de graficas() (cada una con su título, su unidad y su propia escala). Selector a la derecha (escritorio).
+  // En celular sigue siendo un carrusel de fichas: resumen + lista, y una ficha por gráfica
+  const esTres = () => !!(dims[st.vista] && dims[st.vista].tres);
+  const TRES_CSS = `
+  .dp-wrap{container-type:inline-size;min-width:0}
+  .dp-kick{margin:0 0 2px;font-size:.8em;line-height:1.2;color:#6f8695}
+  .dp-t{margin:0 0 10px;font-size:1.2em;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+  /* Cifra grande a la izquierda y los 3 temas a su derecha, uno al lado del otro; si el panel es angosto (< 400 px), la cifra va arriba y los 3 temas debajo */
+  .dp-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 14px;align-items:center}
+  @container (min-width:400px){.dp-row{grid-template-columns:minmax(0,max-content) minmax(0,1fr)}.dp-big{max-width:7.5em}}
+  .dp-row.dp-nb{grid-template-columns:minmax(0,1fr)!important}   /* r.big null: sin cifra grande, los temas ocupan todo el ancho */
+  .dp-big b{display:block;font-weight:800;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1;color:#12303d;white-space:nowrap}
+  .dp-big span{display:block;margin-top:5px;font-size:.85em;line-height:1.15;font-weight:600;color:#6f8695}
+  /* Cada tema: nombre, cifra, unidad y, debajo, el % que representa del total de ese tema (x.p, opcional) */
+  .dp-cel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+  .dp-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0;padding:8px 5px;border:1px solid #e5e7eb;border-radius:10px}
+  .dp-l{display:flex;align-items:center;justify-content:center;min-height:2.3em;font-size:.75em;line-height:1.15;font-weight:600;color:#12303d;white-space:normal;overflow-wrap:anywhere}
+  .dp-c b{font-size:1.1em;line-height:1.15;color:#12303d;white-space:nowrap}
+  .dp-c small{font-size:.75em;line-height:1.2;color:#6f8695;white-space:nowrap}
+  .dp-p{align-self:stretch;margin-top:3px;padding-top:4px;border-top:1px solid #e5e7eb;font-size:.82em;line-height:1.2;font-weight:700;color:#12303d;white-space:nowrap}
+  .dp-mun{margin-top:14px;padding-top:12px;border-top:1px solid #e5e7eb;min-width:0;max-width:100%}
+  .dp-mh{margin:0 0 6px;font-size:1em;font-weight:700;line-height:1.2}
+  .dp-mun .gwrap{min-width:0;max-width:100%}
+  .dp-mun .gwrap>.ref{display:none}
+  .dp-mun .glist{height:auto!important;max-height:300px!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-gutter:stable}
+  .dp-mun .tr.g{padding:5px 6px;gap:2px 10px}
+  .dp-mun .tr.g .vl strong{font-size:16px}
+  .dp-mun .tr.g .nm{gap:3px;min-width:0}
+  .dp-mun .tr.g .nm>small{font-size:11.5px}
+  .dp-src{display:block;margin-top:10px;font-size:.78em;line-height:1.3}
+  .dp-g svg{overflow:visible;width:100%;height:auto;display:block}
+  .dp-3{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}   /* gráficas: una debajo de otra */
+  .dp-mini{min-width:0}
+  .dp-mt{margin:0;font-size:.95em;font-weight:700;line-height:1.2}
+  .dp-ms{margin:2px 0 4px;font-size:.8em;line-height:1.2;color:#6f8695}
+  .dp-mini .gf{margin:0}
+  .dp-ley{margin:8px 0 0;font-size:.82em;line-height:1.3}
+  .top.dp .cl .clfoot,.top.dp .cl .head small:empty{display:none!important}
+  /* dim.tres.tabs: botones sobre el selector (como Por tema); la vista inactiva se oculta y la activa ocupa el espacio de las dos tarjetas */
+  body .top.dp .car>.card.dp-off{display:none!important}
+  .top.dp>.cnav{display:none!important}
+  .top.dp .cl .fx-tabs{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 12px;width:100%;box-sizing:border-box}
+  body .top.dp .cl .fx-tabs button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:6px 8px!important}
+  @media(max-width:600px){.dp-mun .glist{max-height:230px!important}.dp-3{grid-template-columns:1fr;gap:18px}.dp-mt{min-height:0}}
+  @media(min-width:601px){
+    /* Misma disposición que Por tema: bloques a la izquierda (2/3), selector a la derecha (1/3); sin alturas fijas, para que nada quede recortado */
+    body .top.dp{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;grid-template-areas:"main sel"!important;gap:14px!important;direction:ltr!important;align-items:stretch!important;height:auto!important;max-height:none!important;overflow:visible!important}
+    body .top.dp>.cnav{display:none!important}
+    body .top.dp>.cl{grid-area:sel!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;box-sizing:border-box}
+    /* El selector se estira a la altura de la columna izquierda; su lista ocupa el resto y desplaza por dentro */
+    body .top.dp>.cl{display:flex!important;flex-direction:column!important}
+    body .top.dp .cl #lista{flex:1 1 0!important;height:auto!important;min-height:280px!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important}
+    body .top.dp>.carw{grid-area:main!important;display:block!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important}
+    body .top.dp .car{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;scroll-snap-type:none!important}
+    body .top.dp .car>.card{display:block!important;order:0!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;box-sizing:border-box;overflow:visible!important}
+    body .top.dp .car>.card.dp-g{padding-bottom:18px!important}
+    /* Margen superior equilibrado (ya lo fija sel-der) y aire inferior para que los paneles cierren limpios sobre el footer */
+    body[data-av-vista="dep"] #app{padding-bottom:32px!important;box-sizing:border-box}
+    body[data-av-vista="dep"] .top.dp{margin-bottom:28px!important}}`;
+  if (Object.values(dims).some(d => d.tres) && !document.getElementById('avTresCss')) { const s5 = document.createElement('style'); s5.id = 'avTresCss'; s5.textContent = TRES_CSS; document.head.appendChild(s5); }
+  function tresRender() {
+    const v = st.vista, c = dims[v];
+    $('#app').innerHTML = `
+      <div class="top dp sel-der" id="top">
+        <section class="card cl" aria-label="${esc(tit0(c))}">
+          ${c.tres.tabs ? '<div class="tabs htabs gtabs fx-tabs" id="dpTabs" role="group" aria-label="Vista del panel"></div>' : ''}
+          <div class="head"><h2>${esc(tit0(c))}</h2><small class="mute">${med(c)}</small></div>
+          <div class="clfoot"><small class="mute clm">${med(c)}</small><p class="ref">${c.ref(D)}</p></div>
+          <div class="selW"><span class="selT" id="selT"></span><select class="selL" id="selLista" aria-label="Elegir"></select></div>
+          <div class="list" id="lista"></div>
+        </section>
+        <div class="cnav" id="cnav"></div>
+        <div class="carw"><div class="car">
+          <section class="card dp-res" id="dpRes" data-lbl="${esc(c.una)}" aria-label="${esc(c.una)}"></section>
+          <section class="card cg dp-g" id="dpGs" data-lbl="${esc(c.tres.lbl || 'Trimestre móvil')}" aria-label="${esc(c.tres.lbl || 'Trimestre móvil')}"></section>
+        </div></div>
+      </div>`;
+    lista();
+  }
+  // Dibuja las minigráficas al ancho real de su columna (1 unidad del dibujo = 1 px): la letra se ve nítida y la tarjeta queda baja
+  function tresCharts() {
+    if (!esTres()) return;
+    const s = cur(), c = dims[s.tipo], gs = c.tres.graficas(s.d, D), cols = document.querySelectorAll('#dpGs .dp-gc'); if (!cols.length) return;
+    const w = Math.floor(cols[0].clientWidth) || 260;
+    cols.forEach((el, i) => { const g = gs[i]; if (g) el.innerHTML = graf(g.datos || [], false, 'ent', true, {...g.ov, ancho: w}).replace(/<p class="ref"[^>]*>[\s\S]*?<\/p>/g, ''); });
+    const dp = $('#dpGs'); if (dp) dp.dataset.w = w;
+  }
+  // dim.tres.tabs (opcional) = {tray: 'Trayectoria', mes: D => etiqueta del mes}: botones sobre el selector. 'mes' (por defecto) = resumen + municipios; 'tray' = las gráficas, una debajo de otra.
+  // Sin tabs se ven las dos tarjetas, como antes. Las gráficas se dibujan al mostrarse, porque su ancho se mide en pantalla
+  function tresTabs() {
+    const s = cur(), c = dims[s.tipo], tb = c.tres.tabs, tw = $('#dpTabs');
+    if (tb && tw) {
+      const k = st.dtab === 'tray' ? 'tray' : 'mes', lm = typeof tb.mes === 'function' ? tb.mes(D) : tb.mes || 'Mes';
+      tw.innerHTML = [['tray', tb.tray || 'Trayectoria'], ['mes', lm]].map(([v, l]) => `<button type="button" data-dtab="${v}" aria-pressed="${v === k}">${esc(l)}</button>`).join('');
+      $('#dpRes').classList.toggle('dp-off', k !== 'mes'); $('#dpGs').classList.toggle('dp-off', k !== 'tray');
+    }
+    if (!tb || st.dtab === 'tray') tresCharts();
+    carNav(true);
+  }
+  let tresRz = 0;
+  window.addEventListener('resize', () => { clearTimeout(tresRz); tresRz = setTimeout(() => { const dp = $('#dpGs'), c0 = dp && dp.querySelector('.dp-gc'); if (D && esTres() && c0 && c0.clientWidth && Math.floor(c0.clientWidth) !== +dp.dataset.w) tresCharts(); }, 150); });
+  function tresPaint() {
+    const s = cur(), c = dims[s.tipo], d = s.d, r = c.tres.resumen(d, D), gs = c.tres.graficas(d, D), hs = c.hijos ? c.hijos.get(d) : [];
+    const res = $('#dpRes'); if (!res) return;
+    res.innerHTML = `<div class="dp-wrap"><div class="dp-kick">${esc(r.kick)}</div><h2 class="dp-t">${esc(r.ttl)}</h2>
+      <div class="dp-row${r.big == null ? ' dp-nb' : ''}">
+        ${r.big == null ? '' : `<div class="dp-big"><b>${r.big}</b><span>${r.unit}</span></div>`}
+        <div class="dp-cel">${r.cel.map(x => `<div class="dp-c"><span class="dp-l">${esc(x.l)}</span><b>${x.v}</b><small>${esc(x.u)}</small>${x.p ? `<span class="dp-p">${esc(x.p)}</span>` : ''}</div>`).join('')}</div>
+      </div></div>
+      ${c.hijos ? `<div class="dp-mun" id="dpMun"><div class="dp-mh">${esc(hlab(c.hijos, d))}${hs.length ? ` (${hs.length})` : ''}</div>${hijosHtml(d, c)}</div>` : ''}
+      ${r.src ? `<small class="mute dp-src">${esc(r.src)}</small>` : ''}`;
+    // Una sola tarjeta: título del bloque, las minigráficas en columnas iguales (una columna en celular) y una leyenda compartida al pie
+    const gt = $('#dpGs'); if (gt) gt.innerHTML = `<div class="head"><h2><span class="serTx">${esc(c.tres.titulo ? c.tres.titulo(d, D) : '')}</span></h2></div>
+      <div class="dp-3">${gs.map(g => `<div class="dp-mini"><h3 class="dp-mt">${esc(g.titulo)}</h3><p class="dp-ms">${esc(g.sub || '')}</p><div class="dp-gc"></div></div>`).join('')}</div>
+      ${c.tres.ley ? `<p class="ref dp-ley">${c.tres.ley}</p>` : ''}`;
+    tresTabs();
+  }
+
   function hero() {
+    if (esTres()) return tresPaint();
+    if (esFoco()) return focoPaint();
     if (esCombo()) return comboPaint();
     const s = cur(), per = D.periodo, c = dims[s.tipo], enE = !!c, h = enE ? c.hero(s.d, D) : cfg.nac(D);
     const src = h.src || `${per.etiqueta} · Fuente: ${D.fuente}`;
@@ -354,6 +893,9 @@ function init(cfg) {
     // c.fila (opcional): (x, D) => {valTxt, det, sub, delta}. Pinta la lista con el estilo "Top": ranking, nombre, barra, detalle bajo la barra y valor a la derecha (sin fondo de color)
     if (c.fila) { const mxv = Math.max(...its.map(x => c.val(x) || 0), .01);
       l.innerHTML = its.map((x, i) => { const r = c.fila(x, D);
+        // r.solo (opcional): fila limpia, solo el secuencial y el nombre (sin barra ni cifras)
+        if (r.solo) return `<button type="button" class="tr g lrow solo" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.nom(x))}" aria-pressed="${sel === x}">
+          <span class="rk">${i + 1}</span><span class="nm"><span class="wrap">${esc(c.nom(x))}</span></span>${r.valTxt ? `<span class="vl"><strong>${r.valTxt}</strong></span>` : ''}</button>`;
         return `<button type="button" class="tr g lrow" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.nom(x))}" aria-pressed="${sel === x}">
           <span class="rk">${i + 1}</span>
           <span class="nm"><span class="wrap">${esc(c.nom(x))}</span><span class="bar"><b class="${cls(r.delta)}" style="width:${100 * (c.val(x) || 0) / mxv}%"></b></span>${r.det ? `<small class="mute">${esc(r.det)}</small>` : ''}</span>
@@ -399,7 +941,7 @@ function init(cfg) {
   }
 
   function serie() {
-    if (esCombo()) return;
+    if (esCombo() || esFoco() || esTres()) return;
     const s = cur();
     const anual = !!(s.anios && s.anios.length > 1), dat = anual ? s.anios : s.datos || [];   // años móviles si hay al menos 2
     if (st.vista === 'gen') {
@@ -443,11 +985,11 @@ function init(cfg) {
     // G.escalaPropia (opcional): los temas tienen unidades distintas (t, laboratorios...), así que cada tema usa su propia escala (la altura es relativa a su máximo) y la cifra de cada barra es el valor real
     const mxT = grupos && G.escalaPropia ? d.find(p => p.temas).temas.map((_, j) => Math.max(0, ...d.map(p => ((p.temas || [])[j] || {}).valor || 0))) : null,
       vy = (j, v) => mxT ? (mxT[j] ? (v || 0) / mxT[j] : 0) : (v || 0), fv = (t, v) => fmt(v || 0, t.dec != null ? t.dec : dec);
-    const dec = dcv(grupos ? d.flatMap(p => (p.temas || []).map(t => ({valor: t.valor}))) : d, ctx), un = ucv(ctx);
+    const dec = dcv(grupos ? d.flatMap(p => (p.temas || []).map(t => ({valor: t.valor}))) : d, ctx), un = ucv(ctx, d);
     // Mismo mes por año: la variación frente al año anterior se calcula (diferencia entre años consecutivos) si el JSON no la trae
     d = d.map((p, i) => ({...p, _v: !mm ? p[G.vf] : p[G.vf] != null ? p[G.vf] : (G.calcMM && i ? +(p.valor - d[i - 1].valor).toFixed(4) : null)}));
     const vmm = mm && d.some(p => p._v != null), yoy = !mm && d.some(p => p._v != null), var2 = !!anual && yoy && !grupos;   // var2: la variación vs. el año móvil anterior va bajo cada etiqueta
-    const W = 520, H = MOV.matches ? 190 : 250, L = barY ? 16 : vmm ? 40 : anual ? 56 : 24, R = barY ? 16 : vmm ? 40 : anual ? 56 : 24, T = 30, B = vmm || var2 ? (barY && MOV.matches ? 66 : 58) : grupos && MOV.matches && d.some(p => (p.rango || p.mes || '').length > 11) ? 50 : 34, paso = d.length > 13 ? Math.ceil(d.length / 8) : 1;
+    const W = G.ancho || 520, H = G.mini ? (G.alto || 150) : MOV.matches ? 190 : (G.alto || 250), L = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, R = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, T = G.mini ? 22 : 30, B = G.mini ? (W < 220 ? 48 : 62) : vmm || var2 ? (barY && MOV.matches ? 66 : 58) : grupos && MOV.matches && d.some(p => (p.rango || p.mes || '').length > 11) ? 50 : 34, paso = d.length > 13 ? Math.ceil(d.length / 8) : 1;
     const vs = mxT ? [0, 1] : grupos ? d.flatMap(p => p.temas.map(t => t.valor || 0)) : d.map(p => p.valor), mn = Math.min(...vs), mx = Math.max(...vs);
     // Barras apiladas Colombia / Exterior (opcional): si los puntos traen colombia y exterior, la escala arranca en 0 y la línea queda sobre el tope de cada barra
     const bars = !mm && d.some(p => p.colombia != null && p.exterior != null);
@@ -481,11 +1023,16 @@ function init(cfg) {
       } else if (barY) brs += `<g>${tip || `<title>${esc(p.rango || p.mes)}: ${fmt(p.valor, dec)}${un}</title>`}<rect x="${x(i) - bwY / 2}" y="${y(p.valor)}" width="${bwY}" height="${Math.max(0, y(0) - y(p.valor))}" fill="${cp || '#aebfc8'}" rx="3"/></g>`;
       else pts += `<circle cx="${x(i)}" cy="${y(p.valor)}" r="${ult ? 7 : 4.5}" fill="${ult ? '#fff' : cp || 'var(--ink)'}" stroke="${ult ? cp || 'var(--acc)' : 'none'}" stroke-width="3.5">${tip}</circle>`;
       if (!grupos && (mm || anual || i === 0 || ult || p.valor === mx || p.valor === mn))
-        lab += `<text class="v" x="${x(i)}" y="${y(p.valor) - 12}" text-anchor="${anual ? 'middle' : i === 0 ? 'start' : ult ? 'end' : 'middle'}">${fmt(p.valor, dec)}</text>`;
-      if ((d.length - 1 - i) % paso === 0) lab += barY && MOV.matches && et.includes('–') && et.length > 11   // celular: el rango va en dos líneas
+        lab += `<text class="v" x="${x(i)}" y="${y(p.valor) - (G.mini ? 6 : 12)}" text-anchor="${anual ? 'middle' : i === 0 ? 'start' : ult ? 'end' : 'middle'}"${G.mini ? ' style="font-size:11px"' : ''}>${fmt(p.valor, dec)}</text>`;
+      // Miniatura: columna ancha -> "Ago–Oct" / "22" en dos líneas; columna angosta (< 40 px por barra) -> solo el año (el rango va en el título) y variaciones en dos filas alternas
+      if (G.mini) { const ix = et.lastIndexOf(' '), a1 = ix > 0 ? et.slice(0, ix) : et, a2 = ix > 0 ? et.slice(ix + 1) : '', y0 = H - B;
+        lab += W < 220 ? `<text x="${x(i)}" y="${y0 + 14}" text-anchor="middle" style="font-size:10px">${esc(a2 || a1)}</text>`
+          : `<text text-anchor="middle" style="font-size:10px"><tspan x="${x(i)}" y="${y0 + 24}">${esc(a1)}</tspan><tspan x="${x(i)}" y="${y0 + 36}">${esc(a2)}</tspan></text>`; }
+      else if ((d.length - 1 - i) % paso === 0) lab += barY && MOV.matches && et.includes('–') && et.length > 11   // celular: el rango va en dos líneas
         ? `<text x="${x(i)}" text-anchor="middle"><tspan x="${x(i)}" y="${grupos ? H - 22 : H - 40}">${esc(et.split('–')[0])}–</tspan><tspan x="${x(i)}" y="${grupos ? H - 8 : H - 26}">${esc(et.split('–')[1])}</tspan></text>`
         : `<text x="${x(i)}" y="${vmm || var2 ? H - 30 : H - 8}" text-anchor="middle">${mm ? p.anio : esc(et)}</text>`;
-      if (var2 && p._v != null) lab += `<text class="v" x="${x(i)}" y="${H - 9}" text-anchor="middle" style="fill:${colT(p._v)};font-size:15px">${sg(p._v, 1)}${G.vs}</text>`;
+      if (G.mini && var2 && p._v != null) lab += `<text class="v" x="${x(i)}" y="${W < 220 ? H - B + 27 + (i % 2) * 11 : H - 8}" text-anchor="middle" style="fill:${colT(p._v)};font-size:${W < 220 ? 9 : 10}px">${sg(p._v, W < 220 || Math.abs(p._v) >= 100 ? 0 : 1)}%</text>`;
+      else if (var2 && p._v != null) lab += `<text class="v" x="${x(i)}" y="${H - 9}" text-anchor="middle" style="fill:${colT(p._v)};font-size:15px">${sg(p._v, 1)}${G.vs}</text>`;
       if (vmm && p._v != null) lab += `<text class="v" x="${x(i)}" y="${H - 9}" text-anchor="middle" style="fill:${colT(p._v)};font-size:15px">${sg(p._v, 1)}${G.vs}</text>`;
     });
     const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Serie de ${mm ? 'años' : anual ? PM.card.toLowerCase() : 'meses'}">${brs}${seg}${pts}${lab}</svg>`;
@@ -496,10 +1043,23 @@ function init(cfg) {
     return yoy ? `<div class="gf">${svg}${nota(G.ley || '<span class="up">●</span> por encima del mismo mes del año anterior &nbsp; <span class="dn">●</span> por debajo')}${leyB}</div>` : bars ? `<div class="gf">${svg}${leyB}</div>` : svg;
   }
 
+  window.addEventListener('resize', () => { if (D) fxAlign(); });
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !D) return;
+    if (b.dataset.ptog != null || b.dataset.pback != null) {   // países del exterior: cambio de vista dentro de la tarjeta (cifras del mes <-> lista de países)
+      const fo = $('#fxFoco'), bd = $('#fxPaisBody'), tg = fo.querySelector('[data-ptog]'), bk = fo.querySelector('[data-pback]'), abrir = b.dataset.ptog != null;
+      if (!bd || !tg || !bk) return;
+      fo.classList.toggle('fx-vpais', abrir); bd.hidden = !abrir; bk.hidden = !abrir; tg.setAttribute('aria-expanded', String(abrir));
+      (abrir ? bk : tg).focus(); return; }
+    if (b.dataset.xsel != null) {   // tarjetas Colombia / Exterior: alternan la lista de abajo entre Departamentos y Países del exterior
+      const fo = $('#fxFoco'), ext = b.dataset.xsel === 'ext' && !!fo.querySelector('[data-xsel="ext"]'); fo.classList.toggle('fx-vext', ext);
+      fo.querySelectorAll('[data-xsel]').forEach(k => { const on = (k.dataset.xsel === 'ext') === ext; k.setAttribute('aria-pressed', String(on)); });
+      fxAlign(); return; }
+    if (b.dataset.dtab != null) { st.dtab = b.dataset.dtab; tresTabs(); return; }   // botones Trayectoria / mes de Dptos
+    if (b.dataset.fvt != null) { st.fxv = b.dataset.fvt; focoPaint(); return; }   // pestañas del panel superior
+    if (b.dataset.ftab != null) { st.fxt = +b.dataset.ftab; focoTray(); return; }   // pestañas de la trayectoria temporal (vista con foco)
     if (b.dataset.ctab != null) { st.ctab = b.dataset.ctab; comboPaint(); return; }   // pestañas de la tarjeta superior (combo)
-    if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; st.ctab = 'serie'; render(); $('#app').scrollTo({top: 0}); return; }
+    if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; st.ctab = 'serie'; st.fxt = 0; st.fxv = '12m'; st.dtab = 'mes'; render(); $('#app').scrollTo({top: 0}); return; }
     if (b.dataset.gn != null) { st.gn = +b.dataset.gn; serie(); return; }   // pestañas de la primera tarjeta de Nacional
     if (b.dataset.gtab != null) { st.gtab = +b.dataset.gtab; serie(); return; }   // pestañas de gráficas
     if (b.dataset.htab) { st.htab = b.dataset.htab; hero(); const c = $('.car'); if (c) c.scrollTo({left: 0, behavior: 'smooth'}); return; }
