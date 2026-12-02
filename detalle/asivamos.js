@@ -468,9 +468,11 @@ function init(cfg) {
         <section class="card fx-sel" id="fxSel" data-lbl="${esc(tit0(c))}" aria-label="${esc(tit0(c))}">
           ${c.fxTop != null ? '<div class="tabs htabs gtabs fx-tabs" id="fxVtabs" role="group" aria-label="Vista del panel"></div>' : ''}
           <div class="head"><h2>${esc(tit0(c))}</h2>${c.selLimpio ? '<div class="fx-cols mute"><small>Periodo</small><small>Tendencia</small></div>' : `<small class="mute">Tendencia mensual${rg ? ` · últimos ${N} meses (${esc(rg)})` : ''}</small>`}</div>
+          ${c.fxTop != null ? `<div class="fx-pick"><span class="fx-pickT" id="fxPickT"></span><select id="fxSelect" aria-label="${esc(c.una)}">${its.map((x, i) => { const t = tds[i], nm = c.nomCorto ? c.nomCorto(x) : c.nom(x); return `<option value="${todas.indexOf(x)}">${esc(nm)}${t ? ` · ${t.cifra}%/mes ${t.flecha}` : ''}</option>`; }).join('')}</select></div>` : ''}
           <div class="fx-opts" role="group" aria-label="${esc(c.una)}">${opts}</div>
           ${nota ? `<p class="ref fx-note">${nota}</p>` : ''}
         </section>
+        ${c.fxTop != null ? '<div class="tabs htabs gtabs fx-tabs fx-tabsm" id="fxVtabsM" role="group" aria-label="Vista del panel"></div>' : ''}
         <section class="card fx-foco" id="fxFoco" aria-label="${c.fxTop != null ? 'Últimos 12 meses y foco del mes' : 'Foco del mes'}">${c.fxTop != null
           ? `<div id="fxV12" hidden></div><div id="fxVmes"><div class="fx-hero2" id="fxHero"></div><div id="fxGeo"></div><div id="fxDep"></div><div id="fxPais"></div></div>`
           : `<div class="${c.focoLimpio ? 'fx-hero2' : 'hero fx-hero'}" id="fxHero"></div><div id="fxGeo"></div>`}</section>
@@ -480,6 +482,7 @@ function init(cfg) {
   function focoPaint() {
     const s = cur(), v = st.vista, c = dims[v], d = s.d, h = c.foco(d, D);
     document.querySelectorAll('#fxSel [data-e]').forEach(b => b.setAttribute('aria-pressed', items(v)[b.dataset.e] === d));
+    const fxs = $('#fxSelect'); if (fxs) { fxs.value = String(items(v).indexOf(d)); const pt = $('#fxPickT'); if (pt && fxs.selectedOptions[0]) pt.textContent = fxs.selectedOptions[0].textContent; }
     $('#fxFoco').classList.remove('fx-vpais', 'fx-vext');   // al cambiar de tema se vuelve a la vista normal de cifras
     // Desglose geográfico: solo los que traen elementos (sin listas ni pestañas vacías)
     // Encabezado del listado. hj.unidad y hj.subCab (opcionales; texto o (d, D) => texto) van a la derecha, encima de la columna de valores (cifra / segunda línea),
@@ -545,11 +548,22 @@ function init(cfg) {
     const s = cur(), c = dims[s.tipo]; if (c.fxTop == null) return;
     const g = c.graficas[c.fxTop], v = st.fxv === 'mes' ? 'mes' : '12m';
     // dim.fxTrayLbl (opcional): nombre del botón principal de la trayectoria (p. ej. 'Trayectoria'); el otro botón es el mes. Con él, la gráfica de 12 meses conserva su título
-    $('#fxVtabs').innerHTML = [['12m', c.fxTrayLbl || g.lbl], ['mes', (h && h.kick) || 'Mes']].map(([k, l]) => `<button type="button" data-fvt="${k}" aria-pressed="${k === v}">${esc(l)}</button>`).join('');
-    $('#fxV12').innerHTML = trayBody(g, !c.fxTrayLbl);
-    $('#fxV12').hidden = v !== '12m'; $('#fxVmes').hidden = v !== 'mes';
+    const fvb = [['12m', c.fxTrayLbl || g.lbl], ['mes', (h && h.kick) || 'Mes']].map(([k, l]) => `<button type="button" data-fvt="${k}" aria-pressed="${k === v}">${esc(l)}</button>`).join('');
+    $('#fxVtabs').innerHTML = fvb; const fvm = $('#fxVtabsM'); if (fvm) fvm.innerHTML = fvb;
+    const g2 = c.fxTray != null && c.fxTray !== c.fxTop ? c.graficas[c.fxTray] : null;
+    // Celular: las dos gráficas de trayectoria van en un carrusel dentro de esta tarjeta (la tarjeta inferior se oculta por CSS); en escritorio solo se ve la primera
+    $('#fxV12').innerHTML = g2 ? `<div class="fx-rail"><div class="fx-slide">${trayBody(g, !c.fxTrayLbl)}</div><div class="fx-slide fx-slide2">${trayBody(g2)}</div></div>
+      <div class="fx-dots" role="group" aria-label="Gráficas">${[g, g2].map((x, i) => `<button type="button" data-fxd="${i}" aria-label="${esc(x.lbl)}" aria-current="${i === 0}"></button>`).join('')}</div>` : trayBody(g, !c.fxTrayLbl);
+    const fr = $('#fxV12 .fx-rail'); if (fr) fr.addEventListener('scroll', fxDots, {passive: true});
+    $('#fxV12').hidden = v !== '12m'; $('#fxVmes').hidden = v !== 'mes'; fxDots();
     // Trayectoria = 12 meses (arriba) + la gráfica inferior fija (debajo); en el mes, la tarjeta inferior se oculta
     if (c.fxTrayLbl) { $('#fxTray').style.display = v === '12m' ? '' : 'none'; const tp = $('#top'); if (tp) tp.classList.toggle('fx-sin-tray', v !== '12m'); }
+  }
+  // Puntos del carrusel de trayectoria (celular, Por tema)
+  function fxDots() {
+    const r = $('#fxV12 .fx-rail'), ds = document.querySelectorAll('#fxV12 .fx-dots button'); if (!r || !ds.length) return;
+    const k = r.children.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : r.clientWidth, i = Math.max(0, Math.min(ds.length - 1, Math.round(r.scrollLeft / (k || 1))));
+    ds.forEach((b, j) => b.setAttribute('aria-current', j === i));
   }
   function focoTray() {
     const s = cur(), c = dims[s.tipo], d = s.d, gs = c.graficas;
@@ -587,6 +601,27 @@ function init(cfg) {
   @media(max-width:600px){
     body .top.fx.fx-m{overflow-x:hidden!important}
     body .top.fx .fx-sel .fx-tabs button{font-size:.95em}}
+  /* Celular, Por tema: selector desplegable en lugar de la lista; los botones salen de la tarjeta y quedan debajo de ella */
+  .fx-pick,.fx-tabsm{display:none!important}
+  .fx-slide2,.fx-dots{display:none}
+  @media(max-width:600px){
+    body .top.fx.fx-m{grid-template-areas:"sel" "tabs" "foco"!important}
+    body .top.fx.fx-m>.fx-tray{display:none!important}
+    body .top.fx.fx-m .fx-sel .head{display:none!important}
+    .fx-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+    .fx-rail::-webkit-scrollbar{display:none}
+    .fx-rail>.fx-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+    .fx-rail>.fx-slide2{display:block!important}
+    .fx-dots{display:flex!important;justify-content:center;gap:8px;margin:8px 0 2px}
+    .fx-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#c5ced6;transition:width .2s,background .2s}
+    .fx-dots button[aria-current="true"]{width:22px;background:#13303f}
+    body .top.fx.fx-m>.fx-tabsm{display:flex!important;grid-area:tabs;flex-wrap:nowrap;gap:6px;width:100%!important}
+    body .top.fx.fx-m>.fx-tabsm button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:8px 10px!important;font-size:.95em}
+    body .top.fx.fx-m .fx-sel .fx-tabs,body .top.fx.fx-m .fx-sel .fx-opts,body .top.fx.fx-m .fx-sel .fx-cols,body .top.fx.fx-m .fx-sel .fx-note{display:none!important}
+    body .top.fx.fx-m .fx-sel .fx-pick{display:flex!important;position:relative;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #d3dbe1;border-radius:10px;background:#fff;color:#12303d;font-weight:700}
+    .fx-pickT{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .fx-pick::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid #12303d;border-bottom:2px solid #12303d;transform:rotate(45deg) translateY(-2px)}
+    .fx-pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}}
   .fx-sel .head{display:block;margin:0 0 10px;text-align:left}
   .fx-cols{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:0 12px;font-size:.8em;line-height:1.2}
   .fx-sel .head h2{margin:0 0 2px;font-size:1.05em;font-weight:700;line-height:1.2}
@@ -739,21 +774,39 @@ function init(cfg) {
   .dp-mun .tr.g .vl strong{font-size:16px}
   .dp-mun .tr.g .nm{gap:3px;min-width:0}
   .dp-mun .tr.g .nm>small{font-size:11.5px}
+  .dp-chips{display:flex;flex-wrap:wrap;gap:1px 10px;white-space:nowrap;font-size:12px;line-height:1.35;color:#6f8695}
+  .dp-chips b{color:#1b2f3d;font-weight:700}
+  .dp-chips i{font-style:normal;color:#6f8695}
   .dp-src{display:block;margin-top:10px;font-size:.78em;line-height:1.3}
   .dp-g svg{overflow:visible;width:100%;height:auto;display:block}
-  .dp-3{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}   /* gráficas: una debajo de otra */
+  .dp-3{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}   /* gráficas: una debajo de otra */
   .dp-mini{min-width:0}
-  .dp-mt{margin:0;font-size:.95em;font-weight:700;line-height:1.2}
+  .dp-mt{display:flex;align-items:baseline;gap:6px;margin:0 0 2px;font-size:.95em;font-weight:700;line-height:1.2;white-space:nowrap;min-width:0}
+  .dp-mn{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .dp-mu{flex:none;font-size:.85em;font-weight:500;color:#6f8695}
   .dp-ms{margin:2px 0 4px;font-size:.8em;line-height:1.2;color:#6f8695}
   .dp-mini .gf{margin:0}
-  .dp-ley{margin:8px 0 0;font-size:.82em;line-height:1.3}
+  .dp-ley{margin:4px 0 0;font-size:.82em;line-height:1.3}
   .top.dp .cl .clfoot,.top.dp .cl .head small:empty{display:none!important}
+  /* Celular: los botones salen de la tarjeta del selector y quedan debajo de ella; las 3 gráficas pasan a carrusel (deslizar) con puntos */
+  .dp-tabsm{display:none!important}
+  .dp-dots{display:none}
+  @media(max-width:600px){
+    body .top.dp .cl .fx-tabs{display:none!important}
+    body .top.dp>.dp-tabsm{display:flex!important;flex-wrap:nowrap;gap:6px;width:100%;box-sizing:border-box;margin:0;padding:0}
+    body .top.dp>.dp-tabsm button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:8px 10px!important}
+    body .top.dp .dp-3{display:flex!important;grid-template-columns:none!important;gap:12px;overflow-x:auto!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+    body .top.dp .dp-3::-webkit-scrollbar{display:none}
+    body .top.dp .dp-3>.dp-mini{flex:0 0 100%!important;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+    .dp-dots{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}
+    .dp-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#c5ced6;transition:width .2s,background .2s}
+    .dp-dots button[aria-current="true"]{width:22px;background:#13303f}}
   /* dim.tres.tabs: botones sobre el selector (como Por tema); la vista inactiva se oculta y la activa ocupa el espacio de las dos tarjetas */
   body .top.dp .car>.card.dp-off{display:none!important}
   .top.dp>.cnav{display:none!important}
   .top.dp .cl .fx-tabs{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 12px;width:100%;box-sizing:border-box}
   body .top.dp .cl .fx-tabs button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:6px 8px!important}
-  @media(max-width:600px){.dp-mun .glist{max-height:230px!important}.dp-3{grid-template-columns:1fr;gap:18px}.dp-mt{min-height:0}}
+  @media(max-width:600px){.dp-mun .glist{max-height:230px!important}.dp-3{grid-template-columns:1fr;gap:8px}.dp-mt{min-height:0}}
   @media(min-width:601px){
     /* Misma disposición que Por tema: bloques a la izquierda (2/3), selector a la derecha (1/3); sin alturas fijas, para que nada quede recortado */
     body .top.dp{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;grid-template-areas:"main sel"!important;gap:14px!important;direction:ltr!important;align-items:stretch!important;height:auto!important;max-height:none!important;overflow:visible!important}
@@ -781,6 +834,7 @@ function init(cfg) {
           <div class="selW"><span class="selT" id="selT"></span><select class="selL" id="selLista" aria-label="Elegir"></select></div>
           <div class="list" id="lista"></div>
         </section>
+        ${c.tres.tabs ? '<div class="tabs htabs gtabs fx-tabs dp-tabsm" id="dpTabsM" role="group" aria-label="Vista del panel"></div>' : ''}
         <div class="cnav" id="cnav"></div>
         <div class="carw"><div class="car">
           <section class="card dp-res" id="dpRes" data-lbl="${esc(c.una)}" aria-label="${esc(c.una)}"></section>
@@ -790,42 +844,64 @@ function init(cfg) {
     lista();
   }
   // Dibuja las minigráficas al ancho real de su columna (1 unidad del dibujo = 1 px): la letra se ve nítida y la tarjeta queda baja
+  // Altura de las gráficas: parte de g.ov.alto y se reduce (mínimo TRES_MIN) hasta que la tarjeta de trayectoria no sea más alta que la de “mes” (Octubre)
+  const TRES_MIN = 96;
+  function tresAltoMes() {   // altura de la tarjeta del mes aunque esté oculta (se muestra un instante, sin pintar, y se restaura)
+    const r = $('#dpRes'); if (!r) return 0;
+    const off = r.classList.contains('dp-off'); if (off) r.classList.remove('dp-off');
+    const h = r.offsetHeight; if (off) r.classList.add('dp-off'); return h;
+  }
   function tresCharts() {
     if (!esTres()) return;
     const s = cur(), c = dims[s.tipo], gs = c.tres.graficas(s.d, D), cols = document.querySelectorAll('#dpGs .dp-gc'); if (!cols.length) return;
-    const w = Math.floor(cols[0].clientWidth) || 260;
-    cols.forEach((el, i) => { const g = gs[i]; if (g) el.innerHTML = graf(g.datos || [], false, 'ent', true, {...g.ov, ancho: w}).replace(/<p class="ref"[^>]*>[\s\S]*?<\/p>/g, ''); });
-    const dp = $('#dpGs'); if (dp) dp.dataset.w = w;
+    const w = Math.floor(cols[0].clientWidth) || 260, dp = $('#dpGs');
+    const dibujar = alto => cols.forEach((el, i) => { const g = gs[i]; if (g) el.innerHTML = graf(g.datos || [], false, 'ent', true, {...g.ov, ancho: w, alto}).replace(/<p class="ref"[^>]*>[\s\S]*?<\/p>/g, ''); });
+    let alto = MOV.matches ? 170 : ((gs[0] && gs[0].ov && gs[0].ov.alto) || 128);
+    dibujar(alto);
+    const meta = tresAltoMes();
+    for (let k = 0; k < 3 && meta && dp && dp.offsetHeight > meta && alto > TRES_MIN; k++) {
+      alto = Math.max(TRES_MIN, alto - Math.ceil((dp.offsetHeight - meta) / gs.length) - 1); dibujar(alto);
+    }
+    if (dp) { dp.dataset.w = w; dp.dataset.alto = alto; }
   }
   // dim.tres.tabs (opcional) = {tray: 'Trayectoria', mes: D => etiqueta del mes}: botones sobre el selector. 'mes' (por defecto) = resumen + municipios; 'tray' = las gráficas, una debajo de otra.
   // Sin tabs se ven las dos tarjetas, como antes. Las gráficas se dibujan al mostrarse, porque su ancho se mide en pantalla
   function tresTabs() {
-    const s = cur(), c = dims[s.tipo], tb = c.tres.tabs, tw = $('#dpTabs');
+    const s = cur(), c = dims[s.tipo], tb = c.tres.tabs, tw = $('#dpTabs'), tw2 = $('#dpTabsM');
     if (tb && tw) {
       const k = st.dtab === 'tray' ? 'tray' : 'mes', lm = typeof tb.mes === 'function' ? tb.mes(D) : tb.mes || 'Mes';
-      tw.innerHTML = [['tray', tb.tray || 'Trayectoria'], ['mes', lm]].map(([v, l]) => `<button type="button" data-dtab="${v}" aria-pressed="${v === k}">${esc(l)}</button>`).join('');
+      const bt = [['tray', tb.tray || 'Trayectoria'], ['mes', lm]].map(([v, l]) => `<button type="button" data-dtab="${v}" aria-pressed="${v === k}">${esc(l)}</button>`).join('');
+      tw.innerHTML = bt; if (tw2) tw2.innerHTML = bt;
       $('#dpRes').classList.toggle('dp-off', k !== 'mes'); $('#dpGs').classList.toggle('dp-off', k !== 'tray');
     }
     if (!tb || st.dtab === 'tray') tresCharts();
-    carNav(true);
+    tresDots(); carNav(true);
   }
   let tresRz = 0;
   window.addEventListener('resize', () => { clearTimeout(tresRz); tresRz = setTimeout(() => { const dp = $('#dpGs'), c0 = dp && dp.querySelector('.dp-gc'); if (D && esTres() && c0 && c0.clientWidth && Math.floor(c0.clientWidth) !== +dp.dataset.w) tresCharts(); }, 150); });
   function tresPaint() {
     const s = cur(), c = dims[s.tipo], d = s.d, r = c.tres.resumen(d, D), gs = c.tres.graficas(d, D), hs = c.hijos ? c.hijos.get(d) : [];
     const res = $('#dpRes'); if (!res) return;
-    res.innerHTML = `<div class="dp-wrap"><div class="dp-kick">${esc(r.kick)}</div><h2 class="dp-t">${esc(r.ttl)}</h2>
+    res.innerHTML = `<div class="dp-wrap">${r.kick ? `<div class="dp-kick">${esc(r.kick)}</div>` : ''}<h2 class="dp-t">${esc(r.ttl)}</h2>
       <div class="dp-row${r.big == null ? ' dp-nb' : ''}">
         ${r.big == null ? '' : `<div class="dp-big"><b>${r.big}</b><span>${r.unit}</span></div>`}
         <div class="dp-cel">${r.cel.map(x => `<div class="dp-c"><span class="dp-l">${esc(x.l)}</span><b>${x.v}</b><small>${esc(x.u)}</small>${x.p ? `<span class="dp-p">${esc(x.p)}</span>` : ''}</div>`).join('')}</div>
       </div></div>
-      ${c.hijos ? `<div class="dp-mun" id="dpMun"><div class="dp-mh">${esc(hlab(c.hijos, d))}${hs.length ? ` (${hs.length})` : ''}</div>${hijosHtml(d, c)}</div>` : ''}
+      ${c.hijos ? `<div class="dp-mun" id="dpMun"><div class="dp-mh">${esc(hlab(c.hijos, d))}${hs.length ? ` (${hs.total || hs.length})` : ''}</div>${hijosHtml(d, c)}</div>` : ''}
       ${r.src ? `<small class="mute dp-src">${esc(r.src)}</small>` : ''}`;
     // Una sola tarjeta: título del bloque, las minigráficas en columnas iguales (una columna en celular) y una leyenda compartida al pie
-    const gt = $('#dpGs'); if (gt) gt.innerHTML = `<div class="head"><h2><span class="serTx">${esc(c.tres.titulo ? c.tres.titulo(d, D) : '')}</span></h2></div>
-      <div class="dp-3">${gs.map(g => `<div class="dp-mini"><h3 class="dp-mt">${esc(g.titulo)}</h3><p class="dp-ms">${esc(g.sub || '')}</p><div class="dp-gc"></div></div>`).join('')}</div>
+    const gt = $('#dpGs'); if (gt) gt.innerHTML = `<div class="head"><h2><span class="serTx">${esc(c.tres.titulo ? c.tres.titulo(d, D) : '').replace(/\n/g, '<br>')}</span></h2></div>
+      <div class="dp-3">${gs.map(g => `<div class="dp-mini"><h3 class="dp-mt"><span class="dp-mn">${esc(g.titulo)}</span>${g.sub ? `<span class="dp-mu">· ${esc(g.sub)}</span>` : ''}</h3><div class="dp-gc"></div></div>`).join('')}</div>
+      <div class="dp-dots" role="group" aria-label="Gráficas">${gs.map((g, i) => `<button type="button" data-dpd="${i}" aria-label="${esc(g.titulo)}" aria-current="${i === 0}"></button>`).join('')}</div>
       ${c.tres.ley ? `<p class="ref dp-ley">${c.tres.ley}</p>` : ''}`;
+    const rail = gt && gt.querySelector('.dp-3'); if (rail) rail.addEventListener('scroll', tresDots, {passive: true});
     tresTabs();
+  }
+  // Puntos del carrusel de gráficas (celular): marca la gráfica visible
+  function tresDots() {
+    const r = $('#dpGs .dp-3'), ds = document.querySelectorAll('#dpGs .dp-dots button'); if (!r || !ds.length) return;
+    const k = r.children.length > 1 ? r.children[1].offsetLeft - r.children[0].offsetLeft : r.clientWidth, i = Math.max(0, Math.min(ds.length - 1, Math.round(r.scrollLeft / (k || 1))));
+    ds.forEach((b, j) => b.setAttribute('aria-current', j === i));
   }
 
   function hero() {
@@ -874,9 +950,9 @@ function init(cfg) {
     if (!hs.length) return `<div class="gwrap"><p class="vacio">Sin detalle de ${lb.toLowerCase()}.</p></div>`;
     return `<div class="gwrap"><div class="glist" tabindex="0" aria-label="${esc(lb)}">${hs.map((h, i) => `
       <div class="tr g">
-        <span class="rk">${hj.rank === false ? '•' : i + 1}</span>
-        <span class="nm"><span class="wrap">${esc(h.nombre)}</span><span class="bar"><b class="${cls(h.bar !== undefined ? h.bar : h.delta)}" style="width:${h.w}%"></b></span>${h.det ? `<small class="mute">${esc(h.det)}</small>` : ''}</span>
-        <span class="vl"><strong${cl(cls(h.val))}>${h.valTxt}</strong><small class="${cls(h.delta)}">${h.sub || ''}</small></span></div>`).join('')}</div>
+        <span class="rk">${hj.rank === false || h.sinRk ? '•' : i + 1}</span>
+        ${h.chips ? `<span class="nm"><span class="wrap">${esc(h.nombre)}</span><span class="dp-chips">${h.chips.map(k => `<span>${esc(k.l)} <b>${esc(k.v)}</b>${k.p ? ` <i>${esc(k.p)}</i>` : ''}</span>`).join('')}</span></span>` : `<span class="nm"><span class="wrap">${esc(h.nombre)}</span><span class="bar"><b class="${cls(h.bar !== undefined ? h.bar : h.delta)}" style="width:${h.w}%"></b></span>${h.det ? `<small class="mute">${esc(h.det)}</small>` : ''}</span>
+        <span class="vl"><strong${cl(cls(h.val))}>${h.valTxt}</strong><small class="${cls(h.delta)}">${h.sub || ''}</small></span>`}</div>`).join('')}</div>
       <p class="ref">${typeof hj.nota === 'function' ? hj.nota(d, D) : hj.nota}</p></div>`;
   }
 
@@ -989,7 +1065,7 @@ function init(cfg) {
     // Mismo mes por año: la variación frente al año anterior se calcula (diferencia entre años consecutivos) si el JSON no la trae
     d = d.map((p, i) => ({...p, _v: !mm ? p[G.vf] : p[G.vf] != null ? p[G.vf] : (G.calcMM && i ? +(p.valor - d[i - 1].valor).toFixed(4) : null)}));
     const vmm = mm && d.some(p => p._v != null), yoy = !mm && d.some(p => p._v != null), var2 = !!anual && yoy && !grupos;   // var2: la variación vs. el año móvil anterior va bajo cada etiqueta
-    const W = G.ancho || 520, H = G.mini ? (G.alto || 150) : MOV.matches ? 190 : (G.alto || 250), L = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, R = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, T = G.mini ? 22 : 30, B = G.mini ? (W < 220 ? 48 : 62) : vmm || var2 ? (barY && MOV.matches ? 66 : 58) : grupos && MOV.matches && d.some(p => (p.rango || p.mes || '').length > 11) ? 50 : 34, paso = d.length > 13 ? Math.ceil(d.length / 8) : 1;
+    const W = G.ancho || 520, H = G.mini ? (G.alto || 150) : G.compacto ? (G.alto || 128) : MOV.matches ? 190 : (G.alto || 250), L = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, R = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, T = G.mini ? 22 : G.compacto ? 18 : 30, B = G.mini ? (W < 220 ? 48 : 62) : G.compacto ? 38 : vmm || var2 ? (barY && MOV.matches ? 66 : 58) : grupos && MOV.matches && d.some(p => (p.rango || p.mes || '').length > 11) ? 50 : 34, paso = d.length > 13 ? Math.ceil(d.length / 8) : 1;
     const vs = mxT ? [0, 1] : grupos ? d.flatMap(p => p.temas.map(t => t.valor || 0)) : d.map(p => p.valor), mn = Math.min(...vs), mx = Math.max(...vs);
     // Barras apiladas Colombia / Exterior (opcional): si los puntos traen colombia y exterior, la escala arranca en 0 y la línea queda sobre el tope de cada barra
     const bars = !mm && d.some(p => p.colombia != null && p.exterior != null);
@@ -1023,16 +1099,16 @@ function init(cfg) {
       } else if (barY) brs += `<g>${tip || `<title>${esc(p.rango || p.mes)}: ${fmt(p.valor, dec)}${un}</title>`}<rect x="${x(i) - bwY / 2}" y="${y(p.valor)}" width="${bwY}" height="${Math.max(0, y(0) - y(p.valor))}" fill="${cp || '#aebfc8'}" rx="3"/></g>`;
       else pts += `<circle cx="${x(i)}" cy="${y(p.valor)}" r="${ult ? 7 : 4.5}" fill="${ult ? '#fff' : cp || 'var(--ink)'}" stroke="${ult ? cp || 'var(--acc)' : 'none'}" stroke-width="3.5">${tip}</circle>`;
       if (!grupos && (mm || anual || i === 0 || ult || p.valor === mx || p.valor === mn))
-        lab += `<text class="v" x="${x(i)}" y="${y(p.valor) - (G.mini ? 6 : 12)}" text-anchor="${anual ? 'middle' : i === 0 ? 'start' : ult ? 'end' : 'middle'}"${G.mini ? ' style="font-size:11px"' : ''}>${fmt(p.valor, dec)}</text>`;
+        lab += `<text class="v" x="${x(i)}" y="${y(p.valor) - (G.mini || G.compacto ? 6 : 12)}" text-anchor="${anual ? 'middle' : i === 0 ? 'start' : ult ? 'end' : 'middle'}"${G.mini ? ' style="font-size:11px"' : G.compacto ? ' style="font-size:12px"' : ''}>${fmt(p.valor, dec)}</text>`;
       // Miniatura: columna ancha -> "Ago–Oct" / "22" en dos líneas; columna angosta (< 40 px por barra) -> solo el año (el rango va en el título) y variaciones en dos filas alternas
       if (G.mini) { const ix = et.lastIndexOf(' '), a1 = ix > 0 ? et.slice(0, ix) : et, a2 = ix > 0 ? et.slice(ix + 1) : '', y0 = H - B;
         lab += W < 220 ? `<text x="${x(i)}" y="${y0 + 14}" text-anchor="middle" style="font-size:10px">${esc(a2 || a1)}</text>`
           : `<text text-anchor="middle" style="font-size:10px"><tspan x="${x(i)}" y="${y0 + 24}">${esc(a1)}</tspan><tspan x="${x(i)}" y="${y0 + 36}">${esc(a2)}</tspan></text>`; }
-      else if ((d.length - 1 - i) % paso === 0) lab += barY && MOV.matches && et.includes('–') && et.length > 11   // celular: el rango va en dos líneas
+      else if ((d.length - 1 - i) % paso === 0) lab += barY && !G.compacto && MOV.matches && et.includes('–') && et.length > 11   // celular: el rango va en dos líneas
         ? `<text x="${x(i)}" text-anchor="middle"><tspan x="${x(i)}" y="${grupos ? H - 22 : H - 40}">${esc(et.split('–')[0])}–</tspan><tspan x="${x(i)}" y="${grupos ? H - 8 : H - 26}">${esc(et.split('–')[1])}</tspan></text>`
-        : `<text x="${x(i)}" y="${vmm || var2 ? H - 30 : H - 8}" text-anchor="middle">${mm ? p.anio : esc(et)}</text>`;
+        : `<text x="${x(i)}" y="${G.compacto ? H - 20 : vmm || var2 ? H - 30 : H - 8}" text-anchor="middle"${G.compacto ? ' style="font-size:12px"' : ''}>${mm || G.compacto ? p.anio : esc(et)}</text>`;
       if (G.mini && var2 && p._v != null) lab += `<text class="v" x="${x(i)}" y="${W < 220 ? H - B + 27 + (i % 2) * 11 : H - 8}" text-anchor="middle" style="fill:${colT(p._v)};font-size:${W < 220 ? 9 : 10}px">${sg(p._v, W < 220 || Math.abs(p._v) >= 100 ? 0 : 1)}%</text>`;
-      else if (var2 && p._v != null) lab += `<text class="v" x="${x(i)}" y="${H - 9}" text-anchor="middle" style="fill:${colT(p._v)};font-size:15px">${sg(p._v, 1)}${G.vs}</text>`;
+      else if (var2 && p._v != null) lab += `<text class="v" x="${x(i)}" y="${G.compacto ? H - 5 : H - 9}" text-anchor="middle" style="fill:${colT(p._v)};font-size:${G.compacto ? 14.5 : 15}px">${sg(p._v, 1)}${G.vs}</text>`;
       if (vmm && p._v != null) lab += `<text class="v" x="${x(i)}" y="${H - 9}" text-anchor="middle" style="fill:${colT(p._v)};font-size:15px">${sg(p._v, 1)}${G.vs}</text>`;
     });
     const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Serie de ${mm ? 'años' : anual ? PM.card.toLowerCase() : 'meses'}">${brs}${seg}${pts}${lab}</svg>`;
@@ -1055,6 +1131,8 @@ function init(cfg) {
       const fo = $('#fxFoco'), ext = b.dataset.xsel === 'ext' && !!fo.querySelector('[data-xsel="ext"]'); fo.classList.toggle('fx-vext', ext);
       fo.querySelectorAll('[data-xsel]').forEach(k => { const on = (k.dataset.xsel === 'ext') === ext; k.setAttribute('aria-pressed', String(on)); });
       fxAlign(); return; }
+    if (b.dataset.fxd != null) { const r = $('#fxV12 .fx-rail'), m = r && r.children[+b.dataset.fxd]; if (m) r.scrollTo({left: m.offsetLeft - r.children[0].offsetLeft, behavior: 'smooth'}); return; }   // puntos del carrusel de trayectoria (Por tema)
+    if (b.dataset.dpd != null) { const r = $('#dpGs .dp-3'), m = r && r.children[+b.dataset.dpd]; if (m) r.scrollTo({left: m.offsetLeft - r.children[0].offsetLeft, behavior: 'smooth'}); return; }   // puntos del carrusel de gráficas (Dptos)
     if (b.dataset.dtab != null) { st.dtab = b.dataset.dtab; tresTabs(); return; }   // botones Trayectoria / mes de Dptos
     if (b.dataset.fvt != null) { st.fxv = b.dataset.fvt; focoPaint(); return; }   // pestañas del panel superior
     if (b.dataset.ftab != null) { st.fxt = +b.dataset.ftab; focoTray(); return; }   // pestañas de la trayectoria temporal (vista con foco)
@@ -1071,6 +1149,7 @@ function init(cfg) {
     marcar(); hero(); serie();
   });
   document.addEventListener('change', e => {
+    if (D && e.target.id === 'fxSelect' && dims[st.vista]) { const v = st.vista; st.sel[v] = entSerie(v, items(v)[e.target.value]); st.htab = 'ent'; st.ctab = 'serie'; marcar(); hero(); serie(); return; }
     if (!D || e.target.id !== 'selLista' || !dims[st.vista]) return;
     const v = st.vista; st.sel[v] = entSerie(v, items(v)[e.target.value]); st.htab = 'ent'; st.ctab = 'serie';
     marcar(); hero(); serie();

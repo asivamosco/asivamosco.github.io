@@ -63,7 +63,7 @@ body.det .row.rw-dn{background:rgba(var(--mal-rgb,100,116,139),var(--a,.1))}
   </div>
 </footer>
 
-<script src="asivamos.js?v=foco13"></script>
+<script src="asivamos.js?v=foco23"></script>
 <script>
 const {fmt, sg, cls, flecha, vp, esc} = AV;
 // Unidad base: toneladas (sin índice; las cifras son reales)
@@ -85,6 +85,8 @@ const natTxt = (v, x) => v == null ? '—' : x.unidad_nativa === 'und' ? `${fmt(
 const NCORTO = {cocaina: 'Cocaína', base_coca: 'Base de coca', laboratorios: 'Laboratorios'};
 // Títulos estandarizados de los 3 temas (cápsulas de Por tema y título del foco)
 const NTEMA = {cocaina: 'Incautación Cocaína', base_coca: 'Incautación Base de Coca', laboratorios: 'Destrucción de Infraestructura'};
+// Nombres cortos para el selector de temas del celular
+const NTEMA_C = {cocaina: 'Incauta Coca', base_coca: 'Incauta Base', laboratorios: 'Destrucción Infra'};
 const nomUn = x => x.unidad_nativa === 'und' ? 'Laboratorios' : 'Toneladas';
 
 // Desglose físico de un territorio: cocaína, base de coca y laboratorios (omite lo que está en cero)
@@ -96,10 +98,10 @@ const desglose = x => [x.cocaina_t > 0 ? `Cocaína ${tq(x.cocaina_t)} t` : '', x
 const resumenDep = (x, D) => { const l = Math.round(x.laboratorios || 0),
     pc = (v, cod) => { const t = (((D.dimensiones || {}).componentes || {}).items || []).find(i => i.codigo === cod), tot = t && t.cantidad_nativa, p = tot > 0 ? 100 * (v || 0) / tot : null;
       return p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`; };
-  return {kick: D.periodo.etiqueta, ttl: x.nombre, big: null,   // sin cifra grande: solo las 3 fichas por tema
+  return {kick: '', ttl: `${x.nombre} - ${D.periodo.mes_nombre}`, big: null,   // sin cifra grande: solo las 3 fichas por tema
     cel: [{l: 'Cocaína', v: tq(x.cocaina_t || 0), u: 't', p: pc(x.cocaina_t, 'cocaina')}, {l: 'Base de coca', v: tq(x.base_coca_t || 0), u: 't', p: pc(x.base_coca_t, 'base_coca')},
       {l: 'Infraestructura destruida', v: fmt(l, 0), u: l === 1 ? 'unidad' : 'unidades', p: pc(l, 'laboratorios')}],
-    src: 'Debajo de cada cifra: % que representa del total nacional de ese tema en el mes (Colombia + exterior).'}; };
+    src: 'Debajo de cada cifra: % del total nacional de ese tema en el mes (Colombia + exterior). En municipios: % del total del departamento; "El resto" agrupa los de cifras menores a 0,0005 t.'}; };
 
 // Trimestre móvil por tema (Dptos): tres gráficas independientes, cada una con su unidad (t o unidades) y su propia escala real.
 // Los temas vienen en item.serie_anios[].temas en este orden: cocaína, base de coca, laboratorios (se muestra como destrucción de infraestructura)
@@ -108,15 +110,30 @@ const graficasDep = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.
   return TEMAS_TRIM.map(({j, c}) => { const und = c === 'laboratorios';
     const datos = sa.map((p, i) => { const v = ((p.temas || [])[j] || {}).valor || 0, pv = i ? ((sa[i - 1].temas || [])[j] || {}).valor : null;
       return {mes: p.mes, rango: p.mes, anio: p.anio, valor: v, valor_hace_12: pv, var_anual_pct: pv > 0 ? +((v - pv) / pv * 100).toFixed(2) : null, und}; });
-    return {lbl: NTEMA[c], titulo: NTEMA[c], sub: und ? 'unidades' : 'toneladas (t)', datos, ov: {alto: 190}}; }); };
+    return {lbl: NTEMA[c], titulo: NTEMA[c], sub: und ? 'unidades' : 'toneladas (t)', datos, ov: {alto: 128, compacto: true}}; }); };
 const tituloTresTrim = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.length - 1], mm = String(f ? f.mes : '').replace(/\s+\d{2}\s*$/, '');
-  return ['Trimestre móvil, por año', mm, f && l ? `${f.anio}–${l.anio}` : ''].filter(Boolean).join(' · '); };
+  return [x.nombre, 'Trimestre móvil, por año'].filter(Boolean).join(' · ') + '\n' + [mm, f && l ? `${f.anio}–${l.anio}` : ''].filter(Boolean).join(' · '); };   // dos líneas: departamento + nombre del bloque / rango de meses + años
 const LEY_TRIM = '<span class="up">●</span> por encima del mismo trimestre del año anterior &nbsp; <span class="dn">●</span> por debajo';
 
 // Hijos de la entidad elegida (departamento -> municipios), ordenados por toneladas; la barra es su % de las toneladas del mes
 // Bajo el nombre va el desglose real (cocaína, base, laboratorios) y a la derecha el % de las toneladas del mes
 const hijosGet = (x, campo = 'participacion_total_pct') => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h[campo] || 0), .01);
   return hs.map(h => ({nombre: h.nombre, valTxt: `${fmt(h[campo], 1)} %`, delta: 0, det: desglose(h), sub: '', w: 100 * (h[campo] || 0) / mx})); };
+
+// Municipios de un departamento (Dptos > mes): cantidad real de cada tema y, al lado, su % respecto al total del departamento en ese tema (sin barra).
+// Los municipios cuyas cifras se verían en cero (menos de 0,0005 t y sin infraestructura) se agrupan en "El resto", que suma sus cantidades; los de infraestructura (aunque sea 1 unidad) van aparte. Sin datos: no se listan
+const hijosDep = x => { const T = {c: x.cocaina_t || 0, b: x.base_coca_t || 0, l: Math.round(x.laboratorios || 0)},
+    pct = (v, t) => { const p = t > 0 ? 100 * v / t : null; return p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`; },
+    ton = v => v > 0 && Number(v.toFixed(tdec(v))) > 0,
+    mk = (c, b, l) => [ton(c) ? {l: 'Coca', v: `${tq(c)} t`, p: pct(c, T.c)} : null, ton(b) ? {l: 'Base', v: `${tq(b)} t`, p: pct(b, T.b)} : null,
+      l > 0 ? {l: 'Infra', v: `${fmt(l, 0)} ${l === 1 ? 'ud' : 'uds'}`, p: pct(l, T.l)} : null].filter(Boolean),
+    con = [...(x.hijos || [])].filter(h => h.cocaina_t > 0 || h.base_coca_t > 0 || h.laboratorios > 0).sort((a, b) => b.cantidad - a.cantidad)
+      .map(h => ({h, chips: mk(h.cocaina_t || 0, h.base_coca_t || 0, Math.round(h.laboratorios || 0))})),
+    out = con.filter(e => e.chips.length).map(e => ({nombre: e.h.nombre, valTxt: '', delta: 0, sub: '', w: 0, chips: e.chips})),
+    resto = con.filter(e => !e.chips.length).map(e => e.h), sm = k => resto.reduce((a, h) => a + (h[k] || 0), 0);
+  if (resto.length) { const chips = mk(sm('cocaina_t'), sm('base_coca_t'), Math.round(sm('laboratorios'))); if (chips.length) out.push({nombre: 'El resto', valTxt: '', delta: 0, sub: '', w: 0, chips, sinRk: true}); }
+  out.total = con.length;   // municipios con datos (El resto cuenta todos los que agrupa)
+  return out; };
 
 // Dónde se incautó un tema: Colombia y exterior (ambos suman el tema). Cantidad real; debajo, la variación frente al mismo mes del año anterior.
 const hijosComp = x => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h.participacion_pct || 0), .01);
@@ -212,6 +229,7 @@ AV.init({
       medida: () => '',
       orden: ['cocaina', 'base_coca', 'laboratorios'],   // orden del selector: 1 Cocaína, 2 Base de coca, 3 Laboratorios
       nom: x => NTEMA[x.codigo] || x.nombre,
+      nomCorto: x => NTEMA_C[x.codigo] || NTEMA[x.codigo] || x.nombre,   // selector desplegable (celular)
       valTxt: x => natTxt(x.cantidad_nativa, x, true),
       val: x => Math.abs(x.var_anual_pct || 0),
       // Panel derecho = selector de tema con su tendencia (Theil-Sen, 5 meses; misma lógica de General) y su unidad
@@ -242,7 +260,7 @@ AV.init({
       valTxt: x => pctDep(x), opt: x => `${pctDep(x)} · ${x.nombre}`, sub: x => desglose(x), una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Aporte por departamento',
       tres: {resumen: resumenDep, graficas: graficasDep, titulo: tituloTresTrim, ley: LEY_TRIM, lbl: 'Trimestre móvil',
         tabs: {tray: 'Trayectoria', mes: D => D.periodo.mes_nombre}},   // botones [Trayectoria | Octubre] sobre el selector, como Por tema: Octubre = fichas + municipios; Trayectoria = las 3 gráficas, una debajo de otra
-      hijos: {label: 'Municipios', get: hijosGet, nota: ''}}
+      hijos: {label: 'Municipios', get: hijosDep, nota: ''}}
   }
 });
 </script>
