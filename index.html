@@ -173,6 +173,16 @@
     body.app .cats .cat .big.ok{color:var(--ok-txt)}
     body.app .cats .cat .big.mal{color:var(--mal-txt)}
 
+    /* Vista INTERANUAL (interruptor del header; hoy solo la card Narco): cambia tendencia -> ventana móvil por año.
+       Solo se activa en las cards con .has-inter (las marca app.js cuando hay datos de serie_anios) */
+    .solo-inter{display:none}
+    body.con-inter .has-inter .solo-inter{display:block}
+    body.con-inter .has-inter .solo-tend{display:none}
+    .spark .g-pc{font-size:8.5px;font-weight:800;text-anchor:middle}
+    .spark .g-pc.ok{fill:var(--ok-txt)}
+    .spark .g-pc.mal{fill:var(--mal-txt)}
+    .spark .g-pc.nu{fill:#7b95a4}
+
     /* Frase descriptiva de cada card: oculta por defecto; el interruptor DESCRIPCIÓN del header la muestra */
     .frase-desc{display:none}
     body.con-desc .cats .cat .frase-desc{display:block;width:100%;margin-top:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:#4f6876;text-align:center;overflow-wrap:anywhere}
@@ -250,8 +260,8 @@
       <h1 class="brand" aria-label="Así Vamos"><span class="brand-col"><span class="brand-txt" aria-hidden="true"><span class="b1">Así</span> <span class="b2">Vamos</span><svg class="brand-ico" viewBox="4 7 39.5 38.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="33" width="6.5" height="11"/><rect x="15" y="26" width="7" height="18"/><rect x="24.5" y="29" width="7.5" height="15"/><rect x="34.5" y="21" width="7" height="23"/><polyline points="8,21 18,14 28,18 38,11"/><g fill="#12303d"><circle cx="8" cy="21" r="2.8"/><circle cx="18" cy="14" r="2.8"/><circle cx="28" cy="18" r="2.8"/><circle cx="38" cy="11" r="2.8"/></g></svg></span><span class="brand-sub" aria-hidden="true">COLOMBIA</span></span></h1>
     </div>
     <div class="hd-right">
-      <div class="btn-group btn-desc" data-tip="Mostrar una frase descriptiva en cada tarjeta">
-        <button type="button" class="desc-btn" id="btnDesc" role="switch" aria-checked="false" aria-label="Descripción: mostrar en cada tarjeta una frase breve sobre los últimos 5 meses"><span class="desc-txt">Descripción</span><span class="desc-sw" aria-hidden="true"><i></i></span></button>
+      <div class="btn-group btn-desc" data-tip="Ver la variación interanual: la misma ventana de 5 meses en cada año">
+        <button type="button" class="desc-btn" id="btnInter" role="switch" aria-checked="false" aria-label="Interanual: comparar la misma ventana de 5 meses de cada año"><span class="desc-txt">Interanual</span><span class="desc-sw" aria-hidden="true"><i></i></span></button>
       </div>
       <div class="btn-group btn-pulso" data-tip="Comparación desempeño">
         <a class="pulse-btn" href="pulso/index.html" aria-label="Comparación desempeño" title="Comparación desempeño"><span class="pulse-txt"><span>PETRO</span><svg class="pulse-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-4"/><path d="M13 17V7"/><path d="M18 17v-7"/></svg><span>ABELARDO</span></span><span class="chev" aria-hidden="true">›</span></a>
@@ -315,10 +325,14 @@
 
         <a class="card glass" id="cardNarco" href="detalle/narcotrafico.html?ind=narcotrafico" data-dashboard aria-label="Narcotráfico">
           <div class="head"><h2>Incautación Cocaína</h2><span class="go" aria-hidden="true">›</span></div>
-          <div class="tend-lbl">Tendencia</div>
-          <div class="big" id="bigNarco">–</div>
-          <div class="rango" id="rangoNarco"></div>
-          <div class="spark" id="sparkNarco"></div>
+          <div class="tend-lbl solo-tend">Tendencia</div>
+          <div class="tend-lbl solo-inter">Interanual</div>
+          <div class="big solo-tend" id="bigNarco">–</div>
+          <div class="big solo-inter" id="bigIntNarco"></div>
+          <div class="rango solo-tend" id="rangoNarco"></div>
+          <div class="rango solo-inter">Toneladas · var. anual</div>
+          <div class="spark solo-tend" id="sparkNarco"></div>
+          <div class="spark solo-inter" id="sparkIntNarco"></div>
           <div class="frase-desc" id="descNarco"></div>
           <div class="sub" id="subNarco">Fuente: datos.gov.co</div>
         </a>
@@ -382,16 +396,16 @@
 </script>
 <script src="assets/js/background.js?v=1"></script>
 <script>
-/* Interruptor DESCRIPCIÓN: por defecto apagado (cards limpias); encendido muestra la frase de cada card */
+/* Interruptor INTERANUAL: por defecto apagado (tendencia de los 5 meses); encendido, las cards con datos interanuales (hoy Narco) muestran la ventana móvil de cada año */
 (function(){
-  var b=document.getElementById('btnDesc'); if(!b) return;
+  var b=document.getElementById('btnInter'); if(!b) return;
   b.addEventListener('click',function(){
     var on=b.getAttribute('aria-checked')!=='true';
     b.setAttribute('aria-checked',on?'true':'false');
-    document.body.classList.toggle('con-desc',on);
+    document.body.classList.toggle('con-inter',on);
   });
 })();
 </script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

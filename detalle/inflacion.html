@@ -54,13 +54,11 @@ const gobTit = 'Inflación acumulada desde agosto 2026 · vs. periodo anterior';
 AV.init({
   ind: 'inflacion', title: 'Costo de Vida', docTitle: 'Inflación', nacTitle: 'Nacional',
   deltaMes: D => D.hero.cambio_mes_pp,
-  g: {dec: 2, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: true},
+  g: {dec: 2, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: true,
+    por: {nac: {alto: 190}, div: {alto: 190}, ciu: {alto: 190}}},   // gráficas de Nacional más bajas (mismo alto que en celular), como en Por tema
   prevTitle: 'Inflación de meses anteriores · vs. hace un año',
-  // Primera tarjeta de Nacional con pestañas: acumulado desde ago-26 (por defecto) | últimos 12 meses
-  tabsGen: [
-    {lbl: 'Desde ago', titulo: gobTit, datos: D => gobPts(D.serie.serie_periodo), anual: true, ov: D => gobOv(D.serie.serie_periodo)},
-    {lbl: 'Últimos 12 meses'}
-  ],
+  // Nacional: botones sobre el título Gráficas | Divisiones | Ciudades (muestran la gráfica de 12 meses + Mismo mes, o el Top de cada dimensión)
+  estandar: true,
   nota: 'Variaciones en pp = puntos porcentuales',
   esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*(inflaci[oó]n|costo de vida)\s+nacional\b/i.test(x.titulo || ''),
   esVarMes: x => /(variacion|var)_(del_)?(mes|mensual)|^mensual$/i.test(x.tipo || '') || /^\s*variaci[oó]n\s+(del\s+)?mes\b/i.test(x.titulo || ''),

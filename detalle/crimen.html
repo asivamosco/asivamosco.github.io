@@ -73,11 +73,13 @@ const base = k => ({
 });
 
 AV.init({
+  estandar: true,   // botones Trayectoria | Top ... en Total y disposición estándar de escritorio (como inflación)
   ind: 'crimen', title: 'Criminalidad', docTitle: 'Criminalidad', nacTitle: 'Índice de criminalidad',
   deltaMes: D => D.hero.var_mensual_pct,
   // El índice se grafica con 2 decimales; los casos de cada delito, departamento o ciudad con 0
-  g: {dec: (d, ctx) => ctx === 'ent' ? 0 : 2, unit: ctx => ctx === 'ent' ? ' casos' : '', vd: 1, vs: ' %', vf: 'var_anual_pct', nulo: 'nuevo', calcMM: false, mmNota: 'Cifra sobre cada punto: índice del mes · debajo del año: variación frente al mismo mes del año anterior'},
-  prevTitle: 'Índice de meses anteriores · vs. hace un año',
+  g: {dec: (d, ctx) => ctx === 'ent' ? 0 : 2, unit: ctx => ctx === 'ent' ? ' casos' : '', vd: 1, vs: ' %', vf: 'var_anual_pct', nulo: 'nuevo', calcMM: false, mmNota: 'Cifra sobre cada punto: índice del mes · debajo del año: variación frente al mismo mes del año anterior',
+    por: {nac: {alto: 190}, tem: {alto: 190}, dep: {alto: 190}, ciu: {alto: 190}}},   // gráficas más bajas, como en inflación
+  prevTitle: 'Índice anterior · vs. hace un año',
   tit: {ent: 'Casos por mes: últimos 12 meses'},
   // El índice nacional no va en Destacados (ya está en el panel)
   esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*[ií]ndice de criminalidad/i.test(x.titulo || ''),
@@ -89,7 +91,7 @@ AV.init({
   dims: {
     tem: {...base('tematicas'), una: 'Delito', plural: 'Delitos', ning: 'Ningún delito', titulo: 'Por delito', kick: 'Casos por delito',
       hero: x => heroEnt(x, false), hijos: hijos('Departamentos')},
-    dep: {...base('departamentos'), una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Casos por departamento',
+    dep: {...base('departamentos'), topLbl: 'Dptos', una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Casos por departamento',
       hero: x => heroEnt(x, false), hijos: hijos('Delitos')},
     ciu: {...base('ciudades'), una: 'Ciudad', plural: 'Ciudades', ning: 'Ninguna ciudad', titulo: 'Por ciudad', kick: 'Casos por ciudad',
       sub: x => x.departamento, hero: x => heroEnt(x, true), hijos: hijos('Delitos')}

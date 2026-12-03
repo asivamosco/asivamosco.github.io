@@ -140,9 +140,11 @@ function vistaSexo(D) {
 }
 const $ = s => document.querySelector(s);
 AV.init({
+  estandar: true,   // botones Trayectoria | Top ... en Nacional y disposición estándar de escritorio (como inflación)
   ind: 'desempleo', title: 'Desempleo', docTitle: 'Desempleo', nacTitle: 'Nacional',
   deltaMes: D => D.hero.cambio_mes_pp,
-  g: {dec: 1, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: true},
+  g: {dec: 1, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: true,
+    por: {nac: {alto: 190}, ciu: {alto: 190}}},   // gráficas más bajas, como en inflación
   prevTitle: 'Tasa de meses anteriores · vs. hace un año',
   nota: 'Variaciones en pp = puntos porcentuales',
   esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*desempleo\s+nacional\b/i.test(x.titulo || ''),

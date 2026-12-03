@@ -2,7 +2,7 @@
   "indicador": "narcotrafico",
   "alcance": "Colombia y exterior",
   "fuente": "Datos Abiertos Colombia - Mindefensa (26zg-9p9r, nxbk-nikm, s29y-2xjd)",
-  "generado_en": "2026-12-01T22:06:50+00:00",
+  "generado_en": "2026-12-03T14:34:39+00:00",
   "fecha_corte": "2026-11-27",
   "periodo": {
     "anio": 2026,
@@ -16,60 +16,547 @@
   },
   "hallazgos": [
     {
-      "tipo": "variable_baja",
-      "titulo": "Cocaína incautada",
-      "texto": "Se incautaron 50,5 t de cocaína en octubre, -41,76 % frente al mismo mes del año anterior (86,8 t).",
-      "valor": -41.76,
-      "unidad": "%"
+      "tipo": "quiebre_baja",
+      "grupo": "cocaina",
+      "nivel": "interanual_5a",
+      "texto": "Incautación Cocaína retrocedió tras 3 años de alza: (-19,4 % frente a junio–octubre de 2025).",
+      "valor": 358.0038,
+      "bloque": "conjunto",
+      "patron": "quiebre",
+      "titulo": "Incautación Cocaína: retroceso tras 3 años de alza",
+      "unidad": "t",
+      "subtipo": "direccion",
+      "variable": "cocaina",
+      "direccion": "baja",
+      "evidencia": {
+        "n": 11,
+        "ant": 443.8738,
+        "etq": "junio–octubre de 2026",
+        "v12": 443.8738429,
+        "v24": 395.013802,
+        "acum": null,
+        "prio": 2,
+        "etq12": "junio–octubre de 2025",
+        "etq24": "junio–octubre de 2024",
+        "l_cur": 1,
+        "ref_n": 10,
+        "ritmo": null,
+        "valor": 358.0038,
+        "l_prev": 3,
+        "m_last": 19.3456,
+        "patron": "quiebre",
+        "ref_max": 10,
+        "ritmo_n": 0,
+        "subtipo": "direccion",
+        "acum_pct": null,
+        "prev_ext": null,
+        "direccion": "baja",
+        "intensidad": 3.87,
+        "var_ant_pct": -19.35
+      },
+      "prioridad": 2,
+      "intensidad": 3.87,
+      "origen_bloque": "temporal"
     },
     {
-      "tipo": "variable_baja",
-      "titulo": "Base de coca incautada",
-      "texto": "Se incautaron 3,07 t de base de coca en octubre, -13,84 % frente al mismo mes del año anterior (3,56 t).",
-      "valor": -13.84,
-      "unidad": "%"
+      "tipo": "continuidad_sube",
+      "grupo": "base_coca",
+      "nivel": "ventana_5m",
+      "texto": "Base de coca lleva 10 meses al alza.",
+      "valor": 28.1581,
+      "bloque": "conjunto",
+      "patron": "continuidad",
+      "titulo": "Base de coca: 10 meses al alza",
+      "unidad": "t",
+      "subtipo": "racha",
+      "variable": "base_coca",
+      "direccion": "sube",
+      "evidencia": {
+        "n": 25,
+        "ant": 19.3145,
+        "etq": "junio–octubre de 2026",
+        "v12": 24.9803702,
+        "v24": 20.6713626,
+        "acum": 15.2785,
+        "prio": 2,
+        "etq12": "junio–octubre de 2025",
+        "etq24": "junio–octubre de 2024",
+        "l_cur": 2,
+        "ref_n": 24,
+        "ritmo": null,
+        "valor": 28.1581,
+        "l_prev": 1,
+        "m_last": 45.7877,
+        "patron": "continuidad",
+        "ref_max": 24,
+        "ritmo_n": 0,
+        "subtipo": "racha",
+        "acum_pct": 118.63,
+        "prev_ext": null,
+        "direccion": "sube",
+        "intensidad": 1.0,
+        "var_ant_pct": 45.79
+      },
+      "prioridad": 2,
+      "intensidad": 1.0,
+      "origen_bloque": "temporal"
     },
     {
-      "tipo": "variable_alta",
-      "titulo": "Laboratorios",
-      "texto": "Se destruyeron 454 laboratorios en octubre, +14,94 % frente al mismo mes del año anterior (395 laboratorios).",
-      "valor": 14.94,
-      "unidad": "%"
+      "tipo": "quiebre_sube",
+      "grupo": "laboratorios",
+      "nivel": "mes",
+      "texto": "Infraestructura destruida repuntó tras 3 meses de caída: 454 unidades en octubre de 2026 (+30,5 % frente a septiembre de 2026).",
+      "valor": 454.0,
+      "bloque": "conjunto",
+      "patron": "quiebre",
+      "titulo": "Infraestructura destruida: repunte tras 3 meses de caída",
+      "unidad": "und",
+      "subtipo": "direccion",
+      "variable": "laboratorios",
+      "direccion": "sube",
+      "evidencia": {
+        "n": 121,
+        "ant": 348.0,
+        "etq": "octubre de 2026",
+        "v12": 395,
+        "v24": 444,
+        "acum": null,
+        "prio": 2,
+        "etq12": "octubre de 2025",
+        "etq24": "octubre de 2024",
+        "l_cur": 1,
+        "ref_n": 120,
+        "ritmo": null,
+        "valor": 454.0,
+        "l_prev": 3,
+        "m_last": 30.4598,
+        "patron": "quiebre",
+        "ref_max": 120,
+        "ritmo_n": 0,
+        "subtipo": "direccion",
+        "acum_pct": null,
+        "prev_ext": null,
+        "direccion": "sube",
+        "intensidad": 6.09,
+        "var_ant_pct": 30.46
+      },
+      "prioridad": 2,
+      "intensidad": 6.09,
+      "origen_bloque": "temporal"
     },
     {
-      "tipo": "cocaina_colombia",
-      "titulo": "Cocaína incautada en Colombia",
-      "texto": "En Colombia se incautaron 40,9 t de cocaína en el mes (80,80 % del total).",
-      "valor": 40.8515576,
-      "unidad": "t"
+      "tipo": "golpe_sube",
+      "grupo": "golpes",
+      "texto": "En octubre de 2026, Cartagena de Indias (Bolívar) reunió 17,1 t de cocaína incautada, 33,9 % del total. El Retorno (Guaviare) reunió 141 unidades de infraestructura destruida, 31,1 % del total. Mapiripán (Meta) reunió 2,06 t de base de coca incautada, 67,3 % del total.",
+      "valor": 17.1305,
+      "bloque": "conjunto",
+      "patron": "golpe",
+      "titulo": "Golpes en Cartagena de Indias, El Retorno y Mapiripán",
+      "unidad": "t",
+      "subtipo": "municipio",
+      "variable": "cocaina",
+      "direccion": "sube",
+      "evidencia": {
+        "golpes": [
+          {
+            "cantidad": 17.1305,
+            "variable": "cocaina",
+            "municipio": "Cartagena de Indias (Bolívar)",
+            "participacion_pct": 33.9
+          },
+          {
+            "cantidad": 141.0,
+            "variable": "laboratorios",
+            "municipio": "El Retorno (Guaviare)",
+            "participacion_pct": 31.06
+          },
+          {
+            "cantidad": 2.0648,
+            "variable": "base_coca",
+            "municipio": "Mapiripán (Meta)",
+            "participacion_pct": 67.33
+          }
+        ]
+      },
+      "prioridad": 1,
+      "intensidad": 3.37,
+      "origen_bloque": "dimensiones"
     },
     {
-      "tipo": "cocaina_exterior",
-      "titulo": "Cocaína incautada en el exterior",
-      "texto": "En el exterior se incautaron 9,68 t de cocaína en el mes (19,20 % del total).",
-      "valor": 9.679586,
-      "unidad": "t"
+      "sub": "origen",
+      "tipo": "desvio_baja",
+      "grupo": "origen",
+      "texto": "El exterior concentró 19,2 % de la cocaína incautada en octubre de 2026, 44,7 puntos porcentuales por debajo de su promedio de los 6 meses previos (63,9 %).",
+      "valor": 19.16,
+      "bloque": "dimensiones",
+      "patron": "desvio",
+      "titulo": "Exterior · Cocaína: caída frente a su ritmo reciente",
+      "unidad": "%",
+      "subtipo": "ritmo",
+      "variable": "cocaina",
+      "direccion": "baja",
+      "evidencia": {
+        "n": 121,
+        "ant": 63.3998,
+        "acum": null,
+        "prio": 2,
+        "l_cur": 2,
+        "ref_n": 120,
+        "ritmo": 63.8797,
+        "valor": 19.1557,
+        "l_prev": 2,
+        "m_last": 44.2441,
+        "patron": "desvio",
+        "ref_max": 120,
+        "ritmo_n": 6,
+        "subtipo": "ritmo",
+        "acum_pct": null,
+        "prev_ext": null,
+        "direccion": "baja",
+        "intensidad": 20.0,
+        "var_ant_pct": -69.79
+      },
+      "prioridad": 2,
+      "intensidad": 20.0
     },
     {
-      "tipo": "depto_lider",
-      "titulo": "Departamento que más incauta",
-      "texto": "Bolivar concentró 31,97 % de las toneladas incautadas (cocaína + base de coca) en el mes.",
-      "valor": 31.97,
-      "unidad": "%"
+      "sub": "departamento",
+      "tipo": "continuidad_sube",
+      "grupo": "departamentos",
+      "texto": "Meta pasó de aportar 1,5 % de la infraestructura destruida en junio de 2026 a 21,8 % en octubre de 2026, 4 meses seguidos al alza.",
+      "valor": 21.81,
+      "bloque": "dimensiones",
+      "patron": "continuidad",
+      "titulo": "Meta · Infraestructura",
+      "unidad": "%",
+      "subtipo": "racha",
+      "variable": "laboratorios",
+      "direccion": "sube",
+      "evidencia": {
+        "n": 12,
+        "ant": 7.4713,
+        "acum": 20.2653,
+        "prio": 2,
+        "l_cur": 4,
+        "ref_n": 0,
+        "ritmo": null,
+        "valor": 21.8062,
+        "l_prev": 1,
+        "m_last": 14.3349,
+        "patron": "continuidad",
+        "ref_max": 0,
+        "ritmo_n": 0,
+        "subtipo": "racha",
+        "acum_pct": 1315.22,
+        "prev_ext": null,
+        "direccion": "sube",
+        "intensidad": 1.33,
+        "var_ant_pct": 191.87
+      },
+      "prioridad": 2,
+      "intensidad": 1.33
     },
     {
-      "tipo": "ciudad_lider",
-      "titulo": "Municipio que más incauta",
-      "texto": "Cartagena de Indias (Bolivar) concentró 31,96 % de las toneladas incautadas (cocaína + base de coca) en el mes.",
-      "valor": 31.96,
-      "unidad": "%"
+      "sub": "departamento",
+      "tipo": "quiebre_sube",
+      "grupo": "departamentos",
+      "texto": "Nariño aportó 15,0 % de la cocaína incautada en octubre de 2026, el primer aumento tras 3 meses de caída (+13,5 puntos porcentuales frente a septiembre de 2026).",
+      "valor": 14.99,
+      "bloque": "dimensiones",
+      "patron": "quiebre",
+      "titulo": "Nariño · Cocaína",
+      "unidad": "%",
+      "subtipo": "direccion",
+      "variable": "cocaina",
+      "direccion": "sube",
+      "evidencia": {
+        "n": 12,
+        "ant": 1.4435,
+        "acum": null,
+        "prio": 2,
+        "l_cur": 1,
+        "ref_n": 0,
+        "ritmo": null,
+        "valor": 14.9888,
+        "l_prev": 3,
+        "m_last": 13.5453,
+        "patron": "quiebre",
+        "ref_max": 0,
+        "ritmo_n": 0,
+        "subtipo": "direccion",
+        "acum_pct": null,
+        "prev_ext": null,
+        "direccion": "sube",
+        "intensidad": 20.0,
+        "var_ant_pct": 938.39
+      },
+      "prioridad": 2,
+      "intensidad": 20.0
     },
     {
-      "tipo": "contexto_gobierno",
-      "titulo": "Primeros 3 meses del nuevo gobierno",
-      "texto": "En ago-oct 2026 (primeros 3 meses del nuevo gobierno) se incautaron 203,1 t de cocaína y 17,2 t de base de coca, y se destruyeron 1172 laboratorios; en may-jul 2026 fueron 250,5 t, 13,0 t y 1436 laboratorios (cocaína -18,93 %, base de coca +32,23 %, laboratorios -18,38 %). Comparación descriptiva; no atribuye causa.",
-      "valor": -18.93,
-      "unidad": "%"
+      "sub": "departamento",
+      "tipo": "quiebre_sube",
+      "grupo": "departamentos",
+      "texto": "Guaviare aportó 6,2 % de la base de coca incautada en octubre de 2026, el primer aumento tras 3 meses de caída (+5,8 puntos porcentuales frente a septiembre de 2026).",
+      "valor": 6.22,
+      "bloque": "dimensiones",
+      "patron": "quiebre",
+      "titulo": "Guaviare · Base de coca",
+      "unidad": "%",
+      "subtipo": "direccion",
+      "variable": "base_coca",
+      "direccion": "sube",
+      "evidencia": {
+        "n": 12,
+        "ant": 0.465,
+        "acum": null,
+        "prio": 2,
+        "l_cur": 1,
+        "ref_n": 0,
+        "ritmo": null,
+        "valor": 6.2238,
+        "l_prev": 3,
+        "m_last": 5.7588,
+        "patron": "quiebre",
+        "ref_max": 0,
+        "ritmo_n": 0,
+        "subtipo": "direccion",
+        "acum_pct": null,
+        "prev_ext": null,
+        "direccion": "sube",
+        "intensidad": 11.52,
+        "var_ant_pct": 1238.32
+      },
+      "prioridad": 2,
+      "intensidad": 11.52
+    },
+    {
+      "sub": "conc_departamento",
+      "tipo": "concentracion_sube",
+      "grupo": "departamentos",
+      "texto": "En octubre de 2026, Meta, Norte de Santander y Guaviare concentraron 84,3 % de la base de coca incautada.",
+      "valor": 84.34,
+      "bloque": "dimensiones",
+      "patron": "concentracion",
+      "titulo": "Base de coca: tres departamentos suman 84,3 %",
+      "unidad": "%",
+      "subtipo": "salto",
+      "variable": "base_coca",
+      "direccion": "sube",
+      "evidencia": {
+        "top": [
+          "Meta",
+          "Norte de Santander",
+          "Guaviare"
+        ],
+        "peso": 67.1382,
+        "prio": 2,
+        "salto": 67.1382,
+        "total": 3.0669,
+        "valor": 84.3383,
+        "patron": "concentracion",
+        "subtipo": "salto",
+        "cobertura": 100.0,
+        "direccion": "sube",
+        "lider_pct": 67.5081,
+        "intensidad": 6.71,
+        "prev_valor": 17.2001,
+        "umbral_alta": 80,
+        "umbral_salto": 10,
+        "cobertura_prev": 100.0,
+        "umbral_mayoria": 50
+      },
+      "prioridad": 2,
+      "intensidad": 6.71
+    },
+    {
+      "sub": "conc_departamento",
+      "tipo": "concentracion_sube",
+      "grupo": "departamentos",
+      "texto": "En octubre de 2026, Bolívar, Nariño y Norte de Santander concentraron 55,8 % de la cocaína incautada.",
+      "valor": 55.8,
+      "bloque": "dimensiones",
+      "patron": "concentracion",
+      "titulo": "Cocaína: tres departamentos suman 55,8 %",
+      "unidad": "%",
+      "subtipo": "salto",
+      "variable": "cocaina",
+      "direccion": "sube",
+      "evidencia": {
+        "top": [
+          "Bolívar",
+          "Nariño",
+          "Norte de Santander"
+        ],
+        "peso": 38.4206,
+        "prio": 2,
+        "salto": 38.4206,
+        "total": 50.5311,
+        "valor": 55.7999,
+        "patron": "concentracion",
+        "subtipo": "salto",
+        "cobertura": 100.0,
+        "direccion": "sube",
+        "lider_pct": 33.9011,
+        "intensidad": 3.84,
+        "prev_valor": 17.3793,
+        "umbral_alta": 80,
+        "umbral_salto": 10,
+        "cobertura_prev": 100.0,
+        "umbral_mayoria": 50
+      },
+      "prioridad": 2,
+      "intensidad": 3.84
+    },
+    {
+      "sub": "conc_departamento",
+      "tipo": "concentracion_sube",
+      "grupo": "departamentos",
+      "texto": "En octubre de 2026, Guaviare, Meta y Nariño concentraron 73,6 % de la infraestructura destruida.",
+      "valor": 73.57,
+      "bloque": "dimensiones",
+      "patron": "concentracion",
+      "titulo": "Infraestructura: tres departamentos suman 73,6 %",
+      "unidad": "%",
+      "subtipo": "salto",
+      "variable": "laboratorios",
+      "direccion": "sube",
+      "evidencia": {
+        "top": [
+          "Guaviare",
+          "Meta",
+          "Nariño"
+        ],
+        "peso": 15.5223,
+        "prio": 2,
+        "salto": 15.5223,
+        "total": 454.0,
+        "valor": 73.5683,
+        "patron": "concentracion",
+        "subtipo": "salto",
+        "cobertura": 100.0,
+        "direccion": "sube",
+        "lider_pct": 42.7313,
+        "intensidad": 1.55,
+        "prev_valor": 58.046,
+        "umbral_alta": 80,
+        "umbral_salto": 10,
+        "cobertura_prev": 100.0,
+        "umbral_mayoria": 50
+      },
+      "prioridad": 2,
+      "intensidad": 1.55
+    },
+    {
+      "sub": "municipio",
+      "tipo": "continuidad_sube",
+      "grupo": "municipios",
+      "texto": "El Retorno (Guaviare) pasó de aportar 0,1 % de la infraestructura destruida en mayo–julio de 2026 a 13,4 % en agosto–octubre de 2026, en ascenso continuo.",
+      "valor": 13.4,
+      "bloque": "dimensiones",
+      "patron": "continuidad",
+      "titulo": "El Retorno (Guaviare) · Infraestructura",
+      "unidad": "%",
+      "subtipo": "racha",
+      "variable": "laboratorios",
+      "direccion": "sube",
+      "evidencia": {
+        "n": 12,
+        "ant": 1.4693,
+        "acum": 13.2566,
+        "prio": 2,
+        "l_cur": 3,
+        "ref_n": 0,
+        "ritmo": null,
+        "valor": 13.3959,
+        "l_prev": 0,
+        "m_last": 11.9266,
+        "patron": "continuidad",
+        "ref_max": 0,
+        "ritmo_n": 0,
+        "subtipo": "racha",
+        "acum_pct": 9518.26,
+        "prev_ext": null,
+        "direccion": "sube",
+        "intensidad": 1.0,
+        "var_ant_pct": 811.71
+      },
+      "prioridad": 2,
+      "intensidad": 1.0
+    },
+    {
+      "sub": "municipio",
+      "tipo": "continuidad_sube",
+      "grupo": "municipios",
+      "texto": "San Miguel (Putumayo) pasó de aportar 0,0 % de la base de coca incautada en mayo–julio de 2026 a 7,6 % en agosto–octubre de 2026, en ascenso continuo.",
+      "valor": 7.63,
+      "bloque": "dimensiones",
+      "patron": "continuidad",
+      "titulo": "San Miguel (Putumayo) · Base de coca",
+      "unidad": "%",
+      "subtipo": "racha",
+      "variable": "base_coca",
+      "direccion": "sube",
+      "evidencia": {
+        "n": 12,
+        "ant": 7.1036,
+        "acum": 7.6349,
+        "prio": 3,
+        "l_cur": 3,
+        "ref_n": 0,
+        "ritmo": null,
+        "valor": 7.6349,
+        "l_prev": 0,
+        "m_last": 0.5313,
+        "patron": "continuidad",
+        "ref_max": 0,
+        "ritmo_n": 0,
+        "subtipo": "racha",
+        "acum_pct": null,
+        "prev_ext": null,
+        "direccion": "sube",
+        "intensidad": 1.0,
+        "var_ant_pct": 7.48
+      },
+      "prioridad": 3,
+      "intensidad": 1.0
+    },
+    {
+      "sub": "municipio",
+      "tipo": "continuidad_sube",
+      "grupo": "municipios",
+      "texto": "Valle del Guamuez (Putumayo) pasó de aportar 0,6 % de la infraestructura destruida en mayo–julio de 2026 a 6,4 % en agosto–octubre de 2026, en ascenso continuo.",
+      "valor": 6.4,
+      "bloque": "dimensiones",
+      "patron": "continuidad",
+      "titulo": "Valle del Guamuez (Putumayo) · Infraestructura",
+      "unidad": "%",
+      "subtipo": "racha",
+      "variable": "laboratorios",
+      "direccion": "sube",
+      "evidencia": {
+        "n": 12,
+        "ant": 5.618,
+        "acum": 5.7726,
+        "prio": 3,
+        "l_cur": 3,
+        "ref_n": 0,
+        "ritmo": null,
+        "valor": 6.3993,
+        "l_prev": 1,
+        "m_last": 0.7813,
+        "patron": "continuidad",
+        "ref_max": 0,
+        "ritmo_n": 0,
+        "subtipo": "racha",
+        "acum_pct": 921.05,
+        "prev_ext": null,
+        "direccion": "sube",
+        "intensidad": 1.0,
+        "var_ant_pct": 13.91
+      },
+      "prioridad": 3,
+      "intensidad": 1.0
     }
   ],
   "dimensiones": {
@@ -105,7 +592,7 @@
           "paises": [
             {
               "codigo": "EXT|REPUBLICA DOMINICANA",
-              "nombre": "Republica Dominicana",
+              "nombre": "República Dominicana",
               "cantidad": 3.233,
               "participacion_pct": 33.4
             },
@@ -117,13 +604,13 @@
             },
             {
               "codigo": "EXT|PANAMA",
-              "nombre": "Panama",
+              "nombre": "Panamá",
               "cantidad": 1.813,
               "participacion_pct": 18.73
             },
             {
               "codigo": "EXT|MEXICO",
-              "nombre": "Mexico",
+              "nombre": "México",
               "cantidad": 1.268,
               "participacion_pct": 13.1
             },
@@ -254,64 +741,44 @@
           "diferencia": -36.2275,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
-              "rango": "Ago–Oct 22",
-              "valor": 146.4669,
-              "valor_hace_12": 181.8103,
-              "var_anual_pct": -19.44
+              "rango": "Jun–Oct 22",
+              "valor": 251.5377,
+              "valor_hace_12": 300.7829,
+              "var_anual_pct": -16.37
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
-              "rango": "Ago–Oct 23",
-              "valor": 255.6229,
-              "valor_hace_12": 146.4669,
-              "var_anual_pct": 74.53
+              "rango": "Jun–Oct 23",
+              "valor": 369.1728,
+              "valor_hace_12": 251.5377,
+              "var_anual_pct": 46.77
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
-              "rango": "Ago–Oct 24",
-              "valor": 264.9126,
-              "valor_hace_12": 255.6229,
-              "var_anual_pct": 3.63
+              "rango": "Jun–Oct 24",
+              "valor": 395.0138,
+              "valor_hace_12": 369.1728,
+              "var_anual_pct": 7.0
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
-              "rango": "Ago–Oct 25",
-              "valor": 251.2123,
-              "valor_hace_12": 264.9126,
-              "var_anual_pct": -5.17
+              "rango": "Jun–Oct 25",
+              "valor": 443.8738,
+              "valor_hace_12": 395.0138,
+              "var_anual_pct": 12.37
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
-              "rango": "Ago–Oct 26",
-              "valor": 203.0539,
-              "valor_hace_12": 251.2123,
-              "var_anual_pct": -19.17
-            }
-          ],
-          "serie_periodo": [
-            {
-              "mes": "May–Jul 26",
-              "anio": 2026,
-              "meses": 3,
-              "rango": "May–Jul 26",
-              "valor": 250.4696,
-              "valor_hace_12": null,
-              "var_anual_pct": null
-            },
-            {
-              "mes": "Ago–Oct 26",
-              "anio": 2026,
-              "meses": 3,
-              "rango": "Ago–Oct 26",
-              "valor": 203.0539,
-              "valor_hace_12": 250.4696,
-              "var_anual_pct": -18.93
+              "rango": "Jun–Oct 26",
+              "valor": 358.0038,
+              "valor_hace_12": 443.8738,
+              "var_anual_pct": -19.35
             }
           ],
           "unidad_nativa": "t",
@@ -488,64 +955,44 @@
           "diferencia": -0.4926,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
-              "rango": "Ago–Oct 22",
-              "valor": 22.2327,
-              "valor_hace_12": 21.1734,
-              "var_anual_pct": 5.0
+              "rango": "Jun–Oct 22",
+              "valor": 39.4649,
+              "valor_hace_12": 33.5372,
+              "var_anual_pct": 17.68
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
-              "rango": "Ago–Oct 23",
-              "valor": 32.4656,
-              "valor_hace_12": 22.2327,
-              "var_anual_pct": 46.03
+              "rango": "Jun–Oct 23",
+              "valor": 47.8741,
+              "valor_hace_12": 39.4649,
+              "var_anual_pct": 21.31
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
-              "rango": "Ago–Oct 24",
-              "valor": 13.188,
-              "valor_hace_12": 32.4656,
-              "var_anual_pct": -59.38
+              "rango": "Jun–Oct 24",
+              "valor": 20.6714,
+              "valor_hace_12": 47.8741,
+              "var_anual_pct": -56.82
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
-              "rango": "Ago–Oct 25",
-              "valor": 9.875,
-              "valor_hace_12": 13.188,
-              "var_anual_pct": -25.12
+              "rango": "Jun–Oct 25",
+              "valor": 24.9804,
+              "valor_hace_12": 20.6714,
+              "var_anual_pct": 20.85
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
-              "rango": "Ago–Oct 26",
-              "valor": 17.2364,
-              "valor_hace_12": 9.875,
-              "var_anual_pct": 74.55
-            }
-          ],
-          "serie_periodo": [
-            {
-              "mes": "May–Jul 26",
-              "anio": 2026,
-              "meses": 3,
-              "rango": "May–Jul 26",
-              "valor": 13.0349,
-              "valor_hace_12": null,
-              "var_anual_pct": null
-            },
-            {
-              "mes": "Ago–Oct 26",
-              "anio": 2026,
-              "meses": 3,
-              "rango": "Ago–Oct 26",
-              "valor": 17.2364,
-              "valor_hace_12": 13.0349,
-              "var_anual_pct": 32.23
+              "rango": "Jun–Oct 26",
+              "valor": 28.1581,
+              "valor_hace_12": 24.9804,
+              "var_anual_pct": 12.72
             }
           ],
           "unidad_nativa": "t",
@@ -722,64 +1169,44 @@
           "diferencia": 59.0,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
-              "rango": "Ago–Oct 22",
-              "valor": 1506.0,
-              "valor_hace_12": 1259.0,
-              "var_anual_pct": 19.62
+              "rango": "Jun–Oct 22",
+              "valor": 2043.0,
+              "valor_hace_12": 2359.0,
+              "var_anual_pct": -13.4
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
-              "rango": "Ago–Oct 23",
-              "valor": 1324.0,
-              "valor_hace_12": 1506.0,
-              "var_anual_pct": -12.08
+              "rango": "Jun–Oct 23",
+              "valor": 2054.0,
+              "valor_hace_12": 2043.0,
+              "var_anual_pct": 0.54
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
-              "rango": "Ago–Oct 24",
-              "valor": 1266.0,
-              "valor_hace_12": 1324.0,
-              "var_anual_pct": -4.38
+              "rango": "Jun–Oct 24",
+              "valor": 2138.0,
+              "valor_hace_12": 2054.0,
+              "var_anual_pct": 4.09
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
-              "rango": "Ago–Oct 25",
-              "valor": 1049.0,
-              "valor_hace_12": 1266.0,
-              "var_anual_pct": -17.14
+              "rango": "Jun–Oct 25",
+              "valor": 1775.0,
+              "valor_hace_12": 2138.0,
+              "var_anual_pct": -16.98
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
-              "rango": "Ago–Oct 26",
-              "valor": 1172.0,
-              "valor_hace_12": 1049.0,
-              "var_anual_pct": 11.73
-            }
-          ],
-          "serie_periodo": [
-            {
-              "mes": "May–Jul 26",
-              "anio": 2026,
-              "meses": 3,
-              "rango": "May–Jul 26",
-              "valor": 1436.0,
-              "valor_hace_12": null,
-              "var_anual_pct": null
-            },
-            {
-              "mes": "Ago–Oct 26",
-              "anio": 2026,
-              "meses": 3,
-              "rango": "Ago–Oct 26",
-              "valor": 1172.0,
-              "valor_hace_12": 1436.0,
-              "var_anual_pct": -18.38
+              "rango": "Jun–Oct 26",
+              "valor": 2260.0,
+              "valor_hace_12": 1775.0,
+              "var_anual_pct": 27.32
             }
           ],
           "unidad_nativa": "und",
@@ -832,7 +1259,7 @@
           "hijos": [
             {
               "codigo": "52835",
-              "nombre": "San Andres de Tumaco",
+              "nombre": "Tumaco",
               "cantidad": 3.373,
               "cocaina_t": 3.369,
               "base_coca_t": 0.004,
@@ -932,7 +1359,7 @@
             },
             {
               "codigo": "52399",
-              "nombre": "La Union",
+              "nombre": "La Unión",
               "cantidad": 0.0009,
               "cocaina_t": 0.0008,
               "base_coca_t": 0.0001,
@@ -1030,129 +1457,129 @@
           "base_coca_t": 0.1257,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 16.73,
+                  "valor": 33.3,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 4.8,
+                  "valor": 9.52,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 465,
+                  "valor": 530,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 12.76
+              "valor": 14.71
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 16.03,
+                  "valor": 35.51,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 2.86,
+                  "valor": 4.7,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 325,
+                  "valor": 646,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 6.56
+              "valor": 9.64
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 15.61,
+                  "valor": 24.82,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.68,
+                  "valor": 2.96,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 265,
+                  "valor": 461,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 6.22
+              "valor": 6.68
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 12.25,
+                  "valor": 18.97,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 4.24,
+                  "valor": 10.07,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 240,
+                  "valor": 474,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 6.31
+              "valor": 6.19
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 11.75,
+                  "valor": 35.76,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.23,
+                  "valor": 3.94,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 115,
+                  "valor": 627,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 5.44
+              "valor": 10.28
             }
           ],
           "laboratorios": 41,
@@ -1185,7 +1612,7 @@
             },
             {
               "codigo": "86885",
-              "nombre": "Villagarzon",
+              "nombre": "Villagarzón",
               "cantidad": 0.0195,
               "cocaina_t": 0.0013,
               "base_coca_t": 0.0182,
@@ -1225,7 +1652,7 @@
             },
             {
               "codigo": "86568",
-              "nombre": "Puerto Asis",
+              "nombre": "Puerto Asís",
               "cantidad": 0.0056,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0056,
@@ -1235,7 +1662,7 @@
             },
             {
               "codigo": "86571",
-              "nombre": "Puerto Guzman",
+              "nombre": "Puerto Guzmán",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -1313,129 +1740,129 @@
           "base_coca_t": 0.0766,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 6.72,
+                  "valor": 6.76,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 4.18,
+                  "valor": 4.99,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 534,
+                  "valor": 653,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 6.47
+              "valor": 4.04
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.67,
+                  "valor": 1.98,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.96,
+                  "valor": 2.18,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 269,
+                  "valor": 341,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.91
+              "valor": 1.0
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 4.62,
+                  "valor": 8.22,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 2.46,
+                  "valor": 4.34,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 393,
+                  "valor": 651,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.55
+              "valor": 3.02
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.77,
+                  "valor": 8.13,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.1,
+                  "valor": 1.8,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 277,
+                  "valor": 458,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.72
+              "valor": 2.12
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 4.86,
+                  "valor": 9.36,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.46,
+                  "valor": 2.51,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 342,
+                  "valor": 527,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.87
+              "valor": 3.07
             }
           ],
           "laboratorios": 34,
@@ -1468,7 +1895,7 @@
             },
             {
               "codigo": "54003",
-              "nombre": "Abrego",
+              "nombre": "Ábrego",
               "cantidad": 0.35,
               "cocaina_t": 0.35,
               "base_coca_t": 0.0,
@@ -1478,7 +1905,7 @@
             },
             {
               "codigo": "54001",
-              "nombre": "Cucuta",
+              "nombre": "Cúcuta",
               "cantidad": 0.0396,
               "cocaina_t": 0.0384,
               "base_coca_t": 0.0012,
@@ -1518,7 +1945,7 @@
             },
             {
               "codigo": "54810",
-              "nombre": "Tibu",
+              "nombre": "Tibú",
               "cantidad": 0.0001,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -1568,7 +1995,7 @@
             },
             {
               "codigo": "54206",
-              "nombre": "Convencion",
+              "nombre": "Convención",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -1666,129 +2093,129 @@
           "base_coca_t": 0.3253,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 5.62,
+                  "valor": 8.35,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.72,
+                  "valor": 3.5,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 102,
+                  "valor": 179,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 4.35
+              "valor": 4.07
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 7.76,
+                  "valor": 15.34,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 2.47,
+                  "valor": 8.7,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 94,
+                  "valor": 242,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 3.55
+              "valor": 5.76
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 5.29,
+                  "valor": 11.66,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.7,
+                  "valor": 1.52,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 99,
+                  "valor": 204,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.15
+              "valor": 3.17
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 6.9,
+                  "valor": 12.26,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.83,
+                  "valor": 1.29,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 147,
+                  "valor": 204,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.96
+              "valor": 2.89
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 7.88,
+                  "valor": 16.22,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.15,
+                  "valor": 1.82,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 101,
+                  "valor": 184,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 4.09
+              "valor": 4.67
             }
           ],
           "laboratorios": 30,
@@ -1801,7 +2228,7 @@
           "hijos": [
             {
               "codigo": "50325",
-              "nombre": "Mapiripan",
+              "nombre": "Mapiripán",
               "cantidad": 2.0648,
               "cocaina_t": 0.0,
               "base_coca_t": 2.0648,
@@ -1901,7 +2328,7 @@
             },
             {
               "codigo": "50573",
-              "nombre": "Puerto Lopez",
+              "nombre": "Puerto López",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -2009,129 +2436,129 @@
           "base_coca_t": 2.0704,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.46,
+                  "valor": 2.63,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.32,
+                  "valor": 1.38,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 61,
+                  "valor": 84,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.24
+              "valor": 1.38
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.71,
+                  "valor": 2.86,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.77,
+                  "valor": 0.88,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 56,
+                  "valor": 66,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.86
+              "valor": 0.9
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.2,
+                  "valor": 0.66,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.58,
+                  "valor": 2.1,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 96,
+                  "valor": 132,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.64
+              "valor": 0.66
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.14,
+                  "valor": 2.66,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 2.35,
+                  "valor": 2.46,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 141,
+                  "valor": 151,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 1.72
+              "valor": 1.09
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.23,
+                  "valor": 3.29,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 2.34,
+                  "valor": 2.8,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 147,
+                  "valor": 177,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.53
+              "valor": 1.58
             }
           ],
           "laboratorios": 99,
@@ -2164,7 +2591,7 @@
             },
             {
               "codigo": "95001",
-              "nombre": "San Jose del Guaviare",
+              "nombre": "San José del Guaviare",
               "cantidad": 0.0003,
               "cocaina_t": 0.0002,
               "base_coca_t": 0.0001,
@@ -2242,37 +2669,37 @@
           "base_coca_t": 0.1909,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.46,
+                  "valor": 1.2,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 2.61,
+                  "valor": 4.12,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 89,
+                  "valor": 161,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 1.82
+              "valor": 1.83
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.03,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -2284,15 +2711,15 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 189,
+                  "valor": 206,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.22
+              "valor": 1.54
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
@@ -2303,21 +2730,21 @@
                 },
                 {
                   "dec": 1,
-                  "valor": 0.98,
+                  "valor": 1.96,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 68,
+                  "valor": 128,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.48
+              "valor": 0.56
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
@@ -2328,43 +2755,43 @@
                 },
                 {
                   "dec": 1,
-                  "valor": 0.37,
+                  "valor": 0.58,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 27,
+                  "valor": 37,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.42
+              "valor": 0.28
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.56,
+                  "valor": 3.49,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.28,
+                  "valor": 1.17,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 231,
+                  "valor": 279,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.84
+              "valor": 1.21
             }
           ],
           "laboratorios": 194,
@@ -2387,7 +2814,7 @@
             },
             {
               "codigo": "05001",
-              "nombre": "Medellin",
+              "nombre": "Medellín",
               "cantidad": 0.1155,
               "cocaina_t": 0.1104,
               "base_coca_t": 0.0051,
@@ -2447,7 +2874,7 @@
             },
             {
               "codigo": "05360",
-              "nombre": "Itagui",
+              "nombre": "Itagüí",
               "cantidad": 0.0034,
               "cocaina_t": 0.0023,
               "base_coca_t": 0.001,
@@ -2467,7 +2894,7 @@
             },
             {
               "codigo": "05890",
-              "nombre": "Yolombo",
+              "nombre": "Yolombó",
               "cantidad": 0.0022,
               "cocaina_t": 0.002,
               "base_coca_t": 0.0002,
@@ -2507,7 +2934,7 @@
             },
             {
               "codigo": "05809",
-              "nombre": "Titiribi",
+              "nombre": "Titiribí",
               "cantidad": 0.0013,
               "cocaina_t": 0.0013,
               "base_coca_t": 0.0,
@@ -2547,7 +2974,7 @@
             },
             {
               "codigo": "05101",
-              "nombre": "Ciudad Bolivar",
+              "nombre": "Ciudad Bolívar",
               "cantidad": 0.0007,
               "cocaina_t": 0.0004,
               "base_coca_t": 0.0002,
@@ -2577,7 +3004,7 @@
             },
             {
               "codigo": "05789",
-              "nombre": "Tamesis",
+              "nombre": "Támesis",
               "cantidad": 0.0006,
               "cocaina_t": 0.0006,
               "base_coca_t": 0.0,
@@ -2587,7 +3014,7 @@
             },
             {
               "codigo": "05656",
-              "nombre": "San Jeronimo",
+              "nombre": "San Jerónimo",
               "cantidad": 0.0005,
               "cocaina_t": 0.0004,
               "base_coca_t": 0.0001,
@@ -2627,7 +3054,7 @@
             },
             {
               "codigo": "05679",
-              "nombre": "Santa Barbara",
+              "nombre": "Santa Bárbara",
               "cantidad": 0.0003,
               "cocaina_t": 0.0003,
               "base_coca_t": 0.0,
@@ -2667,7 +3094,7 @@
             },
             {
               "codigo": "05197",
-              "nombre": "Cocorna",
+              "nombre": "Cocorná",
               "cantidad": 0.0002,
               "cocaina_t": 0.0002,
               "base_coca_t": 0.0,
@@ -2737,7 +3164,7 @@
             },
             {
               "codigo": "05579",
-              "nombre": "Puerto Berrio",
+              "nombre": "Puerto Berrío",
               "cantidad": 0.0001,
               "cocaina_t": 0.0001,
               "base_coca_t": 0.0,
@@ -2767,7 +3194,7 @@
             },
             {
               "codigo": "05120",
-              "nombre": "Caceres",
+              "nombre": "Cáceres",
               "cantidad": 0.0001,
               "cocaina_t": 0.0001,
               "base_coca_t": 0.0,
@@ -2777,7 +3204,7 @@
             },
             {
               "codigo": "05756",
-              "nombre": "Sonson",
+              "nombre": "Sonsón",
               "cantidad": 0.0001,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -2797,7 +3224,7 @@
             },
             {
               "codigo": "05858",
-              "nombre": "Vegachi",
+              "nombre": "Vegachí",
               "cantidad": 0.0001,
               "cocaina_t": 0.0001,
               "base_coca_t": 0.0,
@@ -2817,7 +3244,7 @@
             },
             {
               "codigo": "05030",
-              "nombre": "Amaga",
+              "nombre": "Amagá",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -2867,7 +3294,7 @@
             },
             {
               "codigo": "05|ANGELOPOLIS",
-              "nombre": "Angelopolis",
+              "nombre": "Angelópolis",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -2897,7 +3324,7 @@
             },
             {
               "codigo": "05045",
-              "nombre": "Apartado",
+              "nombre": "Apartadó",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -2917,7 +3344,7 @@
             },
             {
               "codigo": "05310",
-              "nombre": "Gomez Plata",
+              "nombre": "Gómez Plata",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -2937,7 +3364,7 @@
             },
             {
               "codigo": "05368",
-              "nombre": "Jerico",
+              "nombre": "Jericó",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -2947,7 +3374,7 @@
             },
             {
               "codigo": "05142",
-              "nombre": "Caracoli",
+              "nombre": "Caracolí",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -2977,7 +3404,7 @@
             },
             {
               "codigo": "05647",
-              "nombre": "San Andres de Cuerquia",
+              "nombre": "San Andrés de Cuerquia",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -2987,7 +3414,7 @@
             },
             {
               "codigo": "05|ALEJANDRIA",
-              "nombre": "Alejandria",
+              "nombre": "Alejandría",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3007,7 +3434,7 @@
             },
             {
               "codigo": "05|LA UNION",
-              "nombre": "La Union",
+              "nombre": "La Unión",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3057,7 +3484,7 @@
             },
             {
               "codigo": "05040",
-              "nombre": "Anori",
+              "nombre": "Anorí",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3067,7 +3494,7 @@
             },
             {
               "codigo": "05790",
-              "nombre": "Taraza",
+              "nombre": "Tarazá",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3145,43 +3572,18 @@
           "base_coca_t": 0.0423,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 4.8,
+                  "valor": 9.09,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.41,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 25,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 3.09
-            },
-            {
-              "mes": "Ago–Oct 23",
-              "anio": 2023,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 3.8,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.55,
+                  "valor": 0.71,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -3192,82 +3594,107 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.51
+              "valor": 3.37
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 7.02,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 1.75,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 62,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 2.1
+            },
+            {
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.19,
+                  "valor": 4.33,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.67,
+                  "valor": 1.15,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 56,
+                  "valor": 83,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.67
+              "valor": 1.32
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 4.6,
+                  "valor": 12.78,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.1,
+                  "valor": 0.91,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 30,
+                  "valor": 63,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 1.8
+              "valor": 2.92
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 7.31,
+                  "valor": 14.44,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.55,
+                  "valor": 0.65,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 25,
+                  "valor": 45,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 3.57
+              "valor": 3.91
             }
           ],
           "laboratorios": 9,
@@ -3310,7 +3737,7 @@
             },
             {
               "codigo": "13|EL CARMEN DE BOLIVAR",
-              "nombre": "El Carmen de Bolivar",
+              "nombre": "El Carmen de Bolívar",
               "cantidad": 0.0002,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0002,
@@ -3320,7 +3747,7 @@
             },
             {
               "codigo": "13|MAGANGUE",
-              "nombre": "Magangue",
+              "nombre": "Magangué",
               "cantidad": 0.0001,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0001,
@@ -3360,7 +3787,7 @@
             },
             {
               "codigo": "13|SAN CRISTOBAL",
-              "nombre": "San Cristobal",
+              "nombre": "San Cristóbal",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3380,7 +3807,7 @@
             },
             {
               "codigo": "13|MARIA LA BAJA",
-              "nombre": "Maria la Baja",
+              "nombre": "María la Baja",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3420,7 +3847,7 @@
             },
             {
               "codigo": "13490",
-              "nombre": "Norosi",
+              "nombre": "Norosí",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3430,7 +3857,7 @@
             }
           ],
           "codigo": "13",
-          "nombre": "Bolivar",
+          "nombre": "Bolívar",
           "cantidad": 17.133,
           "cocaina_t": 17.1306,
           "serie_12m": [
@@ -3498,129 +3925,129 @@
           "base_coca_t": 0.0024,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 9.53,
+                  "valor": 14.48,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.38,
+                  "valor": 0.72,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 31,
+                  "valor": 55,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 5.87
+              "valor": 5.22
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 14.52,
+                  "valor": 16.69,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 5.41,
+                  "valor": 5.42,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 62,
+                  "valor": 69,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 6.92
+              "valor": 5.3
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 6.11,
+                  "valor": 9.07,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.95,
+                  "valor": 0.96,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 42,
+                  "valor": 43,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.54
+              "valor": 2.41
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 6.54,
+                  "valor": 14.39,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 2.09,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 2,
+                  "valor": 46,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.51
+              "valor": 3.52
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 20.12,
+                  "valor": 23.39,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.02,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 4,
+                  "valor": 5,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 9.14
+              "valor": 6.06
             }
           ],
           "laboratorios": 3,
@@ -3633,7 +4060,7 @@
           "hijos": [
             {
               "codigo": "27372",
-              "nombre": "Jurado",
+              "nombre": "Juradó",
               "cantidad": 1.6452,
               "cocaina_t": 1.6452,
               "base_coca_t": 0.0,
@@ -3643,7 +4070,7 @@
             },
             {
               "codigo": "27077",
-              "nombre": "Bajo Baudo",
+              "nombre": "Bajo Baudó",
               "cantidad": 1.25,
               "cocaina_t": 1.25,
               "base_coca_t": 0.0,
@@ -3653,7 +4080,7 @@
             },
             {
               "codigo": "27787",
-              "nombre": "Tado",
+              "nombre": "Tadó",
               "cantidad": 0.0004,
               "cocaina_t": 0.0004,
               "base_coca_t": 0.0,
@@ -3663,7 +4090,7 @@
             },
             {
               "codigo": "27|UNION PANAMERICANA",
-              "nombre": "Union Panamericana",
+              "nombre": "Unión Panamericana",
               "cantidad": 0.0002,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0002,
@@ -3673,7 +4100,7 @@
             },
             {
               "codigo": "27075",
-              "nombre": "Bahia Solano",
+              "nombre": "Bahía Solano",
               "cantidad": 0.0001,
               "cocaina_t": 0.0001,
               "base_coca_t": 0.0,
@@ -3683,7 +4110,7 @@
             },
             {
               "codigo": "27001",
-              "nombre": "Quibdo",
+              "nombre": "Quibdó",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3713,7 +4140,7 @@
             },
             {
               "codigo": "27800",
-              "nombre": "Unguia",
+              "nombre": "Unguía",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3723,7 +4150,7 @@
             },
             {
               "codigo": "27150",
-              "nombre": "Carmen del Darien",
+              "nombre": "Carmen del Darién",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -3801,129 +4228,129 @@
           "base_coca_t": 0.0003,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 5.52,
+                  "valor": 12.99,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.56,
+                  "valor": 5.55,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 47,
+                  "valor": 115,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 4.19
+              "valor": 6.37
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.93,
+                  "valor": 4.05,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.51,
+                  "valor": 3.26,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 77,
+                  "valor": 115,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 1.54
+              "valor": 1.75
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.09,
+                  "valor": 5.33,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 1.13,
+                  "valor": 1.3,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 63,
+                  "valor": 119,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 1.51
+              "valor": 1.6
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.32,
+                  "valor": 1.03,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.17,
+                  "valor": 0.22,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 51,
+                  "valor": 94,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.19
+              "valor": 0.27
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 6.84,
+                  "valor": 8.51,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.03,
+                  "valor": 0.05,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 45,
+                  "valor": 121,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 3.12
+              "valor": 2.22
             }
           ],
           "laboratorios": 9,
@@ -3936,7 +4363,7 @@
           "hijos": [
             {
               "codigo": "19418",
-              "nombre": "Lopez de Micay",
+              "nombre": "López de Micay",
               "cantidad": 1.175,
               "cocaina_t": 1.175,
               "base_coca_t": 0.0,
@@ -3946,7 +4373,7 @@
             },
             {
               "codigo": "19001",
-              "nombre": "Popayan",
+              "nombre": "Popayán",
               "cantidad": 0.0109,
               "cocaina_t": 0.0028,
               "base_coca_t": 0.008,
@@ -3956,7 +4383,7 @@
             },
             {
               "codigo": "19130",
-              "nombre": "Cajibio",
+              "nombre": "Cajibío",
               "cantidad": 0.0053,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0053,
@@ -4006,7 +4433,7 @@
             },
             {
               "codigo": "19|PATIA",
-              "nombre": "Patia",
+              "nombre": "Patía",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -4094,129 +4521,129 @@
           "base_coca_t": 0.0133,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.08,
+                  "valor": 4.12,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 4.19,
+                  "valor": 6.15,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 62,
+                  "valor": 90,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 4.31
+              "valor": 3.53
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.52,
+                  "valor": 5.35,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 6.77,
+                  "valor": 7.21,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 83,
+                  "valor": 126,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 3.57
+              "valor": 3.01
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.37,
+                  "valor": 2.58,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.82,
+                  "valor": 1.39,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 79,
+                  "valor": 126,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.43
+              "valor": 0.95
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 7.5,
+                  "valor": 8.73,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.04,
+                  "valor": 0.36,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 68,
+                  "valor": 114,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.89
+              "valor": 1.94
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 4.91,
+                  "valor": 5.86,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.18,
+                  "valor": 0.22,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 70,
+                  "valor": 102,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.31
+              "valor": 1.58
             }
           ],
           "laboratorios": 11,
@@ -4299,7 +4726,7 @@
             },
             {
               "codigo": "76|TULUA",
-              "nombre": "Tulua",
+              "nombre": "Tuluá",
               "cantidad": 0.0001,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0001,
@@ -4369,7 +4796,7 @@
             },
             {
               "codigo": "76364",
-              "nombre": "Jamundi",
+              "nombre": "Jamundí",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -4497,129 +4924,129 @@
           "base_coca_t": 0.0021,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 4.06,
+                  "valor": 14.17,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.14,
+                  "valor": 0.18,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 2,
+                  "valor": 3,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.49
+              "valor": 4.93
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 6.51,
+                  "valor": 18.2,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.28,
+                  "valor": 2.92,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 2,
+                  "valor": 4,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.36
+              "valor": 5.07
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 7.77,
+                  "valor": 9.64,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.31,
+                  "valor": 0.68,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 10,
+                  "valor": 13,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 2.91
+              "valor": 2.48
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 7.88,
+                  "valor": 10.45,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.11,
+                  "valor": 0.12,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 1,
+                  "valor": 12,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 3.06
+              "valor": 2.25
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.14,
+                  "valor": 6.78,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.05,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 8,
+                  "valor": 13,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.98
+              "valor": 1.77
             }
           ],
           "laboratorios": 6,
@@ -4652,7 +5079,7 @@
             },
             {
               "codigo": "18610",
-              "nombre": "San Jose del Fragua",
+              "nombre": "San José del Fragua",
               "cantidad": 0.0535,
               "cocaina_t": 0.0268,
               "base_coca_t": 0.0268,
@@ -4662,7 +5089,7 @@
             },
             {
               "codigo": "18753",
-              "nombre": "San Vicente del Caguan",
+              "nombre": "San Vicente del Caguán",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -4702,7 +5129,7 @@
             },
             {
               "codigo": "18150",
-              "nombre": "Cartagena del Chaira",
+              "nombre": "Cartagena del Chairá",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -4780,32 +5207,32 @@
           "base_coca_t": 0.1411,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.04,
+                  "valor": 0.05,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.51,
+                  "valor": 1.01,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 65,
+                  "valor": 95,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.32
+              "valor": 0.37
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
@@ -4816,38 +5243,38 @@
                 },
                 {
                   "dec": 1,
-                  "valor": 0.14,
+                  "valor": 0.46,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 15,
+                  "valor": 36,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.05
+              "valor": 0.11
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.02,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.08,
+                  "valor": 0.12,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 16,
+                  "valor": 27,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
@@ -4855,54 +5282,54 @@
               "valor": 0.03
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.52,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.09,
+                  "valor": 0.17,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 28,
+                  "valor": 37,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.04
+              "valor": 0.15
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.15,
+                  "valor": 0.16,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.26,
+                  "valor": 0.34,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 35,
+                  "valor": 67,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.18
+              "valor": 0.13
             }
           ],
           "laboratorios": 12,
@@ -4925,7 +5352,7 @@
             },
             {
               "codigo": "41|SAN AGUSTIN",
-              "nombre": "San Agustin",
+              "nombre": "San Agustín",
               "cantidad": 0.0004,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0004,
@@ -4975,7 +5402,7 @@
             },
             {
               "codigo": "41298",
-              "nombre": "Garzon",
+              "nombre": "Garzón",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -5083,18 +5510,18 @@
           "base_coca_t": 0.0144,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.01,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.04,
+                  "valor": 0.55,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -5105,21 +5532,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.02
+              "valor": 0.19
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.21,
+                  "valor": 0.24,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.13,
+                  "valor": 0.56,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -5130,10 +5557,10 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.12
+              "valor": 0.19
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
@@ -5144,7 +5571,7 @@
                 },
                 {
                   "dec": 1,
-                  "valor": 0.92,
+                  "valor": 0.95,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -5155,21 +5582,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.71
+              "valor": 0.48
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.11,
+                  "valor": 1.53,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.15,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -5180,21 +5607,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.05
+              "valor": 0.36
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.44,
+                  "valor": 0.45,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.51,
+                  "valor": 0.69,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -5205,7 +5632,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.43
+              "valor": 0.29
             }
           ],
           "laboratorios": 0,
@@ -5356,18 +5783,18 @@
           "base_coca_t": 0.0005,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.5,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.5,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -5378,10 +5805,10 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.01
+              "valor": 0.35
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
@@ -5403,21 +5830,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.14
+              "valor": 0.1
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.23,
+                  "valor": 0.26,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.03,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -5428,21 +5855,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.09
+              "valor": 0.07
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.03,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.02,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -5456,18 +5883,18 @@
               "valor": 0.01
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.28,
+                  "valor": 4.28,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.03,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -5478,7 +5905,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.58
+              "valor": 1.12
             }
           ],
           "laboratorios": 0,
@@ -5589,7 +6016,7 @@
           "base_coca_t": 0.0001,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
@@ -5606,20 +6033,20 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 9,
+                  "valor": 13,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.8
+              "valor": 0.46
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.99,
+                  "valor": 1.5,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -5631,15 +6058,15 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 12,
+                  "valor": 26,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.34
+              "valor": 0.36
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
@@ -5650,21 +6077,21 @@
                 },
                 {
                   "dec": 1,
-                  "valor": 0.05,
+                  "valor": 0.09,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 35,
+                  "valor": 63,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.05
+              "valor": 0.04
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
@@ -5689,7 +6116,7 @@
               "valor": 0.01
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
@@ -5706,12 +6133,12 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 7,
+                  "valor": 25,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 1.15
+              "valor": 0.66
             }
           ],
           "laboratorios": 1,
@@ -5724,7 +6151,7 @@
           "hijos": [
             {
               "codigo": "23001",
-              "nombre": "Monteria",
+              "nombre": "Montería",
               "cantidad": 0.0007,
               "cocaina_t": 0.0006,
               "base_coca_t": 0.0001,
@@ -5734,7 +6161,7 @@
             },
             {
               "codigo": "23670",
-              "nombre": "San Andres de Sotavento",
+              "nombre": "San Andrés de Sotavento",
               "cantidad": 0.0003,
               "cocaina_t": 0.0003,
               "base_coca_t": 0.0,
@@ -5764,7 +6191,7 @@
             },
             {
               "codigo": "23162",
-              "nombre": "Cerete",
+              "nombre": "Cereté",
               "cantidad": 0.0001,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0001,
@@ -5784,7 +6211,7 @@
             },
             {
               "codigo": "23|SAN JOSE DE URE",
-              "nombre": "San Jose de Ure",
+              "nombre": "San José de Uré",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -5794,7 +6221,7 @@
             },
             {
               "codigo": "23|MONTELIBANO",
-              "nombre": "Montelibano",
+              "nombre": "Montelíbano",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -5854,7 +6281,7 @@
             },
             {
               "codigo": "23182",
-              "nombre": "Chinu",
+              "nombre": "Chinú",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -5884,7 +6311,7 @@
             },
             {
               "codigo": "23660",
-              "nombre": "Sahagun",
+              "nombre": "Sahagún",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -5972,62 +6399,112 @@
           "base_coca_t": 0.0004,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.29,
+                  "valor": 0.44,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.05,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 9,
+                  "valor": 13,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.18
+              "valor": 0.17
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.29,
+                  "valor": 1.77,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.3,
+                  "valor": 0.36,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 48,
+                  "valor": 61,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.55
+              "valor": 0.51
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
+                  "valor": 0.02,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 0.21,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 63,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.05
+            },
+            {
+              "mes": "Jun–Oct 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "dec": 1,
                   "valor": 0.01,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 1.8,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 31,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.38
+            },
+            {
+              "mes": "Jun–Oct 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 0.1,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -6039,62 +6516,12 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 33,
+                  "valor": 31,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.06
-            },
-            {
-              "mes": "Ago–Oct 25",
-              "anio": 2025,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.0,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.03,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 0,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 0.01
-            },
-            {
-              "mes": "Ago–Oct 26",
-              "anio": 2026,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.09,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.12,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 15,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 0.09
+              "valor": 0.07
             }
           ],
           "laboratorios": 4,
@@ -6147,7 +6574,7 @@
             },
             {
               "codigo": "20|RIO DE ORO",
-              "nombre": "Rio de Oro",
+              "nombre": "Río de Oro",
               "cantidad": 0.0004,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0004,
@@ -6197,7 +6624,7 @@
             },
             {
               "codigo": "20|SAN MARTIN",
-              "nombre": "San Martin",
+              "nombre": "San Martín",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -6315,62 +6742,62 @@
           "base_coca_t": 0.021,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.71,
+                  "valor": 0.83,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.03,
+                  "valor": 0.07,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 3,
+                  "valor": 4,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.44
+              "valor": 0.31
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.04,
+                  "valor": 1.41,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.12,
+                  "valor": 0.14,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 2,
+                  "valor": 4,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.4
+              "valor": 0.37
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.62,
+                  "valor": 1.71,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -6387,57 +6814,57 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.65
+              "valor": 0.45
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.07,
+                  "valor": 2.98,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.11,
+                  "valor": 0.12,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 6,
+                  "valor": 8,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.83
+              "valor": 0.66
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.14,
+                  "valor": 2.3,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.1,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 1,
+                  "valor": 3,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.07
+              "valor": 0.62
             }
           ],
           "laboratorios": 1,
@@ -6510,7 +6937,7 @@
             },
             {
               "codigo": "08|SANTO TOMAS",
-              "nombre": "Santo Tomas",
+              "nombre": "Santo Tomás",
               "cantidad": 0.0002,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0002,
@@ -6540,7 +6967,7 @@
             },
             {
               "codigo": "08675",
-              "nombre": "Santa Lucia",
+              "nombre": "Santa Lucía",
               "cantidad": 0.0001,
               "cocaina_t": 0.0001,
               "base_coca_t": 0.0,
@@ -6658,18 +7085,18 @@
           "base_coca_t": 0.0066,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.76,
+                  "valor": 5.19,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.06,
+                  "valor": 0.07,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -6680,15 +7107,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 2.26
+              "valor": 1.81
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.97,
+                  "valor": 2.77,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -6705,46 +7132,46 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.69
+              "valor": 0.67
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.84,
+                  "valor": 2.98,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.04,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 0,
+                  "valor": 1,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 1.03
+              "valor": 0.72
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.85,
+                  "valor": 4.36,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.04,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -6755,21 +7182,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.48
+              "valor": 0.94
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.84,
+                  "valor": 3.24,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.03,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -6881,7 +7308,7 @@
           "base_coca_t": 0.0006,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
@@ -6906,12 +7333,12 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.01,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -6931,7 +7358,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
@@ -6948,7 +7375,7 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 0,
+                  "valor": 3,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
@@ -6956,7 +7383,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
@@ -6967,7 +7394,7 @@
                 },
                 {
                   "dec": 1,
-                  "valor": 0.03,
+                  "valor": 0.05,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -6978,15 +7405,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.09
+              "valor": 0.05
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 2.7,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -7003,7 +7430,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.0
+              "valor": 0.7
             }
           ],
           "laboratorios": 0,
@@ -7334,12 +7761,12 @@
           "base_coca_t": 0.0032,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.07,
+                  "valor": 0.19,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -7356,21 +7783,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.04
+              "valor": 0.07
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.62,
+                  "valor": 1.52,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.02,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -7381,15 +7808,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.22
+              "valor": 0.37
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.04,
+                  "valor": 0.06,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -7406,46 +7833,46 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.16
+              "valor": 0.11
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.3,
+                  "valor": 0.62,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.07,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 0,
+                  "valor": 1,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.12
+              "valor": 0.15
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.83,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.19,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -7456,7 +7883,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.01
+              "valor": 0.27
             }
           ],
           "laboratorios": 0,
@@ -7499,7 +7926,7 @@
             },
             {
               "codigo": "47189",
-              "nombre": "Cienaga",
+              "nombre": "Ciénaga",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -7549,7 +7976,7 @@
             },
             {
               "codigo": "47268",
-              "nombre": "El Reten",
+              "nombre": "El Retén",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -7627,18 +8054,18 @@
           "base_coca_t": 0.0004,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 6.44,
+                  "valor": 9.64,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.04,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -7649,15 +8076,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 3.83
+              "valor": 3.33
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.32,
+                  "valor": 4.29,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -7674,21 +8101,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.82
+              "valor": 1.04
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.67,
+                  "valor": 6.05,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.05,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -7699,15 +8126,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.32
+              "valor": 1.47
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.61,
+                  "valor": 9.81,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -7724,21 +8151,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.39
+              "valor": 2.1
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.08,
+                  "valor": 2.41,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.01,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -7749,7 +8176,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.49
+              "valor": 0.62
             }
           ],
           "laboratorios": 0,
@@ -7902,7 +8329,7 @@
             },
             {
               "codigo": "17|SAN JOSE",
-              "nombre": "San Jose",
+              "nombre": "San José",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -7980,8 +8407,33 @@
           "base_coca_t": 0.0011,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 0.01,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 0.02,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 0,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.01
+            },
+            {
+              "mes": "Jun–Oct 23",
+              "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
@@ -8002,40 +8454,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.01
-            },
-            {
-              "mes": "Ago–Oct 23",
-              "anio": 2023,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.0,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.0,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 0,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.07,
+                  "valor": 0.37,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -8052,46 +8479,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.03
+              "valor": 0.09
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.03,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 0,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 0.0
-            },
-            {
-              "mes": "Ago–Oct 26",
-              "anio": 2026,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.01,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.02,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -8103,6 +8505,31 @@
                 }
               ],
               "valor": 0.01
+            },
+            {
+              "mes": "Jun–Oct 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 0.02,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 0.22,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 0,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.06
             }
           ],
           "laboratorios": 0,
@@ -8115,7 +8542,7 @@
           "hijos": [
             {
               "codigo": "11001",
-              "nombre": "Bogota D.C.",
+              "nombre": "Bogotá D.C.",
               "cantidad": 0.1568,
               "cocaina_t": 0.1485,
               "base_coca_t": 0.0082,
@@ -8125,7 +8552,7 @@
             }
           ],
           "codigo": "11",
-          "nombre": "Bogota D.C.",
+          "nombre": "Bogotá D.C.",
           "cantidad": 0.1568,
           "cocaina_t": 0.1485,
           "serie_12m": [
@@ -8193,87 +8620,12 @@
           "base_coca_t": 0.0082,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.81,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.01,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 0,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 0.49
-            },
-            {
-              "mes": "Ago–Oct 23",
-              "anio": 2023,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.39,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.05,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 0,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 0.15
-            },
-            {
-              "mes": "Ago–Oct 24",
-              "anio": 2024,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.66,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.03,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 0,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 0.25
-            },
-            {
-              "mes": "Ago–Oct 25",
-              "anio": 2025,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.94,
+                  "valor": 2.1,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -8290,15 +8642,40 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.37
+              "valor": 0.74
             },
             {
-              "mes": "Ago–Oct 26",
-              "anio": 2026,
+              "mes": "Jun–Oct 23",
+              "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.44,
+                  "valor": 0.65,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 0.07,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 0,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.17
+            },
+            {
+              "mes": "Jun–Oct 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 1.75,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -8315,7 +8692,57 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.22
+              "valor": 0.43
+            },
+            {
+              "mes": "Jun–Oct 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 1.75,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 0.06,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 0,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.39
+            },
+            {
+              "mes": "Jun–Oct 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 1.03,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 0.09,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 0,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.29
             }
           ],
           "laboratorios": 0,
@@ -8466,12 +8893,12 @@
           "base_coca_t": 0.0011,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.23,
+                  "valor": 4.44,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -8488,15 +8915,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.37
+              "valor": 1.56
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 4.28,
+                  "valor": 4.47,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -8513,15 +8940,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.49
+              "valor": 1.07
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.19,
+                  "valor": 3.38,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -8538,15 +8965,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.79
+              "valor": 0.82
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.31,
+                  "valor": 10.31,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -8563,10 +8990,10 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.9
+              "valor": 2.21
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
@@ -8588,7 +9015,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.77
+              "valor": 0.44
             }
           ],
           "laboratorios": 0,
@@ -8701,7 +9128,7 @@
             },
             {
               "codigo": "68385",
-              "nombre": "Landazuri",
+              "nombre": "Landázuri",
               "cantidad": 0.0001,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0001,
@@ -8741,7 +9168,7 @@
             },
             {
               "codigo": "68689",
-              "nombre": "San Vicente de Chucuri",
+              "nombre": "San Vicente de Chucurí",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -8869,12 +9296,87 @@
           "base_coca_t": 0.0109,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.51,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 0.08,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 2,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.2
+            },
+            {
+              "mes": "Jun–Oct 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 0.14,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 0.13,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 0,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.06
+            },
+            {
+              "mes": "Jun–Oct 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 0.09,
+                  "nombre": "Cocaína",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 1,
+                  "valor": 0.03,
+                  "nombre": "Base de coca",
+                  "unidad": "t"
+                },
+                {
+                  "dec": 0,
+                  "valor": 0,
+                  "nombre": "Laboratorios",
+                  "unidad": "und"
+                }
+              ],
+              "valor": 0.03
+            },
+            {
+              "mes": "Jun–Oct 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "dec": 1,
+                  "valor": 0.45,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -8886,101 +9388,26 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 0,
+                  "valor": 2,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.04
+              "valor": 0.11
             },
             {
-              "mes": "Ago–Oct 23",
-              "anio": 2023,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.03,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.08,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 0,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 0.04
-            },
-            {
-              "mes": "Ago–Oct 24",
-              "anio": 2024,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.03,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.02,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 0,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 0.02
-            },
-            {
-              "mes": "Ago–Oct 25",
-              "anio": 2025,
-              "temas": [
-                {
-                  "dec": 1,
-                  "valor": 0.04,
-                  "nombre": "Cocaína",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 1,
-                  "valor": 0.02,
-                  "nombre": "Base de coca",
-                  "unidad": "t"
-                },
-                {
-                  "dec": 0,
-                  "valor": 0,
-                  "nombre": "Laboratorios",
-                  "unidad": "und"
-                }
-              ],
-              "valor": 0.02
-            },
-            {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.08,
+                  "valor": 0.11,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.03,
+                  "valor": 0.12,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -8991,7 +9418,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.05
+              "valor": 0.06
             }
           ],
           "laboratorios": 0,
@@ -9112,7 +9539,7 @@
           "base_coca_t": 0.0002,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
@@ -9137,32 +9564,32 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.09,
+                  "valor": 1.13,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.01,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 3,
+                  "valor": 4,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.38
+              "valor": 0.27
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
@@ -9179,15 +9606,15 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 0,
+                  "valor": 1,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.18
+              "valor": 0.12
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
@@ -9212,12 +9639,12 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.55,
+                  "valor": 1.05,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -9234,7 +9661,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.25
+              "valor": 0.27
             }
           ],
           "laboratorios": 0,
@@ -9297,7 +9724,7 @@
             },
             {
               "codigo": "73411",
-              "nombre": "Libano",
+              "nombre": "Líbano",
               "cantidad": 0.0001,
               "cocaina_t": 0.0001,
               "base_coca_t": 0.0,
@@ -9435,7 +9862,7 @@
           "base_coca_t": 0.0033,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
@@ -9457,15 +9884,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.01
+              "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.02,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -9485,7 +9912,7 @@
               "valor": 0.01
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
@@ -9510,18 +9937,18 @@
               "valor": 0.01
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.04,
+                  "valor": 0.06,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.05,
+                  "valor": 0.1,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -9535,12 +9962,12 @@
               "valor": 0.03
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.62,
+                  "valor": 0.74,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -9557,7 +9984,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.28
+              "valor": 0.19
             }
           ],
           "laboratorios": 0,
@@ -9600,7 +10027,7 @@
             },
             {
               "codigo": "70820",
-              "nombre": "Santiago de Tolu",
+              "nombre": "Santiago de Tolú",
               "cantidad": 0.0001,
               "cocaina_t": 0.0001,
               "base_coca_t": 0.0,
@@ -9610,7 +10037,7 @@
             },
             {
               "codigo": "70823",
-              "nombre": "San Jose de Toluviejo",
+              "nombre": "San José de Toluviejo",
               "cantidad": 0.0001,
               "cocaina_t": 0.0001,
               "base_coca_t": 0.0,
@@ -9708,18 +10135,18 @@
           "base_coca_t": 0.0006,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.28,
+                  "valor": 0.38,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.01,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -9730,10 +10157,10 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.17
+              "valor": 0.13
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
@@ -9758,12 +10185,12 @@
               "valor": 0.01
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.36,
+                  "valor": 3.37,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -9780,15 +10207,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.21
+              "valor": 0.81
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.69,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -9805,15 +10232,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.0
+              "valor": 0.15
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.48,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -9830,7 +10257,7 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.0
+              "valor": 0.13
             }
           ],
           "laboratorios": 0,
@@ -9903,7 +10330,7 @@
             },
             {
               "codigo": "66088",
-              "nombre": "Belen de Umbria",
+              "nombre": "Belén de Umbria",
               "cantidad": 0.0,
               "cocaina_t": 0.0,
               "base_coca_t": 0.0,
@@ -9991,18 +10418,18 @@
           "base_coca_t": 0.0029,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.04,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.02,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -10016,12 +10443,12 @@
               "valor": 0.02
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.43,
+                  "valor": 0.44,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -10038,21 +10465,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.15
+              "valor": 0.11
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.68,
+                  "valor": 0.69,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.02,
+                  "valor": 0.03,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -10063,21 +10490,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.25
+              "valor": 0.17
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 1.36,
+                  "valor": 1.37,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.03,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -10088,10 +10515,10 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.52
+              "valor": 0.3
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
@@ -10102,7 +10529,7 @@
                 },
                 {
                   "dec": 1,
-                  "valor": 0.01,
+                  "valor": 0.02,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -10204,7 +10631,7 @@
           "base_coca_t": 0.0002,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
@@ -10229,7 +10656,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
@@ -10254,7 +10681,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
@@ -10279,7 +10706,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
@@ -10296,7 +10723,7 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 1,
+                  "valor": 3,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
@@ -10304,7 +10731,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
@@ -10321,7 +10748,7 @@
                 },
                 {
                   "dec": 0,
-                  "valor": 1,
+                  "valor": 3,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
@@ -10517,32 +10944,32 @@
           "base_coca_t": 0.0007,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.02,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.04,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 0,
+                  "valor": 2,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.0
+              "valor": 0.02
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
@@ -10553,21 +10980,21 @@
                 },
                 {
                   "dec": 1,
-                  "valor": 0.4,
+                  "valor": 0.41,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
                 {
                   "dec": 0,
-                  "valor": 26,
+                  "valor": 27,
                   "nombre": "Laboratorios",
                   "unidad": "und"
                 }
               ],
-              "valor": 0.21
+              "valor": 0.15
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
@@ -10589,10 +11016,10 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.02
+              "valor": 0.01
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
@@ -10614,21 +11041,21 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.32
+              "valor": 0.74
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.01,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.01,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -10652,7 +11079,7 @@
           "hijos": [
             {
               "codigo": "88001",
-              "nombre": "San Andres",
+              "nombre": "San Andrés",
               "cantidad": 0.0006,
               "cocaina_t": 0.0005,
               "base_coca_t": 0.0,
@@ -10662,7 +11089,7 @@
             }
           ],
           "codigo": "88",
-          "nombre": "San Andres Islas",
+          "nombre": "San Andrés Islas",
           "cantidad": 0.0006,
           "cocaina_t": 0.0005,
           "serie_12m": [
@@ -10730,12 +11157,12 @@
           "base_coca_t": 0.0,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 2.05,
+                  "valor": 3.65,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -10752,15 +11179,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.22
+              "valor": 1.25
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 5.61,
+                  "valor": 6.92,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -10777,15 +11204,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.95
+              "valor": 1.66
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 3.38,
+                  "valor": 5.76,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -10802,10 +11229,10 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.22
+              "valor": 1.39
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
@@ -10827,15 +11254,15 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 1.01
+              "valor": 0.56
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.02,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -10953,7 +11380,7 @@
           "base_coca_t": 0.0,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
@@ -10978,12 +11405,12 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0.0,
+                  "valor": 0.5,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
@@ -11000,10 +11427,10 @@
                   "unidad": "und"
                 }
               ],
-              "valor": 0.0
+              "valor": 0.12
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
@@ -11028,7 +11455,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
@@ -11053,7 +11480,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {
@@ -11155,7 +11582,7 @@
           "base_coca_t": 0.0,
           "serie_anios": [
             {
-              "mes": "Ago–Oct 22",
+              "mes": "Jun–Oct 22",
               "anio": 2022,
               "temas": [
                 {
@@ -11180,7 +11607,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 23",
+              "mes": "Jun–Oct 23",
               "anio": 2023,
               "temas": [
                 {
@@ -11205,18 +11632,18 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 24",
+              "mes": "Jun–Oct 24",
               "anio": 2024,
               "temas": [
                 {
                   "dec": 1,
-                  "valor": 0,
+                  "valor": 0.0,
                   "nombre": "Cocaína",
                   "unidad": "t"
                 },
                 {
                   "dec": 1,
-                  "valor": 0,
+                  "valor": 0.0,
                   "nombre": "Base de coca",
                   "unidad": "t"
                 },
@@ -11230,7 +11657,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 25",
+              "mes": "Jun–Oct 25",
               "anio": 2025,
               "temas": [
                 {
@@ -11255,7 +11682,7 @@
               "valor": 0.0
             },
             {
-              "mes": "Ago–Oct 26",
+              "mes": "Jun–Oct 26",
               "anio": 2026,
               "temas": [
                 {

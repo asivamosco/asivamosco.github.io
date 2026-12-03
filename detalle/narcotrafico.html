@@ -30,6 +30,10 @@ body.det .row.rw-dn{background:rgba(var(--mal-rgb,100,116,139),var(--a,.1))}
 :where(.gtabs){display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 :where(.gtabs) button{flex:1 1 0;min-width:0;padding:4px 8px;border:1px solid #c9d4da;border-radius:999px;background:#fff;color:#12303f;font:inherit;font-size:.85em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :where(.gtabs) button[aria-pressed="true"]{background:#12303f;border-color:#12303f;color:#fff}
+/* Espacio entre los paneles y el pie de página: 24 px (el de shell.css), igual que inflacion.html; el motor deja 32 px en Por tema y Dptos */
+body.det[data-av-vista] #app{padding-bottom:24px!important}
+/* Alto mínimo de Por tema (escritorio): el mismo que Nacional en inflacion.html, para que ambas páginas midan igual y no cambie al alternar Trayectoria / mes */
+@media(min-width:601px){ body.det .top.fx{min-height:612px} }
 /* Sin países para la variable elegida (base de coca, laboratorios): la ficha no aparece en el carrusel del celular */
 @media(max-width:600px){ body .top .car>.card.nada{display:none!important} }
 </style>
@@ -103,17 +107,17 @@ const resumenDep = (x, D) => { const l = Math.round(x.laboratorios || 0),
       {l: 'Infraestructura destruida', v: fmt(l, 0), u: l === 1 ? 'unidad' : 'unidades', p: pc(l, 'laboratorios')}],
     src: 'Debajo de cada cifra: % del total nacional de ese tema en el mes (Colombia + exterior). En municipios: % del total del departamento; "El resto" agrupa los de cifras menores a 0,0005 t.'}; };
 
-// Trimestre móvil por tema (Dptos): tres gráficas independientes, cada una con su unidad (t o unidades) y su propia escala real.
+// Ventana móvil por tema (Dptos): tres gráficas independientes, cada una con su unidad (t o unidades) y su propia escala real.
 // Los temas vienen en item.serie_anios[].temas en este orden: cocaína, base de coca, laboratorios (se muestra como destrucción de infraestructura)
 const TEMAS_TRIM = [{j: 0, c: 'cocaina'}, {j: 1, c: 'base_coca'}, {j: 2, c: 'laboratorios'}];
-const graficasDep = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.length - 1], mm = String(f ? f.mes : '').replace(/\s+\d{2}\s*$/, ''), a0 = f && f.anio, a1 = l && l.anio;
+const graficasDep = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.length - 1], mm = String(f ? f.mes : '').replace(/\s+\d{2}\b/g, ''), a0 = f && f.anio, a1 = l && l.anio;
   return TEMAS_TRIM.map(({j, c}) => { const und = c === 'laboratorios';
     const datos = sa.map((p, i) => { const v = ((p.temas || [])[j] || {}).valor || 0, pv = i ? ((sa[i - 1].temas || [])[j] || {}).valor : null;
       return {mes: p.mes, rango: p.mes, anio: p.anio, valor: v, valor_hace_12: pv, var_anual_pct: pv > 0 ? +((v - pv) / pv * 100).toFixed(2) : null, und}; });
     return {lbl: NTEMA[c], titulo: NTEMA[c], sub: und ? 'unidades' : 'toneladas (t)', datos, ov: {alto: 128, compacto: true}}; }); };
-const tituloTresTrim = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.length - 1], mm = String(f ? f.mes : '').replace(/\s+\d{2}\s*$/, '');
-  return [x.nombre, 'Trimestre móvil, por año'].filter(Boolean).join(' · ') + '\n' + [mm, f && l ? `${f.anio}–${l.anio}` : ''].filter(Boolean).join(' · '); };   // dos líneas: departamento + nombre del bloque / rango de meses + años
-const LEY_TRIM = '<span class="up">●</span> por encima del mismo trimestre del año anterior &nbsp; <span class="dn">●</span> por debajo';
+const tituloTresTrim = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.length - 1], mm = String(f ? f.mes : '').replace(/\s+\d{2}\b/g, '');
+  return [x.nombre, 'Ventana móvil, por año'].filter(Boolean).join(' · ') + '\n' + [mm, f && l ? `${f.anio}–${l.anio}` : ''].filter(Boolean).join(' · '); };   // dos líneas: departamento + nombre del bloque / rango de meses + años
+const LEY_TRIM = '<span class="up">●</span> por encima del mismo periodo del año anterior &nbsp; <span class="dn">●</span> por debajo';
 
 // Hijos de la entidad elegida (departamento -> municipios), ordenados por toneladas; la barra es su % de las toneladas del mes
 // Bajo el nombre va el desglose real (cocaína, base, laboratorios) y a la derecha el % de las toneladas del mes
@@ -178,10 +182,10 @@ const anioDe = p => { if (!p) return null; if (p.anio) return +p.anio; const m =
 // Tramos: 'Ago–Oct 26' vs 'May–Jul 26' (serie_periodo = [tramo anterior, tramo actual])
 const tituloPeriodo = (D, s) => { const sp = s.d.serie_periodo || [], t = TIT_PER[s.d.codigo] || s.d.nombre;
   return [t + ': comparativa de tramos', (sp.length > 1 ? `${sp[1].rango} vs. ${sp[0].rango} · ` : '') + unTxt(s.d)]; };
-// Trimestre móvil: mismo trimestre (p. ej. Ago–Oct) en cada año, 2022–2026
+// Ventana móvil: mismos 5 meses (p. ej. Jun–Oct) en cada año, 2022–2026
 const tituloTrim = (D, s) => { const sa = s.d.serie_anios || [], f = sa[0], l = sa[sa.length - 1], a0 = anioDe(f), a1 = anioDe(l),
-  mm = String((l && (l.rango || l.mes)) || '').replace(/\s+\d{2}\s*$/, '');
-  return [NTEMA[s.d.codigo] || s.d.nombre, ['Trimestre móvil, por año', mm, a0 && a1 ? `${a0}–${a1}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
+  mm = String((l && (l.rango || l.mes)) || '').replace(/\s+\d{2}\b/g, '');
+  return [NTEMA[s.d.codigo] || s.d.nombre, ['Ventana móvil, por año', mm, a0 && a1 ? `${a0}–${a1}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
 
 // Foco del mes (Por tema): cifra del mes, vs. mes anterior (últimos 2 puntos de serie_12m) y vs. mismo mes del año anterior (dato interanual del JSON)
 const abrMes = m => { const s = String(m || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1, 3).toLowerCase() : ''; };
@@ -202,13 +206,13 @@ const focoTema = (x, D) => {
 AV.init({
   ind: 'narcotrafico', title: 'Narcotráfico', docTitle: 'Narcotráfico',
   vista0: 'gral', sinTotal: true,   // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
-  pmov: {meses: 3, card: 'Trimestre móvil', ant: 'mismo trimestre del año anterior'},   // trimestre móvil (los últimos 3 meses, p. ej. Ago–Oct) de cada año
+  pmov: {meses: 5, card: 'Ventana móvil', ant: 'mismo periodo del año anterior'},   // ventana móvil (los últimos 5 meses, p. ej. Jun–Oct) de cada año; igual a cfg.ven_n del SQL
   deltaMes: () => null,   // sin índice no hay flecha de variación mensual en el título
-  // General: valor del mes de cada tema, trimestre móvil por año (una barra por tema, cada uno con su escala) y top 5 de departamentos
+  // General: valor del mes de cada tema, ventana móvil por año (una barra por tema, cada uno con su escala) y top 5 de departamentos
   // tendencia: 3 tarjetas con la misma lógica del index (pendiente de Theil-Sen de los últimos 5 meses, en % por mes); en narcotráfico más es mejora (verde) y menos deterioro (rojo)
   general: {dim: 'comp', orden: ['cocaina', 'base_coca', 'laboratorios'], escalaPropia: true,
     tendencia: {n: 5, decPend: 1, bajaEsBuena: false},
-    graf: 'Incautaciones por variable: trimestre móvil, por año',
+    graf: 'Incautaciones por variable: ventana móvil, por año',
     // Títulos propios de General (laboratorios = infraestructura destruida)
     card: x => ({nom: {cocaina: 'Incautación Cocaína', base_coca: 'Base de coca incautada', laboratorios: 'Destrucción de infraestructura'}[x.codigo] || x.nombre,
       sub: x.unidad_nativa === 'und' ? 'Unidades' : 'Toneladas',   // etiqueta de unidad bajo el título
@@ -218,8 +222,8 @@ AV.init({
   g: {dec: (d, ctx, s) => { const mx = Math.max(0, ...d.map(p => p.valor)); return s && s.tipo === 'comp' ? (s.d.unidad_nativa === 'und' ? 0 : tdec(mx)) : s && s.tipo === 'dep' ? (d.some(p => p.und) ? 0 : tdec(mx)) : dq(mx); },
     unit: (ctx, D, s, d) => s && s.tipo === 'comp' ? (s.d.unidad_nativa === 'und' ? ' unidades' : ' t') : s && s.tipo === 'dep' ? (d && d.some(p => p.und) ? ' unidades' : ' t') : ' ' + UN(D), vd: 1, vs: ' %', vf: 'var_anual_pct', useBanda: false,
     ley: '<span class="up">●</span> por encima del mismo mes del año anterior &nbsp; <span class="dn">●</span> por debajo', nulo: () => '', calcMM: false,
-    por: {dep: {barras: true},   // Dptos: barras verticales por trimestre móvil (una gráfica por tema)
-          comp: {barras: true}}},                     // Temas: la gráfica de trimestre móvil también son barras
+    por: {dep: {barras: true},   // Dptos: barras verticales por ventana móvil (una gráfica por tema)
+          comp: {barras: true}}},                     // Temas: la gráfica de ventana móvil también son barras
   tit: {ent: D => `${UN(D)} por mes: últimos 12 meses`},
   // No hay indicador principal; los destacados que no son de un tema se muestran todos
   esNac: x => x.tipo === 'indicador',
@@ -239,10 +243,10 @@ AV.init({
       // Columna izquierda: foco del mes (+ origen Colombia/Exterior y países si hay) y trayectoria temporal
       foco: focoTema,
       graficas: [
-        {lbl: 'Trimestre móvil', titulo: tituloTrim, datos: d => d.serie_anios, anual: true, ov: {alto: 215}},
-        {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 190}}
+        {lbl: 'Ventana móvil', titulo: tituloTrim, datos: d => d.serie_anios, anual: true, ov: {alto: 270}},
+        {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 225}}
       ],
-      fxTop: 1, fxTray: 0, fxTrayLbl: 'Trayectoria',   // botones principales: [Trayectoria | <Mes>]. Trayectoria = 12 meses arriba + trimestre móvil debajo; <Mes> = resumen del mes + departamentos   // panel superior = pestañas [Últimos 12 meses (graficas[1]) | mes]; panel inferior = Trimestre móvil fijo (graficas[0])
+      fxTop: 1, fxTray: 0, fxTrayLbl: 'Trayectoria',   // botones principales: [Trayectoria | <Mes>]. Trayectoria = 12 meses arriba + ventana móvil debajo; <Mes> = resumen del mes + departamentos   // panel superior = pestañas [Últimos 12 meses (graficas[1]) | mes]; panel inferior = Ventana móvil fijo (graficas[0])
       hijos: {label: x => x.codigo === 'laboratorios' ? 'Dónde se destruyeron' : 'Dónde se incautó', get: hijosComp,
         titulo: x => (x.codigo === 'laboratorios' ? 'Dónde se destruyeron' : 'Origen') + ' · Colombia vs. Exterior',
         nota: (d, D) => `Cantidad real en Colombia y en el exterior; ambas suman el total de ${esc(d.nombre.toLowerCase())}. A la derecha, su peso dentro del total (la barra muestra ese mismo peso); debajo, el cambio frente al mismo mes del año anterior.`},
@@ -253,12 +257,12 @@ AV.init({
       hijos2: {label: 'Países', titulo: 'Países del exterior', get: paisesGet, unidad: unCab, subCab: '% del exterior', conteo: false,
         nota: (d, D) => `Cantidad real por país del exterior; a la derecha, su peso dentro del exterior. La barra muestra ese mismo peso.`}},
     // Departamentos y municipios: solo informativos (cifra real + % de las toneladas del mes), sin comparación con el año anterior
-    // Vista en bloques (dim.tres): resumen del departamento + municipios con scroll arriba, y tres gráficas de trimestre móvil (una por tema) debajo; selector a la derecha
+    // Vista en bloques (dim.tres): resumen del departamento + municipios con scroll arriba, y tres gráficas de ventana móvil (una por tema) debajo; selector a la derecha
     dep: {...base('departamentos'), selDer: true, fila: filaDep, vr: () => null, medida: D => medidaDep(D), ref: () => '',
       // Orden por % de participación total de la ventana (mayor a menor); no se listan los departamentos sin participación
       filtro: x => pvDep(x) > 0 || x.participacion_ventana_pct != null, ord: (a, b) => pvDep(b) - pvDep(a) || a.puesto_cantidad - b.puesto_cantidad,
       valTxt: x => pctDep(x), opt: x => `${pctDep(x)} · ${x.nombre}`, sub: x => desglose(x), una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Aporte por departamento',
-      tres: {resumen: resumenDep, graficas: graficasDep, titulo: tituloTresTrim, ley: LEY_TRIM, lbl: 'Trimestre móvil',
+      tres: {resumen: resumenDep, graficas: graficasDep, titulo: tituloTresTrim, ley: LEY_TRIM, lbl: 'Ventana móvil',
         tabs: {tray: 'Trayectoria', mes: D => D.periodo.mes_nombre}},   // botones [Trayectoria | Octubre] sobre el selector, como Por tema: Octubre = fichas + municipios; Trayectoria = las 3 gráficas, una debajo de otra
       hijos: {label: 'Municipios', get: hijosDep, nota: ''}}
   }

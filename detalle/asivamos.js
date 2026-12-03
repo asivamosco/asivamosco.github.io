@@ -56,7 +56,7 @@ function init(cfg) {
   const cur = () => st.vista === 'gen' ? st.g : st.sel[st.vista];
   // cfg.aniosMov (opcional) = lista de dimensiones (p. ej. ['dep']) cuya gráfica usa 4 años móviles de 12 meses (item.serie_anios) en lugar de los últimos 12 meses
   const am = k => Array.isArray(cfg.aniosMov) && cfg.aniosMov.includes(k);
-  // cfg.pmov (opcional) = ventana que se compara año a año en esa gráfica: {meses: 3, card: 'Trimestre móvil', ant: 'mismo trimestre del año anterior'}. Por defecto: año móvil de 12 meses
+  // cfg.pmov (opcional) = ventana que se compara año a año en esa gráfica: {meses: 5, card: 'Ventana móvil', ant: 'mismo periodo del año anterior'}. Por defecto: año móvil de 12 meses
   const PM = {meses: 12, card: 'Años móviles', ant: 'año móvil anterior', ...(cfg.pmov || {})};
   // G.por[dim].barras (opcional): la gráfica de años móviles se dibuja como barras verticales, una por año móvil, con el rango (p. ej. "Nov 25–Oct 26") en el eje X.
   // Usa item.serie_anios = [{rango: 'Nov 21–Oct 22', valor, var_anual_pct}, ...]. barras: 'suma' (solo si el valor del año es la suma de los 12 meses, p. ej. conteos): si el JSON no la trae, se deriva
@@ -64,7 +64,7 @@ function init(cfg) {
   const sumaDe = k => !!(G.por && G.por[k] && G.por[k].barras === 'suma');
   const barrasDe = k => !!(G.por && G.por[k] && G.por[k].barras);
   const aniosDerivados = d => {
-    const s = (d.serie_12m || []).slice(-PM.meses);   // los últimos PM.meses meses (12 = año móvil; 3 = trimestre móvil)
+    const s = (d.serie_12m || []).slice(-PM.meses);   // los últimos PM.meses meses (12 = año móvil; 5 = ventana móvil de 5 meses)
     if (s.length < PM.meses || s.some(p => p.valor == null || p.valor_hace_12 == null)) return null;
     const a = s[0], b = s[s.length - 1], yy = n => String(n).slice(-2),
       ra = k => a.anio === b.anio ? `${a.mes}–${b.mes} ${yy(b.anio - k)}` : `${a.mes} ${yy(a.anio - k)}–${b.mes} ${yy(b.anio - k)}`;
@@ -129,7 +129,7 @@ function init(cfg) {
     if (v === 'gen') {
       // Carrusel: Indicador → Últimos 12 meses → Mismo mes por año → Top de cada dimensión
       const tops = K.filter(hayTop).map(k => `
-        <section class="card ctop" data-lbl="Top ${dims[k].plural.toLowerCase()}" aria-label="Top ${dims[k].plural.toLowerCase()}"><h2 class="ctt">Top · ${dims[k].plural}</h2>${topHtml(k)}</section>`).join('');
+        <section class="card ctop" data-k="${k}" data-lbl="Top ${dims[k].plural.toLowerCase()}" aria-label="Top ${dims[k].plural.toLowerCase()}"><h2 class="ctt">Top · ${dims[k].plural}</h2>${topHtml(k)}</section>`).join('');
       $('#app').innerHTML = `
       <div class="top g" id="top">
         <div class="cnav" id="cnav"></div>
@@ -240,6 +240,44 @@ function init(cfg) {
       body .top.sel-der{margin-top:0!important;padding-top:0!important}
       body .top.sel-der>.cl,body .top.sel-der>.carw{margin-top:0!important}}`;
     document.head.appendChild(st3); }
+  // cfg.estandar (opcional): botones Trayectoria / Top ... en Nacional y disposición estándar de escritorio
+  if (cfg.estandar && !document.getElementById('avEstandarCss')) { const st4 = document.createElement('style'); st4.id = 'avEstandarCss';
+    st4.textContent = `
+  /* cfg.estandar (opcional): disposición estándar de escritorio, la misma de "Por tema" (.top.fx): panel(es) a la izquierda 2fr, tarjeta del indicador o lista a la derecha 1fr,
+     14 px entre columnas, columnas del mismo alto (mínimo 612 px) y 12 px entre el encabezado y los paneles. En celular no cambia nada salvo los botones de Nacional */
+  @media(min-width:601px){
+    body.det #app{padding-top:12px;padding-bottom:24px}
+    /* Nacional (con botones Trayectoria / Top ...; [data-gm] solo existe con cfg.estandar) */
+    body.det .top.g[data-gm]{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:stretch;min-height:clamp(460px,calc(100dvh - 214px),612px)}
+    body.det .top.g[data-gm] .car>.hero{grid-column:2;grid-row:1/3}
+    body.det .top.g[data-gm] .car>.cs1,body.det .top.g[data-gm] .car>.cs2{grid-column:1}
+    body.det .top.g[data-gm]:not([data-gm="graf"]) .car>.ctop{grid-column:1;grid-row:1/3}
+    /* En 2/3 del ancho los dos bloques de un Top lado a lado quedan apretados: se apilan */
+    body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .tres{grid-template-columns:minmax(0,1fr);gap:16px}
+    body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .glist{max-height:260px}
+    /* Tarjeta del indicador compacta: variaciones en 2 columnas, cifra algo menor y filas del histórico más juntas */
+    body.det .top.g[data-gm] .car>.hero .big{font-size:54px}
+    body.det .top.g[data-gm] .car>.hero .vars{grid-template-columns:1fr 1fr;gap:6px 12px}
+    body.det .top.g[data-gm] .car>.hero .prev .pr{padding:2px 0}
+    body.det .top.g[data-gm] .car>.hero .src{font-size:12px;line-height:1.25}
+    body.det .top.g[data-gm] .car>.hero .prev .th{font-size:12px;line-height:1.2}
+    body.det .top.g[data-gm] .car>.hero .vars span{font-size:12px;line-height:1.15}
+    /* Vistas por dimensión (lista + gráfica + indicador): la lista pasa a la derecha */
+    body.det .top:has(>.cl){grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(300px,1fr) auto;gap:14px;align-items:stretch;min-height:clamp(460px,calc(100dvh - 214px),612px)}
+    body.det .top:has(>.cl)>.cl{grid-column:2;grid-row:1/3}
+    body.det .top:has(>.cl) .car>.cg{grid-column:1;grid-row:1}
+    body.det .top:has(>.cl) .car>.hero{grid-column:1;grid-row:2}
+    body.det .top:has(>.cl) .car>.hero .glist{max-height:190px}
+    body.det .top:has(>.cl) .car>.hero .src{font-size:12px;line-height:1.25}
+    body.det .top:has(>.cl) .car>.hero .vars span{font-size:12px;line-height:1.15}}
+  /* Botones Trayectoria / Top ... de Nacional (.gmtabs y no .htabs: shell.css oculta .htabs dentro del hero en celular) */
+  body.det .hero .gmtabs{margin:0 0 6px}
+  body.det .hero .gmtabs .tabs{margin-bottom:6px;flex-wrap:wrap;gap:6px}
+  body.det .hero .gmtabs .tabs button{flex:1 1 auto;min-width:0;max-width:100%;padding:4px 6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:600px){
+    body.det .top.g .hero:not(.gr){grid-template-areas:"gm gm" "big vars" "prev prev" "src src"!important}
+    body.det .top.g .hero .gmtabs{grid-area:gm;margin:0}}`;
+    document.head.appendChild(st4); }
   if (cfg.general && !document.getElementById('avGenCss')) { const st0 = document.createElement('style'); st0.id = 'avGenCss'; st0.textContent = GEN_CSS; document.head.appendChild(st0); }
 
   // ---- Tarjetas de tendencia (cfg.general.tendencia): misma lógica que las cards del index ----
@@ -476,7 +514,7 @@ function init(cfg) {
         <section class="card fx-foco" id="fxFoco" aria-label="${c.fxTop != null ? 'Últimos 12 meses y foco del mes' : 'Foco del mes'}">${c.fxTop != null
           ? `<div id="fxV12" hidden></div><div id="fxVmes"><div class="fx-hero2" id="fxHero"></div><div id="fxGeo"></div><div id="fxDep"></div><div id="fxPais"></div></div>`
           : `<div class="${c.focoLimpio ? 'fx-hero2' : 'hero fx-hero'}" id="fxHero"></div><div id="fxGeo"></div>`}</section>
-        <section class="card cg fx-tray" id="fxTray" aria-label="${c.fxTop != null ? 'Trimestre móvil' : 'Trayectoria temporal'}">${c.fxTop != null ? '' : '<div class="head"><h2 class="fx-th">Trayectoria temporal</h2></div>'}${c.fxTop != null ? '' : '<div class="tabs htabs gtabs fx-tabs" id="fxTabs" role="group" aria-label="Trayectoria temporal"></div>'}<div id="fxTrayB"></div></section>
+        <section class="card cg fx-tray" id="fxTray" aria-label="${c.fxTop != null ? PM.card : 'Trayectoria temporal'}">${c.fxTop != null ? '' : '<div class="head"><h2 class="fx-th">Trayectoria temporal</h2></div>'}${c.fxTop != null ? '' : '<div class="tabs htabs gtabs fx-tabs" id="fxTabs" role="group" aria-label="Trayectoria temporal"></div>'}<div id="fxTrayB"></div></section>
       </div>`;
   }
   function focoPaint() {
@@ -838,7 +876,7 @@ function init(cfg) {
         <div class="cnav" id="cnav"></div>
         <div class="carw"><div class="car">
           <section class="card dp-res" id="dpRes" data-lbl="${esc(c.una)}" aria-label="${esc(c.una)}"></section>
-          <section class="card cg dp-g" id="dpGs" data-lbl="${esc(c.tres.lbl || 'Trimestre móvil')}" aria-label="${esc(c.tres.lbl || 'Trimestre móvil')}"></section>
+          <section class="card cg dp-g" id="dpGs" data-lbl="${esc(c.tres.lbl || PM.card)}" aria-label="${esc(c.tres.lbl || PM.card)}"></section>
         </div></div>
       </div>`;
     lista();
@@ -934,8 +972,18 @@ function init(cfg) {
     const cuerpo = st.htab === 'mun' && hj2 ? hijosHtml(s.d, c, c.hijos2) : gr ? hijosHtml(s.d, c) : `<div class="big${h.bigCls ? ' ' + h.bigCls : ''}">${h.big}${h.unit ? `<span>${h.unit}</span>` : ''}</div>
       <div class="vars">${h.filas}</div>${prev}
       <small class="mute src">${h.com ? esc(h.com) + '<br>' : ''}${h.extra ? h.extra + '<br>' : ''}${esc(src)}${cfg.nota ? '<br>' + cfg.nota : ''}</small>`;
-    $('#hero').innerHTML = `${enE ? `<div class="kick kv"><span class="kk">${esc(c.kick)}</span><span class="kc">${esc(h.ttl)}</span></div>` : ''}${tabsH}
+    // cfg.estandar (opcional): en Nacional, botones sobre el título: Trayectoria (fila 1) y Top de cada dimensión (fila 2). Siempre hay uno activo; el resto de fichas se oculta
+    const modos = !enE && st.vista === 'gen' && cfg.estandar ? [{k: 'graf', lbl: 'Trayectoria'}, ...K.filter(hayTop).map(k => ({k, lbl: 'Top ' + (dims[k].topLbl || dims[k].plural)}))] : null;
+    if (modos && !modos.some(m => m.k === st.gm)) st.gm = 'graf';
+    const btnGm = m => `<button data-gm="${m.k}" aria-pressed="${st.gm === m.k}">${esc(m.lbl)}</button>`;
+    const tabsGm = modos ? `<div class="gmtabs" role="group" aria-label="Contenido de Nacional"><div class="tabs">${btnGm(modos[0])}</div>${modos.length > 1 ? `<div class="tabs">${modos.slice(1).map(btnGm).join('')}</div>` : ''}</div>` : '';
+    $('#hero').innerHTML = `${enE ? `<div class="kick kv"><span class="kk">${esc(c.kick)}</span><span class="kc">${esc(h.ttl)}</span></div>` : ''}${tabsH}${tabsGm}
       <div class="ttl">${esc(h.ttl)}</div>${cuerpo}`;
+    if (modos && $('#top')) $('#top').dataset.gm = st.gm;   // el CSS (escritorio) acomoda el Top activo en el lugar de las gráficas
+    if (modos) document.querySelectorAll('.car > .cs1, .car > .cs2, .car > .ctop').forEach(x => {
+      const ver = x.classList.contains('ctop') ? x.dataset.k === st.gm : st.gm === 'graf';
+      if (ver) x.style.removeProperty('display'); else x.style.setProperty('display', 'none', 'important');
+    });
     $('#hero').dataset.lbl = enE ? c.una : 'Total';
     const hh = $('#heroHijos');
     if (hh && hj) { hh.dataset.lbl = lb; hh.innerHTML = `<div class="ttl">${lb}${nH ? ` (${nH})` : ''}</div>${hijosHtml(s.d, c)}`; }
@@ -1065,7 +1113,9 @@ function init(cfg) {
     // Mismo mes por año: la variación frente al año anterior se calcula (diferencia entre años consecutivos) si el JSON no la trae
     d = d.map((p, i) => ({...p, _v: !mm ? p[G.vf] : p[G.vf] != null ? p[G.vf] : (G.calcMM && i ? +(p.valor - d[i - 1].valor).toFixed(4) : null)}));
     const vmm = mm && d.some(p => p._v != null), yoy = !mm && d.some(p => p._v != null), var2 = !!anual && yoy && !grupos;   // var2: la variación vs. el año móvil anterior va bajo cada etiqueta
-    const W = G.ancho || 520, H = G.mini ? (G.alto || 150) : G.compacto ? (G.alto || 128) : MOV.matches ? 190 : (G.alto || 250), L = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, R = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, T = G.mini ? 22 : G.compacto ? 18 : 30, B = G.mini ? (W < 220 ? 48 : 62) : G.compacto ? 38 : vmm || var2 ? (barY && MOV.matches ? 66 : 58) : grupos && MOV.matches && d.some(p => (p.rango || p.mes || '').length > 11) ? 50 : 34, paso = d.length > 13 ? Math.ceil(d.length / 8) : 1;
+    // Ventana que cruza de año (p. ej. "Oct 25–Feb 26"): el rango lleva dos años y va en dos líneas también en escritorio, con el margen inferior de celular
+    const cruza = !!barY && !G.compacto && !G.mini && d.some(p => /\d{2}–/.test(p.rango || p.mes || ''));
+    const W = G.ancho || 520, H = G.mini ? (G.alto || 150) : G.compacto ? (G.alto || 128) : MOV.matches ? 190 : (G.alto || 250), L = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, R = barY ? (G.mini ? 6 : 16) : vmm ? 40 : anual ? 56 : 24, T = G.mini ? 22 : G.compacto ? 18 : 30, B = G.mini ? (W < 220 ? 48 : 62) : G.compacto ? 38 : vmm || var2 ? (barY && (MOV.matches || cruza) ? 66 : 58) : grupos && MOV.matches && d.some(p => (p.rango || p.mes || '').length > 11) ? 50 : 34, paso = d.length > 13 ? Math.ceil(d.length / 8) : 1;
     const vs = mxT ? [0, 1] : grupos ? d.flatMap(p => p.temas.map(t => t.valor || 0)) : d.map(p => p.valor), mn = Math.min(...vs), mx = Math.max(...vs);
     // Barras apiladas Colombia / Exterior (opcional): si los puntos traen colombia y exterior, la escala arranca en 0 y la línea queda sobre el tope de cada barra
     const bars = !mm && d.some(p => p.colombia != null && p.exterior != null);
@@ -1100,11 +1150,11 @@ function init(cfg) {
       else pts += `<circle cx="${x(i)}" cy="${y(p.valor)}" r="${ult ? 7 : 4.5}" fill="${ult ? '#fff' : cp || 'var(--ink)'}" stroke="${ult ? cp || 'var(--acc)' : 'none'}" stroke-width="3.5">${tip}</circle>`;
       if (!grupos && (mm || anual || i === 0 || ult || p.valor === mx || p.valor === mn))
         lab += `<text class="v" x="${x(i)}" y="${y(p.valor) - (G.mini || G.compacto ? 6 : 12)}" text-anchor="${anual ? 'middle' : i === 0 ? 'start' : ult ? 'end' : 'middle'}"${G.mini ? ' style="font-size:11px"' : G.compacto ? ' style="font-size:12px"' : ''}>${fmt(p.valor, dec)}</text>`;
-      // Miniatura: columna ancha -> "Ago–Oct" / "22" en dos líneas; columna angosta (< 40 px por barra) -> solo el año (el rango va en el título) y variaciones en dos filas alternas
+      // Miniatura: columna ancha -> "Jun–Oct" / "22" en dos líneas; columna angosta (< 40 px por barra) -> solo el año (el rango va en el título) y variaciones en dos filas alternas
       if (G.mini) { const ix = et.lastIndexOf(' '), a1 = ix > 0 ? et.slice(0, ix) : et, a2 = ix > 0 ? et.slice(ix + 1) : '', y0 = H - B;
         lab += W < 220 ? `<text x="${x(i)}" y="${y0 + 14}" text-anchor="middle" style="font-size:10px">${esc(a2 || a1)}</text>`
           : `<text text-anchor="middle" style="font-size:10px"><tspan x="${x(i)}" y="${y0 + 24}">${esc(a1)}</tspan><tspan x="${x(i)}" y="${y0 + 36}">${esc(a2)}</tspan></text>`; }
-      else if ((d.length - 1 - i) % paso === 0) lab += barY && !G.compacto && MOV.matches && et.includes('–') && et.length > 11   // celular: el rango va en dos líneas
+      else if ((d.length - 1 - i) % paso === 0) lab += barY && !G.compacto && et.includes('–') && ((MOV.matches && et.length > 11) || /\d{2}–/.test(et))   // celular, o rango que cruza de año: el rango va en dos líneas
         ? `<text x="${x(i)}" text-anchor="middle"><tspan x="${x(i)}" y="${grupos ? H - 22 : H - 40}">${esc(et.split('–')[0])}–</tspan><tspan x="${x(i)}" y="${grupos ? H - 8 : H - 26}">${esc(et.split('–')[1])}</tspan></text>`
         : `<text x="${x(i)}" y="${G.compacto ? H - 20 : vmm || var2 ? H - 30 : H - 8}" text-anchor="middle"${G.compacto ? ' style="font-size:12px"' : ''}>${mm || G.compacto ? p.anio : esc(et)}</text>`;
       if (G.mini && var2 && p._v != null) lab += `<text class="v" x="${x(i)}" y="${W < 220 ? H - B + 27 + (i % 2) * 11 : H - 8}" text-anchor="middle" style="fill:${colT(p._v)};font-size:${W < 220 ? 9 : 10}px">${sg(p._v, W < 220 || Math.abs(p._v) >= 100 ? 0 : 1)}%</text>`;
@@ -1138,6 +1188,7 @@ function init(cfg) {
     if (b.dataset.ftab != null) { st.fxt = +b.dataset.ftab; focoTray(); return; }   // pestañas de la trayectoria temporal (vista con foco)
     if (b.dataset.ctab != null) { st.ctab = b.dataset.ctab; comboPaint(); return; }   // pestañas de la tarjeta superior (combo)
     if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; st.ctab = 'serie'; st.fxt = 0; st.fxv = '12m'; st.dtab = 'mes'; render(); $('#app').scrollTo({top: 0}); return; }
+    if (b.dataset.gm != null) { st.gm = b.dataset.gm; hero(); const c = $('.car'); if (c) c.scrollTo({left: 0}); carNav(true); return; }   // Gráficas / Top de cada dimensión (Nacional)
     if (b.dataset.gn != null) { st.gn = +b.dataset.gn; serie(); return; }   // pestañas de la primera tarjeta de Nacional
     if (b.dataset.gtab != null) { st.gtab = +b.dataset.gtab; serie(); return; }   // pestañas de gráficas
     if (b.dataset.htab) { st.htab = b.dataset.htab; hero(); const c = $('.car'); if (c) c.scrollTo({left: 0, behavior: 'smooth'}); return; }
