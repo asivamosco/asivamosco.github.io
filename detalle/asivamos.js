@@ -148,6 +148,7 @@ function init(cfg) {
       $('#app').innerHTML = `
       <div class="top${c.combo ? ' cbx' : ''}${c.selDer ? ' sel-der' : ''}" id="top">
         <section class="card cl" aria-label="${esc(tit0(c))}">
+          ${c.trayMes ? `<div class="gmtabs" role="group" aria-label="Contenido"><div class="tabs"><button data-dm="tray" aria-pressed="${(st.dm || 'tray') === 'tray'}">Trayectoria</button></div><div class="tabs"><button data-dm="mes" aria-pressed="${st.dm === 'mes'}">${esc(typeof c.trayMes.mes === 'function' ? c.trayMes.mes(D) : c.trayMes.mes || 'Último mes procesado')}</button></div></div>` : ''}
           <div class="head"><h2>${esc(tit0(c))}</h2><small class="mute">${med(c)}</small></div>
           <div class="clfoot"><small class="mute clm">${med(c)}</small><p class="ref">${c.ref(D)}</p></div>
           <div class="selW"><span class="selT" id="selT"></span><select class="selL" id="selLista" aria-label="Elegir"></select></div>
@@ -159,7 +160,8 @@ function init(cfg) {
           <section class="card cg" id="cLow" data-lbl="${esc(c.graficas[comboIdx(c).low].lbl)}" aria-label="${esc(c.graficas[comboIdx(c).low].lbl)}"><div id="cLowB"></div></section>` : `<section class="card hero" id="hero" aria-label="Indicador"></section>${c.hijos ? `
           <section class="card hero gr cacts" id="heroHijos" data-lbl="${esc(hlab(c.hijos, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos, st.sel[v].d))}"></section>` : ''}${c.hijos2 ? `
           <section class="card hero gr cacts" id="heroMun" data-lbl="${esc(hlab(c.hijos2, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos2, st.sel[v].d))}"></section>` : ''}
-          ${c.graficas ? `<section class="card cg" data-lbl="Gráficas" aria-label="Gráficas">
+          ${c.trayMes ? `<section class="card cg cs1" data-lbl="Últimos 12 meses" aria-label="Últimos 12 meses"><h3 class="cgt" id="chartT"></h3><div class="gch" id="chart"></div></section>
+          <section class="card cg cs2" data-lbl="Mismo mes por año" aria-label="Mismo mes por año"><h3 class="cgt" id="chart2T"></h3><div class="gch" id="chart2"></div></section>` : c.graficas ? `<section class="card cg" data-lbl="Gráficas" aria-label="Gráficas">
             <div class="tabs htabs gtabs" role="group" aria-label="Gráfica">${c.graficas.map((g, i) => `<button data-gtab="${i}" aria-pressed="${(st.gtab || 0) === i}">${esc(g.lbl)}</button>`).join('')}</div>
             <div class="head"><h2 id="serieT"></h2></div>
             <div id="chart"></div>
@@ -170,6 +172,7 @@ function init(cfg) {
         </div></div>
       </div>`;
       lista();
+      if (c.trayMes) { st.dm = st.dm || 'tray'; $('#top').dataset.dm = st.dm; }   // el CSS (escritorio) muestra las gráficas o la ficha con sus hijos según este modo
     } else if (v === 'gral' && cfg.general) { general(); }
     else if (cfg.custom && cfg.custom[v]) { cfg.custom[v](D); carNav(true); }
     if (v === 'gen' || dims[v]) { hero(); serie(); }
@@ -278,6 +281,27 @@ function init(cfg) {
     body.det .top.g .hero:not(.gr){grid-template-areas:"gm gm" "big vars" "prev prev" "src src"!important}
     body.det .top.g .hero .gmtabs{grid-area:gm;margin:0}}`;
     document.head.appendChild(st4); }
+  // dims[v].trayMes (opcional; no confundir con dim.tray de las vistas con foco) = {mm: d => serie de "Mismo mes por año" (por defecto d.serie_mismo_mes), mes: texto o D => texto, p. ej. el nombre del mes}: en la vista de esa dimensión,
+  // dos botones sobre la lista: Trayectoria (Últimos 12 meses + Mismo mes por año, igual que Nacional) y Último mes (ficha del elemento + lista de sus hijos).
+  // Solo escritorio: en celular siguen las fichas del carrusel (indicador, hijos y gráficas) y los botones se ocultan.
+  if (K.some(k => dims[k].trayMes) && !document.getElementById('avTrayCss')) { const st5 = document.createElement('style'); st5.id = 'avTrayCss';
+    st5.textContent = `
+  body.det .cl .gmtabs{margin:0 0 8px}
+  body.det .cl .gmtabs .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  body.det .cl .gmtabs .tabs button{flex:1 1 auto;min-width:0;max-width:100%;padding:4px 6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:600px){body.det .cl .gmtabs{display:none}}
+  @media(min-width:601px){
+    /* Trayectoria: las dos gráficas a la izquierda, una debajo de la otra; la ficha y la lista de hijos se ocultan */
+    body.det .top[data-dm="tray"]:has(>.cl) .car>.cs1{grid-column:1;grid-row:1}
+    body.det .top[data-dm="tray"]:has(>.cl) .car>.cs2{grid-column:1;grid-row:2}
+    body.det .top[data-dm="tray"]:has(>.cl) .car>.hero,body.det .top[data-dm="tray"]:has(>.cl) .car>#heroHijos{display:none!important}
+    /* Último mes: ficha del elemento arriba y la lista de hijos debajo; las gráficas se ocultan */
+    body.det .top[data-dm="mes"]:has(>.cl){grid-template-rows:auto auto;align-content:start}
+    body.det .top[data-dm="mes"]:has(>.cl) .car>.cs1,body.det .top[data-dm="mes"]:has(>.cl) .car>.cs2{display:none!important}
+    body.det .top[data-dm="mes"]:has(>.cl) .car>#hero{grid-column:1;grid-row:1}
+    body.det .top[data-dm="mes"]:has(>.cl) .car>#heroHijos{display:block!important;grid-column:1;grid-row:2;overflow:visible}
+    body.det .top[data-dm="mes"]:has(>.cl) .car>#heroHijos .glist{max-height:260px}}`;
+    document.head.appendChild(st5); }
   if (cfg.general && !document.getElementById('avGenCss')) { const st0 = document.createElement('style'); st0.id = 'avGenCss'; st0.textContent = GEN_CSS; document.head.appendChild(st0); }
 
   // ---- Tarjetas de tendencia (cfg.general.tendencia): misma lógica que las cards del index ----
@@ -959,13 +983,14 @@ function init(cfg) {
         tt = typeof c.prev.titulo === 'function' ? c.prev.titulo(D, s.d) : c.prev.titulo;
       if (ant.length) prev = `<div class="prev"><span class="th">${esc(tt)}</span>${ant.map(p => `<div class="pr"><span>${esc(p.mes)}${p.anio !== per.anio ? ' ' + p.anio : ''}</span><b>${fmt(p.valor, dcv(ant, 'ent'))}</b></div>`).join('')}</div>`;
     }
-    const hj = enE && c.hijos, hj2 = enE && !!c.hijos2 && c.hijos2.get(s.d).length > 0;   // hijos2 (opcional): segunda lista, p. ej. municipios; sin elementos no hay pestaña ni ficha
+    const hj = enE && c.hijos, trayDesk = !!(hj && c.trayMes && !MOV.matches), hj2 = enE && !!c.hijos2 && c.hijos2.get(s.d).length > 0;   // hijos2 (opcional): segunda lista, p. ej. municipios; sin elementos no hay pestaña ni ficha
     if (MOV.matches && st.htab !== 'ent') st.htab = 'ent';   // en celular los hijos son fichas del carrusel
     if (st.htab === 'mun' && !hj2) st.htab = 'ent';
+    if (trayDesk) st.htab = 'ent';
     const gr = !!hj && (st.htab === 'hijos' || st.htab === 'mun'), nH = hj ? c.hijos.get(s.d).length : 0, n2 = hj2 ? c.hijos2.get(s.d).length : 0;
     const lb = hj ? hlab(c.hijos, s.d) : '', lb2 = enE && c.hijos2 ? hlab(c.hijos2, s.d) : '';
-    $('#hero').className = 'card hero' + (hj ? ' wt' + (gr ? ' gr' : '') : '');
-    const tabsH = hj ? `<div class="tabs htabs" role="group" aria-label="Contenido del panel">
+    $('#hero').className = 'card hero' + (hj && !trayDesk ? ' wt' + (gr ? ' gr' : '') : '');
+    const tabsH = hj && !trayDesk ? `<div class="tabs htabs" role="group" aria-label="Contenido del panel">
       <button data-htab="ent" aria-pressed="${!gr}">${c.una}</button>
       <button data-htab="hijos" aria-pressed="${st.htab === 'hijos'}">${lb}${nH ? ` (${nH})` : ''}</button>${hj2 ? `
       <button data-htab="mun" aria-pressed="${st.htab === 'mun'}">${lb2} (${n2})</button>` : ''}</div>` : '';
@@ -1080,6 +1105,15 @@ function init(cfg) {
     }
     // dims[v].graficas (opcional): varias gráficas por elemento en UNA tarjeta con pestañas
     // [{lbl, titulo: (D, s) => texto, datos: d => puntos, mm?, anual?, ov?}]
+    const ct = dims[st.vista];
+    if (ct && ct.trayMes) {   // Trayectoria: las mismas dos gráficas de Nacional (12 meses y mismo mes por año), ahora del elemento elegido
+      const t1 = $('#chartT'), t2 = $('#chart2T');   // el título lleva el nombre del elemento elegido
+      if (t1) t1.innerHTML = `${tit('c12', 'Últimos 12 meses')} · ${esc(s.nombre)}`;
+      if (t2) t2.innerHTML = `${tit('cmm', 'Mismo mes por año')} · ${esc(s.nombre)}`;
+      $('#chart').innerHTML = graf(s.datos || [], false, 'ent');
+      const m = $('#chart2'); if (m) m.innerHTML = graf((ct.trayMes.mm ? ct.trayMes.mm(s.d) : s.d.serie_mismo_mes) || [], true, 'ent');
+      return;
+    }
     const gs = dims[st.vista] && dims[st.vista].graficas;
     if (gs) {
       const gi = Math.min(st.gtab || 0, gs.length - 1), g = gs[gi];
@@ -1187,7 +1221,10 @@ function init(cfg) {
     if (b.dataset.fvt != null) { st.fxv = b.dataset.fvt; focoPaint(); return; }   // pestañas del panel superior
     if (b.dataset.ftab != null) { st.fxt = +b.dataset.ftab; focoTray(); return; }   // pestañas de la trayectoria temporal (vista con foco)
     if (b.dataset.ctab != null) { st.ctab = b.dataset.ctab; comboPaint(); return; }   // pestañas de la tarjeta superior (combo)
-    if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; st.ctab = 'serie'; st.fxt = 0; st.fxv = '12m'; st.dtab = 'mes'; render(); $('#app').scrollTo({top: 0}); return; }
+    if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; st.ctab = 'serie'; st.fxt = 0; st.fxv = '12m'; st.dtab = 'mes'; st.dm = 'tray'; render(); $('#app').scrollTo({top: 0}); return; }
+    if (b.dataset.dm != null) {   // Trayectoria / Último mes procesado (vistas por dimensión con dims[v].trayMes)
+      st.dm = b.dataset.dm; const t = $('#top'); if (t) t.dataset.dm = st.dm;
+      document.querySelectorAll('button[data-dm]').forEach(x => x.setAttribute('aria-pressed', x.dataset.dm === st.dm)); return; }
     if (b.dataset.gm != null) { st.gm = b.dataset.gm; hero(); const c = $('.car'); if (c) c.scrollTo({left: 0}); carNav(true); return; }   // Gráficas / Top de cada dimensión (Nacional)
     if (b.dataset.gn != null) { st.gn = +b.dataset.gn; serie(); return; }   // pestañas de la primera tarjeta de Nacional
     if (b.dataset.gtab != null) { st.gtab = +b.dataset.gtab; serie(); return; }   // pestañas de gráficas

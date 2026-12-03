@@ -1,7 +1,7 @@
 {
   "indicador": "inflacion",
   "fuente": "Dane",
-  "generado_en": "2026-12-03T14:34:39+00:00",
+  "generado_en": "2026-12-03T22:55:08+00:00",
   "periodo": {
     "anio": 2026,
     "mes_num": 10,
@@ -192,6 +192,33 @@
               "valor_hace_12": 7.61
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 16.55,
+              "var_mensual": 0.77
+            },
+            {
+              "anio": 2023,
+              "valor": 14.74,
+              "var_mensual": 0.27
+            },
+            {
+              "anio": 2024,
+              "valor": 8.93,
+              "var_mensual": 0.14
+            },
+            {
+              "anio": 2025,
+              "valor": 7.61,
+              "var_mensual": 0.27
+            },
+            {
+              "anio": 2026,
+              "valor": 9.39,
+              "var_mensual": 0.23
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -351,6 +378,33 @@
               "var_mensual": 0.0,
               "var_anual_pp": 0.1,
               "valor_hace_12": 7.34
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 5.82,
+              "var_mensual": -0.02
+            },
+            {
+              "anio": 2023,
+              "valor": 11.4,
+              "var_mensual": 0.12
+            },
+            {
+              "anio": 2024,
+              "valor": 10.65,
+              "var_mensual": 0.02
+            },
+            {
+              "anio": 2025,
+              "valor": 7.34,
+              "var_mensual": 0.06
+            },
+            {
+              "anio": 2026,
+              "valor": 7.44,
+              "var_mensual": 0.0
             }
           ],
           "serie_periodo": [
@@ -538,6 +592,33 @@
               "valor_hace_12": 6.5
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 8.45,
+              "var_mensual": 0.7
+            },
+            {
+              "anio": 2023,
+              "valor": 10.05,
+              "var_mensual": 0.45
+            },
+            {
+              "anio": 2024,
+              "valor": 5.86,
+              "var_mensual": 0.17
+            },
+            {
+              "anio": 2025,
+              "valor": 6.5,
+              "var_mensual": 0.65
+            },
+            {
+              "anio": 2026,
+              "valor": 7.37,
+              "var_mensual": 0.26
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -711,6 +792,33 @@
               "valor_hace_12": 6.64
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 27.02,
+              "var_mensual": 1.21
+            },
+            {
+              "anio": 2023,
+              "valor": 10.36,
+              "var_mensual": 0.2
+            },
+            {
+              "anio": 2024,
+              "valor": 1.75,
+              "var_mensual": -0.76
+            },
+            {
+              "anio": 2025,
+              "valor": 6.64,
+              "var_mensual": -0.35
+            },
+            {
+              "anio": 2026,
+              "valor": 7.31,
+              "var_mensual": 0.19
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -870,6 +978,33 @@
               "var_mensual": -0.03,
               "var_anual_pp": 3.11,
               "valor_hace_12": 3.49
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 16.74,
+              "var_mensual": 0.77
+            },
+            {
+              "anio": 2023,
+              "valor": 10.56,
+              "var_mensual": 0.04
+            },
+            {
+              "anio": 2024,
+              "valor": 2.21,
+              "var_mensual": -0.05
+            },
+            {
+              "anio": 2025,
+              "valor": 3.49,
+              "var_mensual": 0.12
+            },
+            {
+              "anio": 2026,
+              "valor": 6.6,
+              "var_mensual": -0.03
             }
           ],
           "serie_periodo": [
@@ -1081,6 +1216,33 @@
               "valor_hace_12": 6.56
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 7.02,
+              "var_mensual": 0.56
+            },
+            {
+              "anio": 2023,
+              "valor": 13.27,
+              "var_mensual": 0.51
+            },
+            {
+              "anio": 2024,
+              "valor": 5.93,
+              "var_mensual": 0.21
+            },
+            {
+              "anio": 2025,
+              "valor": 6.56,
+              "var_mensual": 0.37
+            },
+            {
+              "anio": 2026,
+              "valor": 5.84,
+              "var_mensual": 0.16
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -1240,6 +1402,33 @@
               "var_mensual": 0.3,
               "var_anual_pp": 0.32,
               "valor_hace_12": 5.3
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 7.04,
+              "var_mensual": 0.4
+            },
+            {
+              "anio": 2023,
+              "valor": 7.74,
+              "var_mensual": 0.35
+            },
+            {
+              "anio": 2024,
+              "valor": 8.07,
+              "var_mensual": -0.04
+            },
+            {
+              "anio": 2025,
+              "valor": 5.3,
+              "var_mensual": 0.41
+            },
+            {
+              "anio": 2026,
+              "valor": 5.62,
+              "var_mensual": 0.3
             }
           ],
           "serie_periodo": [
@@ -1437,6 +1626,33 @@
               "var_mensual": 0.13,
               "var_anual_pp": 0.71,
               "valor_hace_12": 4.66
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 11.48,
+              "var_mensual": 0.9
+            },
+            {
+              "anio": 2023,
+              "valor": 11.62,
+              "var_mensual": 0.51
+            },
+            {
+              "anio": 2024,
+              "valor": 3.68,
+              "var_mensual": 0.16
+            },
+            {
+              "anio": 2025,
+              "valor": 4.66,
+              "var_mensual": 0.38
+            },
+            {
+              "anio": 2026,
+              "valor": 5.37,
+              "var_mensual": 0.13
             }
           ],
           "serie_periodo": [
@@ -1648,6 +1864,33 @@
               "valor_hace_12": 5.21
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 10.23,
+              "var_mensual": 1.09
+            },
+            {
+              "anio": 2023,
+              "valor": 17.26,
+              "var_mensual": -0.02
+            },
+            {
+              "anio": 2024,
+              "valor": 5.62,
+              "var_mensual": -0.01
+            },
+            {
+              "anio": 2025,
+              "valor": 5.21,
+              "var_mensual": 0.14
+            },
+            {
+              "anio": 2026,
+              "valor": 5.19,
+              "var_mensual": 0.06
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -1819,6 +2062,33 @@
               "var_mensual": 0.44,
               "var_anual_pp": 1.78,
               "valor_hace_12": 2.74
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 6.4,
+              "var_mensual": 0.89
+            },
+            {
+              "anio": 2023,
+              "valor": 8.23,
+              "var_mensual": 0.55
+            },
+            {
+              "anio": 2024,
+              "valor": -0.73,
+              "var_mensual": -0.17
+            },
+            {
+              "anio": 2025,
+              "valor": 2.74,
+              "var_mensual": 0.81
+            },
+            {
+              "anio": 2026,
+              "valor": 4.52,
+              "var_mensual": 0.44
             }
           ],
           "serie_periodo": [
@@ -2018,6 +2288,33 @@
               "valor_hace_12": 0.69
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 0.21,
+              "var_mensual": 0.05
+            },
+            {
+              "anio": 2023,
+              "valor": 0.43,
+              "var_mensual": 0.06
+            },
+            {
+              "anio": 2024,
+              "valor": -0.98,
+              "var_mensual": -0.16
+            },
+            {
+              "anio": 2025,
+              "valor": 0.69,
+              "var_mensual": -0.02
+            },
+            {
+              "anio": 2026,
+              "valor": 4.47,
+              "var_mensual": 0.0
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -2177,6 +2474,33 @@
               "var_mensual": 0.24,
               "var_anual_pp": 0.89,
               "valor_hace_12": 2.25
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 9.07,
+              "var_mensual": 0.23
+            },
+            {
+              "anio": 2023,
+              "valor": 5.75,
+              "var_mensual": 0.2
+            },
+            {
+              "anio": 2024,
+              "valor": 2.13,
+              "var_mensual": 0.12
+            },
+            {
+              "anio": 2025,
+              "valor": 2.25,
+              "var_mensual": 0.22
+            },
+            {
+              "anio": 2026,
+              "valor": 3.14,
+              "var_mensual": 0.24
             }
           ],
           "serie_periodo": [
@@ -2344,6 +2668,33 @@
               "var_mensual": 0.36,
               "var_anual_pp": 1.6,
               "valor_hace_12": 5.69
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 13.5,
+              "var_mensual": 0.7
+            },
+            {
+              "anio": 2023,
+              "valor": 10.26,
+              "var_mensual": 0.22
+            },
+            {
+              "anio": 2024,
+              "valor": 5.37,
+              "var_mensual": 0.04
+            },
+            {
+              "anio": 2025,
+              "valor": 5.69,
+              "var_mensual": 0.09
+            },
+            {
+              "anio": 2026,
+              "valor": 7.29,
+              "var_mensual": 0.36
             }
           ],
           "serie_periodo": [
@@ -2543,6 +2894,33 @@
               "valor_hace_12": 6.17
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 12.61,
+              "var_mensual": 0.78
+            },
+            {
+              "anio": 2023,
+              "valor": 10.13,
+              "var_mensual": 0.29
+            },
+            {
+              "anio": 2024,
+              "valor": 6.37,
+              "var_mensual": -0.25
+            },
+            {
+              "anio": 2025,
+              "valor": 6.17,
+              "var_mensual": 0.16
+            },
+            {
+              "anio": 2026,
+              "valor": 7.15,
+              "var_mensual": 0.32
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -2738,6 +3116,33 @@
               "var_mensual": 0.22,
               "var_anual_pp": 1.67,
               "valor_hace_12": 5.44
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 12.1,
+              "var_mensual": 0.8
+            },
+            {
+              "anio": 2023,
+              "valor": 10.23,
+              "var_mensual": 0.17
+            },
+            {
+              "anio": 2024,
+              "valor": 5.91,
+              "var_mensual": 0.04
+            },
+            {
+              "anio": 2025,
+              "valor": 5.44,
+              "var_mensual": 0.14
+            },
+            {
+              "anio": 2026,
+              "valor": 7.11,
+              "var_mensual": 0.22
             }
           ],
           "serie_periodo": [
@@ -2937,6 +3342,33 @@
               "valor_hace_12": 4.06
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 15.28,
+              "var_mensual": 0.7
+            },
+            {
+              "anio": 2023,
+              "valor": 9.75,
+              "var_mensual": 0.45
+            },
+            {
+              "anio": 2024,
+              "valor": 1.93,
+              "var_mensual": -2.06
+            },
+            {
+              "anio": 2025,
+              "valor": 4.06,
+              "var_mensual": -0.7
+            },
+            {
+              "anio": 2026,
+              "valor": 6.88,
+              "var_mensual": 0.25
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -3132,6 +3564,33 @@
               "var_mensual": 0.13,
               "var_anual_pp": 0.8,
               "valor_hace_12": 6.02
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 13.2,
+              "var_mensual": 0.83
+            },
+            {
+              "anio": 2023,
+              "valor": 9.67,
+              "var_mensual": 0.07
+            },
+            {
+              "anio": 2024,
+              "valor": 6.01,
+              "var_mensual": 0.14
+            },
+            {
+              "anio": 2025,
+              "valor": 6.02,
+              "var_mensual": 0.08
+            },
+            {
+              "anio": 2026,
+              "valor": 6.82,
+              "var_mensual": 0.13
             }
           ],
           "serie_periodo": [
@@ -3331,6 +3790,33 @@
               "valor_hace_12": 5.99
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 13.2,
+              "var_mensual": 0.59
+            },
+            {
+              "anio": 2023,
+              "valor": 8.69,
+              "var_mensual": -0.06
+            },
+            {
+              "anio": 2024,
+              "valor": 4.26,
+              "var_mensual": -0.12
+            },
+            {
+              "anio": 2025,
+              "valor": 5.99,
+              "var_mensual": 0.33
+            },
+            {
+              "anio": 2026,
+              "valor": 6.77,
+              "var_mensual": 0.33
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -3526,6 +4012,33 @@
               "var_mensual": 0.12,
               "var_anual_pp": 1.53,
               "valor_hace_12": 5.18
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 13.51,
+              "var_mensual": 0.76
+            },
+            {
+              "anio": 2023,
+              "valor": 9.69,
+              "var_mensual": 0.04
+            },
+            {
+              "anio": 2024,
+              "valor": 4.62,
+              "var_mensual": -0.11
+            },
+            {
+              "anio": 2025,
+              "valor": 5.18,
+              "var_mensual": 0.19
+            },
+            {
+              "anio": 2026,
+              "valor": 6.71,
+              "var_mensual": 0.12
             }
           ],
           "serie_periodo": [
@@ -3725,6 +4238,33 @@
               "valor_hace_12": 5.05
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 12.56,
+              "var_mensual": 0.74
+            },
+            {
+              "anio": 2023,
+              "valor": 10.62,
+              "var_mensual": 0.47
+            },
+            {
+              "anio": 2024,
+              "valor": 4.4,
+              "var_mensual": -0.1
+            },
+            {
+              "anio": 2025,
+              "valor": 5.05,
+              "var_mensual": 0.37
+            },
+            {
+              "anio": 2026,
+              "valor": 6.68,
+              "var_mensual": 0.29
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -3920,6 +4460,33 @@
               "var_mensual": 0.59,
               "var_anual_pp": 1.0,
               "valor_hace_12": 5.4
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 13.34,
+              "var_mensual": 0.57
+            },
+            {
+              "anio": 2023,
+              "valor": 10.59,
+              "var_mensual": 0.14
+            },
+            {
+              "anio": 2024,
+              "valor": 5.25,
+              "var_mensual": -0.1
+            },
+            {
+              "anio": 2025,
+              "valor": 5.4,
+              "var_mensual": 0.15
+            },
+            {
+              "anio": 2026,
+              "valor": 6.4,
+              "var_mensual": 0.59
             }
           ],
           "serie_periodo": [
@@ -4119,6 +4686,33 @@
               "valor_hace_12": 5.08
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 13.4,
+              "var_mensual": 0.56
+            },
+            {
+              "anio": 2023,
+              "valor": 10.43,
+              "var_mensual": 0.39
+            },
+            {
+              "anio": 2024,
+              "valor": 4.55,
+              "var_mensual": -0.1
+            },
+            {
+              "anio": 2025,
+              "valor": 5.08,
+              "var_mensual": -0.08
+            },
+            {
+              "anio": 2026,
+              "valor": 6.38,
+              "var_mensual": 0.43
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -4314,6 +4908,33 @@
               "var_mensual": 0.06,
               "var_anual_pp": 1.49,
               "valor_hace_12": 4.85
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 13.19,
+              "var_mensual": 0.73
+            },
+            {
+              "anio": 2023,
+              "valor": 10.06,
+              "var_mensual": -0.12
+            },
+            {
+              "anio": 2024,
+              "valor": 4.34,
+              "var_mensual": -0.21
+            },
+            {
+              "anio": 2025,
+              "valor": 4.85,
+              "var_mensual": -0.04
+            },
+            {
+              "anio": 2026,
+              "valor": 6.34,
+              "var_mensual": 0.06
             }
           ],
           "serie_periodo": [
@@ -4513,6 +5134,33 @@
               "valor_hace_12": 4.59
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 13.9,
+              "var_mensual": 0.82
+            },
+            {
+              "anio": 2023,
+              "valor": 10,
+              "var_mensual": 0.29
+            },
+            {
+              "anio": 2024,
+              "valor": 5.75,
+              "var_mensual": -0.01
+            },
+            {
+              "anio": 2025,
+              "valor": 4.59,
+              "var_mensual": 0.1
+            },
+            {
+              "anio": 2026,
+              "valor": 6.32,
+              "var_mensual": 0.52
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -4708,6 +5356,33 @@
               "var_mensual": 0.29,
               "var_anual_pp": 0.95,
               "valor_hace_12": 5.33
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 15.62,
+              "var_mensual": 1.14
+            },
+            {
+              "anio": 2023,
+              "valor": 11.4,
+              "var_mensual": 0.39
+            },
+            {
+              "anio": 2024,
+              "valor": 5.29,
+              "var_mensual": -0.21
+            },
+            {
+              "anio": 2025,
+              "valor": 5.33,
+              "var_mensual": 0.37
+            },
+            {
+              "anio": 2026,
+              "valor": 6.28,
+              "var_mensual": 0.29
             }
           ],
           "serie_periodo": [
@@ -4907,6 +5582,33 @@
               "valor_hace_12": 5.1
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 12.79,
+              "var_mensual": 0.78
+            },
+            {
+              "anio": 2023,
+              "valor": 10.21,
+              "var_mensual": 0.11
+            },
+            {
+              "anio": 2024,
+              "valor": 4.31,
+              "var_mensual": -0.16
+            },
+            {
+              "anio": 2025,
+              "valor": 5.1,
+              "var_mensual": 0.03
+            },
+            {
+              "anio": 2026,
+              "valor": 6.12,
+              "var_mensual": 0.2
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -5102,6 +5804,33 @@
               "var_mensual": 0.18,
               "var_anual_pp": 0.62,
               "valor_hace_12": 5.4
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 13.54,
+              "var_mensual": 0.29
+            },
+            {
+              "anio": 2023,
+              "valor": 10.83,
+              "var_mensual": 0.29
+            },
+            {
+              "anio": 2024,
+              "valor": 4.17,
+              "var_mensual": -0.97
+            },
+            {
+              "anio": 2025,
+              "valor": 5.4,
+              "var_mensual": -0.35
+            },
+            {
+              "anio": 2026,
+              "valor": 6.02,
+              "var_mensual": 0.18
             }
           ],
           "serie_periodo": [
@@ -5301,6 +6030,33 @@
               "valor_hace_12": 5.22
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 11.81,
+              "var_mensual": 0.66
+            },
+            {
+              "anio": 2023,
+              "valor": 9.9,
+              "var_mensual": 0.31
+            },
+            {
+              "anio": 2024,
+              "valor": 5.16,
+              "var_mensual": 0.27
+            },
+            {
+              "anio": 2025,
+              "valor": 5.22,
+              "var_mensual": 0.18
+            },
+            {
+              "anio": 2026,
+              "valor": 5.99,
+              "var_mensual": 0.22
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -5496,6 +6252,33 @@
               "var_mensual": 0.41,
               "var_anual_pp": 1.31,
               "valor_hace_12": 4.63
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 14.89,
+              "var_mensual": 2.16
+            },
+            {
+              "anio": 2023,
+              "valor": 10.27,
+              "var_mensual": 0.25
+            },
+            {
+              "anio": 2024,
+              "valor": 5.61,
+              "var_mensual": -0.08
+            },
+            {
+              "anio": 2025,
+              "valor": 4.63,
+              "var_mensual": 0.16
+            },
+            {
+              "anio": 2026,
+              "valor": 5.94,
+              "var_mensual": 0.41
             }
           ],
           "serie_periodo": [
@@ -5695,6 +6478,33 @@
               "valor_hace_12": 5.8
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 11.16,
+              "var_mensual": 0.68
+            },
+            {
+              "anio": 2023,
+              "valor": 10.78,
+              "var_mensual": 0.22
+            },
+            {
+              "anio": 2024,
+              "valor": 5.8,
+              "var_mensual": -0.08
+            },
+            {
+              "anio": 2025,
+              "valor": 5.8,
+              "var_mensual": 0.28
+            },
+            {
+              "anio": 2026,
+              "valor": 5.89,
+              "var_mensual": 0.12
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -5890,6 +6700,33 @@
               "var_mensual": 0.46,
               "var_anual_pp": 0.96,
               "valor_hace_12": 4.61
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 14.17,
+              "var_mensual": 0.84
+            },
+            {
+              "anio": 2023,
+              "valor": 11.23,
+              "var_mensual": 0.32
+            },
+            {
+              "anio": 2024,
+              "valor": 5.46,
+              "var_mensual": 0.17
+            },
+            {
+              "anio": 2025,
+              "valor": 4.61,
+              "var_mensual": 0.16
+            },
+            {
+              "anio": 2026,
+              "valor": 5.57,
+              "var_mensual": 0.46
             }
           ],
           "serie_periodo": [
@@ -6089,6 +6926,33 @@
               "valor_hace_12": 4.94
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 12.43,
+              "var_mensual": 0.84
+            },
+            {
+              "anio": 2023,
+              "valor": 10.49,
+              "var_mensual": 0.44
+            },
+            {
+              "anio": 2024,
+              "valor": 4.89,
+              "var_mensual": 0.06
+            },
+            {
+              "anio": 2025,
+              "valor": 4.94,
+              "var_mensual": 0.14
+            },
+            {
+              "anio": 2026,
+              "valor": 5.34,
+              "var_mensual": 0.41
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -6286,6 +7150,33 @@
               "valor_hace_12": 4.61
             }
           ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 15.04,
+              "var_mensual": 0.57
+            },
+            {
+              "anio": 2023,
+              "valor": 9.86,
+              "var_mensual": 0.52
+            },
+            {
+              "anio": 2024,
+              "valor": 4.94,
+              "var_mensual": -0.86
+            },
+            {
+              "anio": 2025,
+              "valor": 4.61,
+              "var_mensual": 0.02
+            },
+            {
+              "anio": 2026,
+              "valor": 4.93,
+              "var_mensual": 0.4
+            }
+          ],
           "serie_periodo": [
             {
               "rango": "May–Jul 26",
@@ -6481,6 +7372,33 @@
               "var_mensual": -1.32,
               "var_anual_pp": -0.49,
               "valor_hace_12": 4.51
+            }
+          ],
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 15.16,
+              "var_mensual": 0.87
+            },
+            {
+              "anio": 2023,
+              "valor": 10.88,
+              "var_mensual": 0.49
+            },
+            {
+              "anio": 2024,
+              "valor": 5.73,
+              "var_mensual": -0.06
+            },
+            {
+              "anio": 2025,
+              "valor": 4.51,
+              "var_mensual": 0.26
+            },
+            {
+              "anio": 2026,
+              "valor": 4.02,
+              "var_mensual": -1.32
             }
           ],
           "serie_periodo": [
