@@ -1,0 +1,43 @@
+{
+  "id": "narcotrafico",
+  "t": "Incautación de Cocaína",
+  "c": "Incautación Cocaína",
+  "sub": "Cocaína incautada (toneladas por mes)",
+  "fuente": "Mindefensa",
+  "mejor": "subir",
+  "d": 1,
+  "u": " t",
+  "du": " t",
+  "A": [
+    82.8,
+    91.9,
+    60.7,
+    50.5
+  ],
+  "P": [
+    58.2,
+    63.7,
+    42.4,
+    40.4
+  ],
+  "periodos": {
+    "A": [
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01"
+    ],
+    "P": [
+      "2022-07-01",
+      "2022-08-01",
+      "2022-09-01",
+      "2022-10-01"
+    ]
+  },
+  "meta": {
+    "tipo_serie": "level",
+    "mes_max_A": 3,
+    "mes_max_P": 3,
+    "generado": "2026-12-04T20:35:31+00:00"
+  }
+}

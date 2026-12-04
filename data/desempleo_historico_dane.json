@@ -1,12 +1,5 @@
 [
   {
-    "mes": "Mayo",
-    "anio": 2026,
-    "tasa_desempleo": 8.020651,
-    "var_anual_pp": -1.015765,
-    "tasa_13ciudades": 8.512966
-  },
-  {
     "mes": "Junio",
     "anio": 2026,
     "tasa_desempleo": 8.026926,
@@ -33,5 +26,12 @@
     "tasa_desempleo": 8.017019,
     "var_anual_pp": -0.156464,
     "tasa_13ciudades": 8.2975
+  },
+  {
+    "mes": "Octubre",
+    "anio": 2026,
+    "tasa_desempleo": 8.393748,
+    "var_anual_pp": 0.190075,
+    "tasa_13ciudades": 8.310601
   }
 ]

@@ -2,23 +2,23 @@
   "id": "terrorismo",
   "t": "Terrorismo",
   "c": "Terrorismo",
-  "sub": "Índice integral de violencia (mensual)",
-  "fuente": "Mindefensa / Policía Nal.",
+  "sub": "Suma mensual de eventos de terrorismo, víctimas de masacres y uniformados afectados",
+  "fuente": "Policía Nal. / Mindefensa",
   "mejor": "bajar",
   "d": 0,
   "u": "",
-  "du": "",
+  "du": " hechos",
   "A": [
-    260.0,
-    402.0,
-    258.0,
-    236.0
+    138.0,
+    196.0,
+    118.0,
+    117.0
   ],
   "P": [
-    451.0,
-    276.0,
-    243.0,
-    161.0
+    224.0,
+    132.0,
+    108.0,
+    77.0
   ],
   "periodos": {
     "A": [
@@ -38,6 +38,6 @@
     "tipo_serie": "level",
     "mes_max_A": 3,
     "mes_max_P": 3,
-    "generado": "2026-11-23T22:49:27+00:00"
+    "generado": "2026-12-04T20:35:31+00:00"
   }
 }
