@@ -116,6 +116,8 @@
     body.app .cats .cat .go{color:#9db0bb;font-size:22px;width:22px;height:22px}
 
     body.app .cats .cat .big{width:100%;text-align:center;font-size:clamp(32px,5.4vw,46px);font-weight:800;line-height:1;color:#12303d;margin-top:4px;white-space:nowrap}
+    body.app .cats .cat .big-txt{font-size:clamp(26px,4.4vw,34px);letter-spacing:0;margin-top:6px}
+    body.app .cats .cat .big-txt .big-ar{margin-left:.15em}
     body.app .cats .cat .big-pct{font-size:.65em;font-weight:700;margin-left:1px}
     body.app .cats .cat .spark{margin-top:8px}
 
@@ -141,6 +143,7 @@
       body.app .cats .cat .go{font-size:18px;width:18px;height:18px}
       body.app .cats .cat .tend-lbl{font-size:10px;margin-top:4px;letter-spacing:.06em}
       body.app .cats .cat .big{font-size:clamp(24px,7.4vw,30px);margin-top:2px}
+      body.app .cats .cat .big-txt{font-size:clamp(19px,5.8vw,24px);margin-top:3px}
       body.app .cats .cat .rango{font-size:10.5px;margin-top:1px}
       body.app .cats .cat .spark{margin-top:5px}
       body.app .cats .cat .card .sub{display:none}   /* sin "Fuente" en celular para dar más aire */
@@ -281,8 +284,8 @@
         <a class="card glass" id="cardInflacion" href="detalle/inflacion.html?ind=inflacion" data-dashboard aria-label="Costo de Vida">
           <div class="head"><h2>Costo de Vida</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl">Tendencia</div>
-          <div class="big" id="bigInflacion">–</div>
           <div class="rango" id="rangoInflacion"></div>
+          <div class="big" id="bigInflacion">–</div>
           <div class="spark" id="sparkInflacion"></div>
           <div class="frase-desc" id="descInflacion"></div>
           <div class="sub">Fuente: Dane</div>
@@ -291,8 +294,8 @@
         <a class="card glass" id="cardDesempleo" href="detalle/desempleo.html?ind=desempleo" data-dashboard aria-label="Desempleo">
           <div class="head"><h2>Desempleo</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl">Tendencia</div>
-          <div class="big" id="bigDesempleo">–</div>
           <div class="rango" id="rangoDesempleo"></div>
+          <div class="big" id="bigDesempleo">–</div>
           <div class="spark" id="sparkDesempleo"></div>
           <div class="frase-desc" id="descDesempleo"></div>
           <div class="sub">Fuente: Dane</div>
@@ -301,8 +304,8 @@
         <a class="card glass" id="cardEconomia" href="detalle/economia.html?ind=economia" data-dashboard aria-label="Economía">
           <div class="head"><h2>Economía</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl">Tendencia</div>
-          <div class="big" id="bigEconomia">–</div>
           <div class="rango" id="rangoEconomia"></div>
+          <div class="big" id="bigEconomia">–</div>
           <div class="spark" id="sparkEconomia"></div>
           <div class="frase-desc" id="descEconomia"></div>
           <div class="sub">Fuente: Dane</div>
@@ -316,8 +319,8 @@
         <a class="card glass" id="cardSeguridad" href="detalle/crimen.html?ind=crimen" data-dashboard aria-label="Criminalidad">
           <div class="head"><h2>Criminalidad</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl">Tendencia</div>
-          <div class="big" id="bigSeguridad">–</div>
           <div class="rango" id="rangoSeguridad"></div>
+          <div class="big" id="bigSeguridad">–</div>
           <div class="spark" id="sparkSeguridad"></div>
           <div class="frase-desc" id="descSeguridad"></div>
           <div class="sub">Fuente: Policía Nal.</div>
@@ -327,9 +330,9 @@
           <div class="head"><h2>Incautación Cocaína</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl solo-tend">Tendencia</div>
           <div class="tend-lbl solo-inter">Interanual</div>
+          <div class="rango solo-tend" id="rangoNarco"></div>
           <div class="big solo-tend" id="bigNarco">–</div>
           <div class="big solo-inter" id="bigIntNarco"></div>
-          <div class="rango solo-tend" id="rangoNarco"></div>
           <div class="rango solo-inter">Toneladas · var. anual</div>
           <div class="spark solo-tend" id="sparkNarco"></div>
           <div class="spark solo-inter" id="sparkIntNarco"></div>
@@ -340,8 +343,8 @@
         <a class="card glass" id="cardTerrorismo" href="detalle/terrorismo.html?ind=terrorismo" data-dashboard aria-label="Terrorismo">
           <div class="head"><h2>Terrorismo</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl">Tendencia</div>
-          <div class="big" id="bigTerrorismo">–</div>
           <div class="rango" id="rangoTerrorismo"></div>
+          <div class="big" id="bigTerrorismo">–</div>
           <div class="spark" id="sparkTerrorismo"></div>
           <div class="frase-desc" id="descTerrorismo"></div>
           <div class="sub">Fuente: Mindefensa / Policía Nal.</div>

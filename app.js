@@ -278,7 +278,10 @@ function pintarCard(id, vals, meses, dec, redondear, o) {
 
   const big = $('big');
   if (big) {
-    big.innerHTML = `${cifra}${o.pct ? '<span class="big-pct">%</span>' : ''}<span class="big-ar" aria-hidden="true">${flecha}</span>`;
+    // Se muestra el sentido de la tendencia (no la cifra) para no confundirla con el último valor reportado por los medios
+    const sentidoTxt = s > 0 ? 'Al Alza' : s < 0 ? 'A la Baja' : 'Estable';
+    big.innerHTML = `${sentidoTxt}<span class="big-ar" aria-hidden="true">${flecha}</span>`;
+    big.classList.add('big-txt');
     big.classList.remove('ok', 'mal');
     if (cc) big.classList.add(cc);
   }
