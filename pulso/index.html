@@ -610,6 +610,67 @@ main{row-gap:0!important}
 @media(orientation:portrait) and (max-width:760px){
   .vs .sc .n.p,.vs .sc .n.a{border:0}
 }
+
+/* ===== Tarjetas de Pulso: sin borde grueso; el título lleva el color y relleno del ganador y "Ventaja X" va solo en texto ===== */
+.bc{border-left:1px solid var(--line);--tf:#eef2f4;--tb:#a9bac4;--tx:#3f5764}
+.bc.g-p{--tf:var(--tP);--tb:var(--cP);--tx:var(--cPt)}
+.bc.g-a{--tf:var(--tA);--tb:var(--cA);--tx:var(--cA)}
+.bc .bt{align-self:stretch;margin:-6px -6px 3px;padding:6px 6px 5px;background:var(--tf);border-bottom:1px solid var(--tb);border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;color:var(--tx)}
+.bc .bw{text-align:center}
+.bc .bw .wcap{margin:2px 0;padding:0;border:0;border-radius:0;background:none}
+@media(max-width:760px){
+  /* en celular la franja cubre título y "menos mejor", que van en la misma línea */
+  .bc{grid-template-rows:auto auto 1fr}
+  .bc::before{content:"";grid-column:1/-1;grid-row:1;margin:-5px -6px 0;background:var(--tf);border-bottom:1px solid var(--tb);border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
+  .bc .bt{grid-column:1;grid-row:1;position:relative;align-self:center;margin:-5px 0 0;padding:5px 0 4px;background:none;border:0}
+  .bc .bh{position:relative;margin-top:-5px;color:var(--tx)}
+  .bc .bw{text-align:left}
+  .bc .bw .wcap{margin:3px 0 1px}
+}
+@media(max-width:480px){.bc::before{margin:-5px -4px 0}}
+
+/* Jerarquía: tema (título oscuro y grande) > ventaja (más liviana, en el color del presidente) > cifras */
+.bc.g-p{--tf:#F1E3C8}.bc.g-a{--tf:#D2E2EB}
+.bc .bt{color:#12303d;font-size:15px;border-bottom-width:2px}
+.bc .bw .wcap{font-size:12px;font-weight:500}
+.bc .bt .tc{display:none}
+@media(max-width:760px){
+  .bc::before{border-bottom-width:2px}
+  .bc .bt{font-size:13px}.bc .bt .tl{display:none}.bc .bt .tc{display:inline}
+  .bc .bh{color:#3f5764}
+  .bc .bw .wcap{font-size:11px}.bc .bw .bm{font-size:10.5px}
+}
+@media(max-width:340px){.bc .bt{font-size:12px}}
+
+/* ===== Acabado: tarjetas suaves, franja degradada y barras redondeadas que crecen desde el cero ===== */
+.bc{border:1px solid rgba(18,48,61,.08);border-left:1px solid rgba(18,48,61,.08);border-radius:7px;box-shadow:0 1px 2px rgba(18,48,61,.06),0 8px 20px -10px rgba(18,48,61,.28);transition:transform .18s ease,box-shadow .18s ease}
+.bc .bt{background:linear-gradient(180deg,var(--tf) 0%,#fff 100%);border-bottom:0;box-shadow:inset 0 3px 0 var(--tb);border-radius:6px 6px 0 0;letter-spacing:-.01em;padding-top:8px;padding-bottom:4px}
+@media(hover:hover){.bc:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(18,48,61,.08),0 16px 28px -12px rgba(18,48,61,.36)}}
+.bc:active{transform:scale(.985)}
+.bc .bz{width:1px;margin-left:0;background:rgba(18,48,61,.28)}
+.bc .bb.p,.bc .bb.a{background:transparent}
+.bc .bb::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:0 7px 7px 0;transform-origin:left center;animation:crece .7s cubic-bezier(.2,.8,.2,1) both}
+.bc .bb.neg::after{border-radius:7px 0 0 7px;transform-origin:right center}
+.bc .bb.p::after{background:linear-gradient(90deg,#b98d49,#d6b27a)}
+.bc .bb.a::after{background:linear-gradient(90deg,#17465b,#2c6f8d)}
+.bc .bb.p.neg::after{background:linear-gradient(270deg,#b98d49,#d6b27a)}
+.bc .bb.a.neg::after{background:linear-gradient(270deg,#17465b,#2c6f8d)}
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.bc,.bc .bb::after{animation:none;transition:none}}
+@media(max-width:760px){
+  .bc .bt{background:none;box-shadow:none;padding:6px 0 3px}
+  .bc::before{background:linear-gradient(180deg,var(--tf) 0%,#fff 100%);border-bottom:0;box-shadow:inset 0 3px 0 var(--tb);border-radius:6px 6px 0 0}
+}
+
+/* Tono más claro y degradado estirado: baja por la tarjeta hasta desvanecerse */
+.bc{background:linear-gradient(180deg,var(--tl) 0%,#fff 72%);--tl:#eef2f4}
+.bc.g-p{--tl:#F5EAD5}.bc.g-a{--tl:#DFEBF2}
+.bc .bt{background:none}
+@media(max-width:760px){.bc::before{background:none}}
+
+/* Prueba: tintes parejos, más luminosos que el fondo, con borde fino */
+.bc.g-p{--tl:#F8F0E0;border:1px solid #E6D8B8}
+.bc.g-a{--tl:#E6F2FA;border:1px solid #C9DCE9}
 </style>
 </head>
 <body class="app">
@@ -742,21 +803,24 @@ function drawChart(ind){
 const ORDEN = ['costo','crimin','desempleo','coca','econom','terror'];
 const ordenTema = q => { const t = (q.t + ' ' + (q.c || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), k = ORDEN.findIndex(x => t.includes(x)); return k < 0 ? 99 : k; };
 
+// Título de la tarjeta de Pulso: en celular la cocaína va abreviada para que no se corte
+const titulo = q => /coca/i.test(q.c) ? `<span class="tl">${q.c}</span><span class="tc">Incauta Coca</span>` : q.c;
+
 function drawBarras(){
   const cuerpo = IND.map((q, i) => {
     const m = mx(q);
-    if (m < 1) return `<button class="bc" data-i="${i}" style="--w:#a9bac4;--wt:#f1f4f6;--o:${ordenTema(q)}" title="Sin datos"><span class="bt">${q.c}</span><span class="bh">${q.mejor === 'bajar' ? '↓ menos<span class="es"> es</span> mejor' : '↑ más<span class="es"> es</span> mejor'}</span><div class="bp" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Sin datos aún</div><div class="bn"><span class="p">Petro</span><span class="a">Abelardo</span></div></button>`;
+    if (m < 1) return `<button class="bc" data-i="${i}" style="--w:#a9bac4;--wt:#f1f4f6;--o:${ordenTema(q)}" title="Sin datos"><span class="bt">${titulo(q)}</span><span class="bh">${q.mejor === 'bajar' ? '↓ menos<span class="es"> es</span> mejor' : '↑ más<span class="es"> es</span> mejor'}</span><div class="bp" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Sin datos aún</div><div class="bn"><span class="p">Petro</span><span class="a">Abelardo</span></div></button>`;
     const dp = q.P[m] - q.P[0], da = q.A[m] - q.A[0], v = veredicto(q);
-    // Cero siempre al centro; la barra más grande de cada tema llega al borde (mitad del ancho) en las seis tarjetas
-    const mayor = Math.max(Math.abs(dp), Math.abs(da)) || 1, zb = 50;
+    // Cero siempre al centro; la barra más grande de cada tema mide lo mismo en las seis (LARGO % de su mitad)
+    const mayor = Math.max(Math.abs(dp), Math.abs(da)) || 1, zb = 50, LARGO = 75;
     const bar = (d, k, s) => {
-      const z = Math.abs(d) < eps(q.d), h = Math.abs(d) / mayor * 50, neg = !z && d < 0;
+      const z = Math.abs(d) < eps(q.d), h = Math.abs(d) / mayor * 50 * LARGO / 100, neg = !z && d < 0;
       const txt = (z ? fmt(0, q.d) : sg(d, q.d)) + (q.du ? `<span class="u">${q.du}</span>` : '');
       return `<div class="bb ${k}${neg ? ' neg' : ''}" style="bottom:${neg ? zb - h : zb}%;height:${h}%;--bl:${neg ? zb - h : zb}%;--bw:${h}%"><span class="bv ${cls(q, s)}">${txt}</span></div>`;
     };
     const ganador = nomVentaja(v);
-    return `<button class="bc" data-i="${i}" style="--w:${COL[v]};--wt:${TINT[v]};--o:${ordenTema(q)}" title="${ganador}" aria-label="${q.t}: Petro ${sg(dp, q.d)}${q.du}, Abelardo ${sg(da, q.d)}${q.du}. ${ganador}. Ver serie">` +
-      `<span class="bt">${q.c}</span><span class="pwin bw">${capV(v)}<span class="bm"> · a ${etq(m)}</span></span><span class="bh">${q.mejor === 'bajar' ? '↓ menos<span class="es"> es</span> mejor' : '↑ más<span class="es"> es</span> mejor'}<span class="bm2">${' · a ' + etq(m)}</span></span>` +
+    return `<button class="bc g-${v}" data-i="${i}" style="--w:${COL[v]};--wt:${TINT[v]};--o:${ordenTema(q)}" title="${ganador}" aria-label="${q.t}: Petro ${sg(dp, q.d)}${q.du}, Abelardo ${sg(da, q.d)}${q.du}. ${ganador}. Ver serie">` +
+      `<span class="bt">${titulo(q)}</span><span class="pwin bw">${capV(v)}<span class="bm"> · a ${etq(m)}</span></span><span class="bh">${q.mejor === 'bajar' ? '↓ menos<span class="es"> es</span> mejor' : '↑ más<span class="es"> es</span> mejor'}<span class="bm2">${' · a ' + etq(m)}</span></span>` +
       `<div class="bp"><div class="bi"><div class="bz" style="bottom:${zb}%;--zl:${zb}%"></div>${bar(dp, 'p', q.P)}${bar(da, 'a', q.A)}</div></div>` +
       `<div class="bn"><span class="p">Petro</span><span class="a">Abelardo</span></div></button>`;
   }).join('');
