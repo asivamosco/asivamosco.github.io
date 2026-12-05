@@ -3,7 +3,11 @@
    6 indicadores (todos leen sus 5 meses del JSON de detalle correspondiente). Cada card muestra la PENDIENTE MENSUAL de los últimos 5 meses (pendiente de Theil-Sen: mediana de las pendientes entre todos los pares de meses), en % por mes respecto al promedio del tramo:
    etiqueta "Tendencia", número grande con signo, % y flecha, rango de meses "<MesIni>–<MesFin>", y en la gráfica (barras + línea con el valor
    de cada mes) una flecha ▲/▼ bajo cada mes (frente al mes anterior). Con el interruptor DESCRIPCIÓN activo, cada card muestra
-   además una frase corta y neutral con el movimiento de sus 5 meses.
+   además una frase corta y neutral con el movimiento de sus 5 meses (hoy el interruptor ya no la activa: ahora es INTERANUAL).
+   INTERANUAL (solo Narco por ahora): con el interruptor activo, la card cambia la tendencia por la ventana móvil de 5 meses de cada año
+   (serie_anios del JSON de detalle): intervalo (p. ej. Jun–Oct) en lugar de la cifra grande, barras grises por año con su valor,
+   una línea sobre las barras (como en Tendencia) donde cada tramo va en verde/rojo según si ese año subió o bajó frente al anterior
+   (mismo criterio bajaEsBuena de la card; color base si no cambió), y bajo cada año la variación vs. el mismo periodo del año anterior en verde/rojo.
    ========================================================= */
 
 const N_PUNTOS = 5;        // meses mostrados
@@ -54,6 +58,12 @@ const INDICADORES = [
       const items = d && d.dimensiones && d.dimensiones.componentes && d.dimensiones.componentes.items;
       const coc = Array.isArray(items) && items.find(x => x.codigo === 'cocaina');
       return coc && coc.serie_12m;
+    },
+    // Vista INTERANUAL: ventana móvil de 5 meses por año (serie_anios del mismo componente)
+    interanual: d => {
+      const items = d && d.dimensiones && d.dimensiones.componentes && d.dimensiones.componentes.items;
+      const coc = Array.isArray(items) && items.find(x => x.codigo === 'cocaina');
+      return coc && coc.serie_anios;
     } }
 ];
 
@@ -71,6 +81,7 @@ function cargarIndicador(cfg) {
   fetch(`${cfg.detalle}?v=${Date.now()}`, { cache: 'no-store' })
     .then(res => res.json())
     .then(d => {
+      if (cfg.interanual) { try { pintarInteranual(cfg, cfg.interanual(d)); } catch (e) { console.error(`Interanual ${cfg.id}:`, e); } }
       const doce = cfg.serie ? cfg.serie(d) : d && d.serie && d.serie.doce_meses;
       if (!Array.isArray(doce) || doce.length < 3) throw new Error('sin serie de 12 meses');
       listo(cfg, doce.map(r => ({ mes: r.mes, anio: r.anio, [cfg.campo]: r[cfg.detalleCampo || 'valor'] })));
@@ -80,6 +91,57 @@ function cargarIndicador(cfg) {
 
 function listo(cfg, filas) {
   renderizarIndicador(cfg, filas);
+}
+
+/* ---------- Vista INTERANUAL (interruptor del header) ---------- */
+/* Barras grises (base 0) de la ventana móvil de cada año con una línea sobre sus puntas: cada tramo toma el color de si ese año subió o bajó
+   frente al anterior (verde mejora / rojo deterioro según bajaEsBuena; color base azul oscuro si no cambió o no hay criterio). Valor sobre la barra, año debajo y,
+   más abajo, la variación vs. el mismo periodo del año anterior (var_anual_pct) en verde/rojo. Mismo lienzo (200 x 98) que la gráfica de tendencia. */
+function graficoInteranual(items, dec, bajaEsBuena) {
+  const W = 200, H = 98, yTop = 22, yBase = 70, yMes = 83, yFl = 95, bw = 24;
+  const off = 5 - items.length;                       // si hay menos de 5 ventanas, quedan pegadas a la derecha (la última, abajo a la derecha)
+  const cx = i => 22 + (i + off) * 39;
+  const mx = Math.max(...items.map(p => p.valor)) || 1;
+  const y = v => yBase - v / mx * (yBase - yTop);
+  const f = n => n.toFixed(1), ult = items.length - 1;
+  const barras = items.map((p, i) => `<rect class="g-bar" x="${f(cx(i) - bw / 2)}" y="${f(y(p.valor))}" width="${bw}" height="${f(yBase - y(p.valor))}" rx="1.5"/>`).join('');
+  // Línea sobre las puntas de las barras: un tramo por par de años, con el color de su sentido (mismos colores de la línea de Tendencia)
+  const COL = { ok: '#2E7D67', mal: '#9E3B33' };
+  const pts = items.map((p, i) => [cx(i), y(p.valor)]);
+  const claseTramo = i => i === 0 ? '' : claseSentido(sentido(visto(items[i].valor, dec, true) - visto(items[i - 1].valor, dec, true), dec), bajaEsBuena);
+  const tramos = pts.slice(1).map((p, k) => {
+    const i = k + 1, c = COL[claseTramo(i)];
+    return `<line class="g-ln"${c ? ` style="stroke:${c}"` : ''} x1="${f(pts[i - 1][0])}" y1="${f(pts[i - 1][1])}" x2="${f(p[0])}" y2="${f(p[1])}"/>`;
+  }).join('');
+  // Cada punto lleva el color del tramo que llega a él (el primero, sin tramo, queda con el color base); el último va relleno
+  const puntos = pts.map((p, i) => {
+    const c = COL[claseTramo(i)];
+    return `<circle class="g-pt${i === ult ? ' g-last' : ''}"${c ? ` style="stroke:${c}${i === ult ? ';fill:' + c : ''}"` : ''} cx="${f(p[0])}" cy="${f(p[1])}" r="${i === ult ? 4.2 : 3.2}"/>`;
+  }).join('');
+  const valores = items.map((p, i) => `<text class="g-v" x="${f(cx(i))}" y="${f(y(p.valor) - 8)}">${fmt(p.valor, dec, true)}</text>`).join('');
+  const anios = items.map((p, i) => `<text class="g-m${i === ult ? ' g-last' : ''}" x="${f(cx(i))}" y="${yMes}">${p.anio}</text>`).join('');
+  const vars = items.map((p, i) => {
+    const v = p.var_anual_pct;
+    if (v == null || isNaN(v)) return `<text class="g-pc nu" x="${f(cx(i))}" y="${yFl}">–</text>`;
+    const s = sentido(v, 1);
+    return `<text class="g-pc ${claseSentido(s, bajaEsBuena) || 'nu'}" x="${f(cx(i))}" y="${yFl}">${s > 0 ? '+' : s < 0 ? '-' : ''}${fmt(Math.abs(v), 1, true)}%</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">` +
+         `${barras}<line class="g-eje" x1="4" x2="196" y1="${yBase}" y2="${yBase}"/>${tramos}${puntos}${valores}${anios}${vars}</svg>`;
+}
+
+/* Rellena la vista INTERANUAL de una card; solo marca la card (has-inter) si hay al menos 2 ventanas válidas: si no, el interruptor no la cambia */
+function pintarInteranual(cfg, anios) {
+  const items = (Array.isArray(anios) ? anios : []).filter(p => p && typeof p.valor === 'number' && !isNaN(p.valor) && p.anio != null).slice(-5);
+  if (items.length < 2) return;
+  const $ = pref => document.getElementById(pref + cfg.id);
+  const sp = $('sparkInt'), big = $('bigInt'), card = document.getElementById(`card${cfg.id}`);
+  if (!sp || !big || !card) return;
+  sp.innerHTML = graficoInteranual(items, cfg.dec, cfg.bajaEsBuena);
+  // Intervalo de análisis sin años (también si cruza de año: 'Oct 25–Feb 26' -> 'Oct–Feb')
+  const ult = items[items.length - 1];
+  big.textContent = String(ult.rango || ult.mes || '').replace(/\s+\d{2}\b/g, '');
+  card.classList.add('has-inter');
 }
 
 /* ---------- Utilidades ---------- */
