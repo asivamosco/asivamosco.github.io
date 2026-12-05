@@ -687,6 +687,71 @@ main{row-gap:0!important}
 @media(hover:hover){.bc:hover{transform:translateY(-2px);box-shadow:inset 0 3px 0 var(--tb),inset 0 -1px 0 #fff,0 2px 4px rgba(18,48,61,.10),0 10px 18px -6px rgba(18,48,61,.24)}}
 .bc:active{transform:translateY(1px);box-shadow:inset 0 3px 0 var(--tb),0 1px 2px rgba(18,48,61,.14)}
 .bc .bh,.bc .bm{color:#4f6573}
+
+/* Blanco suave (no puro) */
+.bc,.bc.g-p,.bc.g-a{background:#f7f8fa}
+
+/* Vista tipo estadísticas de partido */
+.vsl{background:#f7f8fa;border:1px solid #d3d9de;border-bottom:3px solid #c3cbd2;border-radius:7px;box-shadow:0 6px 12px -4px rgba(18,48,61,.18);overflow:hidden}
+.vsr{display:block;width:100%;padding:8px 12px 9px;border:0;border-top:1px solid #e3e7ea;background:none;font:inherit;color:#12303d;cursor:pointer}
+.vsr:first-child{border-top:0}.vsr:hover{background:#fff}.vsr:focus-visible{outline:2px solid #12303d;outline-offset:-2px}
+.vsh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin-bottom:5px}
+.vsn{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.vsn b{font-size:15px;font-weight:700}.vsn small{font-size:11px;color:#4f6573}
+.vsv{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:15px;font-weight:700;white-space:nowrap}
+.vsv.p{justify-self:start}.vsv.a{justify-self:end}
+.vsv i{font-style:normal;font-size:11px;font-weight:600}
+.vsv>span{font-size:10px}.vsv .ok{color:#0f8577}.vsv .mal{color:#c0432f}.vsv .neu{color:#8a9aa4}
+.vsv.gana.p{background:#f0e4cd}.vsv.gana.a{background:#d6e5ee}
+.vsb{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vst{display:flex;height:8px;border-radius:8px;background:#e6eaed}
+.vst.p{justify-content:flex-end}
+.vst>span{display:block;min-width:3px;border-radius:8px}
+.vst.p>span{background:#e0cba3}.vst.a>span{background:#a9c3d2}
+.vst.p>span.gana{background:#b98d49}.vst.a>span.gana{background:#1f5671}
+@media(max-width:760px){.vsr{padding:6px 8px 7px}.vsn b{font-size:13px}.vsn small{font-size:10px}.vsv{font-size:13px;padding:2px 5px}.vsv i{font-size:9.5px}}
+@media(max-width:340px){.vsr{padding-left:5px;padding-right:5px}.vsh{gap:2px}.vsn b{font-size:12px}.vsn small{font-size:9px}.vsv{font-size:12px;padding:2px 3px;gap:2px}.vsv i{font-size:8.5px}}
+/* Barras más cortas y número grande al final de cada una; la barra más larga deja libre el espacio del número */
+.vsn{margin-bottom:3px}
+.vsb{gap:4px}
+.vsm{display:flex;align-items:center;gap:6px;min-width:0;--res:146px}
+.vsm.p{justify-content:flex-end}
+.vsm .vst{flex:none;display:block;height:14px;min-width:3px;width:calc((100% - var(--res)) * var(--r) * var(--k,.85))}
+.vsm .vst.p{background:#e0cba3;border-radius:7px 0 0 7px}.vsm .vst.a{background:#a9c3d2;border-radius:0 7px 7px 0}
+.vsm .vst.p.gana{background:#b98d49}.vsm .vst.a.gana{background:#1f5671}
+.vsm .vsv{font-size:20px;font-weight:800;flex:none}.vsm .vsv i{font-size:12px}
+@media(max-width:760px){.vsr{padding-top:4px;padding-bottom:5px}.vsm{--res:108px;--k:1;gap:4px}.vsm .vst{height:12px}.vsm .vsv{font-size:17px;padding:2px 4px;gap:3px}.vsm .vsv i{font-size:10px}}
+@media(max-width:340px){.vsm{--res:96px}.vsm .vsv{font-size:15px;padding:2px 2px;gap:2px}.vsm .vsv i{font-size:8.5px}}
+/* Largo máximo fijo (pista) y cifras en columna: punto, número y unidad con anchos fijos */
+.vsr-p{display:flex;flex:1 1 0;min-width:0;height:14px;border-radius:7px 0 0 7px;background:#e8ecef}
+.vsr-p.p{justify-content:flex-end}.vsr-p.a{border-radius:0 7px 7px 0}
+.vsm .vsr-p .vst{width:calc(100% * var(--r))}
+.vsm .vsv{display:grid;grid-template-columns:10px 4.1em 42px;column-gap:4px;align-items:baseline;font-variant-numeric:tabular-nums}
+.vsm .vsv b{font:inherit;text-align:right}.vsm .vsv i{text-align:left}
+@media(max-width:760px){.vsr-p{height:12px}.vsm .vsv{grid-template-columns:8px 3.5em 33px;column-gap:2px}}
+@media(max-width:340px){.vsm .vsv{grid-template-columns:7px 3.4em 28px;column-gap:1px}}
+/* El punto va pegado a su número; más sitio para "hechos" */
+.vsm{--res:0px}
+.vsm .vsv{grid-template-columns:4.7em 44px;column-gap:3px}
+.vsm .vsv b>span{font-size:10px;margin-right:4px;vertical-align:2px}
+@media(max-width:760px){.vsm .vsv{grid-template-columns:4.1em 36px;column-gap:2px}.vsm .vsv b>span{margin-right:3px}}
+@media(max-width:340px){.vsm .vsv{grid-template-columns:4em 30px;column-gap:1px}.vsm .vsv i{font-size:8px}}
+/* "Ventaja X" encima de la cifra del ganador, en la misma altura del título */
+.vsh{margin-bottom:3px;align-items:end;gap:4px}.vsh .vsn{margin:0}
+.vsw{font-size:13px;font-weight:700;white-space:nowrap;line-height:1.2}
+.vsw.p{justify-self:start;padding-left:10px;color:#7a5a24}.vsw.a{justify-self:end;padding-right:10px;color:#1f5671}
+@media(max-width:760px){.vsw{font-size:11px}.vsw.p{padding-left:3px}.vsw.a{padding-right:3px}}
+@media(max-width:340px){.vsw{font-size:9.5px}.vsw.p,.vsw.a{padding:0}}
+/* "menos es mejor" sobre "Ventaja X"; título y mes en una sola línea */
+.vsr{padding-top:4px;padding-bottom:5px}
+.vsh{margin-bottom:1px;align-items:end}
+.vsh .vsn{flex-direction:row;align-items:baseline;justify-content:center;gap:4px;white-space:nowrap}
+.vsw{display:flex;flex-direction:column;line-height:1.15}.vsw.p{align-items:flex-start}.vsw.a{align-items:flex-end}
+.vsw em{font-style:normal}.vsw small{font-size:11px;font-weight:400;color:#4f6573}
+.vsn .tc{display:none}
+@media(max-width:760px){.vsr{padding-top:3px;padding-bottom:4px}.vsw small{font-size:9.5px}.vsn .tl+.tc{display:inline}.vsn .tl{display:none}}
+@media(max-width:340px){.vsw small{font-size:8.5px}.vsh{gap:2px}}
+.vsh{margin-bottom:2px;align-items:baseline}.vsh .vsw small{white-space:nowrap}
 </style>
 </head>
 <body class="app">
@@ -739,8 +804,8 @@ main{row-gap:0!important}
     <li><strong>Mismo reloj.</strong> Cada serie arranca en Inicio (julio, justo antes de la posesión del 7 de agosto) y se compara mes a mes: cada mes de Abelardo contra el mismo mes de Petro en 2022.</li>
     <li><strong>Quién gana.</strong> Se compara el cambio de cada gobierno desde Inicio hasta cada mes (la tabla muestra los tres últimos meses con dato). Gana quien mejora más en la dirección favorable.</li>
     <li><strong>Dirección favorable.</strong> Menos es mejor en costo de vida, desempleo, criminalidad y terrorismo; más es mejor en economía e incautación de cocaína.</li>
-    <li><strong>Pulso.</strong> Cada barra es el cambio de ese gobierno entre Inicio y el último mes con dato de Abelardo en ese tema, comparado con el mismo mes de Petro. La franja superior de cada gráfica toma el color de quien mejora más; al tocar una gráfica ves su serie.</li>
-    <li><strong>Ventaja.</strong> La etiqueta dice a quién le fue mejor en ese tema. En las barras el cero está al centro: a la derecha el indicador subió y a la izquierda bajó. El largo compara a los dos dentro de cada tema, no entre temas.</li>
+    <li><strong>Pulso.</strong> Cada barra es el cambio de ese gobierno entre Inicio y el último mes con dato de Abelardo en ese tema, comparado con el mismo mes de Petro. Al tocar un tema se ve su serie.</li>
+    <li><strong>Ventaja.</strong> La barra de color fuerte y el número resaltado son de quien tuvo mejor desempeño. El largo muestra cuánto cambió el indicador, subiendo o bajando: una barra más larga no siempre es mejor. Compara a los dos dentro de cada tema, no entre temas.</li>
     <li><strong>Punto junto al número.</strong> Punto verde: ese gobierno mejoró en el tema. Punto rojo: empeoró. Punto gris: sin cambio.</li>
     <li><strong>Fuentes.</strong> Dane, Policía Nacional y Mindefensa.</li>
   </ul>
@@ -812,35 +877,42 @@ function drawChart(ind){
   let ya = y(A[ma]), yp = y(P[pm]);
   if (ma === pm && Math.abs(ya - yp) < 15){ const mid = (ya + yp) / 2, sgn = ya <= yp ? -1 : 1; ya = mid + sgn * 8; yp = mid - sgn * 8; }
   s += lab(A, ya + 4, 'var(--cA)', x(ma) + 10, 'start') + lab(P, yp + 4, 'var(--cP)', x(pm) + 10, 'start');
+  // Valores en los puntos intermedios: el mayor de cada mes va arriba y el otro abajo, para que no se monten
+  const ancho = (W - L - R) / win, salto = Math.max(1, Math.ceil(44 / ancho));
+  const medio = (v, o, c, i, enEmpate) => {
+    if (i >= v.length - 1) return;   // el último ya tiene su etiqueta
+    const arriba = o[i] === undefined || v[i] > o[i] || (v[i] === o[i] && enEmpate);
+    s += `<text x="${x(i)}" y="${y(v[i]) + (arriba ? -9 : 18)}" text-anchor="middle" font-size="12" font-weight="700" fill="${c === 'var(--cP)' ? 'var(--cPt)' : c}" stroke="#fff" stroke-width="4" paint-order="stroke">${fmt(v[i], ind.d)}</text>`;
+  };
+  for (let i = 1; i < P.length; i += salto){ medio(P, A, 'var(--cP)', i, false); medio(A, P, 'var(--cA)', i, true); }
   el.innerHTML = `<svg role="img" aria-label="Serie de ${ind.t}: Abelardo y Petro por mes de gobierno">${s}</svg>`;
 }
 
-// Orden de las cards en celular (2 columnas x 3 filas): Costo de Vida, Criminalidad, Desempleo, Cocaína, Economía, Terrorismo
-const ORDEN = ['costo','crimin','desempleo','coca','econom','terror'];
+// Orden de los temas en Pulso: Costo de Vida, Desempleo, Economía, Criminalidad, Cocaína, Terrorismo
+const ORDEN = ['costo','desempleo','econom','crimin','coca','terror'];
 const ordenTema = q => { const t = (q.t + ' ' + (q.c || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), k = ORDEN.findIndex(x => t.includes(x)); return k < 0 ? 99 : k; };
 
 // Título de la tarjeta de Pulso: en celular la cocaína va abreviada para que no se corte
 const titulo = q => /coca/i.test(q.c) ? `<span class="tl">${q.c}</span><span class="tc">Incauta Coca</span>` : q.c;
 
 function drawBarras(){
-  const cuerpo = IND.map((q, i) => {
-    const m = mx(q);
-    if (m < 1) return `<button class="bc" data-i="${i}" style="--w:#a9bac4;--wt:#f1f4f6;--o:${ordenTema(q)}" title="Sin datos"><span class="bt">${titulo(q)}</span><span class="bh">${q.mejor === 'bajar' ? '↓ menos<span class="es"> es</span> mejor' : '↑ más<span class="es"> es</span> mejor'}</span><div class="bp" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Sin datos aún</div><div class="bn"><span class="p">Petro</span><span class="a">Abelardo</span></div></button>`;
-    const dp = q.P[m] - q.P[0], da = q.A[m] - q.A[0], v = veredicto(q);
-    // Cero siempre al centro; la barra más grande de cada tema mide lo mismo en las seis (LARGO % de su mitad)
-    const mayor = Math.max(Math.abs(dp), Math.abs(da)) || 1, zb = 50, LARGO = 75;
-    const bar = (d, k, s) => {
-      const z = Math.abs(d) < eps(q.d), h = Math.abs(d) / mayor * 50 * LARGO / 100, neg = !z && d < 0;
-      const txt = (z ? fmt(0, q.d) : sg(d, q.d)) + (q.du ? `<span class="u">${q.du}</span>` : '');
-      return `<div class="bb ${k}${neg ? ' neg' : ''}" style="bottom:${neg ? zb - h : zb}%;height:${h}%;--bl:${neg ? zb - h : zb}%;--bw:${h}%"><span class="bv ${cls(q, s)}">${txt}</span></div>`;
-    };
-    const ganador = nomVentaja(v);
-    return `<button class="bc g-${v}" data-i="${i}" style="--w:${COL[v]};--wt:${TINT[v]};--o:${ordenTema(q)}" title="${ganador}" aria-label="${q.t}: Petro ${sg(dp, q.d)}${q.du}, Abelardo ${sg(da, q.d)}${q.du}. ${ganador}. Ver serie">` +
-      `<span class="bt">${titulo(q)}</span><span class="pwin bw">${capV(v)}<span class="bm"> · a ${etq(m)}</span></span><span class="bh">${q.mejor === 'bajar' ? '↓ menos<span class="es"> es</span> mejor' : '↑ más<span class="es"> es</span> mejor'}<span class="bm2">${' · a ' + etq(m)}</span></span>` +
-      `<div class="bp"><div class="bi"><div class="bz" style="bottom:${zb}%;--zl:${zb}%"></div>${bar(dp, 'p', q.P)}${bar(da, 'a', q.A)}</div></div>` +
-      `<div class="bn"><span class="p">Petro</span><span class="a">Abelardo</span></div></button>`;
+  // Estilo "estadísticas de partido": Petro crece hacia la izquierda y Abelardo hacia la derecha; el color fuerte marca al ganador
+  const filas = IND.map((q, i) => ({q, i})).sort((x, y) => ordenTema(x.q) - ordenTema(y.q)).map(({q, i}) => {
+    const m = mx(q), regla = (q.mejor === 'bajar' ? '↓ menos es mejor' : '↑ más es mejor');
+    if (m < 1) return `<button class="vsr" data-i="${i}"><span class="vsn"><b>${q.c}</b><small>Sin datos aún</small></span></button>`;
+    const dp = q.P[m] - q.P[0], da = q.A[m] - q.A[0], v = veredicto(q), mayor = Math.max(Math.abs(dp), Math.abs(da)) || 1;
+    const val = (d, k, serie) => `<span class="vsv ${k}${v === k ? ' gana' : ''}"><b><span class="${cls(q, serie)}">●</span>${Math.abs(d) < eps(q.d) ? fmt(0, q.d) : sg(d, q.d)}</b><i>${q.du || ''}</i></span>`;
+    const barra = (d, k) => `<span class="vsr-p ${k}"><span class="vst ${k}${v === k || v === 'e' ? ' gana' : ''}" style="--r:${(Math.abs(d) / mayor).toFixed(3)}"></span></span>`;
+    return `<button class="vsr" data-i="${i}" aria-label="${q.t}: Petro ${sg(dp, q.d)}${q.du}, Abelardo ${sg(da, q.d)}${q.du}. ${nomVentaja(v)}. Ver serie">` +
+      `<span class="vsh">${['p','n','a'].map(k => {
+        if (k === 'n') return `<span class="vsn"><b>${titulo(q)}</b><small>· a ${etq(m)}</small></span>`;
+        // "Ventaja X" del lado del ganador y la regla cruzada, del lado contrario (en empate: "Empate" a la izquierda y la regla a la derecha)
+        const marca = v === k || (v === 'e' && k === 'p');
+        return `<span class="vsw ${k}">${marca ? `<em>${nomVentaja(v)}</em>` : `<small>${regla}</small>`}</span>`;
+      }).join('')}</span>` +
+      `<span class="vsb"><span class="vsm p">${val(dp, 'p', q.P)}${barra(dp, 'p')}</span><span class="vsm a">${barra(da, 'a')}${val(da, 'a', q.A)}</span></span></button>`;
   }).join('');
-  $('#barras').innerHTML = `<div class="bgrid">${cuerpo}</div>`;
+  $('#barras').innerHTML = `<div class="vsl">${filas}</div>`;
 }
 
 // Reparto entre Petro y Abelardo: d = (mA − mP) / (|mA| + |mP|), entre −1 y +1; % Abelardo = 50 + 40·d; % Petro = 100 − % Abelardo.
@@ -925,7 +997,7 @@ function render(){
   } else drawChart(ind);
 }
 document.addEventListener('click', e => {
-  const vv = e.target.closest('.vtabs [data-vista]'), tt = e.target.closest('.tt, .bc, .pitem');
+  const vv = e.target.closest('.vtabs [data-vista]'), tt = e.target.closest('.tt, .bc, .vsr, .pitem');
   if (vv){ vista = vv.dataset.vista; render(); return; }
   if (tt){ sel = +tt.dataset.i; vista = 's'; render(); return; }
 });
