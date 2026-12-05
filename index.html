@@ -116,7 +116,7 @@
     body.app .cats .cat .go{color:#9db0bb;font-size:22px;width:22px;height:22px}
 
     body.app .cats .cat .big{width:100%;text-align:center;font-size:clamp(32px,5.4vw,46px);font-weight:800;line-height:1;color:#12303d;margin-top:4px;white-space:nowrap}
-    body.app .cats .cat .big-txt{font-size:clamp(26px,4.4vw,34px);letter-spacing:0;margin-top:6px}
+    body.app .cats .cat .big-txt{font-size:clamp(22px,3.5vw,27px);letter-spacing:0;margin-top:6px}
     body.app .cats .cat .big-txt .big-ar{margin-left:.15em}
     body.app .cats .cat .big-pct{font-size:.65em;font-weight:700;margin-left:1px}
     body.app .cats .cat .spark{margin-top:8px}
@@ -143,7 +143,7 @@
       body.app .cats .cat .go{font-size:18px;width:18px;height:18px}
       body.app .cats .cat .tend-lbl{font-size:10px;margin-top:4px;letter-spacing:.06em}
       body.app .cats .cat .big{font-size:clamp(24px,7.4vw,30px);margin-top:2px}
-      body.app .cats .cat .big-txt{font-size:clamp(19px,5.8vw,24px);margin-top:3px}
+      body.app .cats .cat .big-txt{font-size:clamp(17px,4.8vw,20px);margin-top:3px}
       body.app .cats .cat .rango{font-size:10.5px;margin-top:1px}
       body.app .cats .cat .spark{margin-top:5px}
       body.app .cats .cat .card .sub{display:none}   /* sin "Fuente" en celular para dar más aire */
@@ -158,6 +158,10 @@
       body.app .cats .cat .card.glass{padding:16px 16px 10px}
       body.app .cats .cat .card + .card::before{top:16px;bottom:12px}
       body.app .cats .cat .big{margin-top:4px}
+      /* Nombre del indicador un poco más grande */
+      body.app .cats .cat .card.glass h2{font-size:18px}
+      /* Intervalo de la vista Interanual: no más grande que las demás tendencias */
+      body.app .cats .cat #bigIntNarco{font-size:clamp(22px,3.5vw,27px);margin-top:6px}
       body.app .cats .cat .spark{margin-top:12px}
       body.app .cats .cat .card .sub{margin-top:6px}
       /* Menos espacio entre header, paneles y footer para evitar el scroll */
@@ -409,6 +413,6 @@
   });
 })();
 </script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

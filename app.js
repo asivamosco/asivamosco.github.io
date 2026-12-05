@@ -253,7 +253,7 @@ function descripcion(vals, meses, dec, redondear, sufijo) {
   }
   const m = k => k === 1 ? 'mes' : 'meses';
   return `De ${fmt(vals[0], dec, redondear)}${sufijo} (${mesCorto(meses[0])}) a ${fmt(vals[n - 1], dec, redondear)}${sufijo} (${mesCorto(meses[n - 1])}): ` +
-         `${up} ${m(up)} al alza, ${dn} a la baja` + (eq ? `, ${eq} sin cambio` : '') + '.';
+         `${up} ${m(up)} en ascenso, ${dn} en descenso` + (eq ? `, ${eq} sin cambio` : '') + '.';
 }
 
 /* Pinta una card: pendiente mensual (cifra grande con signo y flecha), rango de meses y gráfica. o = { decPend, unidad, pct, bajaEsBuena, sufijo, previo } */
@@ -279,7 +279,7 @@ function pintarCard(id, vals, meses, dec, redondear, o) {
   const big = $('big');
   if (big) {
     // Se muestra el sentido de la tendencia (no la cifra) para no confundirla con el último valor reportado por los medios
-    const sentidoTxt = s > 0 ? 'Al Alza' : s < 0 ? 'A la Baja' : 'Estable';
+    const sentidoTxt = s > 0 ? 'En Ascenso' : s < 0 ? 'En Descenso' : 'Estable';
     big.innerHTML = `${sentidoTxt}<span class="big-ar" aria-hidden="true">${flecha}</span>`;
     big.classList.add('big-txt');
     big.classList.remove('ok', 'mal');
