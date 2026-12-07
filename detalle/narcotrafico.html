@@ -21,11 +21,7 @@ body.det .row.rw-dn{background:rgba(var(--mal-rgb,100,116,139),var(--a,.1))}
   .hero .htabs{justify-self:stretch;display:flex;flex-wrap:nowrap;gap:6px}
   .hero .htabs button{flex:1 1 0;min-width:0;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
-/* "General": se invierte el sentido de las columnas de .top y se restaura el normal en sus hijos. "Por tema" ya no: su disposición (foco + trayectoria a la izquierda, selector a la derecha) la define el motor con .top.fx */
-@media(min-width:601px){
-  body[data-av-vista="gral"] .top{direction:rtl}
-  body[data-av-vista="gral"] .top>*{direction:ltr}
-}
+/* "Panorama" (data-vista="gral"): misma estructura que "Por tema" (panel derecho alto + dos paneles anchos a la izquierda); la disposición la define el motor con .top.pn (asivamos.js, cfg.panorama) */
 /* Pestañas de la tarjeta superior de Por tema y de las gráficas. :where() deja especificidad 0: si shell.css ya estiliza .tabs/.htabs, manda shell.css */
 :where(.gtabs){display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 :where(.gtabs) button{flex:1 1 0;min-width:0;padding:4px 8px;border:1px solid #c9d4da;border-radius:999px;background:#fff;color:#12303f;font:inherit;font-size:.85em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -45,7 +41,7 @@ body.det[data-av-vista] #app{padding-bottom:24px!important}
   </div>
   <div class="hd-title" id="hdTitle" aria-live="polite"></div>
   <nav class="hd-mid" aria-label="Vista">
-    <button type="button" class="vt" data-vista="gral" aria-pressed="true">General</button>
+    <button type="button" class="vt" data-vista="gral" aria-pressed="true">Panorama</button>
     <button type="button" class="vt" data-vista="comp" aria-pressed="false">Por tema</button>
     <button type="button" class="vt" data-vista="dest" aria-pressed="false">Destacados</button>
     <button type="button" class="vt" data-vista="dep" aria-pressed="false">Dptos</button>
@@ -187,6 +183,20 @@ const tituloTrim = (D, s) => { const sa = s.d.serie_anios || [], f = sa[0], l = 
   mm = String((l && (l.rango || l.mes)) || '').replace(/\s+\d{2}\b/g, '');
   return [NTEMA[s.d.codigo] || s.d.nombre, ['Ventana móvil, por año', mm, a0 && a1 ? `${a0}–${a1}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
 
+// Trimestre móvil: los mismos 3 meses (p. ej. Ago–Oct) en cada año, 2022–2026 (serie_trim del JSON, vista v4.17)
+const tituloTrimestre = (D, s) => { const st = s.d.serie_trim || [], f = st[0], l = st[st.length - 1], a0 = anioDe(f), a1 = anioDe(l),
+  mm = String((l && (l.rango || l.mes)) || '').replace(/\s+\d{2}\b/g, '');
+  return [NTEMA[s.d.codigo] || s.d.nombre, ['Trimestre móvil, por año', mm, a0 && a1 ? `${a0}–${a1}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
+
+// Mismo mes por año (Por tema): el último mes cargado (p. ej. Octubre) y los 4 años anteriores; misma gráfica de barras que el trimestre móvil
+// Meses anteriores (Por tema, bajo la cifra grande): los 4 meses previos al último, cada uno con su cantidad y su variación frente al mes inmediatamente anterior a él
+const mesesPrevios = (d, n = 4) => { const s = (d.serie_12m || []).filter(p => p.valor != null), out = [];
+  for (let i = s.length - 2; i >= Math.max(1, s.length - 1 - n); i--) { const p = s[i], a = s[i - 1], v = a && a.valor > 0 ? (p.valor - a.valor) / a.valor * 100 : null;
+    out.push(`<div class="tm-pr"><span class="tm-m">${esc(abrMes(p.mes))}</span><b>${natTxt(p.valor, d, true)}</b><span class="tm-v ${cls(v)}">${v == null ? '—' : `${flecha(v)} ${pct(v, 1)}`}</span></div>`); }
+  return out.length ? `<div class="tm-prev"><div class="tm-pt">Meses anteriores · vs. mes inmediatamente anterior</div>${out.join('')}</div>` : ''; };
+const tituloMismoMes = (D, s) => { const m = s.d.serie_mismo_mes || [], f = m[0], l = m[m.length - 1];
+  return [NTEMA[s.d.codigo] || s.d.nombre, ['Mismo mes por año', D.periodo && D.periodo.mes_nombre, f && l ? `${f.anio}–${l.anio}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
+
 // Foco del mes (Por tema): cifra del mes, vs. mes anterior (últimos 2 puntos de serie_12m) y vs. mismo mes del año anterior (dato interanual del JSON)
 const abrMes = m => { const s = String(m || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1, 3).toLowerCase() : ''; };
 const focoTema = (x, D) => {
@@ -196,7 +206,8 @@ const focoTema = (x, D) => {
     lMes = p0 ? `vs. ${abrMes(p0.mes)} ${p0.anio || ''}`.trim() + ` (${natTxt(p0.valor, x, true)})` : 'vs. mes anterior',
     lAnio = `vs. ${abrMes(u ? u.mes : mes)} ${anio ? anio - 1 : ''}`.trim() + (x.cantidad_nativa_hace_12 != null ? ` (${natTxt(x.cantidad_nativa_hace_12, x, true)})` : '');
   const tema = NTEMA[x.codigo] || x.nombre, tit = `${mes} - ${tema}`;
-  return {kick: mes, kc: tit, ttl: tit,
+  return {kick: mes, kc: tit, ttl: tit, dv: vMes == null || !p0 ? null : {v: vMes, l: abrMes(p0.mes)},   // dv: variación de la cifra grande frente al mes inmediatamente anterior (al lado del número)
+       
     big: und ? fmt(x.cantidad_nativa, 0) : tq(x.cantidad_nativa), unit: und ? (Math.round(x.cantidad_nativa) === 1 ? 'unidad' : 'unidades') : 'toneladas',
     filas: (vMes == null ? celda(lMes, '—') : vp(lMes, vMes, pct(vMes, 1)))
       + (x.var_anual_pct == null ? celda(lAnio, '—') : vp(lAnio, x.var_anual_pct, pct(x.var_anual_pct, 1))),
@@ -205,11 +216,19 @@ const focoTema = (x, D) => {
 
 AV.init({
   ind: 'narcotrafico', title: 'Narcotráfico', docTitle: 'Narcotráfico',
-  vista0: 'gral', sinTotal: true,   // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
+  vista0: 'gral', tabMes: 'comp', sinTotal: true,   // tabMes: la pestaña "Por tema" toma el nombre del último mes cargado (p. ej. Octubre)
+    // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
   pmov: {meses: 5, card: 'Ventana móvil', ant: 'mismo periodo del año anterior'},   // ventana móvil (los últimos 5 meses, p. ej. Jun–Oct) de cada año; igual a cfg.ven_n del SQL
   deltaMes: () => null,   // sin índice no hay flecha de variación mensual en el título
-  // General: valor del mes de cada tema, ventana móvil por año (una barra por tema, cada uno con su escala) y top 5 de departamentos
+  // Panorama (cfg.panorama): botones de tema + trimestre móvil por año + últimos 12 meses (izquierda); tendencia de 5 meses + hallazgo panorama (derecha). Todo sigue al botón elegido.
+  // cfg.general ya no dibuja una vista: solo aporta la configuración de la tendencia y de las unidades.
   // tendencia: 3 tarjetas con la misma lógica del index (pendiente de Theil-Sen de los últimos 5 meses, en % por mes); en narcotráfico más es mejora (verde) y menos deterioro (rojo)
+  panorama: {dim: 'comp', orden: ['cocaina', 'base_coca', 'laboratorios'],
+    btn: {cocaina: 'Incautación', base_coca: 'Base', laboratorios: 'Destrucción'},
+    graficas: [
+      {lbl: 'Trimestre móvil', titulo: tituloTrimestre, datos: d => d.serie_trim, anual: true, req: 'serie_trim', ov: {alto: 190}},   // serie_trim: vista v4.17 (3 meses que terminan en el último mes, por año)
+      {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 190}}],
+    nota: (d, D) => `Fuente: ${esc(String(D.fuente).replace(/\s*\(.*\)\s*$/, '').replace(/\s*[-–]\s*Mindefensa\s*$/i, ''))}`},
   general: {dim: 'comp', orden: ['cocaina', 'base_coca', 'laboratorios'], escalaPropia: true,
     tendencia: {n: 5, decPend: 1, bajaEsBuena: false},
     graf: 'Incautaciones por variable: ventana móvil, por año',
@@ -246,6 +265,7 @@ AV.init({
         {lbl: 'Ventana móvil', titulo: tituloTrim, datos: d => d.serie_anios, anual: true, ov: {alto: 270}},
         {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 225}}
       ],
+      fxMes: {prev: d => mesesPrevios(d), graf: {lbl: 'Mismo mes por año', titulo: tituloMismoMes, datos: d => d.serie_mismo_mes, mm: true, ov: {alto: 190, vf: 'var_anual_pct', vd: 1, vs: ' %'}}},   // línea con un punto por año (el último, hueco); bajo cada año, el cambio % frente al año anterior,   // Por tema: botones de tema + mismo mes por año + departamentos (izquierda) y cifra del mes (derecha); sin Trayectoria
       fxTop: 1, fxTray: 0, fxTrayLbl: 'Trayectoria',   // botones principales: [Trayectoria | <Mes>]. Trayectoria = 12 meses arriba + ventana móvil debajo; <Mes> = resumen del mes + departamentos   // panel superior = pestañas [Últimos 12 meses (graficas[1]) | mes]; panel inferior = Ventana móvil fijo (graficas[0])
       hijos: {label: x => x.codigo === 'laboratorios' ? 'Dónde se destruyeron' : 'Dónde se incautó', get: hijosComp,
         titulo: x => (x.codigo === 'laboratorios' ? 'Dónde se destruyeron' : 'Origen') + ' · Colombia vs. Exterior',

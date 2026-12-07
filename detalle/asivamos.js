@@ -53,7 +53,7 @@ function init(cfg) {
   const ord = v => { const c = dims[v], its = c.filtro ? items(v).filter(c.filtro) : items(v);   // dims[v].filtro (opcional): oculta del selector los elementos que no lo cumplen
     if (c.orden) { const f = c.orden.map(k => its.find(x => x.codigo === k)).filter(Boolean); if (f.length) return [...f, ...its.filter(x => !f.includes(x)).sort(c.ord)]; }
     return [...its].sort(c.ord); };
-  const cur = () => st.vista === 'gen' ? st.g : st.sel[st.vista];
+  const cur = () => st.vista === 'gen' ? st.g : (st.vista === 'gral' && cfg.panorama) ? st.sel[cfg.panorama.dim] : st.sel[st.vista];   // Panorama (cfg.panorama): el elemento activo es el tema elegido con los botones
   // cfg.aniosMov (opcional) = lista de dimensiones (p. ej. ['dep']) cuya gráfica usa 4 años móviles de 12 meses (item.serie_anios) en lugar de los últimos 12 meses
   const am = k => Array.isArray(cfg.aniosMov) && cfg.aniosMov.includes(k);
   // cfg.pmov (opcional) = ventana que se compara año a año en esa gráfica: {meses: 5, card: 'Ventana móvil', ant: 'mismo periodo del año anterior'}. Por defecto: año móvil de 12 meses
@@ -101,7 +101,7 @@ function init(cfg) {
       // Si el JSON no trae una dimensión (o no hay destacados), se oculta su pestaña del header
       document.querySelectorAll('[data-vista]').forEach(b => {
         const v = b.dataset.vista;
-        if ((dims[v] && !items(v).length) || (v === 'dest' && !hallaz().length) || (v === 'gen' && cfg.sinTotal) || (v === 'gral' && !cfg.general)) b.style.display = 'none';
+        if ((dims[v] && !items(v).length) || (v === 'dest' && !hallaz().length) || (v === 'gen' && cfg.sinTotal) || (v === 'gral' && !cfg.general && !cfg.panorama)) b.style.display = 'none';
       });
       render();
     })
@@ -126,6 +126,7 @@ function init(cfg) {
     const v = st.vista;
     document.body.dataset.avVista = v;   // permite CSS por vista (p. ej. body[data-av-vista="comp"])
     document.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vista === v));
+    if (cfg.tabMes && D && D.periodo && D.periodo.mes_nombre) document.querySelectorAll(`[data-vista="${cfg.tabMes}"]`).forEach(b => { b.textContent = D.periodo.mes_nombre; });   // p. ej. Por tema -> Octubre
     if (v === 'gen') {
       // Carrusel: Indicador → Últimos 12 meses → Mismo mes por año → Top de cada dimensión
       const tops = K.filter(hayTop).map(k => `
@@ -173,6 +174,7 @@ function init(cfg) {
       </div>`;
       lista();
       if (c.trayMes) { st.dm = st.dm || 'tray'; $('#top').dataset.dm = st.dm; }   // el CSS (escritorio) muestra las gráficas o la ficha con sus hijos según este modo
+    } else if (v === 'gral' && cfg.panorama) { panoramaRender();
     } else if (v === 'gral' && cfg.general) { general(); }
     else if (cfg.custom && cfg.custom[v]) { cfg.custom[v](D); carNav(true); }
     if (v === 'gen' || dims[v]) { hero(); serie(); }
@@ -348,14 +350,15 @@ function init(cfg) {
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${barras}<line class="g-eje" x1="4" x2="196" y1="${yBase}" y2="${yBase}"/>${linea}${puntos}${valores}${etiquetas}${flechas}</svg>`;
   }
   // Una tarjeta INDEPENDIENTE por tema (section.card con su propio título .head > h2): x = ítem de componentes, g = cfg.general, idx = posición en items()
-  function tarjetaT(x, g, idx) {
+  function tarjetaT(x, g, idx, emb) {   // emb: bloque embebido en el panel derecho de Panorama (div en vez de section, sin botón de detalle)
     const T = g.tendencia, N = T.n || 5, decPend = T.decPend != null ? T.decPend : 1, h = g.card(x, D);
     const filas = (x.serie_12m || []).map(p => ({mes: p.mes, v: p.valor == null ? NaN : parseFloat(p.valor)})), vent = filas.slice(-N), ser = vent.filter(r => !isNaN(r.v));
     const m = g.serie(x, Math.max(0, ...ser.map(r => r.v))), dec = m.dec, un = m.unidad || '';
-    const abre = `<section class="card gt-card" data-lbl="${esc(h.nom)}" aria-label="${esc(h.nom)}"><div class="head"><h2 class="gt-nm">${esc(h.nom)}</h2>${h.sub ? `<div class="gt-un">${esc(h.sub)}</div>` : ''}</div>`;
+    const cierra = emb ? '</div>' : '</section>';
+    const abre = `<${emb ? 'div class="gt-card pn-tend"' : 'section class="card gt-card"'} data-lbl="${esc(h.nom)}" aria-label="${esc(h.nom)}">${emb === 'sh' ? '' : `<div class="head"><h2 class="gt-nm">${esc(h.nom)}</h2>${h.sub ? `<div class="gt-un">${esc(h.sub)}</div>` : ''}</div>`}`;
     // Botón transparente que cubre toda la tarjeta: al tocarla abre el detalle del tema (lo atiende el click global con data-e / data-v)
-    const hit = al => `<button type="button" class="gt-hit" data-e="${idx}" data-v="${g.dim}" aria-label="${esc(al)}" title="Ver ${esc(h.nom)} en detalle"></button>`;
-    if (ser.length < 3) return `${abre}<div class="gt-rg">Sin datos suficientes</div>${hit(h.nom + ': sin datos suficientes')}</section>`;
+    const hit = al => emb ? '' : `<button type="button" class="gt-hit" data-e="${idx}" data-v="${g.dim}" aria-label="${esc(al)}" title="Ver ${esc(h.nom)} en detalle"></button>`;
+    if (ser.length < 3) return `${abre}<div class="gt-rg">Sin datos suficientes</div>${hit(h.nom + ': sin datos suficientes')}${cierra}`;
     const ant = filas.length > N ? filas[filas.length - N - 1].v : NaN, previo = ser.length === vent.length && !isNaN(ant) ? ant : null;   // mes anterior al primero, para su flecha
     const vals = ser.map(r => r.v), meses = ser.map(r => r.mes), n = vals.length, t = tTend(vals, dec);
     const d = t.ym ? t.m / Math.abs(t.ym) * 100 : 0, txt = Math.abs(d).toFixed(decPend), r = Number(txt) * (d < 0 ? -1 : 1), s = tSent(r, decPend);
@@ -365,7 +368,7 @@ function init(cfg) {
       + `<div class="gt-big${cc ? ' ' + cc : ''}">${cifra}<span class="gt-pct">%</span><span class="gt-ar" aria-hidden="true">${flecha}</span></div>`
       + `<div class="gt-rg">${rango}</div></div>`
       + `<div class="gt-sp">${tGrafico(vals, meses, dec, previo, T.bajaEsBuena, cc)}</div>`
-      + hit(`${h.nom}: tendencia mensual (${rango}) ${cifra} % por mes; último mes ${ultimo}. Ver detalle`) + `</section>`;
+      + hit(`${h.nom}: tendencia mensual (${rango}) ${cifra} % por mes; último mes ${ultimo}. Ver detalle`) + cierra;
   }
   // Vista General con tendencia: solo las 3 tarjetas (sin tarjeta contenedora) en un grid, y una nota debajo
   function generalT(g, lst, todas, per) {
@@ -430,6 +433,129 @@ function init(cfg) {
     .gt-sp svg{max-width:185px;margin:0 auto}
     .gt-note{margin-top:8px;font-size:.78em}}`;
   if (cfg.general && cfg.general.tendencia && !document.getElementById('avTendCss')) { const st3 = document.createElement('style'); st3.id = 'avTendCss'; st3.textContent = TEND_CSS; document.head.appendChild(st3); }
+
+  // ---- Vista Panorama (cfg.panorama, opcional; pestaña data-vista="gral"): misma estructura que Por tema ----
+  // Escritorio: panel derecho alto (tendencia de n meses + hallazgo panorama) y dos paneles anchos a la izquierda (cfg.panorama.graficas, una debajo de otra),
+  // con los botones de tema (cfg.panorama.btn) sobre ellos. TODO sigue al botón elegido. Celular: una columna (botones, tendencia + hallazgo, gráficas).
+  // cfg.panorama = {dim, orden, btn: {codigo: texto}, graficas: [{lbl, titulo, datos, anual, ov, req}], nota: (d, D) => texto}
+  //   graficas[i].req (opcional) = clave del JSON que debe existir en el tema (p. ej. 'serie_trim'); si falta, se avisa en lugar de dibujar una gráfica vacía.
+  // El hallazgo sale de D.hallazgos (grupo 'panorama', variable = código del tema; vista v4.16+).
+  const PAN_CSS = `
+  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn{display:grid!important;flex-wrap:nowrap!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-template-areas:"btn" "der" "g1" "g2"!important;gap:6px!important;direction:ltr!important;align-items:start!important;align-content:start!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>*{direction:ltr!important;margin:0!important;min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;box-sizing:border-box;align-self:auto!important}
+  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>.pn-btns{grid-area:btn!important}
+  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG1{grid-area:g1!important}
+  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG2{grid-area:g2!important}
+  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>.pn-der{grid-area:der!important}
+  #app:has(>.top.pn){margin-top:0!important;padding-top:4px!important}
+  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn{margin:0!important;padding-top:0!important}
+  /* Misma compactación y mismos márgenes de abajo que Por tema (.top.fx), para que Panorama no quede más alta */
+  @media(min-width:601px){
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) #app{padding-bottom:32px!important;box-sizing:border-box}
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn{margin-bottom:28px!important}
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG1,body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG2{padding-top:8px!important}
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG1{padding-bottom:4px!important;min-height:0!important}
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG2{padding-bottom:14px!important;overflow:visible!important;min-height:0!important}
+    #pnG1>*:last-child,#pnG2>*:last-child,#pnG1 .gf,#pnG2 .gf,#pnG1 .gf>*:last-child,#pnG2 .gf>*:last-child{margin-bottom:0!important;padding-bottom:0!important}
+    #pnG1 .head h2,#pnG2 .head h2{margin-top:0!important}
+    #pnG1 .head,#pnG2 .head{padding-top:0!important}
+    #pnG1 .head,#pnG2 .head{margin-bottom:2px}
+    #pnG1 .gf,#pnG2 .gf{margin-top:0}
+    #pnG2 svg{overflow:visible}
+    .pn-der{padding:10px 14px;gap:8px}
+    .pn-hall{padding:4px 0 4px 10px}
+    .pn-hall h3{font-size:.98em;margin:0 0 3px}
+    .pn-hall p{font-size:.92em;line-height:1.3}
+    .pn-hk{margin:0 0 2px}}
+  /* Botones de tema: un solo bloque segmentado (mismo lenguaje rectangular de la barra de pestañas), activo en azul oscuro con filo naranja */
+  .pn-btns{display:flex;gap:0!important;flex-wrap:nowrap;border-radius:8px;overflow:hidden;background:#e3e9ed}
+  body .pn-btns button{flex:1 1 0!important;min-width:0!important;height:34px;padding:0 10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0!important;border-radius:0!important;background:transparent!important;color:#12303d!important;font-weight:600;box-shadow:inset 0 -3px 0 transparent;cursor:pointer;transition:background .15s}
+  body .pn-btns button+button{border-left:1px solid rgba(18,48,61,.12)!important}
+  body .pn-btns button:hover{background:rgba(18,48,61,.07)!important}
+  body .pn-btns button[aria-pressed="true"]{background:#14303f!important;color:#fff!important;box-shadow:inset 0 -3px 0 #e0852a}
+  .pn-der{display:flex;flex-direction:column;gap:12px;padding:14px 16px}
+  .pn-der .pn-tend{border:0!important;padding:0!important;background:none!important;min-height:0;box-shadow:none}
+  .pn-der .pn-tend .head{display:block!important;min-height:0!important;margin:0 0 4px}
+  .pn-der .pn-tend .head h2{font-size:1.1em}
+  .pn-der .pn-tend .gt-sp svg{max-width:none;margin:0}
+  .pn-hall{border-left:4px solid #c9d4da;padding:6px 0 6px 12px}
+  .pn-hall.sube{border-left-color:var(--ok,#2E7D67)} .pn-hall.baja{border-left-color:var(--mal,#9E3B33)}
+  .pn-hk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6f8695;margin:0 0 4px}
+  .pn-hall h3{margin:0 0 4px;font-size:1.02em;line-height:1.25}
+  .pn-hall p{margin:0;line-height:1.35}
+  .pn-note{margin:auto 0 0;font-size:.85em;line-height:1.3}
+  @media(min-width:601px){
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;grid-template-rows:auto 1fr 1fr!important;grid-template-areas:"btn der" "g1 der" "g2 der"!important;gap:8px!important;align-items:stretch!important;min-height:612px}}
+  @media(max-width:600px){body .pn-btns button{font-size:.95em;height:38px}}
+  /* Por tema (.top.pn.tm): fila de gráfica según contenido, la lista de departamentos ocupa el resto y hace scroll; alto fijo = alto estándar */
+  #tmDep{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  #tmDep .fx-geo{margin-top:0;padding-top:0;border-top:0}
+  .tm:not(.fx-vext) #tmDep #fxDep,.tm.fx-vext #tmDep #fxPais{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  #tmDep .fx-geo{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  #tmDep .fx-geo .gwrap{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  .pn-der .fx-top2{grid-template-columns:minmax(0,1fr)!important;row-gap:12px;justify-items:start!important;text-align:left!important}
+  .pn-der .fx-orig{width:100%}
+  .tm-prev{margin-top:4px}
+  .tm-pt{font-weight:700;font-size:.9em;line-height:1.25;color:#4b6171;padding:0 0 6px;border-bottom:1px solid #c9d4da}
+  .tm-pr{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid #e1e7eb}
+  .tm-pr .tm-m{color:#12303d}
+  .tm-pr b{text-align:right;font-weight:700;color:#12303d}
+  .tm-pr .tm-v{font-size:.92em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tm-pr .up{color:var(--ok,#2E7D67)} .tm-pr .dn{color:var(--mal,#9E3B33)}
+  .pn-der .fx-big2{font-size:clamp(2rem,3vw,2.6rem)}
+  .fx-dv{display:inline-flex;flex-direction:column;vertical-align:middle;margin-left:12px;font-style:normal;line-height:1.15}
+  .fx-dv b{font-size:.4em;font-weight:700} .fx-dv small{font-size:.3em;font-weight:600;color:#6f8695}
+  .fx-dv.up b{color:var(--ok,#2E7D67)} .fx-dv.dn b{color:var(--mal,#9E3B33)}
+  @media(min-width:601px){
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm{grid-template-rows:auto auto minmax(0,1fr)!important;grid-template-areas:"btn der" "g1 der" "g2 der"!important;height:612px!important;min-height:0!important;overflow:hidden!important}
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm>#tmDep{grid-area:g2!important;min-height:0!important;overflow:hidden!important}
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm>.pn-der{overflow:auto!important}
+    #tmDep .fx-geo .glist{max-height:none!important;flex:1 1 auto;min-height:0;overflow-y:auto}}
+  @media(max-width:600px){
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm{grid-template-areas:"btn" "der" "g1" "g2"!important}
+    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm>#tmDep{grid-area:g2!important}
+    #tmDep .fx-geo .glist{max-height:300px}}`;
+  if ((cfg.panorama || K.some(k => dims[k] && dims[k].fxMes)) && !document.getElementById('avPanCss')) { const sp = document.createElement('style'); sp.id = 'avPanCss'; sp.textContent = PAN_CSS; document.head.appendChild(sp); }
+  let pnRz = null; window.addEventListener('resize', () => { clearTimeout(pnRz); pnRz = setTimeout(() => { if (cfg.panorama && st.vista === 'gral' && D && document.getElementById('pnDer')) panoramaPaint(); }, 150); });
+  function panoramaRender() {
+    const P = cfg.panorama, todas = items(P.dim), lst = (P.orden || []).map(k => todas.find(x => x.codigo === k)).filter(Boolean);
+    if (!lst.length) { $('#app').innerHTML = '<div class="card err">Sin datos para Panorama.</div>'; return; }
+    const act = st.sel[P.dim] && lst.includes(st.sel[P.dim].d) ? st.sel[P.dim].d : lst[0];
+    st.sel[P.dim] = entSerie(P.dim, act);
+    const btn = lst.map(x => `<button type="button" data-pn="${esc(x.codigo)}" aria-pressed="${x === act}">${esc((P.btn || {})[x.codigo] || x.nombre)}</button>`).join('');
+    $('#app').innerHTML = `
+      <div class="top pn" id="top">
+        <div class="gtabs pn-btns" id="pnBtns" role="group" aria-label="Tema">${btn}</div>
+        <section class="card cg" id="pnG1" aria-label="${esc(P.graficas[0].lbl)}"></section>
+        <section class="card cg" id="pnG2" aria-label="${esc(P.graficas[1].lbl)}"></section>
+        <section class="card pn-der" id="pnDer" aria-label="Tendencia y hallazgo"></section>
+      </div>`;
+    panoramaPaint();
+  }
+  function panoramaPaint() {
+    const P = cfg.panorama, g = cfg.general, s = cur(), d = s.d;
+    document.querySelectorAll('#pnBtns [data-pn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pn === d.codigo));
+    // Cada gráfica se pinta y, en escritorio, si la tarjeta quedó más alta que su contenido (la fila de la rejilla se estira), el sobrante se
+    // reparte en la altura de la gráfica en lugar de dejarlo como hueco blanco debajo de la leyenda.
+    const pintaG = (id, gr, extra) => { const el = $(id); if (!el) return;
+      el.innerHTML = gr.req && d[gr.req] === undefined
+        ? `<div class="head"><h2><span class="serTx">${esc(gr.lbl)}</span></h2></div><p class="mute">Falta <b>${esc(gr.req)}</b> en el JSON: despliega la vista actualizada (v4.17) y vuelve a generar el archivo.</p>`
+        : trayBody(extra ? Object.assign({}, gr, {ov: Object.assign({}, gr.ov, {alto: ((gr.ov && gr.ov.alto) || 190) + extra})}) : gr);
+      el.dataset.lbl = gr.lbl; return el; };
+    const holgura = el => { const k = el.lastElementChild; if (!k) return 0; const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      return Math.floor(r.height - (k.getBoundingClientRect().bottom - r.top) - parseFloat(cs.paddingBottom || 0)); };
+    [['#pnG1', P.graficas[0]], ['#pnG2', P.graficas[1]]].forEach(([id, gr]) => { const el = pintaG(id, gr, 0);
+      if (el && window.matchMedia('(min-width:601px)').matches) { const h = holgura(el); if (h > 6) pintaG(id, gr, Math.min(h - 2, 150)); } });
+    const tend = g && g.tendencia ? tarjetaT(d, g, items(P.dim).indexOf(d), 'sh') : '', h0 = g && g.card ? g.card(d, D) : null,
+      cab = h0 ? `<div class="gt-card pn-tend"><div class="head"><h2 class="gt-nm">${esc(h0.nom)}</h2>${h0.sub ? `<div class="gt-un">${esc(h0.sub)}</div>` : ''}</div></div>` : '';
+    const hz = (D.hallazgos || []).find(h => h.grupo === 'panorama' && h.variable === d.codigo),
+      cl = hz ? (/_(alt[ao]|sube)$/.test(hz.tipo) ? 'sube' : /_baj[ao]$/.test(hz.tipo) ? 'baja' : '') : '',
+      nota = typeof P.nota === 'function' ? P.nota(d, D) : P.nota || '';
+    // El título del hallazgo repite el tema ("Cocaína: baja este año..."): ya está arriba del panel, así que se quita el prefijo hasta los dos puntos y se deja la frase con mayúscula inicial
+    const sinTema = t => { const r = String(t || '').replace(/^[^:]{1,45}:\s*/, ''); return r.charAt(0).toUpperCase() + r.slice(1); };
+    // Orden: título del tema, hallazgo panorama, tendencia de 5 meses y, al pie, periodo y fuente
+    $('#pnDer').innerHTML = `${cab}${hz ? `<div class="pn-hall ${cl}"><div class="pn-hk">Panorama</div><h3>${esc(sinTema(hz.titulo))}</h3><p>${esc(nm(hz.texto))}</p></div>` : ''}${tend}${nota ? `<p class="ref pn-note">${nota}</p>` : ''}`;
+  }
 
   function general() {
     const g = cfg.general, per = D.periodo, todas = items(g.dim);
@@ -513,6 +639,7 @@ function init(cfg) {
     return {cifra: (s > 0 ? '+' : s < 0 ? '-' : '') + txt, flecha: s > 0 ? '↗' : s < 0 ? '↘' : '→', cc: tClase(s, T.bajaEsBuena), rango: `${tMes(ser[0].mes)}–${tMes(ser[n - 1].mes)}`, n};
   }
   function focoRender() {
+    if (dims[st.vista].fxMes) return temaRender();
     const v = st.vista, c = dims[v], its = ord(v), todas = items(v), sel = st.sel[v].d, N = (cfg.general && cfg.general.tendencia && cfg.general.tendencia.n) || 5;
     const tds = its.map(tendInfo), rg = (tds.find(Boolean) || {}).rango;
     const opts = its.map((x, i) => { const t = tds[i], sub = c.selSub ? c.selSub(x) : '';
@@ -541,11 +668,31 @@ function init(cfg) {
         <section class="card cg fx-tray" id="fxTray" aria-label="${c.fxTop != null ? PM.card : 'Trayectoria temporal'}">${c.fxTop != null ? '' : '<div class="head"><h2 class="fx-th">Trayectoria temporal</h2></div>'}${c.fxTop != null ? '' : '<div class="tabs htabs gtabs fx-tabs" id="fxTabs" role="group" aria-label="Trayectoria temporal"></div>'}<div id="fxTrayB"></div></section>
       </div>`;
   }
+  // ---- Por tema con dim.fxMes (opcional): misma estructura que Panorama ----
+  // Izquierda: botones de tema + gráfica de "Mismo mes por año" (X.graf) + lista de departamentos (con scroll; la vista no supera el alto estándar).
+  // Derecha (panel alto): cifra grande del mes y Colombia/Exterior (lo pinta focoPaint en #fxHero). Los botones usan data-e/data-v como el resto del motor.
+  // dim.fxMes = {graf: {lbl, titulo, datos, anual, ov}}; las etiquetas de los botones salen de cfg.panorama.btn (o nomCorto/nom)
+  function temaRender() {
+    const v = st.vista, c = dims[v], P = cfg.panorama || {}, its = ord(v), todas = items(v), sel = st.sel[v].d;
+    const btn = its.map(x => `<button type="button" data-e="${todas.indexOf(x)}" data-v="${v}" aria-pressed="${x === sel}" title="Ver ${esc(c.nom(x))}">${esc((P.btn || {})[x.codigo] || (c.nomCorto ? c.nomCorto(x) : c.nom(x)))}</button>`).join('');
+    $('#app').innerHTML = `
+      <div class="top pn tm" id="top">
+        <div class="gtabs pn-btns" id="fxSel" role="group" aria-label="${esc(c.una)}">${btn}</div>
+        <section class="card cg" id="pnG1" aria-label="${esc(c.fxMes.graf.lbl)}"></section>
+        <section class="card tm-dep" id="tmDep" aria-label="Departamentos"><div id="fxDep"></div><div id="fxPais"></div></section>
+        <section class="card pn-der" id="fxFoco" aria-label="Foco del mes"><div class="fx-hero2" id="fxHero"></div><div id="tmPrev"></div><div id="fxGeo"></div></section>
+      </div>`;
+  }
+  function temaChart() {
+    const s = cur(), X = dims[s.tipo].fxMes, el = $('#pnG1'); if (!el || !X) return;
+    el.innerHTML = trayBody(X.graf); el.dataset.lbl = X.graf.lbl;
+    const pv = $('#tmPrev'); if (pv) pv.innerHTML = X.prev ? X.prev(s.d, D) : '';   // X.prev(d, D): lista de meses anteriores bajo la cifra grande
+  }
   function focoPaint() {
     const s = cur(), v = st.vista, c = dims[v], d = s.d, h = c.foco(d, D);
     document.querySelectorAll('#fxSel [data-e]').forEach(b => b.setAttribute('aria-pressed', items(v)[b.dataset.e] === d));
     const fxs = $('#fxSelect'); if (fxs) { fxs.value = String(items(v).indexOf(d)); const pt = $('#fxPickT'); if (pt && fxs.selectedOptions[0]) pt.textContent = fxs.selectedOptions[0].textContent; }
-    $('#fxFoco').classList.remove('fx-vpais', 'fx-vext');   // al cambiar de tema se vuelve a la vista normal de cifras
+    $('#fxFoco').classList.remove('fx-vpais', 'fx-vext'); { const tp0 = $('#top'); if (tp0 && tp0.classList.contains('tm')) tp0.classList.remove('fx-vpais', 'fx-vext'); }   // al cambiar de tema se vuelve a la vista normal de cifras
     // Desglose geográfico: solo los que traen elementos (sin listas ni pestañas vacías)
     // Encabezado del listado. hj.unidad y hj.subCab (opcionales; texto o (d, D) => texto) van a la derecha, encima de la columna de valores (cifra / segunda línea),
     // para no repetirlos en cada fila. hj.conteo === false oculta el "(n)" del título
@@ -571,7 +718,7 @@ function init(cfg) {
         if (extOk && o.nombre === xc) return `<button type="button" class="fx-o fx-o-btn" data-xsel="col" aria-pressed="true" aria-controls="fxDep" title="Ver departamentos" aria-label="${esc(o.nombre)}: ver departamentos">${inner}</button>`;
         return `<div class="fx-o">${inner}</div>`; }).join('');
       $('#fxHero').innerHTML = `<div class="fx-thead"><h3 class="fx-t2">${esc(h.ttl)}</h3>${nPais && !xt ? `<button type="button" class="fx-back" data-pback hidden>← Volver a ${esc(h.kick || 'el mes')}</button>` : ''}</div>
-        <div class="fx-top2"><div class="fx-big2">${h.big}${h.unit ? `<span>${esc(h.unit)}</span>` : ''}</div>
+        <div class="fx-top2"><div class="fx-big2">${h.big}${h.dv && h.dv.v != null ? `<em class="fx-dv ${cls(h.dv.v)}"><b>${flecha(h.dv.v)} ${sg(h.dv.v, 1)} %</b><small>vs. ${esc(h.dv.l)}</small></em>` : ''}${h.unit ? `<span>${esc(h.unit)}</span>` : ''}</div>
           ${orig ? `<div class="fx-orig" role="group" aria-label="${esc(c.hijos && typeof c.hijos.titulo === 'function' ? c.hijos.titulo(d) : 'Origen')}">${orig}</div>` : ''}</div>`;
     } else
     $('#fxHero').innerHTML = `<div class="kick kv"><span class="kk">${esc(h.kick)}</span><span class="kc">${esc(h.kc || h.ttl)}</span></div>
@@ -592,6 +739,7 @@ function init(cfg) {
     const dp = $('#fxDep');
     if (dp) dp.innerHTML = c.fxDep ? geo({...c.fxDep, get: x => c.fxDep.get(x, D)}) + (c.fxDep.nota ? `<p class="ref fx-note">${typeof c.fxDep.nota === 'function' ? c.fxDep.nota(d, D) : c.fxDep.nota}</p>` : '') : '';
     $('#fxFoco').dataset.lbl = 'Foco';
+    if (c.fxMes) { temaChart(); fxAlign(); return; }   // Por tema con dim.fxMes: sin pestañas ni trayectoria; gráfica de mismo mes
     focoTop(h);
     focoTray();
     fxAlign();
@@ -605,7 +753,7 @@ function init(cfg) {
   const trayBody = (g, sinTit) => { const s = cur(), d = s.d, t = typeof g.titulo === 'function' ? g.titulo(D, s) : g.titulo, [tt, sub] = Array.isArray(t) ? t : [t];
     // sinTit: la pestaña ya nombra la gráfica; solo queda la referencia breve (unidad)
     return (sinTit ? '' : `<div class="head"><h2><span class="serTx">${esc(tt)}</span></h2></div>`) + (sub ? `<p class="ref" style="margin:${sinTit ? '0 0 4px' : '2px 0 6px'};font-size:13px">${esc(sub)}</p>` : '')
-      + graf(g.datos(d) || [], !!g.mm, 'ent', !!g.anual, typeof g.ov === 'function' ? g.ov(d) : g.ov); };
+      + graf(g.datos(d, D) || [], !!g.mm, 'ent', !!g.anual, typeof g.ov === 'function' ? g.ov(d) : g.ov); };
   function focoTop(h) {
     const s = cur(), c = dims[s.tipo]; if (c.fxTop == null) return;
     const g = c.graficas[c.fxTop], v = st.fxv === 'mes' ? 'mes' : '12m';
@@ -1206,13 +1354,15 @@ function init(cfg) {
   window.addEventListener('resize', () => { if (D) fxAlign(); });
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !D) return;
+    if (b.dataset.pn != null && cfg.panorama) {   // botones de Panorama (Incautación / Base / Destrucción): todo el panel sigue al tema elegido
+      const k = cfg.panorama.dim, x = items(k).find(i => i.codigo === b.dataset.pn); if (x) { st.sel[k] = entSerie(k, x); panoramaPaint(); } return; }
     if (b.dataset.ptog != null || b.dataset.pback != null) {   // países del exterior: cambio de vista dentro de la tarjeta (cifras del mes <-> lista de países)
       const fo = $('#fxFoco'), bd = $('#fxPaisBody'), tg = fo.querySelector('[data-ptog]'), bk = fo.querySelector('[data-pback]'), abrir = b.dataset.ptog != null;
       if (!bd || !tg || !bk) return;
       fo.classList.toggle('fx-vpais', abrir); bd.hidden = !abrir; bk.hidden = !abrir; tg.setAttribute('aria-expanded', String(abrir));
       (abrir ? bk : tg).focus(); return; }
     if (b.dataset.xsel != null) {   // tarjetas Colombia / Exterior: alternan la lista de abajo entre Departamentos y Países del exterior
-      const fo = $('#fxFoco'), ext = b.dataset.xsel === 'ext' && !!fo.querySelector('[data-xsel="ext"]'); fo.classList.toggle('fx-vext', ext);
+      const fo = $('#fxFoco'), ext = b.dataset.xsel === 'ext' && !!fo.querySelector('[data-xsel="ext"]'); fo.classList.toggle('fx-vext', ext); { const tp = $('#top'); if (tp && tp.classList.contains('tm')) tp.classList.toggle('fx-vext', ext); }
       fo.querySelectorAll('[data-xsel]').forEach(k => { const on = (k.dataset.xsel === 'ext') === ext; k.setAttribute('aria-pressed', String(on)); });
       fxAlign(); return; }
     if (b.dataset.fxd != null) { const r = $('#fxV12 .fx-rail'), m = r && r.children[+b.dataset.fxd]; if (m) r.scrollTo({left: m.offsetLeft - r.children[0].offsetLeft, behavior: 'smooth'}); return; }   // puntos del carrusel de trayectoria (Por tema)
