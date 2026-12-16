@@ -1,8 +1,8 @@
 {
   "anuncio": {
-    "desktop": "assets/img/ads/ad-a2-desktop.png",
-    "mobile": "assets/img/ads/ad-a2-mobile.png",
-    "enlace": "",
-    "alt": "Muévete hoy, tu cuerpo lo agradece - Mensaje de Así Vamos"
+    "desktop": "assets/img/ads/ad-promo-desktop.mp4",
+    "mobile": "assets/img/ads/ad-promo-mobile.mp4",
+    "enlace": "mailto:asivamos.co@gmail.com?subject=Publicidad%20en%20As%C3%AD%20Vamos",
+    "alt": "Anuncia aquí - Espacios publicitarios en Así Vamos. Escribe a asivamos.co@gmail.com"
   }
 }

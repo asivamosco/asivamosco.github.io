@@ -279,7 +279,7 @@ function pintarCard(id, vals, meses, dec, redondear, o) {
   const big = $('big');
   if (big) {
     // Se muestra el sentido de la tendencia (no la cifra) para no confundirla con el último valor reportado por los medios
-    const sentidoTxt = s > 0 ? 'En Ascenso' : s < 0 ? 'En Descenso' : 'Estable';
+    const sentidoTxt = cc === 'ok' ? 'Mejora' : cc === 'mal' ? 'Empeora' : s > 0 ? 'En Ascenso' : s < 0 ? 'En Descenso' : 'Estable';
     big.innerHTML = `${sentidoTxt}<span class="big-ar" aria-hidden="true">${flecha}</span>`;
     big.classList.add('big-txt');
     big.classList.remove('ok', 'mal');
@@ -321,48 +321,67 @@ function renderizarIndicador(cfg, data) {
 }
 
 /* =========================================================
-   Publicidad: 1 solo espacio (lee ads.json)
+   Publicidad: 1 solo espacio en el HEADER, a la derecha del logo (lee ads.json). Tamaños estándar IAB: escritorio/tablet 468x60 (a@2x 936x120), móvil 234x60 (a@2x 468x120)
    ========================================================= */
 (function () {
-  const MOVIL = '(max-width:767px), (max-width:850px) and (orientation:portrait)';
+  const MOVIL = '(max-width:600px)';   // mismo corte que el CSS del header: <=600 px usa el banner móvil 234x60; arriba, el 468x60
 
   document.addEventListener('DOMContentLoaded', () => {
     const wrap = document.getElementById('adWrap');
     const cont = document.getElementById('adA');
     if (!wrap || !cont) return;
 
-    fetch(`data/ads.json?v=${Date.now()}`, { cache: 'no-store' })
+    fetch(`ads.json?v=${Date.now()}`, { cache: 'no-store' })
       .then(res => res.json())
       .then(cfg => {
         const a = cfg.anuncio || (cfg.espacio1 && cfg.espacio1[0]);
         if (!a || !a.desktop) { wrap.hidden = true; return; }
-        cont.replaceChildren(crearAnuncio(a));
+        const pintar = () => cont.replaceChildren(crearAnuncio(a));
+        pintar();
         cont.hidden = false;
         wrap.hidden = false;
+        const mq = window.matchMedia(MOVIL);
+        (mq.addEventListener ? mq.addEventListener('change', pintar) : mq.addListener(pintar));
       })
       .catch(err => console.error('Error publicidad:', err));
   });
 
-  function crearAnuncio(a) {
-    const pic = document.createElement('picture');
-    if (a.mobile) {
-      const src = document.createElement('source');
-      src.media = MOVIL;
-      src.srcset = a.mobile;
-      pic.appendChild(src);
-    }
-    const img = document.createElement('img');
-    img.src = a.desktop;
-    img.alt = a.alt || 'Publicidad';
-    img.decoding = 'async';
-    pic.appendChild(img);
+  /* Acepta imagen (png/jpg/gif/webp/svg) o video (mp4/webm): el video corre solo, sin sonido y en bucle */
+  const ES_VIDEO = u => /\.(mp4|webm)(\?|$)/i.test(u || '');
 
-    if (!a.enlace) return pic;
+  function crearAnuncio(a) {
+    const mq = window.matchMedia(MOVIL);
+    const src = (mq.matches && a.mobile) ? a.mobile : a.desktop;
+    let media;
+    if (ES_VIDEO(src)) {
+      media = document.createElement('video');
+      media.src = src;
+      media.autoplay = true; media.loop = true; media.muted = true; media.defaultMuted = true;
+      media.playsInline = true; media.setAttribute('playsinline', ''); media.preload = 'auto';
+      media.setAttribute('aria-label', a.alt || 'Publicidad');
+      media.addEventListener('canplay', () => { const p = media.play(); if (p && p.catch) p.catch(() => {}); });
+    } else {
+      const pic = document.createElement('picture');
+      if (a.mobile) {
+        const s = document.createElement('source');
+        s.media = MOVIL;
+        s.srcset = a.mobile;
+        pic.appendChild(s);
+      }
+      const img = document.createElement('img');
+      img.src = a.desktop;
+      img.alt = a.alt || 'Publicidad';
+      img.decoding = 'async';
+      pic.appendChild(img);
+      media = pic;
+    }
+
+    if (!a.enlace) return media;
     const link = document.createElement('a');
     link.href = a.enlace;
-    link.target = '_blank';
+    if (!/^mailto:/i.test(a.enlace)) link.target = '_blank';   // un mailto abre el correo, no una pestaña
     link.rel = 'sponsored noopener';
-    link.appendChild(pic);
+    link.appendChild(media);
     return link;
   }
 })();

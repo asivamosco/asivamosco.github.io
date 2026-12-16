@@ -8,7 +8,7 @@ const sg = (n, d = 2) => n == null ? '—' : (n > 0 ? '+' : n < 0 ? '−' : '') 
 // Subir es lo malo (gris, 'up') y bajar lo bueno (ámbar, 'dn'); los colores se definen en :root
 const cls = n => n == null || Math.abs(n) < 0.005 ? '' : n > 0 ? 'up' : 'dn';
 const flecha = n => n == null || Math.abs(n) < 0.005 ? '■' : n > 0 ? '▲' : '▼';
-const nm = s => String(s ?? '').replace(/\b(Y|De|Del|La|El|Los|Las|Para|Por|En|Con|A|O)\b/g, (m, _, o) => o ? m.toLowerCase() : m);
+const nm = s => String(s ?? '').replace(/\b(?!La Guajira\b)(Y|De|Del|La|El|Los|Las|Para|Por|En|Con|A|O)\b/g, (m, _, o) => o ? m.toLowerCase() : m);   // (?!La Guajira): el departamento conserva su artículo en mayúscula (v4.19: sale a mitad de oración)
 const vp = (l, v, t) => `<div><span class="mute">${l}</span><b class="${cls(v)}">${flecha(v)} ${t}</b></div>`;
 const MOV = matchMedia('(max-width:600px)');
 let renderCb = null;
@@ -129,10 +129,11 @@ function init(cfg) {
     if (cfg.tabMes && D && D.periodo && D.periodo.mes_nombre) document.querySelectorAll(`[data-vista="${cfg.tabMes}"]`).forEach(b => { b.textContent = D.periodo.mes_nombre; });   // p. ej. Por tema -> Octubre
     if (v === 'gen') {
       // Carrusel: Indicador → Últimos 12 meses → Mismo mes por año → Top de cada dimensión
-      const tops = K.filter(hayTop).map(k => `
-        <section class="card ctop" data-k="${k}" data-lbl="Top ${dims[k].plural.toLowerCase()}" aria-label="Top ${dims[k].plural.toLowerCase()}"><h2 class="ctt">Top · ${dims[k].plural}</h2>${topHtml(k)}</section>`).join('');
+      const tops = (cfg.nacNav ? nacDims() : K.filter(hayTop)).map(k => { const pl = cfg.nacNav ? nacDef(k).plural : dims[k].plural, lb = cfg.nacNav ? pl : 'Top ' + pl.toLowerCase(); return `
+        <section class="card ctop" data-k="${k}" data-lbl="${lb}" aria-label="${lb}">${topInner(k)}</section>`; }).join('');
       $('#app').innerHTML = `
       <div class="top g" id="top">
+        ${cfg.nacNav && cfg.estandar ? '<div class="dm-btns" id="nbar" role="group" aria-label="Contenido de Nacional"></div>' : ''}
         <div class="cnav" id="cnav"></div>
         <div class="carw"><div class="car">
           <section class="card hero" id="hero" aria-label="Indicador"></section>
@@ -148,11 +149,12 @@ function init(cfg) {
       const c = dims[v];
       $('#app').innerHTML = `
       <div class="top${c.combo ? ' cbx' : ''}${c.selDer ? ' sel-der' : ''}" id="top">
+        ${c.trayMes ? `<div class="dm-btns" role="group" aria-label="Contenido"><button type="button" data-dm="tray" aria-pressed="${(st.dm || 'tray') === 'tray'}">Trayectoria</button><button type="button" data-dm="mes" aria-pressed="${st.dm === 'mes'}">${esc(typeof c.trayMes.mes === 'function' ? c.trayMes.mes(D) : c.trayMes.mes || 'Último mes procesado')}</button>${c.cruce ? `<button type="button" data-dm="cruce" aria-pressed="${st.dm === 'cruce'}">${esc(c.cruce.lbl)}</button>` : ''}${c.ventana ? `<button type="button" data-dm="ven" aria-pressed="${st.dm === 'ven'}">${esc(nacTxt(c.ventana.lbl))}</button>` : ''}</div>` : ''}
         <section class="card cl" aria-label="${esc(tit0(c))}">
-          ${c.trayMes ? `<div class="gmtabs" role="group" aria-label="Contenido"><div class="tabs"><button data-dm="tray" aria-pressed="${(st.dm || 'tray') === 'tray'}">Trayectoria</button></div><div class="tabs"><button data-dm="mes" aria-pressed="${st.dm === 'mes'}">${esc(typeof c.trayMes.mes === 'function' ? c.trayMes.mes(D) : c.trayMes.mes || 'Último mes procesado')}</button></div></div>` : ''}
           <div class="head"><h2>${esc(tit0(c))}</h2><small class="mute">${med(c)}</small></div>
-          <div class="clfoot"><small class="mute clm">${med(c)}</small><p class="ref">${c.ref(D)}</p></div>
+          <div class="clfoot"><small class="mute clm">${med(c)}</small>${c.medidas && cfg.medidas ? '' : `<p class="ref">${c.ref(D)}</p>`}</div>
           <div class="selW"><span class="selT" id="selT"></span><select class="selL" id="selLista" aria-label="Elegir"></select></div>
+          ${c.medidas && cfg.medidas ? '<div class="mdd mmenu" id="mmenu"></div>' : ''}
           <div class="list" id="lista"></div>
         </section>
         <div class="cnav" id="cnav"></div>
@@ -161,6 +163,8 @@ function init(cfg) {
           <section class="card cg" id="cLow" data-lbl="${esc(c.graficas[comboIdx(c).low].lbl)}" aria-label="${esc(c.graficas[comboIdx(c).low].lbl)}"><div id="cLowB"></div></section>` : `<section class="card hero" id="hero" aria-label="Indicador"></section>${c.hijos ? `
           <section class="card hero gr cacts" id="heroHijos" data-lbl="${esc(hlab(c.hijos, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos, st.sel[v].d))}"></section>` : ''}${c.hijos2 ? `
           <section class="card hero gr cacts" id="heroMun" data-lbl="${esc(hlab(c.hijos2, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos2, st.sel[v].d))}"></section>` : ''}
+          ${c.ventana ? `<section class="card cg" id="heroVen" data-lbl="${esc(nacTxt(c.ventana.lbl))}" aria-label="${esc(nacTxt(c.ventana.lbl))}"></section>` : ''}
+          ${c.cruce ? `<section class="card cg" id="heroCruce" data-lbl="${esc(c.cruce.plural)}" aria-label="${esc(c.cruce.plural)}"></section>` : ''}
           ${c.trayMes ? `<section class="card cg cs1" data-lbl="Últimos 12 meses" aria-label="Últimos 12 meses"><h3 class="cgt" id="chartT"></h3><div class="gch" id="chart"></div></section>
           <section class="card cg cs2" data-lbl="Mismo mes por año" aria-label="Mismo mes por año"><h3 class="cgt" id="chart2T"></h3><div class="gch" id="chart2"></div></section>` : c.graficas ? `<section class="card cg" data-lbl="Gráficas" aria-label="Gráficas">
             <div class="tabs htabs gtabs" role="group" aria-label="Gráfica">${c.graficas.map((g, i) => `<button data-gtab="${i}" aria-pressed="${(st.gtab || 0) === i}">${esc(g.lbl)}</button>`).join('')}</div>
@@ -178,7 +182,10 @@ function init(cfg) {
     } else if (v === 'gral' && cfg.general) { general(); }
     else if (cfg.custom && cfg.custom[v]) { cfg.custom[v](D); carNav(true); }
     if (v === 'gen' || dims[v]) { hero(); serie(); }
+    if (cfg.vistaDD && (v === 'gen' || dims[v])) vddFila();
   }
+  // cfg.vistaDD: el desplegable de vista es un hijo de la rejilla (.top): columna derecha, fila 1 (la misma de la barra de botones de la izquierda); el panel derecho arranca en la fila 2
+  function vddFila() { const t = $('#top'), h = vddHtml(); if (!t || !h) return; t.querySelectorAll(':scope > .vdd').forEach(x => x.remove()); t.insertAdjacentHTML('afterbegin', h); }
 
   // Vista "General" (cfg.general, opcional; pestaña data-vista="gral"): resumen de los temas.
   //  - Panel izquierdo: una tarjeta con 3 columnas (una por tema): valor del mes (cifra real).
@@ -288,22 +295,141 @@ function init(cfg) {
   // Solo escritorio: en celular siguen las fichas del carrusel (indicador, hijos y gráficas) y los botones se ocultan.
   if (K.some(k => dims[k].trayMes) && !document.getElementById('avTrayCss')) { const st5 = document.createElement('style'); st5.id = 'avTrayCss';
     st5.textContent = `
-  body.det .cl .gmtabs{margin:0 0 8px}
-  body.det .cl .gmtabs .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-  body.det .cl .gmtabs .tabs button{flex:1 1 auto;min-width:0;max-width:100%;padding:4px 6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  @media(max-width:600px){body.det .cl .gmtabs{display:none}}
+  /* Botones Trayectoria / mes / cruces: barra segmentada sobre la columna izquierda (mismo estilo que los botones de tema de Narcotráfico) */
+  .dm-btns{display:none}
+  @media(max-width:600px){body.det .top>.dm-btns{display:none!important}}
   @media(min-width:601px){
-    /* Trayectoria: las dos gráficas a la izquierda, una debajo de la otra; la ficha y la lista de hijos se ocultan */
-    body.det .top[data-dm="tray"]:has(>.cl) .car>.cs1{grid-column:1;grid-row:1}
-    body.det .top[data-dm="tray"]:has(>.cl) .car>.cs2{grid-column:1;grid-row:2}
-    body.det .top[data-dm="tray"]:has(>.cl) .car>.hero,body.det .top[data-dm="tray"]:has(>.cl) .car>#heroHijos{display:none!important}
+    body.det .top>.dm-btns{display:flex;gap:0;flex-wrap:nowrap;border-radius:8px;overflow:hidden;background:#e3e9ed;grid-column:1;grid-row:1;align-self:start;min-width:0;flex:none;height:34px;min-height:34px}
+    body.det .top>.dm-btns button{flex:1 1 auto;min-width:0;height:34px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;border-radius:0;background:transparent;color:#12303d;font:inherit;font-size:13px;font-weight:600;box-shadow:inset 0 -3px 0 transparent;cursor:pointer;transition:background .15s}
+    body.det .top>.dm-btns button+button{border-left:1px solid rgba(18,48,61,.12)}
+    body.det .top>.dm-btns button:hover{background:rgba(18,48,61,.07)}
+    body.det .top>.dm-btns button[aria-pressed="true"]{background:#14303f;color:#fff;box-shadow:inset 0 -3px 0 #e0852a}
+    body.det .top>.dm-btns button:focus-visible{outline:2px solid #12303d;outline-offset:-2px}
+    /* Rejilla: fila 1 = botones (columna izquierda); el contenido baja una fila; la tarjeta derecha ocupa todas las filas */
+    body.det .top:has(>.dm-btns){grid-template-rows:34px minmax(300px,1fr) auto}
+    body.det .top:has(>.dm-btns)>.cl{grid-column:2;grid-row:1/4}
+    body.det .top:has(>.dm-btns) .car>.cg{grid-row:2}
+    body.det .top:has(>.dm-btns) .car>.hero{grid-row:3}
+    /* Trayectoria: las dos gráficas a la izquierda, una debajo de otra; la ficha y la lista de hijos se ocultan */
+    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>.cs1{grid-column:1;grid-row:2}
+    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>.cs2{grid-column:1;grid-row:3}
+    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>.hero,body.det .top[data-dm="tray"]:has(>.dm-btns) .car>#heroHijos{display:none!important}
     /* Último mes: ficha del elemento arriba y la lista de hijos debajo; las gráficas se ocultan */
-    body.det .top[data-dm="mes"]:has(>.cl){grid-template-rows:auto auto;align-content:start}
-    body.det .top[data-dm="mes"]:has(>.cl) .car>.cs1,body.det .top[data-dm="mes"]:has(>.cl) .car>.cs2{display:none!important}
-    body.det .top[data-dm="mes"]:has(>.cl) .car>#hero{grid-column:1;grid-row:1}
-    body.det .top[data-dm="mes"]:has(>.cl) .car>#heroHijos{display:block!important;grid-column:1;grid-row:2;overflow:visible}
-    body.det .top[data-dm="mes"]:has(>.cl) .car>#heroHijos .glist{max-height:260px}}`;
+    body.det .top[data-dm="mes"]:has(>.dm-btns){grid-template-rows:34px auto auto;align-content:start}
+    body.det .top[data-dm="mes"]:has(>.dm-btns) .car>.cs1,body.det .top[data-dm="mes"]:has(>.dm-btns) .car>.cs2{display:none!important}
+    body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#hero{grid-column:1;grid-row:2}
+    body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroHijos{display:block!important;grid-column:1;grid-row:3;overflow:visible}
+    body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroHijos .glist{max-height:260px}
+    /* Cruce (Ciudades / Divisiones) y ventana (últimos N meses): solo la tabla a la izquierda; en las otras modalidades la tarjeta se oculta (en celular es una ficha más del carrusel) */
+    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>#heroCruce,body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroCruce,body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroCruce,
+    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>#heroVen,body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroVen,body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroVen{display:none!important}
+    body.det .top:is([data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns){grid-template-rows:34px auto auto;align-content:start}
+    body.det .top:is([data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns) .car>:is(.cs1,.cs2,#hero,#heroHijos){display:none!important}
+    body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroCruce,body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroVen{display:block!important;grid-column:1;grid-row:2}
+    body.det .top:is([data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns) :is(#heroCruce,#heroVen) .tscroll{max-height:min(560px,calc(100dvh - 270px))}}`;
     document.head.appendChild(st5); }
+
+  if ((cfg.nacNav || cfg.medidas || cfg.vistaDD || K.some(k => dims[k].cruce)) && !document.getElementById('avTablaCss')) { const st6 = document.createElement('style'); st6.id = 'avTablaCss';
+    st6.textContent = `
+    /* cfg.nacNav: tablas compactas de 3 columnas (# · nombre · valor). Sin scroll horizontal: la 1.ª y la 3.ª columna son angostas y el nombre se parte en líneas */
+    .tbw{display:flex;flex-direction:column;gap:8px;min-width:0}
+    .tscroll{overflow-x:hidden;overflow-y:auto;max-height:440px;border:1px solid #e5e7eb;border-radius:8px}
+    .tbl{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:13px}
+    .tbl th,.tbl td{padding:7px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #eef0f3;background:#fff;font-weight:400}
+    .tbl thead th{position:sticky;top:0;z-index:2;font-weight:700;font-size:12px;color:#4b5563;background:#f8fafc}
+    .tbl .tp{width:34px;padding-left:4px;padding-right:4px;text-align:center;color:#6b7280}
+    .tbl .tn{font-weight:600;overflow-wrap:anywhere}
+    .tbl .tn small{display:block;font-weight:400;font-size:11.5px;margin-top:1px}
+    .tbl .tn .tbn{display:block}
+    .tbl .tc{width:132px;text-align:right}
+    .tbl .tc small{display:block;font-size:11.5px;margin-top:1px}
+    .tbl .tc strong{font-size:14px}
+    .tbl tr.trw[data-rowbtn]{cursor:pointer}
+    .tbl tr.trw[data-rowbtn]:hover td,.tbl tr.trw[data-rowbtn]:hover th{background:#f3f6fa}
+    .tbl tr.nac td,.tbl tr.nac th{background:#eef4f8;font-weight:600;cursor:default}
+    .tbl .tbn{all:unset;cursor:pointer;display:block;font:inherit;color:inherit;text-align:left}
+    .tbl .tbn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+    .tpie{margin:0;font-size:12.5px;line-height:1.4}
+    /* dims[k].buscar: buscador y filtro sobre la tabla (Subclases) */
+    .tbq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:none}
+    .tbq-i,.tbq-s{box-sizing:border-box;min-height:36px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#12303d;font:inherit;font-size:13px}
+    .tbq-i{flex:1 1 160px;min-width:0}
+    .tbq-s{flex:1 1 180px;min-width:0;max-width:100%}
+    .tbq-i:focus-visible,.tbq-s:focus-visible{outline:2px solid #e0852a;outline-offset:1px}
+    .tbq-n{flex:1 0 100%;font-size:11.5px}.tbq-n:empty{display:none}
+    .tbl tr[hidden]{display:none}
+    .tbq-vacio{margin:0;font-size:12.5px}
+    /* Lista de componentes del panel derecho: las 4 medidas quedan visibles, una por fila; se atenúan mientras está activo el Historial */
+    /* un solo bloque: borde común con esquinas apenas curvas y filas separadas por una línea fina (no burbujas sueltas) */
+    body.det .hero .gmtabs .tabs.nlist{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;padding:0;background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden}
+    body.det .hero .gmtabs .tabs.nlist button{flex:none;width:100%;margin:0;text-align:left;white-space:normal;overflow:visible;text-overflow:clip;padding:7px 10px;border:0;border-radius:0;box-shadow:none}
+    body.det .hero .gmtabs .tabs.nlist button+button{border-top:1px solid #e5e7eb}
+    body.det .hero .nnav[data-hist="true"] .nlist button:not([aria-pressed="true"]){opacity:.75}
+    body.det .hero .vars:empty{display:none}
+    /* cfg.medidas: menú de medidas sobre el listado (mismo bloque de filas que tenía Nacional) y tabla dentro del listado, sin scroll propio (scrollea .list) */
+    body.det .mdd{position:relative;z-index:6;flex:none;margin:0 0 10px}
+    body.det .mdd-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:#14303f;color:#fff;font-size:13.5px;line-height:1.25;font-weight:600;cursor:pointer;text-align:left}
+    body.det .mdd-btn:hover{background:#1b3f52}
+    body.det .mdd-btn:focus-visible,body.det .mdd-list button:focus-visible{outline:2px solid #e0852a;outline-offset:-2px}
+    body.det .mdd-ch{flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+    body.det .mdd-btn[aria-expanded="true"] .mdd-ch{transform:translateY(2px) rotate(-135deg)}
+    body.det .mdd:has(.mdd-list:not([hidden])){z-index:12}
+    body.det .npreg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
+    body.det .npreg button{box-sizing:border-box;min-height:42px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#12303d;font:inherit;font-size:13px;font-weight:600;line-height:1.25;text-align:left;white-space:normal;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+    body.det .npreg button:hover{background:#f3f6fa}
+    body.det .npreg button[aria-pressed="true"]{background:#14303f;border-color:#14303f;color:#fff;box-shadow:inset 0 -3px 0 #e0852a}
+    body.det .npreg button:focus-visible{outline:2px solid #e0852a;outline-offset:2px}
+    @media(min-width:601px){
+      /* Nacional con barra: fila 1 = botones (columna izquierda); gráficas o tabla bajan una fila; la tarjeta del indicador ocupa todas las filas */
+      body.det .top.g[data-gm]:has(>.dm-btns){grid-template-rows:34px minmax(300px,1fr) auto}
+      body.det .top.g[data-gm]:has(>.dm-btns) .car>.hero{grid-column:2;grid-row:1/4}
+      body.det .top.g[data-gm]:has(>.dm-btns) .car>.cs1{grid-column:1;grid-row:2}
+      body.det .top.g[data-gm]:has(>.dm-btns) .car>.cs2{grid-column:1;grid-row:3}
+      body.det .top.g[data-gm]:not([data-gm="graf"]):has(>.dm-btns) .car>.ctop{grid-column:1;grid-row:2/4}
+      body.det .top.g[data-gm]:has(>.dm-btns) .car>.hero .nnav>.tabs{display:none}}
+    body.det .hero .gmtabs .tabs.nsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+    body.det .hero .gmtabs .tabs.nsw button{min-width:0;padding-left:0;padding-right:0;font-size:11px;letter-spacing:-.1px;overflow:visible;text-overflow:clip;white-space:nowrap}
+    body.det .vdd .mdd-btn{background:#e0852a}
+    body.det .vdd .mdd-btn:hover{background:#c9741f}
+    body.det .vdd .mdd-btn:focus-visible{outline-color:#12303d}
+    @media(min-width:601px){
+      body.det .top>.vdd{grid-column:2;grid-row:1;align-self:start;margin:0;height:34px}
+      body.det .top>.vdd .mdd-btn{height:34px;padding-top:0;padding-bottom:0}
+      /* el panel derecho baja una fila (arranca a la altura de las tarjetas de la izquierda); el mínimo se reparte para no crecer más de lo estándar */
+      body.det .top:has(>.vdd):has(>.dm-btns)>.cl{grid-row:2/4;min-height:412px}
+      body.det .top.g[data-gm]:has(>.vdd):has(>.dm-btns) .car>.hero{grid-row:2/4}}
+    ${cfg.vistaDD ? '@media(min-width:601px){header.hd nav.hd-mid{display:none}}' : ''}
+    body.det .mdd-list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 10px 26px rgba(18,48,61,.22);overflow:hidden}
+    body.det .mdd-list[hidden]{display:none}
+    body.det .mdd-list button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;font-size:13px;line-height:1.25;color:#12303d;cursor:pointer;text-align:left}
+    body.det .mdd-list button+button{border-top:1px solid #e5e7eb}
+    body.det .mdd-list button:hover{background:#f3f6fa}
+    body.det .mdd-list button[aria-selected="true"]{background:#e8f0f6;font-weight:700}
+    body.det .cl .list .tscroll{max-height:none;overflow:visible;border:0;border-radius:0}
+    /* el listado es angosto (1/3 del ancho): columnas por porcentaje para que el nombre nunca quede en una tira de una letra */
+    body.det .cl .list .tbl{font-size:12.5px}
+    body.det .cl .list .tbl th,body.det .cl .list .tbl td{padding:6px 5px}
+    body.det .cl .list .tbl .tp{width:26px;padding-left:2px;padding-right:2px}
+    body.det .cl .list .tbl .tc{width:40%;min-width:78px}
+    body.det .cl .list .tbl .tn{min-width:0;overflow-wrap:break-word;word-break:normal;hyphens:auto}
+    body.det .cl .list .tbl .tc strong{font-size:13px}
+    body.det .cl .list .tbl .tc small{font-size:11px;line-height:1.25}
+    body.det .cl .list .tbl .tn small{font-size:11px;line-height:1.25}
+    body.det .cl .list .tbl tr.trw:has(.tbn[aria-pressed="true"]) td,body.det .cl .list .tbl tr.trw:has(.tbn[aria-pressed="true"]) th{background:#e8f0f6}
+    .vars .dlink{all:unset;cursor:pointer;color:#0b5c8a;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+    .vars .dlink:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+    @media(max-width:600px){body.det .cl .mdd,body.det .vdd{display:none}}
+    body.det .top.g[data-gm] .car>.hero .ttl{margin-top:2px}
+    @media(max-width:600px){body.det .top.g[data-nn] .hero:not(.gr){grid-template-areas:"gm gm" "big big" "src src"!important}}
+    /* la tabla de Nacional cede el alto que ocupan el título y los 4 botones de preguntas (~170 px) */
+    body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .tscroll{max-height:max(200px,min(440px,calc(100dvh - 470px)))}
+    @media(min-width:601px){
+      /* escritorio: la tarjeta de la tabla toma el alto de la rejilla; título y botones fijos y la tabla ocupa el resto, con su propio scroll */
+      body.det .top.g[data-gm]:not([data-gm="graf"]):has(>.dm-btns) .car>.ctop{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+      body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop>:is(.ctt,.npreg){flex:none}
+      body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .tbw{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+      body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .tscroll{flex:1 1 auto;min-height:120px;max-height:350px}}`;   /* 350 = 612 (alto estándar) − título, botones y pie */
+    document.head.appendChild(st6); }
   if (cfg.general && !document.getElementById('avGenCss')) { const st0 = document.createElement('style'); st0.id = 'avGenCss'; st0.textContent = GEN_CSS; document.head.appendChild(st0); }
 
   // ---- Tarjetas de tendencia (cfg.general.tendencia): misma lógica que las cards del index ----
@@ -554,7 +680,7 @@ function init(cfg) {
     // El título del hallazgo repite el tema ("Cocaína: baja este año..."): ya está arriba del panel, así que se quita el prefijo hasta los dos puntos y se deja la frase con mayúscula inicial
     const sinTema = t => { const r = String(t || '').replace(/^[^:]{1,45}:\s*/, ''); return r.charAt(0).toUpperCase() + r.slice(1); };
     // Orden: título del tema, hallazgo panorama, tendencia de 5 meses y, al pie, periodo y fuente
-    $('#pnDer').innerHTML = `${cab}${hz ? `<div class="pn-hall ${cl}"><div class="pn-hk">Panorama</div><h3>${esc(sinTema(hz.titulo))}</h3><p>${esc(nm(hz.texto))}</p></div>` : ''}${tend}${nota ? `<p class="ref pn-note">${nota}</p>` : ''}`;
+    $('#pnDer').innerHTML = `${cab}${hz ? `<div class="pn-hall ${cl}"><div class="pn-hk">Panorama</div><h3>${esc(sinTema(hz.titulo))}</h3><p>${esc(hz.textoNm === false ? hz.texto : nm(hz.texto))}</p></div>` : ''}${tend}${nota ? `<p class="ref pn-note">${nota}</p>` : ''}`;
   }
 
   function general() {
@@ -1146,13 +1272,14 @@ function init(cfg) {
       <div class="vars">${h.filas}</div>${prev}
       <small class="mute src">${h.com ? esc(h.com) + '<br>' : ''}${h.extra ? h.extra + '<br>' : ''}${esc(src)}${cfg.nota ? '<br>' + cfg.nota : ''}</small>`;
     // cfg.estandar (opcional): en Nacional, botones sobre el título: Trayectoria (fila 1) y Top de cada dimensión (fila 2). Siempre hay uno activo; el resto de fichas se oculta
-    const modos = !enE && st.vista === 'gen' && cfg.estandar ? [{k: 'graf', lbl: 'Trayectoria'}, ...K.filter(hayTop).map(k => ({k, lbl: 'Top ' + (dims[k].topLbl || dims[k].plural)}))] : null;
+    const modos = !enE && st.vista === 'gen' && cfg.estandar ? [{k: 'graf', lbl: 'Trayectoria'}, ...(cfg.nacNav ? nacDims() : K.filter(hayTop)).map(k => ({k, lbl: 'Top ' + (cfg.nacNav ? nacDef(k).plural : dims[k].topLbl || dims[k].plural)}))] : null;
     if (modos && !modos.some(m => m.k === st.gm)) st.gm = 'graf';
     const btnGm = m => `<button data-gm="${m.k}" aria-pressed="${st.gm === m.k}">${esc(m.lbl)}</button>`;
-    const tabsGm = modos ? `<div class="gmtabs" role="group" aria-label="Contenido de Nacional"><div class="tabs">${btnGm(modos[0])}</div>${modos.length > 1 ? `<div class="tabs">${modos.slice(1).map(btnGm).join('')}</div>` : ''}</div>` : '';
+    const tabsGm = modos && cfg.nacSolo && modos.length < 2 ? '' : modos && cfg.nacNav ? nacNavHtml() : modos ? `<div class="gmtabs" role="group" aria-label="Contenido de Nacional"><div class="tabs">${btnGm(modos[0])}</div>${modos.length > 1 ? `<div class="tabs">${modos.slice(1).map(btnGm).join('')}</div>` : ''}</div>` : '';
     $('#hero').innerHTML = `${enE ? `<div class="kick kv"><span class="kk">${esc(c.kick)}</span><span class="kc">${esc(h.ttl)}</span></div>` : ''}${tabsH}${tabsGm}
       <div class="ttl">${esc(h.ttl)}</div>${cuerpo}`;
-    if (modos && $('#top')) $('#top').dataset.gm = st.gm;   // el CSS (escritorio) acomoda el Top activo en el lugar de las gráficas
+    if (modos && cfg.nacNav && $('#nbar')) $('#nbar').innerHTML = nacBarraBtns();   // escritorio: Historial + conmutador de dimensión como barra sobre el panel izquierdo (en celular siguen en el hero)
+    if (modos && $('#top')) { $('#top').dataset.gm = st.gm; if (cfg.nacNav) $('#top').dataset.nn = '1'; }   // el CSS (escritorio) acomoda el Top activo en el lugar de las gráficas
     if (modos) document.querySelectorAll('.car > .cs1, .car > .cs2, .car > .ctop').forEach(x => {
       const ver = x.classList.contains('ctop') ? x.dataset.k === st.gm : st.gm === 'graf';
       if (ver) x.style.removeProperty('display'); else x.style.setProperty('display', 'none', 'important');
@@ -1160,6 +1287,10 @@ function init(cfg) {
     $('#hero').dataset.lbl = enE ? c.una : 'Total';
     const hh = $('#heroHijos');
     if (hh && hj) { hh.dataset.lbl = lb; hh.innerHTML = `<div class="ttl">${lb}${nH ? ` (${nH})` : ''}</div>${hijosHtml(s.d, c)}`; }
+    const hv = $('#heroVen');
+    if (hv && enE && c.ventana) { hv.dataset.lbl = nacTxt(c.ventana.lbl); hv.innerHTML = `<h3 class="cgt">${esc(c.ventana.plural)} · ${esc(c.nom(s.d))}</h3>${cruceHtml(s.tipo, c.ventana)}`; }
+    const hc = $('#heroCruce');
+    if (hc && enE && c.cruce) { hc.dataset.lbl = c.cruce.plural; hc.innerHTML = `<h3 class="cgt">${esc(c.cruce.plural)} · ${esc(c.nom(s.d))}</h3>${cruceHtml(s.tipo)}`; }
     const hm = $('#heroMun');
     if (hm) { hm.classList.toggle('nada', !hj2); hm.dataset.lbl = lb2; hm.innerHTML = hj2 ? `<div class="ttl">${lb2} (${n2})</div>${hijosHtml(s.d, c, c.hijos2)}` : ''; }
     carNav(true);
@@ -1188,7 +1319,8 @@ function init(cfg) {
     const v = st.vista, c = dims[v], todas = items(v), its = ord(v), sel = st.sel[v].d;
     const ts = its.map(x => c.val(x) || 0), mx = Math.max(...ts), mn = Math.min(...ts), l = $('#lista'), G = Gt(v);
     // c.fila (opcional): (x, D) => {valTxt, det, sub, delta}. Pinta la lista con el estilo "Top": ranking, nombre, barra, detalle bajo la barra y valor a la derecha (sin fondo de color)
-    if (c.fila) { const mxv = Math.max(...its.map(x => c.val(x) || 0), .01);
+    if (medOn(v)) medPinta(v);   // cfg.medidas + dims[v].medidas: tabla compacta con el valor de la medida elegida en el menú
+    else if (c.fila) { const mxv = Math.max(...its.map(x => c.val(x) || 0), .01);
       l.innerHTML = its.map((x, i) => { const r = c.fila(x, D);
         // r.solo (opcional): fila limpia, solo el secuencial y el nombre (sin barra ni cifras)
         if (r.solo) return `<button type="button" class="tr g lrow solo" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.nom(x))}" aria-pressed="${sel === x}">
@@ -1207,11 +1339,150 @@ function init(cfg) {
         <span class="vl"><strong>${c.valTxt(x)}</strong><small class="${c.vsub ? '' : vcl(vr, G)}">${c.vsub ? c.vsub(x) : vr == null ? (typeof G.nulo === 'function' ? G.nulo(x) : G.nulo || '') : sg(vr, G.vd) + G.vs}</small></span></button>`;
     }).join('');
     const r = l.querySelector('[aria-pressed=true]');
-    if (r) l.scrollTop = Math.max(0, r.offsetTop - l.offsetTop - (l.clientHeight - r.offsetHeight) / 2);
+    if (r && medOn(v)) l.scrollTop = Math.max(0, l.scrollTop + r.getBoundingClientRect().top - l.getBoundingClientRect().top - (l.clientHeight - r.offsetHeight) / 2);
+    else if (r) l.scrollTop = Math.max(0, r.offsetTop - l.offsetTop - (l.clientHeight - r.offsetHeight) / 2);
     const sl = $('#selLista');
     sl.setAttribute('aria-label', 'Elegir ' + c.una.toLowerCase());
     sl.innerHTML = its.map(x => `<option value="${todas.indexOf(x)}"${sel === x ? ' selected' : ''}>${esc(c.opt ? c.opt(x, D) : `${c.valTxt(x)} · ${c.nom(x)}`)}</option>`).join(''); selTitle();
   }
+
+  // cfg.nacNav (opcional; requiere cfg.estandar): en Nacional, el panel derecho trae una lista de componentes y el lado izquierdo carga según ellos:
+  //   [Historial] (gráficas de 12 meses y mismo mes) · [Divisiones | Ciudades] (conmutador) · lista de medidas siempre visible (tablas compactas de 3 columnas)
+  // cfg.nacNav.dims (opcional) = claves que muestra el conmutador (por defecto, las dims con top); cfg.nacNav.def[k] (opcional) define una dimensión que no es una vista:
+  //   {k: clave en D.dimensiones, una, plural, nom: x => texto, sub: x => línea pequeña bajo el nombre, ord: (a, b) => n, abre: (x, D) => ({v: dimensión, e: índice}) = qué ficha abre la fila}
+  // cfg.nacNav = {historial: texto, nota: texto, metricas: [{k, lbl: texto | D => texto, h3: texto | (D, amplitud) => texto,
+  //     ord: (a, b, dim) => n  (o val: x => número, de mayor a menor, nulos al final; desempata dim.ord),
+  //     dims: ['sub'] (opcional; la medida solo aparece en esas dimensiones),
+  //     puesto: (x) => n (opcional; por defecto 1..n en el orden de la medida),
+  //     cel: (x, D) => html de la 3.ª columna, nac: D => html de la fila fija "Total nacional" (opcional),
+  //     pie: (D, {a, plural, its, k}) => texto bajo la tabla (opcional)}]}
+  // El nombre de cada fila es un botón con data-e / data-v y la fila entera abre el detalle (listener de tr[data-rowbtn]); sin scroll horizontal.
+  const nacDef = k => (cfg.nacNav.def || {})[k] || dims[k];
+  const nacItems = k => ((D.dimensiones || {})[nacDef(k).k] || {}).items || [];
+  const nacDims = () => (cfg.nacNav.dims || K.filter(hayTop)).filter(k => nacDef(k) && nacItems(k).length);
+  const nacDim = () => { const ds = nacDims(); return ds.includes(st.nd) ? st.nd : ds[0]; };
+  // metricas[].dims (opcional) = claves de dimensión donde aplica la medida (p. ej. ['sub'] para «Contribución»); sin dims aplica a todas. Si la medida elegida no aplica a la dimensión, se usa la primera que sí
+  const nacMets = (k = nacDim()) => cfg.nacNav.metricas.filter(m => !m.dims || m.dims.includes(k));
+  const nacMet = (k = nacDim()) => { const ms = nacMets(k); return ms.find(m => m.k === st.nm) || ms[0]; };
+  const nacTxt = (x, ...a) => typeof x === 'function' ? x(D, ...a) : x;
+  function nacBarraBtns() {
+    const N = cfg.nacNav, hist = st.gm === 'graf', dk = nacDim();
+    return `<button type="button" data-gm="graf" aria-pressed="${hist}">${esc(N.historial)}</button>`
+      + nacDims().map(k => `<button type="button" data-nd="${k}" aria-pressed="${!hist && dk === k}">${esc(nacDef(k).plural)}</button>`).join('');
+  }
+  function nacNavHtml() {
+    const N = cfg.nacNav, hist = st.gm === 'graf', dk = nacDim(), M = nacMet();
+    return `<div class="gmtabs nnav" role="group" aria-label="Contenido de Nacional" data-hist="${hist}">
+      <div class="tabs"><button type="button" data-gm="graf" aria-pressed="${hist}">${esc(N.historial)}</button></div>
+      <div class="tabs nsw" role="group" aria-label="Dimensión">${nacDims().map(k => `<button type="button" data-nd="${k}" aria-pressed="${!hist && dk === k}">${esc(nacDef(k).plural)}</button>`).join('')}</div></div>`;
+  }
+  // Tabla compacta de 3 columnas (# · nombre · valor), sin scroll horizontal. o = {una, h3, aria, filas: [{puesto, nom, sub, ab: {v, e} | null, cel}], ref: {nom, cel} | null, pie, nota}
+  // ab = ficha que abre la fila (v: dimensión, e: posición en items(v)); sin ab la fila no es clicable. ref = fila fija de referencia (p. ej. el total nacional).
+  // o.buscar (opcional, solo Nacional con dims[k].buscar) = {ph, aria, plural, todas, opts: [[valor, texto]]}: buscador de texto + filtro (p. ej. por división) sobre la tabla; cada fila trae f.q (texto a buscar) y f.g (valor del filtro).
+  // Filtra ocultando filas (el # sigue siendo el puesto real); la búsqueda y el filtro se conservan al cambiar de medida o de dimensión.
+  function tablaCompacta(o) {
+    const cuerpo = o.filas.map(f => { const ok = f.ab && f.ab.e != null && f.ab.e >= 0, nom = esc(f.nom);
+      return `<tr class="trw"${ok ? ' data-rowbtn' : ''}${f.q != null ? ` data-q="${esc(f.q)}" data-g="${esc(f.g == null ? '' : f.g)}"` : ''}><td class="tp">${f.puesto}</td><th scope="row" class="tn">${ok ? `<button type="button" class="tbn" data-e="${f.ab.e}" data-v="${f.ab.v}" title="Ver el detalle de ${nom}">${nom}</button>` : `<span class="tbn">${nom}</span>`}${f.sub ? `<small class="mute">${esc(f.sub)}</small>` : ''}</th><td class="tc">${f.cel}</td></tr>`; }).join('');
+    const bq = o.buscar ? `<div class="tbq" role="search"><input type="search" class="tbq-i" data-tq placeholder="${esc(o.buscar.ph)}" aria-label="${esc(o.buscar.aria || o.buscar.ph)}" value="${esc(st.tq || '')}" autocomplete="off">`
+      + (o.buscar.opts && o.buscar.opts.length > 1 ? `<select class="tbq-s" data-tg aria-label="${esc(o.buscar.todas)}">${o.buscar.opts.map(([v, t]) => `<option value="${esc(v)}"${(st.tg || '') === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>` : '')
+      + `<small class="mute tbq-n" aria-live="polite"></small></div>` : '';
+    return `<div class="tbw"${o.buscar ? ` data-buscar="1" data-pl="${esc(o.buscar.plural)}"` : ''}>${bq}<div class="tscroll" tabindex="0" role="region" aria-label="${esc(o.aria)}"><table class="tbl"><thead><tr><th scope="col" class="tp">#</th><th scope="col" class="tn">${esc(o.una)}</th><th scope="col" class="tc">${esc(o.h3)}</th></tr></thead>`
+      + `<tbody>${o.ref ? `<tr class="trw nac"><td class="tp">·</td><th scope="row" class="tn">${esc(o.ref.nom)}</th><td class="tc">${o.ref.cel}</td></tr>` : ''}${cuerpo}</tbody></table></div>`
+      + (o.buscar ? `<p class="tbq-vacio mute" hidden>Ninguna coincide con la búsqueda.</p>` : '')
+      + (o.pie ? `<p class="tpie">${o.pie}</p>` : '') + (o.nota ? `<small class="mute">${esc(o.nota)}</small>` : '') + `</div>`;
+  }
+  const nrm = t => String(t == null ? '' : t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function nacFiltra() {   // aplica la búsqueda (st.tq: todas las palabras, sin tildes ni mayúsculas) y el filtro (st.tg) a las tablas con buscador
+    const ps = nrm(st.tq).split(/\s+/).filter(Boolean), g = st.tg || '';
+    document.querySelectorAll('.tbw[data-buscar]').forEach(w => {
+      let n = 0, t = 0;
+      w.querySelectorAll('tr.trw[data-q]').forEach(r => { t++; const ok = ps.every(p => r.dataset.q.includes(p)) && (!g || r.dataset.g === g); r.hidden = !ok; if (ok) n++; });
+      const c = w.querySelector('.tbq-n'); if (c) c.textContent = ps.length || g ? `${n} de ${t} ${w.dataset.pl}` : '';
+      const v = w.querySelector('.tbq-vacio'); if (v) v.hidden = n > 0;
+    });
+  }
+  function nacTablaHtml(v) {
+    const c = nacDef(v), M = nacMet(v), N = cfg.nacNav, todas = nacItems(v), a = ((D.dimensiones || {})[c.k] || {}).amplitud || {};
+    const cmp = M.ord ? (p, q) => M.ord(p.x, q.x, c) : (p, q) => {
+      const va = M.val(p.x), vb = M.val(q.x);
+      if (va == null || vb == null) return va == null && vb == null ? c.ord(p.x, q.x) : va == null ? 1 : -1;
+      return vb - va || c.ord(p.x, q.x); };
+    const filas = todas.map((x, i) => ({x, i})).sort(cmp);
+    // dims[k].buscar (opcional) = {ph, todas, q: x => texto donde buscar, g: x => valor del filtro, gl: x => texto de ese valor}
+    const B = c.buscar, mp = new Map(); if (B && B.g) todas.forEach(x => { const k = B.g(x); if (k != null && !mp.has(k)) mp.set(k, B.gl(x)); });
+    return tablaCompacta({una: c.una, h3: nacTxt(M.h3, a), aria: `${c.plural}: ${nacTxt(M.lbl)}`, nota: N.nota,
+      buscar: B ? {ph: B.ph || 'Buscar…', aria: B.aria, plural: c.plural.toLowerCase(), todas: B.todas || 'Todas', opts: [['', B.todas || 'Todas'], ...[...mp].sort((p, q) => String(p[0]).localeCompare(String(q[0])))]} : null,
+      filas: filas.map(({x, i}, r) => ({puesto: M.puesto ? M.puesto(x) : r + 1, nom: c.nom(x), sub: c.sub ? c.sub(x) : '', ab: c.abre ? c.abre(x, D) : {v, e: i}, cel: M.cel(x, D),
+        q: B ? nrm(B.q(x)) : null, g: B && B.g ? B.g(x) : null})),
+      ref: M.nac ? {nom: 'Total nacional', cel: M.nac(D)} : null,
+      pie: M.pie ? M.pie(D, {a, plural: c.plural.toLowerCase(), its: todas, k: v}) : ''});
+  }
+  // dims[v].cruce (opcional): botón extra (data-dm="cruce") en la vista de la dimensión; muestra a la izquierda el cruce del elemento elegido con otra dimensión
+  // (p. ej. en Divisiones, la inflación de esa división en cada ciudad). cruce = {lbl: texto del botón, plural, una, h3: texto | D => texto, nota, get: (d, D) => [{nombre, sub, abre: {v, e}, cel}], ref: (d, D) => ({nom, cel}) (opcional)}
+  // dims[v].ventana (opcional): un segundo cruce, con el mismo formato (botón data-dm="ven"), p. ej. cuánto subió esa división en cada ciudad en los últimos 4 meses. lbl puede ser D => texto.
+  function cruceHtml(v, X = dims[v].cruce) {
+    const c = dims[v], d = st.sel[v].d, filas = X.get(d, D) || [];
+    if (!filas.length) return `<div class="gwrap"><p class="vacio">Sin detalle de ${esc(X.plural.toLowerCase())} para ${esc(c.nom(d))}.</p></div>`;
+    return tablaCompacta({una: X.una, h3: nacTxt(X.h3), aria: `${X.plural}: ${c.nom(d)}`, nota: X.nota, ref: X.ref ? X.ref(d, D) : null,
+      filas: filas.map((f, i) => ({puesto: i + 1, nom: f.nombre, sub: f.sub, ab: f.abre, cel: f.cel}))});
+  }
+  // Contenido de la tarjeta del Top de una dimensión: con cfg.nacNav depende de la medida elegida
+  // Preguntas (medidas) como botones 2 × 2 dentro de la tarjeta de la tabla; la activa va rellena
+  const nacPreguntasHtml = (k = nacDim()) => { const M = nacMet(k); return `<div class="npreg" role="group" aria-label="Medida">${nacMets(k).map(m => `<button type="button" data-nm="${esc(m.k)}" aria-pressed="${m.k === M.k}">${esc(nacTxt(m.lbl))}</button>`).join('')}</div>`; };
+  const topInner = k => cfg.nacNav ? `<h2 class="ctt">${esc(nacDef(k).plural)}</h2>${nacPreguntasHtml(k)}${nacTablaHtml(k)}` : `<h2 class="ctt">Top · ${dims[k].plural}</h2>${topHtml(k)}`;
+  function repintaTops() { nacDims().forEach(k => { const el = document.querySelector(`.ctop[data-k="${k}"]`); if (el) el.innerHTML = topInner(k); }); nacFiltra(); }
+  // Tras elegir en el nav: escritorio muestra el contenido a la izquierda; en celular el carrusel salta a la ficha activa (la tabla o la primera gráfica)
+  function irAContenido() {
+    const car = $('.car'); if (!car) return;
+    if (!MOV.matches) { car.scrollTo({left: 0}); return; }
+    const f = [...car.children].find(x => x.id !== 'hero' && x.style.display !== 'none');
+    car.scrollTo({left: f ? f.getBoundingClientRect().left - car.getBoundingClientRect().left + car.scrollLeft : 0});
+  }
+  // cfg.medidas (opcional) = {nota, metricas: [...mismo formato que cfg.nacNav.metricas]} + dims[v].medidas = true:
+  //   en la vista de esa dimensión, sobre el listado del panel derecho va el menú de medidas y el listado pasa a ser la tabla compacta (# · nombre · valor de la medida).
+  //   Elegir una fila selecciona el elemento (ficha a la izquierda, sin cambiar de pestaña); el menú se comparte entre las dimensiones con medidas.
+  // Desplegables (.mdd): botón con la opción activa + lista flotante. Solo uno abierto a la vez.
+  function mddToggle(w, abrir) {
+    const bt = w && w.querySelector('.mdd-btn'), ls = w && w.querySelector('.mdd-list'); if (!bt || !ls) return;
+    const on = abrir == null ? ls.hidden : abrir;
+    if (on) document.querySelectorAll('.mdd-list:not([hidden])').forEach(o => { if (o !== ls) mddToggle(o.closest('.mdd'), false); });
+    ls.hidden = !on; bt.setAttribute('aria-expanded', String(on));
+    if (on) { const s = ls.querySelector('[aria-selected=true]'); if (s) s.focus({preventScroll: true}); } else if (abrir === false && ls.contains(document.activeElement)) bt.focus({preventScroll: true});
+  }
+  const mddAbierto = () => document.querySelector('.mdd-list:not([hidden])');
+  document.addEventListener('click', e => { const ls = mddAbierto(); if (ls && !e.target.closest('.mdd')) mddToggle(ls.closest('.mdd'), false); });
+  document.addEventListener('keydown', e => { const ls = mddAbierto(); if (!ls) return;
+    if (e.key === 'Escape') { e.preventDefault(); mddToggle(ls.closest('.mdd'), false); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const bs = [...ls.querySelectorAll('button')], i = bs.indexOf(document.activeElement); e.preventDefault();
+      bs[(i + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].focus({preventScroll: true}); } });
+  // cfg.vistaDD (opcional): las pestañas del header (Nacional · Ciudades · ...) pasan, en escritorio, a un desplegable arriba del panel derecho (la tarjeta del indicador en Nacional, la lista en las demás vistas).
+  // Las pestañas del header siguen en el HTML (celular las usa; ahí el desplegable se oculta) y definen las opciones.
+  function vddHtml() {
+    if (!cfg.vistaDD) return '';
+    const bs = [...document.querySelectorAll('header.hd [data-vista]')].filter(x => x.style.display !== 'none'), cur = bs.find(x => x.dataset.vista === st.vista) || bs[0];
+    if (bs.length < 2) return '';
+    return `<div class="mdd vdd"><button type="button" class="mdd-btn" aria-haspopup="listbox" aria-expanded="false"><span>${esc(cur.textContent.trim())}</span><i class="mdd-ch" aria-hidden="true"></i></button>`
+      + `<div class="mdd-list" role="listbox" aria-label="Vista" hidden>${bs.map(x => `<button type="button" role="option" data-vista="${esc(x.dataset.vista)}" aria-selected="${x === cur}">${esc(x.textContent.trim())}</button>`).join('')}</div></div>`;
+  }
+  const medOn = v => !!(cfg.medidas && dims[v] && dims[v].medidas);
+  const medMet = () => { const ms = cfg.medidas.metricas; return ms.find(m => m.k === st.nm) || ms[0]; };
+  function medPinta(v) {
+    const c = dims[v], M = medMet(), todas = items(v), a = ((D.dimensiones || {})[c.k] || {}).amplitud || {}, mm = $('#mmenu'), l = $('#lista');
+    const cmp = M.ord ? (p, q) => M.ord(p.x, q.x, c) : (p, q) => {
+      const va = M.val(p.x), vb = M.val(q.x);
+      if (va == null || vb == null) return va == null && vb == null ? c.ord(p.x, q.x) : va == null ? 1 : -1;
+      return vb - va || c.ord(p.x, q.x); };
+    const filas = todas.map((x, i) => ({x, i})).sort(cmp), h3 = nacTxt(M.h3, a);
+    if (mm) mm.innerHTML = `<button type="button" class="mdd-btn" id="mddBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="mddList"><span>${esc(nacTxt(M.lbl))}</span><i class="mdd-ch" aria-hidden="true"></i></button>`
+      + `<div class="mdd-list" id="mddList" role="listbox" aria-label="Medida" hidden>${cfg.medidas.metricas.map(m => `<button type="button" role="option" data-nm="${esc(m.k)}" aria-selected="${m.k === M.k}" aria-pressed="${m.k === M.k}">${esc(nacTxt(m.lbl))}</button>`).join('')}</div>`;
+    l.innerHTML = tablaCompacta({una: c.una, h3, aria: `${c.plural}: ${nacTxt(M.lbl)}`, nota: cfg.medidas.nota,
+      filas: filas.map(({x, i}, r) => ({puesto: M.puesto ? M.puesto(x) : r + 1, nom: c.nom(x), sub: c.sub ? c.sub(x) : '', ab: {v, e: i}, cel: M.cel(x, D)})),
+      ref: M.nac ? {nom: 'Total nacional', cel: M.nac(D)} : null,
+      pie: M.pie ? M.pie(D, {a, plural: c.plural.toLowerCase(), its: todas, k: v}) : ''});
+    document.querySelectorAll('.cl .head small, .cl .clm').forEach(x => { x.textContent = h3; });
+    marcar();
+  }
+  function nacElegir(gm) { st.gm = gm; if (gm !== 'graf') st.nd = gm; hero(); repintaTops(); irAContenido(); carNav(true); }
 
   // Top: todos los elementos que aumentaron / redujeron frente a hace un año, de mayor a menor cambio
   function topHtml(v) {
@@ -1274,10 +1545,11 @@ function init(cfg) {
     $('#chart').innerHTML = graf(dat, false, 'ent', anual);
   }
 
+  // x.textoNm === false (vistas v4.39 / v5.0: Focos y dimensiones): el texto ya viene con los nombres propios bien escritos ("El Retorno", "La Macarena"); nm() los pasaría a minúscula a mitad de oración
   function hallazgosHtml() {
     return `<div class="hz">${hallaz().map(x => `
       <div class="card ${/_(alt[ao]|sube)$/.test(x.tipo) ? 'sube' : /_baj[ao]$/.test(x.tipo) ? 'baja' : ''}">
-        <h3>${esc(x.titulo)}</h3><p>${esc(nm(x.texto))}</p></div>`).join('')}</div>`;
+        <h3>${esc(x.titulo)}</h3><p>${esc(x.textoNm === false ? x.texto : nm(x.texto))}</p></div>`).join('')}</div>`;
   }
 
   // anual = true: puntos = años móviles de 12 meses (p. ej. Nov–Oct); se comparan con el año móvil anterior (var_anual_pct / valor_hace_12), sin banda
@@ -1352,8 +1624,15 @@ function init(cfg) {
   }
 
   window.addEventListener('resize', () => { if (D) fxAlign(); });
+  // tablas de Nacional: tocar cualquier parte de la fila equivale a tocar el nombre (el click global solo atiende botones)
+  document.addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-rowbtn]'); if (!tr || e.target.closest('button')) return;
+    const b = tr.querySelector('button[data-e]'); if (b) b.click();
+  });
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !D) return;
+    if (b.classList.contains('mdd-btn')) { mddToggle(b.closest('.mdd')); return; }   // desplegables de vista / medida
+    if (b.closest('.mdd-list')) mddToggle(b.closest('.mdd'), false);   // al elegir una opción se cierra; la acción de la opción sigue abajo
     if (b.dataset.pn != null && cfg.panorama) {   // botones de Panorama (Incautación / Base / Destrucción): todo el panel sigue al tema elegido
       const k = cfg.panorama.dim, x = items(k).find(i => i.codigo === b.dataset.pn); if (x) { st.sel[k] = entSerie(k, x); panoramaPaint(); } return; }
     if (b.dataset.ptog != null || b.dataset.pback != null) {   // países del exterior: cambio de vista dentro de la tarjeta (cifras del mes <-> lista de países)
@@ -1375,6 +1654,12 @@ function init(cfg) {
     if (b.dataset.dm != null) {   // Trayectoria / Último mes procesado (vistas por dimensión con dims[v].trayMes)
       st.dm = b.dataset.dm; const t = $('#top'); if (t) t.dataset.dm = st.dm;
       document.querySelectorAll('button[data-dm]').forEach(x => x.setAttribute('aria-pressed', x.dataset.dm === st.dm)); return; }
+    if (cfg.medidas && b.dataset.nm != null) {   // menú de medidas sobre el listado (dims[v].medidas)
+      st.nm = b.dataset.nm; if (medOn(st.vista)) { lista(); const n = document.querySelector(`#mmenu button[data-nm="${st.nm}"]`); if (n) n.focus({preventScroll: true}); } return; }
+    if (cfg.nacNav && b.dataset.nm != null) {   // lista de medidas de Nacional (siempre visible): elegir una muestra su tabla en la dimensión activa (Divisiones si estaba el Historial)
+      st.nm = b.dataset.nm; nacElegir(nacDim()); const n = document.querySelector(`.ctop[data-k="${nacDim()}"] .npreg [data-nm="${st.nm}"]`); if (n) n.focus({preventScroll: true}); return; }
+    if (cfg.nacNav && b.dataset.nd != null) { nacElegir(b.dataset.nd); return; }   // conmutador Divisiones | Ciudades (Nacional con cfg.nacNav)
+    if (cfg.nacNav && b.dataset.gm === 'graf') { nacElegir('graf'); return; }      // Historial
     if (b.dataset.gm != null) { st.gm = b.dataset.gm; hero(); const c = $('.car'); if (c) c.scrollTo({left: 0}); carNav(true); return; }   // Gráficas / Top de cada dimensión (Nacional)
     if (b.dataset.gn != null) { st.gn = +b.dataset.gn; serie(); return; }   // pestañas de la primera tarjeta de Nacional
     if (b.dataset.gtab != null) { st.gtab = +b.dataset.gtab; serie(); return; }   // pestañas de gráficas
@@ -1382,10 +1667,12 @@ function init(cfg) {
     if (b.dataset.e != null) {
       const v = b.dataset.v || st.vista;   // desde los Top de Nacional se abre el detalle en la pestaña de esa dimensión
       st.sel[v] = entSerie(v, items(v)[b.dataset.e]); st.htab = 'ent'; st.ctab = 'serie';
-      if (st.vista !== v) { st.vista = v; render(); $('#app').scrollTo({top: 0}); return; }
+      if (st.vista !== v) { st.vista = v; st.dm = 'tray'; render(); $('#app').scrollTo({top: 0}); return; }
     } else return;
     marcar(); hero(); serie();
   });
+  document.addEventListener('input', e => { if (e.target.matches && e.target.matches('input[data-tq]')) { st.tq = e.target.value; nacFiltra(); } });   // buscador de las tablas de Nacional (dims[k].buscar)
+  document.addEventListener('change', e => { if (e.target.matches && e.target.matches('select[data-tg]')) { st.tg = e.target.value; nacFiltra(); } });
   document.addEventListener('change', e => {
     if (D && e.target.id === 'fxSelect' && dims[st.vista]) { const v = st.vista; st.sel[v] = entSerie(v, items(v)[e.target.value]); st.htab = 'ent'; st.ctab = 'serie'; marcar(); hero(); serie(); return; }
     if (!D || e.target.id !== 'selLista' || !dims[st.vista]) return;

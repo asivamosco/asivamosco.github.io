@@ -8,12 +8,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;600;700&family=Montserrat:wght@700;800&display=swap&family=Roboto+Condensed:wght@400;500;700" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/shell.css?v=26">
 <style>
-/* Terrorismo (terrorismo, masacres y fuerza pública): subir es lo malo (gris) y bajar lo bueno (ámbar): son los colores por defecto de shell.css para las páginas de detalle.
-   Misma disposición que narcotrafico.html: sin índice (cifras reales); se abre en General (3 temas), y Por tema, Destacados y Dptos */
-.tr.g{grid-template-columns:22px minmax(0,1fr) auto}
-.tr .nm{min-width:0}
-.glist{overflow-x:hidden}
-.tr .nm>small{font-size:12px;line-height:1.2}
+/* Terrorismo (terrorismo, masacres y fuerza pública): subir es lo malo (rojo) y bajar lo bueno (verde), los mismos colores de la tendencia. Misma disposición que narcotrafico.html: sin índice (cifras reales); se abre en Panorama
+   y las demás vistas son Por tema (el mes), Destacados y Dptos */
+/* Colores: se redefinen solo en esta página. Las reglas con body.app.det ganan a shell.css y a los estilos que inyecta asivamos.js */
+body.app.det{--up-l:#9E3B33;--up-t:#9E3B33;--dn-l:#2E7D67;--dn-t:#2E7D67}
+body.app.det .up,body.app.det .fx-dv.up b{color:var(--up-t)}
+body.app.det .dn,body.app.det .fx-dv.dn b{color:var(--dn-t)}
+body.app.det .bar b.up{background:var(--up-l)}
+body.app.det .bar b.dn{background:var(--dn-l)}
+body.app.det :is(.pn-hall,.hz .card).sube{border-left-color:var(--up-l)}
+body.app.det :is(.pn-hall,.hz .card).baja{border-left-color:var(--dn-l)}
+body.app.det .hz .card.sube{border-top-color:var(--up-l)}
+body.app.det .hz .card.baja{border-top-color:var(--dn-l)}
 /* Pestañas del panel (Trayectoria / mes / Departamentos): una sola línea a todo el ancho del panel (escritorio). Igual que narcotrafico.html */
 @media(min-width:601px){
   .hero.wt{grid-template-areas:"tabs tabs" "ttl ttl" "big vars" "src src"!important}
@@ -21,15 +27,20 @@
   .hero .htabs{justify-self:stretch;display:flex;flex-wrap:nowrap;gap:6px}
   .hero .htabs button{flex:1 1 0;min-width:0;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
-/* "General": se invierte el sentido de las columnas de .top y se restaura el normal en sus hijos. "Por tema": su disposición la define el motor con .top.fx */
-@media(min-width:601px){
-  body[data-av-vista="gral"] .top{direction:rtl}
-  body[data-av-vista="gral"] .top>*{direction:ltr}
-}
+/* "Panorama" (data-vista="gral"): misma estructura que "Por tema" (panel derecho alto + dos paneles anchos a la izquierda); la disposición la define el motor con .top.pn (asivamos.js, cfg.panorama) */
 /* Pestañas de la tarjeta superior de Por tema y de las gráficas. :where() deja especificidad 0: si shell.css ya estiliza .tabs/.htabs, manda shell.css */
 :where(.gtabs){display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 :where(.gtabs) button{flex:1 1 0;min-width:0;padding:4px 8px;border:1px solid #c9d4da;border-radius:999px;background:#fff;color:#12303f;font:inherit;font-size:.85em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :where(.gtabs) button[aria-pressed="true"]{background:#12303f;border-color:#12303f;color:#fff}
+/* Espacio entre los paneles y el pie de página: 24 px (el de shell.css), igual que inflacion.html y narcotrafico.html; el motor deja 32 px en Por tema y Dptos */
+body.det[data-av-vista] #app{padding-bottom:24px!important}
+/* Alto mínimo de Por tema (escritorio): el mismo que Nacional en inflacion.html, para que ambas páginas midan igual y no cambie al alternar Trayectoria / mes */
+@media(min-width:601px){ body.det .top.fx{min-height:612px} }
+/* Propio de terrorismo: filas de las listas con nombre largo y desglose (AFP · Ter · Mcre) sin desbordar */
+.tr.g{grid-template-columns:22px minmax(0,1fr) auto}
+.tr .nm{min-width:0}
+.glist{overflow-x:hidden}
+.tr .nm>small{font-size:12px;line-height:1.2}
 /* Sin elementos para la selección (p. ej. sin municipios): la ficha no aparece en el carrusel del celular */
 @media(max-width:600px){ body .top .car>.card.nada{display:none!important} }
 </style>
@@ -41,7 +52,7 @@
   </div>
   <div class="hd-title" id="hdTitle" aria-live="polite"></div>
   <nav class="hd-mid" aria-label="Vista">
-    <button type="button" class="vt" data-vista="gral" aria-pressed="true">General</button>
+    <button type="button" class="vt" data-vista="gral" aria-pressed="true">Panorama</button>
     <button type="button" class="vt" data-vista="comp" aria-pressed="false">Por tema</button>
     <button type="button" class="vt" data-vista="dest" aria-pressed="false">Destacados</button>
     <button type="button" class="vt" data-vista="dep" aria-pressed="false">Dptos</button>
@@ -64,26 +75,35 @@
 </footer>
 
 
-<script src="asivamos.js?v=foco23"></script>
+<script src="asivamos.js?v=foco25"></script>
 <script>
 const {fmt, sg, cls, flecha, vp, esc} = AV;
+
+// ---------- 1. Formatos y unidades (sin índice: las cifras son reales; cada tema trae la suya: terrorismo = eventos, masacres = víctimas, Fuerza Pública = afectados) ----------
 const fm0 = n => fmt(n, 0);
 const pct = (v, d = 2) => v == null ? '—' : sg(v, d) + ' %';
-const celda = (l, t, c = '') => `<div><span class="mute">${l}</span><b${c ? ` class="${c}"` : ''}>${t}</b></div>`;
 const SRC = D => `${D.periodo.etiqueta} · Colombia · Fuente: ${D.fuente}`;
-// Sin índice: las cifras son reales. Cada tema trae su unidad: terrorismo = eventos, masacres = víctimas, Fuerza Pública = afectados
+const celda = (l, t, c = '') => `<div><span class="mute">${l}</span><b${c ? ` class="${c}"` : ''}>${t}</b></div>`;
 const und = x => x.unidad || 'hechos';
 const natTxt = (v, x) => v == null ? '—' : `${fm0(v)} ${und(x)}`;
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const UN_T = {F: 'afectados', T: 'eventos', M: 'víctimas'};
-// Nombres cortos solo en la lista de General; títulos estandarizados de los 3 temas (cápsulas de Por tema y título del foco)
-const NCORTO = {T: 'Terrorismo', M: 'Masacres', F: 'Fuerza Pública'};
+
+// ---------- 2. Nombres de los temas ----------
+// Nombres cortos solo en la lista de Panorama / General; en los demás paneles se dejan largos
+const NCORTO = {F: 'Fuerza Pública', T: 'Terrorismo', M: 'Masacres'};
+// Títulos estandarizados de los 3 temas (cápsulas de Por tema y título del foco)
 const NTEMA = {F: 'Afectación Fuerza Pública', T: 'Terrorismo', M: 'Masacres'};
-const NTEMA_C = {F: 'Afectación F. Pública', T: 'Terrorismo', M: 'Masacres'};   // selector desplegable (celular)
+// Nombres cortos para el selector de temas del celular
+const NTEMA_C = {F: 'Afectación F. Pública', T: 'Terrorismo', M: 'Masacres'};
 const TIT_UN = {F: 'Afectados Fuerza Pública', T: 'Eventos de terrorismo', M: 'Víctimas de masacres'};
-// Campo del departamento con cada tema (lo arma kpi.vw_terrorismo_detalle v4)
+// Campo del departamento con cada tema (lo arma kpi.vw_terrorismo_detalle v5.0)
 const CAMPO_DEP = {F: 'fuerza_publica', T: 'terrorismo', M: 'masacres'};
 
+// Desglose de un territorio: afectación a la Fuerza Pública, terrorismo y masacres (omite lo que está en cero)
+const desglose = x => [x.fuerza_publica > 0 ? `AFP ${fm0(x.fuerza_publica)}` : '', x.terrorismo > 0 ? `Ter ${fm0(x.terrorismo)}` : '', x.masacres > 0 ? `Mcre ${fm0(x.masacres)}` : ''].filter(Boolean).join(' · ');
+
+// ---------- 3. Dptos: resumen, ventana móvil por tema y municipios ----------
 // Resumen de un departamento (último mes): por tema, la cantidad real y debajo el % que representa del total nacional del tema en el mes
 const resumenDep = (x, D) => { const it = (((D.dimensiones || {}).componentes || {}).items || []),
     pc = (v, cod) => { const t = it.find(i => i.codigo === cod), tot = t && t.cantidad, p = tot > 0 ? 100 * (v || 0) / tot : null; return p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`; };
@@ -102,14 +122,8 @@ const graficasDep = x => { const sa = x.serie_anios || [];
       return {mes: p.mes, rango: p.mes, anio: p.anio, valor: v, valor_hace_12: pv, var_anual_pct: pv > 0 ? +((v - pv) / pv * 100).toFixed(2) : null}; });
     return {lbl: NTEMA[c], titulo: NTEMA[c], sub: UN_T[c], datos, ov: {alto: 128, compacto: true}}; }); };
 const tituloTresTrim = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.length - 1], mm = String(f ? f.mes : '').replace(/\s+\d{2}\b/g, '');
-  return [x.nombre, 'Ventana móvil, por año'].filter(Boolean).join(' · ') + '\n' + [mm, f && l ? `${f.anio}–${l.anio}` : ''].filter(Boolean).join(' · '); };
+  return [x.nombre, 'Ventana móvil, por año'].filter(Boolean).join(' · ') + '\n' + [mm, f && l ? `${f.anio}–${l.anio}` : ''].filter(Boolean).join(' · '); };   // dos líneas: departamento + nombre del bloque / rango de meses + años
 const LEY_TRIM = '<span class="up">●</span> por encima del mismo periodo del año anterior &nbsp; <span class="dn">●</span> por debajo';
-
-// Hijos de un tema (armas y medios / departamentos de masacres / acciones): cantidad real; a la derecha su peso dentro del tema; debajo, el cambio frente al mismo mes del año anterior
-const hijosComp = x => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h.participacion_pct || 0), .01);
-  return hs.map(h => ({nombre: h.nombre, valTxt: fm0(h.cantidad), delta: 0,
-    det: h.var_anual_pct == null ? '' : `${pct(h.var_anual_pct, 1)} vs. hace un año`,
-    sub: `${fmt(h.participacion_pct, 1)} %`, w: 100 * (h.participacion_pct || 0) / mx})); };
 
 // Municipios de un departamento (Dptos > mes): cantidad real de cada tema y, al lado, su % respecto al total del departamento en ese tema (sin barra)
 const hijosDep = x => { const T = {F: x.fuerza_publica || 0, T: x.terrorismo || 0, M: x.masacres || 0},
@@ -120,29 +134,34 @@ const hijosDep = x => { const T = {F: x.fuerza_publica || 0, T: x.terrorismo || 
               m.masacres > 0 ? {l: 'Mcre', v: fm0(m.masacres), p: pc(m.masacres, T.M)} : null].filter(Boolean)}));
   out.total = out.length; return out; };
 
+// ---------- 4. Por tema: hijos del tema y departamentos del tema ----------
+// Hijos de un tema (armas y medios / departamentos de masacres / acciones): cantidad real; a la derecha su peso dentro del tema; debajo, el cambio frente al mismo mes del año anterior
+const hijosComp = x => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h.participacion_pct || 0), .01);
+  return hs.map(h => ({nombre: h.nombre, valTxt: fm0(h.cantidad), delta: 0,
+    det: h.var_anual_pct == null ? '' : `${pct(h.var_anual_pct, 1)} vs. hace un año`,
+    sub: `${fmt(h.participacion_pct, 1)} %`, w: 100 * (h.participacion_pct || 0) / mx})); };
 // Departamentos de un tema (Por tema > mes): cantidad real y % de aporte al total nacional del tema, de mayor a menor
 const deptosTema = (x, D) => { const c = CAMPO_DEP[x.codigo], tot = x.cantidad;
   const hs = ((D.dimensiones.departamentos || {}).items || []).filter(h => h[c] > 0).sort((a, b) => b[c] - a[c]), mx = hs.length ? hs[0][c] : 1;
   return hs.map(h => { const p = tot > 0 ? 100 * h[c] / tot : null;
     return {nombre: h.nombre, valTxt: fm0(h[c]), delta: 0, det: '', sub: p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`, w: 100 * h[c] / mx}; }); };
 
-// Campos comunes de las dimensiones
+// ---------- 5. Campos comunes de las dimensiones y listado de Dptos ----------
 const base = k => ({
   k, medida: () => 'Hechos del mes', ref: () => '',
   nom: x => x.nombre, val: x => x.cantidad, valTxt: x => fm0(x.cantidad), vr: x => x.var_anual_pct,
   opt: x => `${fm0(x.cantidad)} · ${x.nombre}`,
   ord: (a, b) => a.puesto_cantidad - b.puesto_cantidad, serie: x => x.serie_12m, top: false
 });
-
 // Listado de Dptos: ordenado por la participación total de los últimos 5 meses (JSON: participacion_ventana_pct = promedio simple de su % en afectación, terrorismo
 // y masacres sobre el total nacional). El detalle (cantidades, municipios) sigue siendo del último mes. Con un JSON anterior (sin ventana) usa el % del mes
 const pvDep = x => x.participacion_ventana_pct != null ? x.participacion_ventana_pct : x.participacion_pct;
 const pctDep = x => { const n = pvDep(x); return `${fmt(n, n != null && n < 1 ? 2 : 1)} %`; };
 const medidaDep = D => { const vt = (D.dimensiones.departamentos || {}).ventana; return vt && vt.etiqueta ? `Últimos ${vt.meses} meses · ${vt.etiqueta} · % de participación total` : ''; };
+// Fila de un departamento (Dptos): secuencial, nombre y % de participación total (sin barra)
 const filaDep = x => ({solo: true, valTxt: pctDep(x)});
-const desglose = x => [x.fuerza_publica > 0 ? `AFP ${fm0(x.fuerza_publica)}` : '', x.terrorismo > 0 ? `Ter ${fm0(x.terrorismo)}` : '', x.masacres > 0 ? `Mcre ${fm0(x.masacres)}` : ''].filter(Boolean).join(' · ');
 
-// Textos de la trayectoria temporal de "Por tema"
+// ---------- 6. Textos de la trayectoria temporal de "Panorama" y "Por tema" ----------
 const unTxt = x => und(x);
 const anioDe = p => { if (!p) return null; if (p.anio) return +p.anio; const m = /(\d{2})\s*$/.exec(String(p.rango || p.mes || '')); return m ? 2000 + +m[1] : null; };
 // Ventana móvil: mismos 5 meses (p. ej. Jun–Oct) en cada año
@@ -150,8 +169,17 @@ const tituloTrim = (D, s) => { const sa = s.d.serie_anios || [], f = sa[0], l = 
   mm = String((l && (l.rango || l.mes)) || '').replace(/\s+\d{2}\b/g, '');
   return [NTEMA[s.d.codigo] || s.d.nombre, ['Ventana móvil, por año', mm, a0 && a1 ? `${a0}–${a1}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
 
-// Foco del mes (Por tema): cifra del mes, vs. mes anterior (últimos 2 puntos de serie_12m) y vs. mismo mes del año anterior (dato interanual del JSON)
+// Meses anteriores (Por tema, bajo la cifra grande): los 4 meses previos al último, cada uno con su cantidad y su variación frente al mes inmediatamente anterior a él
 const abrMes = m => { const s = String(m || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1, 3).toLowerCase() : ''; };
+const mesesPrevios = (d, n = 4) => { const s = (d.serie_12m || []).filter(p => p.valor != null), out = [];
+  for (let i = s.length - 2; i >= Math.max(1, s.length - 1 - n); i--) { const p = s[i], a = s[i - 1], v = a && a.valor > 0 ? (p.valor - a.valor) / a.valor * 100 : null;
+    out.push(`<div class="tm-pr"><span class="tm-m">${esc(abrMes(p.mes))}</span><b>${natTxt(p.valor, d)}</b><span class="tm-v ${cls(v)}">${v == null ? '—' : `${flecha(v)} ${pct(v, 1)}`}</span></div>`); }
+  return out.length ? `<div class="tm-prev"><div class="tm-pt">Meses anteriores · vs. mes inmediatamente anterior</div>${out.join('')}</div>` : ''; };
+// Mismo mes por año (Por tema): el último mes cargado (p. ej. Octubre) y los 4 años anteriores (serie_mismo_mes del JSON)
+const tituloMismoMes = (D, s) => { const m = s.d.serie_mismo_mes || [], f = m[0], l = m[m.length - 1];
+  return [NTEMA[s.d.codigo] || s.d.nombre, ['Mismo mes por año', D.periodo && D.periodo.mes_nombre, f && l ? `${f.anio}–${l.anio}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
+
+// ---------- 7. Foco del mes (Por tema): cifra del mes, vs. mes anterior (últimos 2 puntos de serie_12m) y vs. mismo mes del año anterior (dato interanual del JSON) ----------
 const focoTema = (x, D) => {
   const s = (x.serie_12m || []).filter(p => p.valor != null), u = s[s.length - 1], p0 = s[s.length - 2], per = D.periodo, mes = per.mes_nombre || (u ? u.mes : ''),
     anio = per.anio || (u && u.anio) || '';
@@ -159,23 +187,34 @@ const focoTema = (x, D) => {
     lMes = p0 ? `vs. ${abrMes(p0.mes)} ${p0.anio || ''}`.trim() + ` (${natTxt(p0.valor, x)})` : 'vs. mes anterior',
     lAnio = `vs. ${abrMes(u ? u.mes : mes)} ${anio ? anio - 1 : ''}`.trim() + (x.cantidad_hace_12 != null ? ` (${natTxt(x.cantidad_hace_12, x)})` : '');
   const tema = NTEMA[x.codigo] || x.nombre, tit = `${mes} - ${tema}`;
-  return {kick: mes, kc: tit, ttl: tit, big: fm0(x.cantidad), unit: und(x),
+  return {kick: mes, kc: tit, ttl: tit, dv: vMes == null || !p0 ? null : {v: vMes, l: abrMes(p0.mes)},   // dv: variación de la cifra grande frente al mes inmediatamente anterior (al lado del número)
+    big: fm0(x.cantidad), unit: und(x),
     filas: (vMes == null ? celda(lMes, '—') : vp(lMes, vMes, pct(vMes, 1)))
       + (x.var_anual_pct == null ? celda(lAnio, '—') : vp(lAnio, x.var_anual_pct, pct(x.var_anual_pct, 1))),
-    src: `${per.etiqueta} · Fuente: ${String(D.fuente).replace(/\s*\(.*\)\s*$/, '')}`};
+    src: `${per.etiqueta} · Fuente: ${String(D.fuente).replace(/\s*\(.*\)\s*$/, '')}`};   // una sola línea (sin los códigos de los datasets)
 };
 
+// ---------- 8. Configuración del motor ----------
 AV.init({
   ind: 'terrorismo', title: 'Terrorismo', docTitle: 'Terrorismo',
-  vista0: 'gral', sinTotal: true,   // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
+  vista0: 'gral', tabMes: 'comp', sinTotal: true,   // tabMes: la pestaña "Por tema" toma el nombre del último mes cargado (p. ej. Octubre)
+    // sin índice: no hay ficha Total; se abre en Panorama (resumen de los 3 temas); "Por tema" = detalle del mes de cada tema
   pmov: {meses: 5, card: 'Ventana móvil', ant: 'mismo periodo del año anterior'},   // ventana móvil (los últimos 5 meses, p. ej. Jun–Oct) de cada año; igual a cfg.ven_n del SQL
   deltaMes: () => null,   // sin índice no hay flecha de variación mensual en el título
-  // General: valor del mes de cada tema, ventana móvil por año (una barra por tema, cada uno con su escala) y tendencia
+  // Panorama (cfg.panorama): botones de tema + ventana móvil por año + últimos 12 meses (izquierda); tendencia de 5 meses (derecha). Todo sigue al botón elegido.
+  // El hallazgo del panel derecho sale de D.hallazgos (grupo 'panorama', variable = código del tema; vista v5.3): la lectura de las tendencias anuales de ese tema. Si el tema no trae, el panel muestra solo título, tendencia y fuente.
+  // cfg.general ya no dibuja una vista: solo aporta la configuración de la tendencia y de las unidades.
   // tendencia: 3 tarjetas con la misma lógica del index (pendiente de Theil-Sen de los últimos 5 meses, en % por mes); en terrorismo menos es mejora (verde) y más deterioro (rojo)
+  panorama: {dim: 'comp', orden: ['F', 'T', 'M'],
+    btn: NCORTO,
+    graficas: [
+      {lbl: 'Ventana móvil', titulo: tituloTrim, datos: d => d.serie_anios, anual: true, ov: {alto: 190}},   // serie_anios: los 5 meses que terminan en el último mes, por año
+      {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 190}}],
+    nota: (d, D) => `Fuente: ${esc(String(D.fuente).replace(/\s*\(.*\)\s*$/, '').replace(/\s*[-–]\s*Mindefensa\s*$/i, ''))}`},
   general: {dim: 'comp', orden: ['F', 'T', 'M'], escalaPropia: true,
     tendencia: {n: 5, decPend: 1, bajaEsBuena: true},
     graf: 'Hechos por tema: ventana móvil, por año',
-    card: x => ({nom: {F: 'Afectación Fuerza Pública', T: 'Terrorismo', M: 'Masacres'}[x.codigo] || x.nombre,
+    card: x => ({nom: NTEMA[x.codigo] || x.nombre,
       sub: {F: 'Afectados', T: 'Eventos', M: 'Víctimas'}[x.codigo] || cap(und(x)),
       big: fm0(x.cantidad), unit: cap(und(x))}),
     serie: x => ({nombre: NCORTO[x.codigo] || x.nombre, unidad: und(x), dec: 0}),
@@ -185,26 +224,30 @@ AV.init({
     por: {dep: {barras: true},   // Dptos: barras verticales por ventana móvil (una gráfica por tema)
           comp: {barras: true}}},   // Temas: la gráfica de ventana móvil también son barras
   tit: {ent: () => 'Hechos por mes: últimos 12 meses'},
-  // No hay indicador principal: todos los destacados se muestran
-  esNac: () => false,
+  // No hay indicador principal: todos los destacados se muestran, incluido el panorama (v5.3, bloque 'conjunto', como en narcotráfico).
+  // Solo se excluye el panorama de bloque 'panorama' (vista con cfg.h_panorama = false), que repite una tarjeta de Destacados
+  esNac: x => x.bloque === 'panorama',
   esVarMes: () => false,
   dims: {
     comp: {...base('componentes'), una: 'Tema', plural: 'Temas', ning: 'Ningún tema', titulo: 'Tema', kick: 'Tema',
       medida: () => '',
       orden: ['F', 'T', 'M'],   // orden del selector: 1 Afectación Fuerza Pública, 2 Terrorismo, 3 Masacres
       nom: x => NTEMA[x.codigo] || x.nombre,
-      nomCorto: x => NTEMA_C[x.codigo] || NTEMA[x.codigo] || x.nombre,
+      nomCorto: x => NTEMA_C[x.codigo] || NTEMA[x.codigo] || x.nombre,   // selector desplegable (celular)
       valTxt: x => natTxt(x.cantidad, x),
       val: x => Math.abs(x.var_anual_pct || 0),
       // Panel derecho = selector de tema con su tendencia (Theil-Sen, 5 meses; misma lógica de General) y su unidad
       focoLimpio: true,   // foco del mes: título "Mes - Tema", cifra a la izquierda y comparativas enfrente
       selLimpio: true,    // cápsulas simples: título, y debajo rango + tendencia (sin número ni unidad)
       selNota: D => `Tendencia: cambio mensual promedio de los últimos 5 meses, en % por mes respecto a su promedio (pendiente de Theil-Sen). Rojo si sube, verde si baja. Toca un tema para ver el foco de ${esc(D.periodo.mes_nombre)} y su trayectoria.`,
+      // Columna izquierda: foco del mes (+ hijos del tema) y trayectoria temporal
       foco: focoTema,
       graficas: [
         {lbl: 'Ventana móvil', titulo: tituloTrim, datos: d => d.serie_anios, anual: true, ov: {alto: 215}},
         {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 190}}
       ],
+      // Por tema (el mes): botones de tema + mismo mes por año + departamentos (izquierda) y cifra del mes con los meses anteriores (derecha); sin Trayectoria
+      fxMes: {prev: d => mesesPrevios(d), graf: {lbl: 'Mismo mes por año', titulo: tituloMismoMes, datos: d => d.serie_mismo_mes, mm: true, ov: {alto: 190, vf: 'var_anual_pct', vd: 1, vs: ' %'}}},   // línea con un punto por año (el último, hueco); bajo cada año, el cambio % frente al año anterior
       fxTop: 1, fxTray: 0, fxTrayLbl: 'Trayectoria',   // botones principales: [Trayectoria | <Mes>]. Trayectoria = 12 meses arriba + ventana móvil debajo; <Mes> = resumen del mes + departamentos
       hijos: {label: x => x.hijos_titulo || 'Detalle', get: hijosComp,
         titulo: x => x.hijos_titulo || 'Detalle',
@@ -219,7 +262,7 @@ AV.init({
       filtro: x => pvDep(x) > 0 || x.participacion_ventana_pct != null, ord: (a, b) => pvDep(b) - pvDep(a) || a.puesto_cantidad - b.puesto_cantidad,
       valTxt: x => pctDep(x), opt: x => `${pctDep(x)} · ${x.nombre}`, sub: x => desglose(x), una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Aporte por departamento',
       tres: {resumen: resumenDep, graficas: graficasDep, titulo: tituloTresTrim, ley: LEY_TRIM, lbl: 'Ventana móvil',
-        tabs: {tray: 'Trayectoria', mes: D => D.periodo.mes_nombre}},   // botones [Trayectoria | Octubre]: el mes = fichas + municipios; Trayectoria = las 3 gráficas
+        tabs: {tray: 'Trayectoria', mes: D => D.periodo.mes_nombre}},   // botones [Trayectoria | Octubre] sobre el selector, como Por tema: Octubre = fichas + municipios; Trayectoria = las 3 gráficas, una debajo de otra
       hijos: {label: 'Municipios', get: hijosDep, nota: ''}}
   }
 });
