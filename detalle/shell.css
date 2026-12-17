@@ -1508,3 +1508,10 @@ body.det header.hd .brand-txt .brand-ico{grid-column:2;grid-row:1}
 @media (max-width:600px) and (orientation:portrait){
   body.det header.hd .brand-txt{font-size:20px}
 }
+
+/* Tablet vertical: anuncio de celular (234x60) para que no se monte sobre el logo */
+body.det header.hd .hd-left{min-width:max-content}
+@media (min-width:601px) and (max-width:1024px) and (orientation:portrait){
+  body.det header.hd .hd-ad{flex:0 1 calc(234px + var(--gx))}
+  body.det header.hd .sp{max-width:234px;aspect-ratio:234/60;margin-left:auto}
+}

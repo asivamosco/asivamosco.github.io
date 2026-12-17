@@ -2039,7 +2039,7 @@ if (pagina) pagina();
 (function () {
   const wrap = document.getElementById('adWrap'), cont = document.getElementById('adA');
   if (!wrap || !cont) return;
-  const MOVIL = '(max-width:600px)', mq = matchMedia(MOVIL);
+  const MOVIL = '(max-width:600px), (max-width:1024px) and (orientation:portrait)', mq = matchMedia(MOVIL);
   // Las rutas de ads.json son relativas a la raíz del sitio; desde detalle/ hay que subir un nivel
   const ruta = u => !u || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(u) ? u : '../' + u;
   // Los videos e imágenes de los anuncios están en assets/img/ads/: se toma el nombre del archivo y se busca allí
@@ -2080,7 +2080,7 @@ if (pagina) pagina();
     const s = getComputedStyle(app);
     const fin = app.getBoundingClientRect().left + app.clientLeft + app.clientWidth - parseFloat(s.paddingRight);
     const margen = Math.max(0, document.documentElement.clientWidth - fin);
-    const movil = matchMedia('(max-width:600px)').matches;
+    const movil = matchMedia('(max-width:600px), (max-width:1024px) and (orientation:portrait)').matches;
     wrap.style.paddingRight = margen + 'px';
     wrap.style.flexBasis = (movil ? 242 : 468) + margen + 'px';
   };
