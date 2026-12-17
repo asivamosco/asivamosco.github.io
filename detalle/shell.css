@@ -1515,3 +1515,8 @@ body.det header.hd .hd-left{min-width:max-content}
   body.det header.hd .hd-ad{flex:0 1 calc(234px + var(--gx))}
   body.det header.hd .sp{max-width:234px;aspect-ratio:234/60;margin-left:auto}
 }
+
+/* Tablet vertical: las pestañas no se muestran (hay desplegable), así que no se reserva su espacio bajo el header */
+@media (min-width:601px) and (max-width:1024px) and (orientation:portrait){
+  body.det header.hd{margin-bottom:0}
+}

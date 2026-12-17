@@ -211,7 +211,7 @@ function init(cfg) {
   }
   // cfg.vistaDD: el desplegable de vista es un hijo de la rejilla (.top): columna derecha, fila 1 (la misma de la barra de botones de la izquierda); el panel derecho arranca en la fila 2
   // cfg.vistaBarra: el desplegable va en una fila propia encima de #app (columna derecha), igual en todas las vistas
-  function vddBarra() { const a = $('#app'), h = vddHtml(); let b = $('#vddBar'); if (!b) { b = document.createElement('div'); b.id = 'vddBar'; b.className = 'vddbar'; a.before(b); } b.innerHTML = h; b.style.paddingRight = (a.offsetWidth - a.clientWidth) + 'px'; }
+  function vddBarra() { const a = $('#app'), h = vddHtml(); let b = $('#vddBar'); if (!b) { b = document.createElement('div'); b.id = 'vddBar'; b.className = 'vddbar'; a.before(b); } b.innerHTML = h; dispatchEvent(new Event('av:alinear')); }
   function vddFila() { const t = $('#top'), h = vddHtml(); if (!t || !h) return; t.querySelectorAll(':scope > .vdd').forEach(x => x.remove()); t.insertAdjacentHTML('afterbegin', h); }
 
   // Vista "General" (cfg.general, opcional; pestaña data-vista="gral"): resumen de los temas.
@@ -2084,7 +2084,18 @@ if (pagina) pagina();
     wrap.style.paddingRight = margen + 'px';
     wrap.style.flexBasis = (movil ? 242 : 468) + margen + 'px';
   };
-  new ResizeObserver(alinear).observe(app);
-  addEventListener('resize', alinear);
+  // El desplegable usa los mismos márgenes que #app, para que no se salga hacia la derecha
+  const barra = () => {
+    const b = document.getElementById('vddBar');
+    if (!b) return;
+    const s = getComputedStyle(app);
+    b.style.maxWidth = 'none';
+    b.style.paddingLeft = s.paddingLeft;
+    b.style.paddingRight = parseFloat(s.paddingRight) + app.offsetWidth - app.clientWidth + 'px';
+  };
+  const todo = () => { alinear(); barra(); };
+  new ResizeObserver(todo).observe(app);
+  addEventListener('resize', todo);
+  addEventListener('av:alinear', todo);
   alinear();
 })();
