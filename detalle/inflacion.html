@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-pg="inflacion">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Inflación · Así Vamos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;600;700&family=Montserrat:wght@700;800&display=swap&family=Roboto+Condensed:wght@400;500;700" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/shell.css?v=26">
+<link rel="stylesheet" href="shell.css?v=34">
 </head>
 <body class="app det">
 <header class="hd">
@@ -21,196 +21,17 @@
     <button type="button" class="vt" data-vista="gru" aria-pressed="false">Grupos</button>
     <button type="button" class="vt" data-vista="sub" aria-pressed="false">Subclases</button>
   </nav>
-  <div class="hd-right">
-    <div class="btn-group">
-      <a class="help-btn" href="../index.html" aria-label="Volver al inicio" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h5v-6h3v6h5V10"/></svg></a>
-    </div>
+  <div class="hd-ad ad-wrap" id="adWrap" role="complementary" aria-label="Publicidad">
+    <div class="sp" id="adA"><span>Espacio publicitario</span></div>
   </div>
 </header>
 <main id="app" aria-live="polite"><div class="card err mute">Cargando…</div></main>
 <footer class="site-foot">
   <div class="foot-in">
-    <div class="ad-wrap" id="adWrap">
-      <div class="ad-label">Aliado estratégico</div>
-      <div class="sp" id="adA"><span>Espacio publicitario</span></div>
-    </div>
     <p class="foot-txt">Así Vamos © 2026 | Datos oficiales | asivamos.co@gmail.com</p>
   </div>
 </footer>
 
-<script src="asivamos.js"></script>
-<script>
-const {fmt, sg, cls, flecha, nm, vp, esc} = AV;
-const pp = v => vp('', v, '').replace('<span class="mute"></span>', '');
-
-// ---- Nacional: tablas compactas de 3 columnas (Divisiones y Ciudades) según la medida elegida en el menú ----
-// El signo y el "igual" salen del valor redondeado a 2 decimales: lo que se lee (0,00) coincide con la marca (■), sin "−0,00".
-const r2 = v => v == null ? null : Math.round(v * 100) / 100;
-const NA = '<span class="mute">—</span>';
-const celPP = (v, u = '') => { const r = r2(v); return r == null ? NA : `<span class="${cls(r)}">${flecha(r)} ${sg(r)}${u}</span>`; };
-const sub = t => `<small class="mute">${t}</small>`;
-// Nombres largos de subclases (hay descripciones de más de 200 caracteres): se acortan en tablas y listas; el nombre completo queda en la ficha
-const corto = (t, n = 72) => { t = String(t || ''); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '').replace(/[\s,;:(.\-–]+$/, '') + '…'; };
-const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-const abrev = m => m.slice(0, 3);   // Septiembre -> Sep
-const mesAct = D => { const p = D.periodo || {}; return p.mes_num ? MESES[p.mes_num - 1] : String(p.mes_nombre || p.etiqueta || 'Último mes').trim().split(/\s+/)[0]; };
-const mesPrev = D => { const p = D.periodo || {}; return p.mes_num ? MESES[(p.mes_num + 10) % 12] : 'Mes anterior'; };
-const vent = a => (a && a.ventana_meses) || 4;
-const ampAny = D => ((D.dimensiones.grupos || D.dimensiones.divisiones || {}).amplitud) || {};   // la ventana y el cambio nacional son los mismos en todas las dimensiones
-const brecha = x => x.brecha_vs_total != null ? x.brecha_vs_total : x.brecha_vs_nacional;   // divisiones | ciudades
-const vb = (n, s, p) => n === 1 ? s : p;                                                      // concordancia: 1 sube / 2 suben
-const celTasa = x => `<strong>${fmt(x.var_anual)} %</strong>` + sub(`mes ${fmt(x.var_mensual)} %`);
-const tasaNac = D => `<strong>${fmt(D.hero.tasa_inflacion)} %</strong>` + sub(`mes ${fmt(D.hero.variacion_mensual)} %`);
-
-// Filas del cruce "últimos N meses": de mayor a menor cambio; los que no tienen dato (falta el mes T-N) van al final con "—"
-const celdasVentana = rows => rows.sort((a, b) => a.cv == null || b.cv == null ? (a.cv == null) - (b.cv == null) : b.cv - a.cv)
-  .map(r => ({nombre: r.nombre, abre: r.abre, cel: celPP(r.cv, ' pp')}));
-
-// Nacional: [Historial] · [Ciudades | Divisiones | Grupos | Subclases] · desplegable con las 4 preguntas; la tabla de la medida elegida va a la izquierda
-const nacNav = {
-  historial: 'Historial',
-  dims: ['ciu', 'div', 'gru', 'sub'],   // el conmutador de Nacional alterna Ciudades · Divisiones · Grupos · Subclases; cada fila abre la ficha en su pestaña
-  nota: 'Toca una fila para ver el detalle. pp = puntos porcentuales.',
-  metricas: [
-    {k: 'inf', lbl: D => `¿Cómo quedaron en ${mesAct(D)}?`, h3: 'Inflación anual',
-      ord: (a, b, c) => c.ord(a, b),                                   // por puesto (var_anual de mayor a menor)
-      puesto: x => x.puesto_anual != null ? x.puesto_anual : x.puesto_tasa,
-      cel: x => `<strong>${fmt(x.var_anual)} %</strong>` + sub(`mes ${fmt(x.var_mensual)} %`),
-      nac: D => tasaNac(D),
-      pie: (D, {a, plural}) => a.n_mens ? `${a.n_mens_sobre} de ${a.n_mens} ${plural} ${vb(a.n_mens_sobre, 'supera', 'superan')} la variación mensual nacional (${fmt(D.hero.variacion_mensual)} %).` : ''},
-    {k: 'mes', lbl: D => `¿Cuánto subieron de ${abrev(mesPrev(D))} a ${abrev(mesAct(D))}?`, h3: 'Cambio del mes',
-      val: x => x.cambio_mes_pp,
-      cel: x => celPP(x.cambio_mes_pp, ' pp') + sub(`anual ${fmt(x.var_anual)} %`),
-      nac: D => celPP(D.hero.cambio_mes_pp, ' pp') + sub(`anual ${fmt(D.hero.tasa_inflacion)} %`),
-      pie: (D, {a, plural}) => a.n_cmp ? `${a.n_sube} de ${a.n_cmp} ${plural} ${vb(a.n_sube, 'sube', 'suben')} su tasa anual frente al mes anterior y ${a.n_baja} ${vb(a.n_baja, 'baja', 'bajan')} (cambios de ${fmt(a.banda_pp)} pp o más).` : ''},
-    {k: 'ven', lbl: D => `¿Cuánto subieron en los últimos ${vent(ampAny(D))} meses?`, h3: (D, a) => `Cambio (${vent(a)} meses)`,
-      val: x => x.cambio_ventana_pp,
-      cel: x => celPP(x.cambio_ventana_pp, ' pp'),
-      nac: D => celPP(ampAny(D).nac_cambio_ventana_pp, ' pp'),
-      pie: (D, {its, plural}) => { const n = its.filter(x => x.a_contrapelo).length; return n ? `${n} ${plural} ${vb(n, 'va', 'van')} a contrapelo del total nacional en este período.` : ''; }},
-    {k: 'nac', lbl: 'Brecha frente al promedio nacional', h3: 'Vs. nacional',
-      val: x => brecha(x),
-      cel: x => celPP(brecha(x), ' pp') + sub(`anual ${fmt(x.var_anual)} %`),
-      pie: (D, {a, plural}) => a.n_brecha ? `${a.n_anual_sobre} de ${a.n_brecha} ${plural} ${vb(a.n_anual_sobre, 'está', 'están')} por encima de la tasa anual nacional (${fmt(D.hero.tasa_inflacion)} %).` : ''},
-    // Solo en Subclases (dims): cuánto aporta cada una, en puntos porcentuales, a la inflación anual (las contribuciones suman la tasa nacional, salvo redondeo)
-    {k: 'con', dims: ['sub'], lbl: '¿Cuánto aporta cada una a la inflación?', h3: 'Aporte (pp)',
-      val: x => x.contrib_anual_pp,
-      puesto: x => x.puesto_contribucion,
-      cel: x => celPP(x.contrib_anual_pp, ' pp') + sub(`anual ${fmt(x.var_anual)} %`),
-      nac: D => `<strong>${fmt(D.hero.tasa_inflacion)} %</strong>` + sub('suma de las subclases'),
-      pie: (D, {its}) => { const t = its.filter(x => x.contrib_anual_pp != null).sort((p, q) => q.contrib_anual_pp - p.contrib_anual_pp).slice(0, 10);
-        return t.length < 10 ? '' : `Las 10 subclases que más aportan suman ${fmt(t.reduce((s, x) => s + x.contrib_anual_pp, 0))} pp de los ${fmt(D.hero.tasa_inflacion)} % de la inflación anual.`; }}
-  ]
-};
-
-AV.init({
-  ind: 'inflacion', title: 'Costo de Vida', docTitle: 'Inflación', nacTitle: 'Nacional',
-  deltaMes: D => D.hero.cambio_mes_pp,
-  g: {dec: 2, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: true,
-    por: {nac: {alto: 190}, div: {alto: 190}, ciu: {alto: 190}, gru: {alto: 190}, sub: {alto: 190}}},   // gráficas de Nacional más bajas (mismo alto que en celular), como en Por tema
-  // Nacional: panel derecho con [Historial] · [Ciudades | Divisiones | Grupos | Subclases] · desplegable de las preguntas; a la izquierda, las gráficas (Historial) o la tabla compacta de la medida. Ciudades, Divisiones, Grupos y Subclases: listado simple
-  estandar: true, vistaDD: true,   // vistaDD: las pestañas del header pasan a un desplegable sobre el panel derecho (escritorio)
-  nacNav,
-  nota: 'Variaciones en pp = puntos porcentuales',
-  esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*(inflaci[oó]n|costo de vida)\s+nacional\b/i.test(x.titulo || ''),
-  esVarMes: x => /(variacion|var)_(del_)?(mes|mensual)|^mensual$/i.test(x.tipo || '') || /^\s*variaci[oó]n\s+(del\s+)?mes\b/i.test(x.titulo || ''),
-  nac: D => { const h = D.hero; return {
-    ttl: 'Inflación nacional', big: fmt(h.tasa_inflacion), unit: '%', com: h.comentario_popular,
-    filas: ''}; },   // sin sub-métricas: el panel derecho queda con la cifra nacional y la lista de componentes
-  dims: {
-    div: {
-      k: 'divisiones', una: 'División', plural: 'Divisiones', ning: 'Ninguna división', titulo: 'Por división', medida: 'Inflación anual', kick: 'Inflación por división de gasto',
-      ref: D => `Total nacional: ${fmt(D.hero.tasa_inflacion)} %`,
-      nom: x => nm(x.division), val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
-      ord: (a, b) => a.puesto_anual - b.puesto_anual, serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`,
-      hero: x => ({ttl: nm(x.division), big: fmt(x.var_anual), unit: '%', com: x.comentario_popular,
-        filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
-          + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
-          + vp('Frente al total nacional', x.brecha_vs_total, sg(x.brecha_vs_total))}),
-      // Botones sobre la lista: Trayectoria (Últimos 12 meses + Mismo mes por año) y el mes (ficha + lista)
-      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }},
-      // Botón "Ciudades · últimos 4 meses": cuánto subió la división elegida en cada ciudad en la ventana (divisiones[].ciudades[].cambio_ventana_pp)
-      ventana: {lbl: D => `Ciudades · últimos ${vent(ampAny(D))} meses`, plural: 'Ciudades', una: 'Ciudad', h3: D => `Cambio (${vent(ampAny(D))} meses)`,
-        nota: 'Cambio de la inflación anual de la división en cada ciudad, en pp. Toca una fila para ver la ciudad.',
-        get: (d, D) => celdasVentana((d.ciudades || []).map(c => ({nombre: c.ciudad, cv: c.cambio_ventana_pp, abre: {v: 'ciu', e: ((D.dimensiones.ciudades || {}).items || []).findIndex(x => x.ciudad === c.ciudad)}}))),
-        ref: d => ({nom: 'Total nacional', cel: celPP(d.cambio_ventana_pp, ' pp')})},
-      // Botón "Ciudades": la inflación de la división elegida en cada ciudad (divisiones[].ciudades); cada fila abre la ficha de esa ciudad
-      cruce: {lbl: 'Ciudades', plural: 'Ciudades', una: 'Ciudad', h3: 'Inflación anual',
-        nota: 'Inflación anual de la división en cada ciudad; debajo, la variación del mes. Toca una fila para ver la ciudad.',
-        get: (d, D) => (d.ciudades || []).map(c => ({nombre: c.ciudad, cel: celTasa(c), abre: {v: 'ciu', e: ((D.dimensiones.ciudades || {}).items || []).findIndex(x => x.ciudad === c.ciudad)}})),
-        ref: d => ({nom: 'Total nacional', cel: celTasa(d)})},
-      hijos: {label: 'Grupos', nota: 'Variación anual de cada grupo; debajo, cambio frente a hace un año en pp (puntos porcentuales).',
-        get: x => { const gs = [...(x.grupos || [])].sort((a, b) => b.var_anual - a.var_anual), mx = Math.max(...gs.map(g => Math.abs(g.var_anual)), .01);
-          return gs.map(g => ({nombre: nm(g.grupo), valTxt: fmt(g.var_anual) + ' %', delta: g.var_anual_pp, sub: `${flecha(g.var_anual_pp)} ${sg(g.var_anual_pp)} pp`, w: 100 * Math.abs(g.var_anual) / mx})); }}
-    },
-    ciu: {
-      k: 'ciudades', una: 'Ciudad', plural: 'Ciudades', ning: 'Ninguna ciudad', titulo: 'Por ciudad', medida: 'Inflación anual', kick: 'Inflación por ciudad',
-      ref: D => { const r = ((D.dimensiones.ciudades || {}).referencias || []).filter(r => /nacional/i.test(r.nombre)); return r.map(r => `${esc(r.nombre)}: ${fmt(r.var_anual)} %`).join(' · '); },
-      nom: x => x.ciudad, val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
-      ord: (a, b) => a.puesto_tasa - b.puesto_tasa, serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`,
-      hero: x => ({ttl: x.ciudad, big: fmt(x.var_anual), unit: '%', com: x.comentario_popular,
-        filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
-          + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
-          + vp('Frente al total nacional', x.brecha_vs_nacional, sg(x.brecha_vs_nacional))}),
-      // Botones sobre la lista: Trayectoria (Últimos 12 meses + Mismo mes por año) y el mes (ficha + lista)
-      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }},
-      // Botón "Divisiones · últimos 4 meses": cuánto subió cada división en la ciudad elegida en la ventana (ciudades[].divisiones[].cambio_ventana_pp)
-      ventana: {lbl: D => `Divisiones · últimos ${vent(ampAny(D))} meses`, plural: 'Divisiones', una: 'División', h3: D => `Cambio (${vent(ampAny(D))} meses)`,
-        nota: 'Cambio de la inflación anual de cada división en la ciudad, en pp. Toca una fila para ver la división.',
-        get: (c, D) => celdasVentana((c.divisiones || []).map(x => ({nombre: nm(x.division), cv: x.cambio_ventana_pp, abre: {v: 'div', e: ((D.dimensiones.divisiones || {}).items || []).findIndex(d => d.codigo === x.codigo)}}))),
-        ref: c => ({nom: 'Total ' + c.ciudad, cel: celPP(c.cambio_ventana_pp, ' pp')})},
-      // Botón "Divisiones": la inflación de cada división en la ciudad elegida (ciudades[].divisiones); cada fila abre la ficha de esa división (si el nombre cruzó con la tabla de divisiones)
-      cruce: {lbl: 'Divisiones', plural: 'Divisiones', una: 'División', h3: 'Inflación anual',
-        nota: 'Inflación anual de cada división en la ciudad; debajo, la variación del mes. Toca una fila para ver la división.',
-        get: (c, D) => (c.divisiones || []).map(x => ({nombre: nm(x.division), cel: celTasa(x), abre: {v: 'div', e: ((D.dimensiones.divisiones || {}).items || []).findIndex(d => d.codigo === x.codigo)}})),
-        ref: c => ({nom: 'Total ' + c.ciudad, cel: celTasa(c)})},
-      // Dato que ya venía en el JSON y no se mostraba: la inflación de cada división dentro de la ciudad
-      hijos: {label: 'Divisiones', nota: 'Inflación anual de cada división de gasto en la ciudad; debajo, la variación del mes.',
-        get: x => { const ds = [...(x.divisiones || [])].sort((a, b) => b.var_anual - a.var_anual), mx = Math.max(...ds.map(g => Math.abs(g.var_anual)), .01);
-          return ds.map(g => ({nombre: nm(g.division), valTxt: fmt(g.var_anual) + ' %', sub: `mes ${fmt(g.var_mensual)} %`, w: 100 * Math.abs(g.var_anual) / mx})); }}
-    },
-    gru: {
-      k: 'grupos', una: 'Grupo', plural: 'Grupos', ning: 'Ningún grupo', titulo: 'Por grupo', medida: 'Inflación anual', kick: 'Inflación por grupo de gasto',
-      ref: D => `Total nacional: ${fmt(D.hero.tasa_inflacion)} %`,
-      nom: x => nm(x.grupo), sub: x => nm(x.division),   // la división va como línea pequeña: el nombre del grupo solo es ambiguo
-      val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
-      ord: (a, b) => (a.puesto_anual == null ? 1e9 : a.puesto_anual) - (b.puesto_anual == null ? 1e9 : b.puesto_anual),
-      serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`,
-      hero: (x, D) => { const i = ((D.dimensiones.divisiones || {}).items || []).findIndex(d => d.codigo === x.division_codigo);
-        return {ttl: nm(x.grupo), big: fmt(x.var_anual), unit: '%', com: x.comentario_popular,
-        filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
-          + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
-          + vp('Frente al total nacional', brecha(x), sg(brecha(x)))
-          + `<div><span class="mute">División</span><b>${i >= 0 ? `<button type="button" class="dlink" data-e="${i}" data-v="div" title="Ver el detalle de la división">${esc(nm(x.division))}</button>` : esc(nm(x.division))}</b></div>`}; },   // el grupo abre la ficha de su división
-      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }}
-    },
-    sub: {
-      k: 'subclases', una: 'Subclase', plural: 'Subclases', ning: 'Ninguna subclase', titulo: 'Por subclase', medida: 'Inflación anual', kick: 'Inflación por subclase de gasto',
-      ref: D => `Total nacional: ${fmt(D.hero.tasa_inflacion)} %`,
-      nom: x => corto(nm(x.subclase)), sub: x => corto(nm(x.grupo), 60),   // el grupo va como línea pequeña; el nombre completo de la subclase (a veces de más de 200 caracteres) queda en la ficha
-      val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
-      ord: (a, b) => (a.puesto_anual == null ? 1e9 : a.puesto_anual) - (b.puesto_anual == null ? 1e9 : b.puesto_anual),
-      serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`,
-      // Buscador + filtro por división sobre la tabla de Nacional (188 filas): el texto busca en subclase, grupo y división, sin tildes ni mayúsculas
-      buscar: {ph: 'Buscar subclase, grupo o división…', aria: 'Buscar subclases', todas: 'Todas las divisiones',
-        q: x => `${x.subclase} ${x.grupo} ${x.division}`, g: x => x.division_codigo, gl: x => nm(x.division)},
-      hero: (x, D) => { const ig = ((D.dimensiones.grupos || {}).items || []).findIndex(g => g.codigo === x.grupo_codigo), id = ((D.dimensiones.divisiones || {}).items || []).findIndex(d => d.codigo === x.division_codigo),
-          lk = (i, v, t, ttl) => i >= 0 ? `<button type="button" class="dlink" data-e="${i}" data-v="${v}" title="${ttl}">${esc(nm(t))}</button>` : esc(nm(t)),
-          largo = nm(x.subclase) !== corto(nm(x.subclase), 90);
-        return {ttl: corto(nm(x.subclase), 90), big: fmt(x.var_anual), unit: '%', com: x.comentario_popular,
-        filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
-          + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
-          + vp('Frente al total nacional', brecha(x), sg(brecha(x)))
-          + `<div><span class="mute">Acumulada en el año</span><b>${fmt(x.var_acumulada)} %</b></div>`
-          + `<div><span class="mute">Aporte a la inflación anual</span><b>${fmt(x.contrib_anual_pp)} pp</b></div>`
-          + `<div><span class="mute">Aporte del mes</span><b>${fmt(x.contrib_mensual_pp)} pp</b></div>`
-          + `<div><span class="mute">Grupo</span><b>${lk(ig, 'gru', x.grupo, 'Ver el detalle del grupo')}</b></div>`   // la subclase abre la ficha de su grupo y de su división
-          + `<div><span class="mute">División</span><b>${lk(id, 'div', x.division, 'Ver el detalle de la división')}</b></div>`
-          + (largo ? `<div><span class="mute">Descripción</span><b>${esc(nm(x.subclase))}</b></div>` : '')}; },
-      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }}
-    }
-  }
-});
-</script>
+<script src="asivamos.js?v=5"></script>
 </body>
 </html>

@@ -1,6 +1,25 @@
-/* Así Vamos · motor compartido (carrusel, pestañas, listas, Top, Destacados, gráficas).
-   Cada indicador solo aporta una configuración: AV.init({...}). Ver inflacion.html y desempleo.html. */
+/* asivamos.js: único JS del sitio. 1: menú. 2: motor común. 3: configuración por página (según <html data-pg>). */
+
+/* ===================== MENÚ ===================== */
+/* Menú principal (rayitas): para agregar o reordenar opciones, edita OPCIONES */
 (function () {
+  const OPCIONES = [['Tendencia', '../index.html'], ['Economía', 'economia.html'], ['Inflación', 'inflacion.html'], ['Desempleo', 'desempleo.html'],
+    ['Narcotráfico', 'narcotrafico.html'], ['Criminalidad', 'crimen.html'], ['Terrorismo', 'terrorismo.html']];
+  const box = document.querySelector('header.hd .hd-left'); if (!box) return;
+  const actual = document.documentElement.dataset.pg + '.html';
+  box.insertAdjacentHTML('afterbegin', `<div class="nmenu">
+    <button type="button" class="nmenu-btn" aria-label="Menú" aria-expanded="false" aria-controls="nmenuList"><i></i></button>
+    <nav class="nmenu-list" id="nmenuList" aria-label="Secciones" hidden>${OPCIONES.map(([t, u]) => `<a href="${u}"${u === actual ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`);
+  const m = box.querySelector('.nmenu'), b = m.querySelector('button'), l = m.querySelector('nav');
+  const abrir = on => { l.hidden = !on; b.setAttribute('aria-expanded', String(on)); };
+  b.addEventListener('click', () => abrir(l.hidden));
+  document.addEventListener('click', e => { if (!m.contains(e.target)) abrir(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !l.hidden) { abrir(false); b.focus(); } });
+})();
+
+
+/* ===================== 1. MOTOR ===================== */
+const AV = (function () {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = (n, d = 2) => n == null ? '—' : Number(n).toLocaleString('es-CO', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -129,11 +148,11 @@ function init(cfg) {
     if (cfg.tabMes && D && D.periodo && D.periodo.mes_nombre) document.querySelectorAll(`[data-vista="${cfg.tabMes}"]`).forEach(b => { b.textContent = D.periodo.mes_nombre; });   // p. ej. Por tema -> Octubre
     if (v === 'gen') {
       // Carrusel: Indicador → Últimos 12 meses → Mismo mes por año → Top de cada dimensión
-      const tops = (cfg.nacNav ? nacDims() : K.filter(hayTop)).map(k => { const pl = cfg.nacNav ? nacDef(k).plural : dims[k].plural, lb = cfg.nacNav ? pl : 'Top ' + pl.toLowerCase(); return `
+      const tops = nacHist() ? '' : (cfg.nacNav ? nacDims() : K.filter(hayTop)).map(k => { const pl = cfg.nacNav ? nacDef(k).plural : dims[k].plural, lb = cfg.nacNav ? pl : 'Top ' + pl.toLowerCase(); return `
         <section class="card ctop" data-k="${k}" data-lbl="${lb}" aria-label="${lb}">${topInner(k)}</section>`; }).join('');
       $('#app').innerHTML = `
-      <div class="top g" id="top">
-        ${cfg.nacNav && cfg.estandar ? '<div class="dm-btns" id="nbar" role="group" aria-label="Contenido de Nacional"></div>' : ''}
+      <div class="top g${nacHist() ? ' nh' : ''}" id="top">
+        ${cfg.nacNav && cfg.estandar && !nacHist() ? '<div class="dm-btns" id="nbar" role="group" aria-label="Contenido de Nacional"></div>' : ''}
         <div class="cnav" id="cnav"></div>
         <div class="carw"><div class="car">
           <section class="card hero" id="hero" aria-label="Indicador"></section>
@@ -147,10 +166,14 @@ function init(cfg) {
     } else if (dims[v] && dims[v].tres) { tresRender();
     } else if (dims[v]) {
       const c = dims[v];
+      // dims[v].panelNac (opcional, con trayMes y cfg.nacNav; solo escritorio): el panel derecho trae dos botones, General (el menú de preguntas de Nacional de esta sección) | Por <sección> (la lista de siempre).
+      // Elegir una pregunta muestra a la izquierda la tabla de Nacional de la sección (data-dm="nac"); elegir un ítem o un botón de la barra vuelve a las gráficas o a la ficha
+      const md = !!(c.trayMes && c.panelNac && cfg.nacNav), dmb = c.trayMes ? `<button type="button" data-dm="tray" aria-pressed="${(st.dm || 'tray') === 'tray'}">Trayectoria</button><button type="button" data-dm="mes" aria-pressed="${st.dm === 'mes'}">${esc(typeof c.trayMes.mes === 'function' ? c.trayMes.mes(D) : c.trayMes.mes || 'Último mes procesado')}</button>${c.cruce ? `<button type="button" data-dm="cruce" aria-pressed="${st.dm === 'cruce'}">${esc(c.cruce.lbl)}</button>` : ''}${c.ventana ? `<button type="button" data-dm="ven" aria-pressed="${st.dm === 'ven'}">${esc(nacTxt(c.ventana.lbl))}</button>` : ''}` : '';
       $('#app').innerHTML = `
       <div class="top${c.combo ? ' cbx' : ''}${c.selDer ? ' sel-der' : ''}" id="top">
-        ${c.trayMes ? `<div class="dm-btns" role="group" aria-label="Contenido"><button type="button" data-dm="tray" aria-pressed="${(st.dm || 'tray') === 'tray'}">Trayectoria</button><button type="button" data-dm="mes" aria-pressed="${st.dm === 'mes'}">${esc(typeof c.trayMes.mes === 'function' ? c.trayMes.mes(D) : c.trayMes.mes || 'Último mes procesado')}</button>${c.cruce ? `<button type="button" data-dm="cruce" aria-pressed="${st.dm === 'cruce'}">${esc(c.cruce.lbl)}</button>` : ''}${c.ventana ? `<button type="button" data-dm="ven" aria-pressed="${st.dm === 'ven'}">${esc(nacTxt(c.ventana.lbl))}</button>` : ''}</div>` : ''}
+        ${c.trayMes ? `<div class="dm-btns" role="group" aria-label="Contenido">${dmb}</div>` : ''}
         <section class="card cl" aria-label="${esc(tit0(c))}">
+          ${md ? `<div class="cl-sw" role="group" aria-label="Panel"><button type="button" data-cl="menu" aria-pressed="${st.cl === 'menu'}">General</button><button type="button" data-cl="lista" aria-pressed="${st.cl !== 'menu'}">${esc(tit0(c))}</button></div><div class="pn npreg" role="group" aria-label="Pregunta">${panelPreg(v)}</div>` : ''}
           <div class="head"><h2>${esc(tit0(c))}</h2><small class="mute">${med(c)}</small></div>
           <div class="clfoot"><small class="mute clm">${med(c)}</small>${c.medidas && cfg.medidas ? '' : `<p class="ref">${c.ref(D)}</p>`}</div>
           <div class="selW"><span class="selT" id="selT"></span><select class="selL" id="selLista" aria-label="Elegir"></select></div>
@@ -164,6 +187,7 @@ function init(cfg) {
           <section class="card hero gr cacts" id="heroHijos" data-lbl="${esc(hlab(c.hijos, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos, st.sel[v].d))}"></section>` : ''}${c.hijos2 ? `
           <section class="card hero gr cacts" id="heroMun" data-lbl="${esc(hlab(c.hijos2, st.sel[v].d))}" aria-label="${esc(hlab(c.hijos2, st.sel[v].d))}"></section>` : ''}
           ${c.ventana ? `<section class="card cg" id="heroVen" data-lbl="${esc(nacTxt(c.ventana.lbl))}" aria-label="${esc(nacTxt(c.ventana.lbl))}"></section>` : ''}
+          ${md ? `<section class="card cg" id="heroNac" data-lbl="Todas" aria-label="Todas las ${esc(c.plural.toLowerCase())}"></section>` : ''}
           ${c.cruce ? `<section class="card cg" id="heroCruce" data-lbl="${esc(c.cruce.plural)}" aria-label="${esc(c.cruce.plural)}"></section>` : ''}
           ${c.trayMes ? `<section class="card cg cs1" data-lbl="Últimos 12 meses" aria-label="Últimos 12 meses"><h3 class="cgt" id="chartT"></h3><div class="gch" id="chart"></div></section>
           <section class="card cg cs2" data-lbl="Mismo mes por año" aria-label="Mismo mes por año"><h3 class="cgt" id="chart2T"></h3><div class="gch" id="chart2"></div></section>` : c.graficas ? `<section class="card cg" data-lbl="Gráficas" aria-label="Gráficas">
@@ -177,14 +201,17 @@ function init(cfg) {
         </div></div>
       </div>`;
       lista();
-      if (c.trayMes) { st.dm = st.dm || 'tray'; $('#top').dataset.dm = st.dm; }   // el CSS (escritorio) muestra las gráficas o la ficha con sus hijos según este modo
+      if (c.trayMes) { st.dm = st.dm || 'tray'; $('#top').dataset.dm = st.dm; if (md) { $('#top').dataset.cl = st.cl === 'menu' ? 'menu' : 'lista'; if (st.dm === 'nac') nacPanelPaint(v); } }   // el CSS (escritorio) muestra las gráficas o la ficha con sus hijos según este modo
     } else if (v === 'gral' && cfg.panorama) { panoramaRender();
     } else if (v === 'gral' && cfg.general) { general(); }
     else if (cfg.custom && cfg.custom[v]) { cfg.custom[v](D); carNav(true); }
     if (v === 'gen' || dims[v]) { hero(); serie(); }
     if (cfg.vistaDD && (v === 'gen' || dims[v])) vddFila();
+    if (cfg.vistaBarra) vddBarra();
   }
   // cfg.vistaDD: el desplegable de vista es un hijo de la rejilla (.top): columna derecha, fila 1 (la misma de la barra de botones de la izquierda); el panel derecho arranca en la fila 2
+  // cfg.vistaBarra: el desplegable va en una fila propia encima de #app (columna derecha), igual en todas las vistas
+  function vddBarra() { const a = $('#app'), h = vddHtml(); let b = $('#vddBar'); if (!b) { b = document.createElement('div'); b.id = 'vddBar'; b.className = 'vddbar'; a.before(b); } b.innerHTML = h; b.style.paddingRight = (a.offsetWidth - a.clientWidth) + 'px'; }
   function vddFila() { const t = $('#top'), h = vddHtml(); if (!t || !h) return; t.querySelectorAll(':scope > .vdd').forEach(x => x.remove()); t.insertAdjacentHTML('afterbegin', h); }
 
   // Vista "General" (cfg.general, opcional; pestaña data-vista="gral"): resumen de los temas.
@@ -193,244 +220,15 @@ function init(cfg) {
   //  - Sin Top: el listado de departamentos vive en la pestaña Dptos (dims.dep.fila).
   // cfg.general = {dim, orden, escalaPropia, titulo, graf, refHero,
   //   card: (x, D) => {nom, big, unit, ref}, serie: (x, max) => {nombre, unidad, dec}}
-  const GEN_CSS = `
-  body[data-av-vista="gral"] .top #hero{display:block!important}
-  .gk-wrap{container-type:inline-size;margin-top:10px}
-  /* Por defecto (tarjeta angosta): las 3 variables apiladas, una debajo de otra */
-  .gk-w{display:grid;grid-template-columns:minmax(0,1fr);row-gap:0}
-  .gk-col{min-width:0;display:flex;flex-direction:column;gap:6px}
-  .gk-col+.gk-col{border-top:1px solid #e5e7eb;margin-top:12px;padding-top:12px}
-  .gk{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
-  .gk .gn{font-weight:700;font-size:1em;line-height:1.25}
-  .gk-w .gk .big{display:block;text-align:left;font-size:clamp(28px,11cqw,42px);line-height:1.05}
-  .gk-w .gk .big span{display:block;margin:3px 0 0;font-size:clamp(13px,4cqw,17px);line-height:1.1;text-align:left}
-  .gk small{line-height:1.25}
-  .gk-mini{width:100%;height:auto;display:block;margin-top:auto;padding-top:6px}
-  .gk-mini text{font-family:inherit;fill:var(--ink,#12303d)}
-  .gk-mini .xl{font-size:11px;fill:#5b6f7a}
-  .gk-mini .v{font-size:11px;font-weight:700}
-  .gk-sub{margin:10px 0 0;font-size:.85em}
-  /* Tarjeta ancha (>= 560 px de ancho útil): 3 columnas con divisores verticales */
-  @container (min-width:400px){
-    .gk-w{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}
-    .gk-col+.gk-col{border-top:0;margin-top:0;padding-top:0;border-left:1px solid #e5e7eb;padding-left:14px}
-    .gk .gn{min-height:2.5em}
-    .gk-w .gk .big{font-size:clamp(26px,8cqw,42px)}
-    .gk-w .gk .big span{font-size:clamp(12px,3cqw,17px)}}
-  @media(max-width:600px){.gtop-d{display:none!important}}
-  @media(min-width:601px){
-    .gtop-m{display:none!important}
-    /* Escritorio: el contenedor se acomoda solo. Tarjeta a la izquierda (mínimo ~460 px para que quepan las 3 columnas) y Top 5 a la derecha;
-       si no caben lado a lado, el Top 5 baja debajo de la tarjeta (que ocupa todo el ancho). Sin breakpoints a ojo */
-    body[data-av-vista="gral"] .top{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;align-content:flex-start!important;gap:12px!important;direction:ltr!important;grid-template-columns:none!important}
-    body[data-av-vista="gral"] .top>*{direction:ltr!important;align-self:flex-start!important;margin-top:0!important}
-    body[data-av-vista="gral"] .top .carw{order:1!important;flex:1 1 470px!important;min-width:min(100%,470px)!important;width:auto!important;max-width:none!important;height:auto!important;display:block!important}
-    body[data-av-vista="gral"] .top .car{display:block!important;height:auto!important}
-    body[data-av-vista="gral"] .top .car>.card{margin-top:0!important}
-    body[data-av-vista="gral"] .top .cl{order:2!important;flex:0 1 270px!important;min-width:min(100%,250px)!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important}
-    body[data-av-vista="gral"] .top .cl .gwrap,body[data-av-vista="gral"] .top .cl .glist{max-height:none!important;height:auto!important;overflow:visible!important}}
-  .gk-w .gk .big{text-align:left!important;display:block!important}
-  .gk-w .gk .big span{display:block!important;text-align:left!important}`;
-  if (Object.values(dims).some(d => d.fila) && !document.getElementById('avListCss')) { const st1 = document.createElement('style'); st1.id = 'avListCss';
-    st1.textContent = '.lrow{background:transparent;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.lrow[aria-pressed="true"]{background:rgba(18,48,61,.08)}.lrow.solo{display:flex;align-items:center;gap:10px;padding:10px 12px}.lrow.solo .nm{flex:1 1 auto;min-width:0}.lrow.solo .wrap{white-space:normal;overflow-wrap:anywhere}.lrow:hover{background:rgba(18,48,61,.05)}.lrow.solo .vl{flex:none;text-align:right;white-space:nowrap}'; document.head.appendChild(st1); }
   // Disposición combo (escritorio): las dos tarjetas del carrusel van una debajo de la otra; en celular siguen siendo carrusel
-  if (Object.values(dims).some(d => d.combo) && !document.getElementById('avComboCss')) { const st2 = document.createElement('style'); st2.id = 'avComboCss';
-    st2.textContent = `@media(min-width:601px){
-      .top.cbx .carw{display:block!important;grid-column:2 / -1!important;grid-row:1!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important}
-      .top.cbx .car{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
-      .top.cbx .car>.card{order:0!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin-top:0!important}}
-      .top.cbx .gwrap .glist{max-height:420px;overflow-y:auto}`;
-    document.head.appendChild(st2); }
   // dim.selDer (opcional): en escritorio invierte el sentido de las columnas de .top (la lista/selector pasa a la derecha) y restaura el normal en sus hijos.
   // Es el mismo mecanismo que usa la vista General: no toca tamaños ni posiciones, solo el orden de las columnas. En celular no cambia
-  if (Object.values(dims).some(d => d.selDer) && !document.getElementById('avSelDerCss')) { const st3 = document.createElement('style'); st3.id = 'avSelDerCss';
-    st3.textContent = `@media(min-width:601px){
-      body .top.sel-der{direction:rtl}
-      body .top.sel-der>*{direction:ltr}
-      /* Mismo espacio entre la barra de pestañas y los paneles que en Por tema (#app: margen 0 + 12 px de padding; .top y sus columnas sin margen ni padding superior) */
-      #app:has(>.top.sel-der){margin-top:0!important;padding-top:12px!important;box-sizing:border-box}
-      body .top.sel-der{margin-top:0!important;padding-top:0!important}
-      body .top.sel-der>.cl,body .top.sel-der>.carw{margin-top:0!important}}`;
-    document.head.appendChild(st3); }
   // cfg.estandar (opcional): botones Trayectoria / Top ... en Nacional y disposición estándar de escritorio
-  if (cfg.estandar && !document.getElementById('avEstandarCss')) { const st4 = document.createElement('style'); st4.id = 'avEstandarCss';
-    st4.textContent = `
-  /* cfg.estandar (opcional): disposición estándar de escritorio, la misma de "Por tema" (.top.fx): panel(es) a la izquierda 2fr, tarjeta del indicador o lista a la derecha 1fr,
-     14 px entre columnas, columnas del mismo alto (mínimo 612 px) y 12 px entre el encabezado y los paneles. En celular no cambia nada salvo los botones de Nacional */
-  @media(min-width:601px){
-    body.det #app{padding-top:12px;padding-bottom:24px}
-    /* Nacional (con botones Trayectoria / Top ...; [data-gm] solo existe con cfg.estandar) */
-    body.det .top.g[data-gm]{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:stretch;min-height:clamp(460px,calc(100dvh - 214px),612px)}
-    body.det .top.g[data-gm] .car>.hero{grid-column:2;grid-row:1/3}
-    body.det .top.g[data-gm] .car>.cs1,body.det .top.g[data-gm] .car>.cs2{grid-column:1}
-    body.det .top.g[data-gm]:not([data-gm="graf"]) .car>.ctop{grid-column:1;grid-row:1/3}
-    /* En 2/3 del ancho los dos bloques de un Top lado a lado quedan apretados: se apilan */
-    body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .tres{grid-template-columns:minmax(0,1fr);gap:16px}
-    body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .glist{max-height:260px}
-    /* Tarjeta del indicador compacta: variaciones en 2 columnas, cifra algo menor y filas del histórico más juntas */
-    body.det .top.g[data-gm] .car>.hero .big{font-size:54px}
-    body.det .top.g[data-gm] .car>.hero .vars{grid-template-columns:1fr 1fr;gap:6px 12px}
-    body.det .top.g[data-gm] .car>.hero .prev .pr{padding:2px 0}
-    body.det .top.g[data-gm] .car>.hero .src{font-size:12px;line-height:1.25}
-    body.det .top.g[data-gm] .car>.hero .prev .th{font-size:12px;line-height:1.2}
-    body.det .top.g[data-gm] .car>.hero .vars span{font-size:12px;line-height:1.15}
-    /* Vistas por dimensión (lista + gráfica + indicador): la lista pasa a la derecha */
-    body.det .top:has(>.cl){grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:minmax(300px,1fr) auto;gap:14px;align-items:stretch;min-height:clamp(460px,calc(100dvh - 214px),612px)}
-    body.det .top:has(>.cl)>.cl{grid-column:2;grid-row:1/3}
-    body.det .top:has(>.cl) .car>.cg{grid-column:1;grid-row:1}
-    body.det .top:has(>.cl) .car>.hero{grid-column:1;grid-row:2}
-    body.det .top:has(>.cl) .car>.hero .glist{max-height:190px}
-    body.det .top:has(>.cl) .car>.hero .src{font-size:12px;line-height:1.25}
-    body.det .top:has(>.cl) .car>.hero .vars span{font-size:12px;line-height:1.15}}
-  /* Botones Trayectoria / Top ... de Nacional (.gmtabs y no .htabs: shell.css oculta .htabs dentro del hero en celular) */
-  body.det .hero .gmtabs{margin:0 0 6px}
-  body.det .hero .gmtabs .tabs{margin-bottom:6px;flex-wrap:wrap;gap:6px}
-  body.det .hero .gmtabs .tabs button{flex:1 1 auto;min-width:0;max-width:100%;padding:4px 6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  @media(max-width:600px){
-    body.det .top.g .hero:not(.gr){grid-template-areas:"gm gm" "big vars" "prev prev" "src src"!important}
-    body.det .top.g .hero .gmtabs{grid-area:gm;margin:0}}`;
-    document.head.appendChild(st4); }
+  // dims[v].panelNac: true (opcional, junto a trayMes y cfg.nacNav): en escritorio el panel derecho trae General | Por <sección>; General muestra las preguntas de Nacional de la sección y la izquierda su tabla. Abre en la lista. En celular no cambia nada
   // dims[v].trayMes (opcional; no confundir con dim.tray de las vistas con foco) = {mm: d => serie de "Mismo mes por año" (por defecto d.serie_mismo_mes), mes: texto o D => texto, p. ej. el nombre del mes}: en la vista de esa dimensión,
   // dos botones sobre la lista: Trayectoria (Últimos 12 meses + Mismo mes por año, igual que Nacional) y Último mes (ficha del elemento + lista de sus hijos).
   // Solo escritorio: en celular siguen las fichas del carrusel (indicador, hijos y gráficas) y los botones se ocultan.
-  if (K.some(k => dims[k].trayMes) && !document.getElementById('avTrayCss')) { const st5 = document.createElement('style'); st5.id = 'avTrayCss';
-    st5.textContent = `
-  /* Botones Trayectoria / mes / cruces: barra segmentada sobre la columna izquierda (mismo estilo que los botones de tema de Narcotráfico) */
-  .dm-btns{display:none}
-  @media(max-width:600px){body.det .top>.dm-btns{display:none!important}}
-  @media(min-width:601px){
-    body.det .top>.dm-btns{display:flex;gap:0;flex-wrap:nowrap;border-radius:8px;overflow:hidden;background:#e3e9ed;grid-column:1;grid-row:1;align-self:start;min-width:0;flex:none;height:34px;min-height:34px}
-    body.det .top>.dm-btns button{flex:1 1 auto;min-width:0;height:34px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;border-radius:0;background:transparent;color:#12303d;font:inherit;font-size:13px;font-weight:600;box-shadow:inset 0 -3px 0 transparent;cursor:pointer;transition:background .15s}
-    body.det .top>.dm-btns button+button{border-left:1px solid rgba(18,48,61,.12)}
-    body.det .top>.dm-btns button:hover{background:rgba(18,48,61,.07)}
-    body.det .top>.dm-btns button[aria-pressed="true"]{background:#14303f;color:#fff;box-shadow:inset 0 -3px 0 #e0852a}
-    body.det .top>.dm-btns button:focus-visible{outline:2px solid #12303d;outline-offset:-2px}
-    /* Rejilla: fila 1 = botones (columna izquierda); el contenido baja una fila; la tarjeta derecha ocupa todas las filas */
-    body.det .top:has(>.dm-btns){grid-template-rows:34px minmax(300px,1fr) auto}
-    body.det .top:has(>.dm-btns)>.cl{grid-column:2;grid-row:1/4}
-    body.det .top:has(>.dm-btns) .car>.cg{grid-row:2}
-    body.det .top:has(>.dm-btns) .car>.hero{grid-row:3}
-    /* Trayectoria: las dos gráficas a la izquierda, una debajo de otra; la ficha y la lista de hijos se ocultan */
-    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>.cs1{grid-column:1;grid-row:2}
-    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>.cs2{grid-column:1;grid-row:3}
-    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>.hero,body.det .top[data-dm="tray"]:has(>.dm-btns) .car>#heroHijos{display:none!important}
-    /* Último mes: ficha del elemento arriba y la lista de hijos debajo; las gráficas se ocultan */
-    body.det .top[data-dm="mes"]:has(>.dm-btns){grid-template-rows:34px auto auto;align-content:start}
-    body.det .top[data-dm="mes"]:has(>.dm-btns) .car>.cs1,body.det .top[data-dm="mes"]:has(>.dm-btns) .car>.cs2{display:none!important}
-    body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#hero{grid-column:1;grid-row:2}
-    body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroHijos{display:block!important;grid-column:1;grid-row:3;overflow:visible}
-    body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroHijos .glist{max-height:260px}
-    /* Cruce (Ciudades / Divisiones) y ventana (últimos N meses): solo la tabla a la izquierda; en las otras modalidades la tarjeta se oculta (en celular es una ficha más del carrusel) */
-    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>#heroCruce,body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroCruce,body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroCruce,
-    body.det .top[data-dm="tray"]:has(>.dm-btns) .car>#heroVen,body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroVen,body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroVen{display:none!important}
-    body.det .top:is([data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns){grid-template-rows:34px auto auto;align-content:start}
-    body.det .top:is([data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns) .car>:is(.cs1,.cs2,#hero,#heroHijos){display:none!important}
-    body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroCruce,body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroVen{display:block!important;grid-column:1;grid-row:2}
-    body.det .top:is([data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns) :is(#heroCruce,#heroVen) .tscroll{max-height:min(560px,calc(100dvh - 270px))}}`;
-    document.head.appendChild(st5); }
 
-  if ((cfg.nacNav || cfg.medidas || cfg.vistaDD || K.some(k => dims[k].cruce)) && !document.getElementById('avTablaCss')) { const st6 = document.createElement('style'); st6.id = 'avTablaCss';
-    st6.textContent = `
-    /* cfg.nacNav: tablas compactas de 3 columnas (# · nombre · valor). Sin scroll horizontal: la 1.ª y la 3.ª columna son angostas y el nombre se parte en líneas */
-    .tbw{display:flex;flex-direction:column;gap:8px;min-width:0}
-    .tscroll{overflow-x:hidden;overflow-y:auto;max-height:440px;border:1px solid #e5e7eb;border-radius:8px}
-    .tbl{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:13px}
-    .tbl th,.tbl td{padding:7px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #eef0f3;background:#fff;font-weight:400}
-    .tbl thead th{position:sticky;top:0;z-index:2;font-weight:700;font-size:12px;color:#4b5563;background:#f8fafc}
-    .tbl .tp{width:34px;padding-left:4px;padding-right:4px;text-align:center;color:#6b7280}
-    .tbl .tn{font-weight:600;overflow-wrap:anywhere}
-    .tbl .tn small{display:block;font-weight:400;font-size:11.5px;margin-top:1px}
-    .tbl .tn .tbn{display:block}
-    .tbl .tc{width:132px;text-align:right}
-    .tbl .tc small{display:block;font-size:11.5px;margin-top:1px}
-    .tbl .tc strong{font-size:14px}
-    .tbl tr.trw[data-rowbtn]{cursor:pointer}
-    .tbl tr.trw[data-rowbtn]:hover td,.tbl tr.trw[data-rowbtn]:hover th{background:#f3f6fa}
-    .tbl tr.nac td,.tbl tr.nac th{background:#eef4f8;font-weight:600;cursor:default}
-    .tbl .tbn{all:unset;cursor:pointer;display:block;font:inherit;color:inherit;text-align:left}
-    .tbl .tbn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-    .tpie{margin:0;font-size:12.5px;line-height:1.4}
-    /* dims[k].buscar: buscador y filtro sobre la tabla (Subclases) */
-    .tbq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:none}
-    .tbq-i,.tbq-s{box-sizing:border-box;min-height:36px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#12303d;font:inherit;font-size:13px}
-    .tbq-i{flex:1 1 160px;min-width:0}
-    .tbq-s{flex:1 1 180px;min-width:0;max-width:100%}
-    .tbq-i:focus-visible,.tbq-s:focus-visible{outline:2px solid #e0852a;outline-offset:1px}
-    .tbq-n{flex:1 0 100%;font-size:11.5px}.tbq-n:empty{display:none}
-    .tbl tr[hidden]{display:none}
-    .tbq-vacio{margin:0;font-size:12.5px}
-    /* Lista de componentes del panel derecho: las 4 medidas quedan visibles, una por fila; se atenúan mientras está activo el Historial */
-    /* un solo bloque: borde común con esquinas apenas curvas y filas separadas por una línea fina (no burbujas sueltas) */
-    body.det .hero .gmtabs .tabs.nlist{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;padding:0;background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden}
-    body.det .hero .gmtabs .tabs.nlist button{flex:none;width:100%;margin:0;text-align:left;white-space:normal;overflow:visible;text-overflow:clip;padding:7px 10px;border:0;border-radius:0;box-shadow:none}
-    body.det .hero .gmtabs .tabs.nlist button+button{border-top:1px solid #e5e7eb}
-    body.det .hero .nnav[data-hist="true"] .nlist button:not([aria-pressed="true"]){opacity:.75}
-    body.det .hero .vars:empty{display:none}
-    /* cfg.medidas: menú de medidas sobre el listado (mismo bloque de filas que tenía Nacional) y tabla dentro del listado, sin scroll propio (scrollea .list) */
-    body.det .mdd{position:relative;z-index:6;flex:none;margin:0 0 10px}
-    body.det .mdd-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:#14303f;color:#fff;font-size:13.5px;line-height:1.25;font-weight:600;cursor:pointer;text-align:left}
-    body.det .mdd-btn:hover{background:#1b3f52}
-    body.det .mdd-btn:focus-visible,body.det .mdd-list button:focus-visible{outline:2px solid #e0852a;outline-offset:-2px}
-    body.det .mdd-ch{flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
-    body.det .mdd-btn[aria-expanded="true"] .mdd-ch{transform:translateY(2px) rotate(-135deg)}
-    body.det .mdd:has(.mdd-list:not([hidden])){z-index:12}
-    body.det .npreg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
-    body.det .npreg button{box-sizing:border-box;min-height:42px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#12303d;font:inherit;font-size:13px;font-weight:600;line-height:1.25;text-align:left;white-space:normal;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
-    body.det .npreg button:hover{background:#f3f6fa}
-    body.det .npreg button[aria-pressed="true"]{background:#14303f;border-color:#14303f;color:#fff;box-shadow:inset 0 -3px 0 #e0852a}
-    body.det .npreg button:focus-visible{outline:2px solid #e0852a;outline-offset:2px}
-    @media(min-width:601px){
-      /* Nacional con barra: fila 1 = botones (columna izquierda); gráficas o tabla bajan una fila; la tarjeta del indicador ocupa todas las filas */
-      body.det .top.g[data-gm]:has(>.dm-btns){grid-template-rows:34px minmax(300px,1fr) auto}
-      body.det .top.g[data-gm]:has(>.dm-btns) .car>.hero{grid-column:2;grid-row:1/4}
-      body.det .top.g[data-gm]:has(>.dm-btns) .car>.cs1{grid-column:1;grid-row:2}
-      body.det .top.g[data-gm]:has(>.dm-btns) .car>.cs2{grid-column:1;grid-row:3}
-      body.det .top.g[data-gm]:not([data-gm="graf"]):has(>.dm-btns) .car>.ctop{grid-column:1;grid-row:2/4}
-      body.det .top.g[data-gm]:has(>.dm-btns) .car>.hero .nnav>.tabs{display:none}}
-    body.det .hero .gmtabs .tabs.nsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-    body.det .hero .gmtabs .tabs.nsw button{min-width:0;padding-left:0;padding-right:0;font-size:11px;letter-spacing:-.1px;overflow:visible;text-overflow:clip;white-space:nowrap}
-    body.det .vdd .mdd-btn{background:#e0852a}
-    body.det .vdd .mdd-btn:hover{background:#c9741f}
-    body.det .vdd .mdd-btn:focus-visible{outline-color:#12303d}
-    @media(min-width:601px){
-      body.det .top>.vdd{grid-column:2;grid-row:1;align-self:start;margin:0;height:34px}
-      body.det .top>.vdd .mdd-btn{height:34px;padding-top:0;padding-bottom:0}
-      /* el panel derecho baja una fila (arranca a la altura de las tarjetas de la izquierda); el mínimo se reparte para no crecer más de lo estándar */
-      body.det .top:has(>.vdd):has(>.dm-btns)>.cl{grid-row:2/4;min-height:412px}
-      body.det .top.g[data-gm]:has(>.vdd):has(>.dm-btns) .car>.hero{grid-row:2/4}}
-    ${cfg.vistaDD ? '@media(min-width:601px){header.hd nav.hd-mid{display:none}}' : ''}
-    body.det .mdd-list{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 10px 26px rgba(18,48,61,.22);overflow:hidden}
-    body.det .mdd-list[hidden]{display:none}
-    body.det .mdd-list button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;font-size:13px;line-height:1.25;color:#12303d;cursor:pointer;text-align:left}
-    body.det .mdd-list button+button{border-top:1px solid #e5e7eb}
-    body.det .mdd-list button:hover{background:#f3f6fa}
-    body.det .mdd-list button[aria-selected="true"]{background:#e8f0f6;font-weight:700}
-    body.det .cl .list .tscroll{max-height:none;overflow:visible;border:0;border-radius:0}
-    /* el listado es angosto (1/3 del ancho): columnas por porcentaje para que el nombre nunca quede en una tira de una letra */
-    body.det .cl .list .tbl{font-size:12.5px}
-    body.det .cl .list .tbl th,body.det .cl .list .tbl td{padding:6px 5px}
-    body.det .cl .list .tbl .tp{width:26px;padding-left:2px;padding-right:2px}
-    body.det .cl .list .tbl .tc{width:40%;min-width:78px}
-    body.det .cl .list .tbl .tn{min-width:0;overflow-wrap:break-word;word-break:normal;hyphens:auto}
-    body.det .cl .list .tbl .tc strong{font-size:13px}
-    body.det .cl .list .tbl .tc small{font-size:11px;line-height:1.25}
-    body.det .cl .list .tbl .tn small{font-size:11px;line-height:1.25}
-    body.det .cl .list .tbl tr.trw:has(.tbn[aria-pressed="true"]) td,body.det .cl .list .tbl tr.trw:has(.tbn[aria-pressed="true"]) th{background:#e8f0f6}
-    .vars .dlink{all:unset;cursor:pointer;color:#0b5c8a;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-    .vars .dlink:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-    @media(max-width:600px){body.det .cl .mdd,body.det .vdd{display:none}}
-    body.det .top.g[data-gm] .car>.hero .ttl{margin-top:2px}
-    @media(max-width:600px){body.det .top.g[data-nn] .hero:not(.gr){grid-template-areas:"gm gm" "big big" "src src"!important}}
-    /* la tabla de Nacional cede el alto que ocupan el título y los 4 botones de preguntas (~170 px) */
-    body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .tscroll{max-height:max(200px,min(440px,calc(100dvh - 470px)))}
-    @media(min-width:601px){
-      /* escritorio: la tarjeta de la tabla toma el alto de la rejilla; título y botones fijos y la tabla ocupa el resto, con su propio scroll */
-      body.det .top.g[data-gm]:not([data-gm="graf"]):has(>.dm-btns) .car>.ctop{display:flex;flex-direction:column;min-height:0;overflow:hidden}
-      body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop>:is(.ctt,.npreg){flex:none}
-      body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .tbw{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-      body.det .top.g[data-gm]:not([data-gm="graf"]) .ctop .tscroll{flex:1 1 auto;min-height:120px;max-height:350px}}`;   /* 350 = 612 (alto estándar) − título, botones y pie */
-    document.head.appendChild(st6); }
-  if (cfg.general && !document.getElementById('avGenCss')) { const st0 = document.createElement('style'); st0.id = 'avGenCss'; st0.textContent = GEN_CSS; document.head.appendChild(st0); }
 
   // ---- Tarjetas de tendencia (cfg.general.tendencia): misma lógica que las cards del index ----
   // Pendiente mensual de Theil-Sen de los últimos n meses, en % por mes respecto al promedio; cifra con signo, flecha y color;
@@ -506,59 +304,6 @@ function init(cfg) {
         </div>
       </div>`;
   }
-  const TEND_CSS = `
-  /* Cada tarjeta es una section.card: fondo, radio y sombra vienen de shell.css (.card) y el borde superior grueso de main section.card.
-     Verde = mejora, rojo = deterioro, igual que el index (para el ámbar/gris de esta página: --gt-ok:var(--ok-txt); --gt-mal:var(--mal-txt)) */
-  .gt-card{--gt-ok:#2E7D67;--gt-mal:#9E3B33;position:relative;box-sizing:border-box;height:auto;min-width:0;min-height:0;padding:14px 16px 10px;border:1px solid #d3dbe1;container-type:inline-size;transition:background .15s}
-  .gt-card:hover{background:#f6f9fb}
-  .gt-card .head{display:block;grid-area:nm;margin:0 0 4px;text-align:left}
-  .gt-card .head h2{display:block;margin:0;text-align:left;font-size:1.05em;font-weight:700;line-height:1.2;visibility:visible}
-  .gt-hit{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer;z-index:2;appearance:none}
-  .gt-hit:focus-visible{outline:2px solid #12303d;outline-offset:2px}
-  .gt-tend{display:contents}
-  .gt-un{grid-area:un;font-size:12px;font-weight:500;line-height:1.1;color:#8a9ea9;margin:2px 0 0;text-align:left}
-  .gt-tl{grid-area:tl;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6f8695;line-height:1;text-align:center;margin-top:8px}
-  .gt-big{grid-area:big;font-size:clamp(24px,17cqw,42px);font-weight:800;line-height:1;color:#12303d;white-space:nowrap;text-align:center;margin-top:4px}
-  .gt-pct{font-size:.65em;font-weight:700;margin-left:1px}
-  .gt-ar{font-size:.55em;margin-left:3px}
-  .gt-big.ok{color:var(--gt-ok)} .gt-big.mal{color:var(--gt-mal)}
-  .gt-rg{grid-area:rg;font-size:13px;font-weight:600;line-height:1.1;color:#4f6876;margin-top:3px;text-align:center;white-space:nowrap}
-  .gt-sp{grid-area:sp;min-width:0;margin-top:12px}
-  .gt-sp svg{display:block;width:100%;height:auto}
-  .gt-sp .g-bar{fill:rgba(100,116,139,.14)}
-  .gt-sp .g-eje{stroke:#dfe6eb;stroke-width:1}
-  .gt-sp .g-ln{fill:none;stroke:#12303D;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
-  .gt-sp .g-pt{fill:#fff;stroke:#12303D;stroke-width:1.9}
-  .gt-sp .g-pt.g-last{fill:#12303D}
-  .gt-sp .g-v{font-size:11px;font-weight:800;fill:#12303d;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-  .gt-sp .g-m{font-size:10.5px;font-weight:600;fill:#7b95a4;text-anchor:middle}
-  .gt-sp .g-m.g-last{fill:#12303d;font-weight:800}
-  .gt-sp .g-ar{font-size:8px;text-anchor:middle}
-  .gt-sp .g-ar.ok{fill:var(--gt-ok)} .gt-sp .g-ar.mal{fill:var(--gt-mal)} .gt-sp .g-ar.nu{fill:#7b95a4}
-  .gt-note{margin:12px 2px 0;font-size:.85em;line-height:1.3}
-  /* Escritorio (> 600 px): 3 tarjetas independientes en un grid de 3 columnas con gap de 16 px, igual que el index; cada tarjeta en vertical */
-  @media(min-width:601px){
-    body[data-av-vista="gral"] .top .car.gt-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;height:auto!important;overflow:visible!important}
-    body[data-av-vista="gral"] .top .car.gt-grid>.gt-card{display:flex;flex-direction:column;width:auto!important;max-width:none!important;margin:0!important}
-    .gt-card .head{min-height:54px}}
-  /* Celular (<= 600 px): sin carrusel; las 3 tarjetas independientes en una columna (gap 10 px), compactas: cifra a la izquierda y gráfica a la derecha */
-  @media(max-width:600px){
-    body[data-av-vista="gral"] .top .carw{height:auto!important;max-height:none!important;overflow:visible!important}
-    body[data-av-vista="gral"] .top .car.gt-grid{display:grid!important;grid-template-columns:1fr;gap:8px;height:auto!important;overflow:visible!important;scroll-snap-type:none!important}
-    body[data-av-vista="gral"] .top .car.gt-grid>.gt-card{display:grid;grid-template-columns:minmax(96px,36%) minmax(0,1fr);grid-template-areas:"nm nm" "un sp" "blk sp";column-gap:4px;align-content:start;width:100%!important;max-width:none!important;margin:0!important;padding:6px 10px 3px}
-    .gt-card .head{display:contents}
-    .gt-nm{grid-area:nm;margin:0 0 2px!important}
-    .gt-card .head h2{font-size:13px;line-height:1.15}
-    .gt-un{font-size:10.5px;margin:0!important}
-    /* Bloque Tendencia (etiqueta + cifra + rango) centrado en horizontal y en vertical junto a la gráfica */
-    .gt-tend{display:flex;flex-direction:column;align-items:center;justify-content:center;grid-area:blk;text-align:center;align-self:stretch;min-width:0}
-    .gt-tl{font-size:9.5px;text-align:center;margin:0;align-self:auto}
-    .gt-big{font-size:25px;text-align:center;margin:2px 0 0}
-    .gt-rg{font-size:11px;text-align:center;margin:3px 0 0}
-    .gt-sp{margin-top:0;align-self:center}
-    .gt-sp svg{max-width:185px;margin:0 auto}
-    .gt-note{margin-top:8px;font-size:.78em}}`;
-  if (cfg.general && cfg.general.tendencia && !document.getElementById('avTendCss')) { const st3 = document.createElement('style'); st3.id = 'avTendCss'; st3.textContent = TEND_CSS; document.head.appendChild(st3); }
 
   // ---- Vista Panorama (cfg.panorama, opcional; pestaña data-vista="gral"): misma estructura que Por tema ----
   // Escritorio: panel derecho alto (tendencia de n meses + hallazgo panorama) y dos paneles anchos a la izquierda (cfg.panorama.graficas, una debajo de otra),
@@ -566,82 +311,6 @@ function init(cfg) {
   // cfg.panorama = {dim, orden, btn: {codigo: texto}, graficas: [{lbl, titulo, datos, anual, ov, req}], nota: (d, D) => texto}
   //   graficas[i].req (opcional) = clave del JSON que debe existir en el tema (p. ej. 'serie_trim'); si falta, se avisa en lugar de dibujar una gráfica vacía.
   // El hallazgo sale de D.hallazgos (grupo 'panorama', variable = código del tema; vista v4.16+).
-  const PAN_CSS = `
-  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn{display:grid!important;flex-wrap:nowrap!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-template-areas:"btn" "der" "g1" "g2"!important;gap:6px!important;direction:ltr!important;align-items:start!important;align-content:start!important;height:auto!important;max-height:none!important;overflow:visible!important}
-  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>*{direction:ltr!important;margin:0!important;min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;box-sizing:border-box;align-self:auto!important}
-  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>.pn-btns{grid-area:btn!important}
-  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG1{grid-area:g1!important}
-  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG2{grid-area:g2!important}
-  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>.pn-der{grid-area:der!important}
-  #app:has(>.top.pn){margin-top:0!important;padding-top:4px!important}
-  body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn{margin:0!important;padding-top:0!important}
-  /* Misma compactación y mismos márgenes de abajo que Por tema (.top.fx), para que Panorama no quede más alta */
-  @media(min-width:601px){
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) #app{padding-bottom:32px!important;box-sizing:border-box}
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn{margin-bottom:28px!important}
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG1,body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG2{padding-top:8px!important}
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG1{padding-bottom:4px!important;min-height:0!important}
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn>#pnG2{padding-bottom:14px!important;overflow:visible!important;min-height:0!important}
-    #pnG1>*:last-child,#pnG2>*:last-child,#pnG1 .gf,#pnG2 .gf,#pnG1 .gf>*:last-child,#pnG2 .gf>*:last-child{margin-bottom:0!important;padding-bottom:0!important}
-    #pnG1 .head h2,#pnG2 .head h2{margin-top:0!important}
-    #pnG1 .head,#pnG2 .head{padding-top:0!important}
-    #pnG1 .head,#pnG2 .head{margin-bottom:2px}
-    #pnG1 .gf,#pnG2 .gf{margin-top:0}
-    #pnG2 svg{overflow:visible}
-    .pn-der{padding:10px 14px;gap:8px}
-    .pn-hall{padding:4px 0 4px 10px}
-    .pn-hall h3{font-size:.98em;margin:0 0 3px}
-    .pn-hall p{font-size:.92em;line-height:1.3}
-    .pn-hk{margin:0 0 2px}}
-  /* Botones de tema: un solo bloque segmentado (mismo lenguaje rectangular de la barra de pestañas), activo en azul oscuro con filo naranja */
-  .pn-btns{display:flex;gap:0!important;flex-wrap:nowrap;border-radius:8px;overflow:hidden;background:#e3e9ed}
-  body .pn-btns button{flex:1 1 0!important;min-width:0!important;height:34px;padding:0 10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0!important;border-radius:0!important;background:transparent!important;color:#12303d!important;font-weight:600;box-shadow:inset 0 -3px 0 transparent;cursor:pointer;transition:background .15s}
-  body .pn-btns button+button{border-left:1px solid rgba(18,48,61,.12)!important}
-  body .pn-btns button:hover{background:rgba(18,48,61,.07)!important}
-  body .pn-btns button[aria-pressed="true"]{background:#14303f!important;color:#fff!important;box-shadow:inset 0 -3px 0 #e0852a}
-  .pn-der{display:flex;flex-direction:column;gap:12px;padding:14px 16px}
-  .pn-der .pn-tend{border:0!important;padding:0!important;background:none!important;min-height:0;box-shadow:none}
-  .pn-der .pn-tend .head{display:block!important;min-height:0!important;margin:0 0 4px}
-  .pn-der .pn-tend .head h2{font-size:1.1em}
-  .pn-der .pn-tend .gt-sp svg{max-width:none;margin:0}
-  .pn-hall{border-left:4px solid #c9d4da;padding:6px 0 6px 12px}
-  .pn-hall.sube{border-left-color:var(--ok,#2E7D67)} .pn-hall.baja{border-left-color:var(--mal,#9E3B33)}
-  .pn-hk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6f8695;margin:0 0 4px}
-  .pn-hall h3{margin:0 0 4px;font-size:1.02em;line-height:1.25}
-  .pn-hall p{margin:0;line-height:1.35}
-  .pn-note{margin:auto 0 0;font-size:.85em;line-height:1.3}
-  @media(min-width:601px){
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;grid-template-rows:auto 1fr 1fr!important;grid-template-areas:"btn der" "g1 der" "g2 der"!important;gap:8px!important;align-items:stretch!important;min-height:612px}}
-  @media(max-width:600px){body .pn-btns button{font-size:.95em;height:38px}}
-  /* Por tema (.top.pn.tm): fila de gráfica según contenido, la lista de departamentos ocupa el resto y hace scroll; alto fijo = alto estándar */
-  #tmDep{display:flex;flex-direction:column;min-height:0;overflow:hidden}
-  #tmDep .fx-geo{margin-top:0;padding-top:0;border-top:0}
-  .tm:not(.fx-vext) #tmDep #fxDep,.tm.fx-vext #tmDep #fxPais{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
-  #tmDep .fx-geo{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
-  #tmDep .fx-geo .gwrap{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
-  .pn-der .fx-top2{grid-template-columns:minmax(0,1fr)!important;row-gap:12px;justify-items:start!important;text-align:left!important}
-  .pn-der .fx-orig{width:100%}
-  .tm-prev{margin-top:4px}
-  .tm-pt{font-weight:700;font-size:.9em;line-height:1.25;color:#4b6171;padding:0 0 6px;border-bottom:1px solid #c9d4da}
-  .tm-pr{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid #e1e7eb}
-  .tm-pr .tm-m{color:#12303d}
-  .tm-pr b{text-align:right;font-weight:700;color:#12303d}
-  .tm-pr .tm-v{font-size:.92em;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .tm-pr .up{color:var(--ok,#2E7D67)} .tm-pr .dn{color:var(--mal,#9E3B33)}
-  .pn-der .fx-big2{font-size:clamp(2rem,3vw,2.6rem)}
-  .fx-dv{display:inline-flex;flex-direction:column;vertical-align:middle;margin-left:12px;font-style:normal;line-height:1.15}
-  .fx-dv b{font-size:.4em;font-weight:700} .fx-dv small{font-size:.3em;font-weight:600;color:#6f8695}
-  .fx-dv.up b{color:var(--ok,#2E7D67)} .fx-dv.dn b{color:var(--mal,#9E3B33)}
-  @media(min-width:601px){
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm{grid-template-rows:auto auto minmax(0,1fr)!important;grid-template-areas:"btn der" "g1 der" "g2 der"!important;height:612px!important;min-height:0!important;overflow:hidden!important}
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm>#tmDep{grid-area:g2!important;min-height:0!important;overflow:hidden!important}
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm>.pn-der{overflow:auto!important}
-    #tmDep .fx-geo .glist{max-height:none!important;flex:1 1 auto;min-height:0;overflow-y:auto}}
-  @media(max-width:600px){
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm{grid-template-areas:"btn" "der" "g1" "g2"!important}
-    body:is([data-av-vista="gral"],[data-av-vista="comp"]) .top.pn.tm>#tmDep{grid-area:g2!important}
-    #tmDep .fx-geo .glist{max-height:300px}}`;
-  if ((cfg.panorama || K.some(k => dims[k] && dims[k].fxMes)) && !document.getElementById('avPanCss')) { const sp = document.createElement('style'); sp.id = 'avPanCss'; sp.textContent = PAN_CSS; document.head.appendChild(sp); }
   let pnRz = null; window.addEventListener('resize', () => { clearTimeout(pnRz); pnRz = setTimeout(() => { if (cfg.panorama && st.vista === 'gral' && D && document.getElementById('pnDer')) panoramaPaint(); }, 150); });
   function panoramaRender() {
     const P = cfg.panorama, todas = items(P.dim), lst = (P.orden || []).map(k => todas.find(x => x.codigo === k)).filter(Boolean);
@@ -912,171 +581,6 @@ function init(cfg) {
       + graf(g.datos(d) || [], !!g.mm, 'ent', !!g.anual, typeof g.ov === 'function' ? g.ov(d) : g.ov);
     $('#fxTray').dataset.lbl = g.lbl;
   }
-  const FOCO_CSS = `
-  body .top.fx{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"sel" "foco" "tray"!important;gap:12px!important;direction:ltr!important;align-items:start!important;height:auto!important;max-height:none!important;overflow:visible!important}
-  body .top.fx>*{direction:ltr!important;margin:0!important;min-width:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;box-sizing:border-box}
-  body .top.fx>.fx-sel{grid-area:sel!important}
-  body .top.fx>.fx-foco{grid-area:foco!important}
-  /* El hero (div.hero dentro de la tarjeta) usa la grilla de shell.css; el desglose geográfico va fuera de él, debajo.
-     Escritorio: la tarjeta es angosta, así que cifra grande arriba y las 2 variaciones debajo en 2 columnas. Celular: lo deja como shell.css (cifra a la izquierda, variaciones a la derecha) */
-  @media(min-width:601px){
-    body .top.fx .fx-hero{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"ttl" "big" "vars" "src"!important;row-gap:8px!important}
-    body .top.fx .fx-hero .vars{grid-template-columns:1fr 1fr!important}}
-  body .top.fx>.fx-tray{grid-area:tray!important}
-  /* Escritorio: foco y trayectoria a la izquierda (una debajo de otra); el selector de tema a la derecha */
-  @media(min-width:601px){
-    body .top.fx{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;grid-template-areas:"foco sel" "tray sel"!important;gap:14px!important;align-items:stretch!important}
-    /* En la vista del mes la tarjeta de trayectoria se oculta: sin fila vacía (su separación descuadraría el borde inferior) */
-    body .top.fx.fx-sin-tray{grid-template-areas:"foco sel"!important;grid-template-rows:auto!important}}
-  /* Celular (<= 600 px): una sola columna. 1) selector con tendencia, 2) foco del mes, 3) trayectoria */
-  @media(max-width:600px){
-    body .top.fx{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"sel" "foco" "tray"!important;gap:10px!important}}
-  /* Botones principales (dim.fxTop): dentro de la tarjeta Tema, justo sobre su título; nunca se desbordan */
-  .fx-sel .fx-tabs{margin:0 0 12px!important;flex-wrap:nowrap;width:100%;box-sizing:border-box}
-  body .top.fx .fx-sel .fx-tabs button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:6px 8px!important}
-  @media(max-width:600px){
-    body .top.fx.fx-m{overflow-x:hidden!important}
-    body .top.fx .fx-sel .fx-tabs button{font-size:.95em}}
-  /* Celular, Por tema: selector desplegable en lugar de la lista; los botones salen de la tarjeta y quedan debajo de ella */
-  .fx-pick,.fx-tabsm{display:none!important}
-  .fx-slide2,.fx-dots{display:none}
-  @media(max-width:600px){
-    body .top.fx.fx-m{grid-template-areas:"sel" "tabs" "foco"!important}
-    body .top.fx.fx-m>.fx-tray{display:none!important}
-    body .top.fx.fx-m .fx-sel .head{display:none!important}
-    .fx-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
-    .fx-rail::-webkit-scrollbar{display:none}
-    .fx-rail>.fx-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
-    .fx-rail>.fx-slide2{display:block!important}
-    .fx-dots{display:flex!important;justify-content:center;gap:8px;margin:8px 0 2px}
-    .fx-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#c5ced6;transition:width .2s,background .2s}
-    .fx-dots button[aria-current="true"]{width:22px;background:#13303f}
-    body .top.fx.fx-m>.fx-tabsm{display:flex!important;grid-area:tabs;flex-wrap:nowrap;gap:6px;width:100%!important}
-    body .top.fx.fx-m>.fx-tabsm button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:8px 10px!important;font-size:.95em}
-    body .top.fx.fx-m .fx-sel .fx-tabs,body .top.fx.fx-m .fx-sel .fx-opts,body .top.fx.fx-m .fx-sel .fx-cols,body .top.fx.fx-m .fx-sel .fx-note{display:none!important}
-    body .top.fx.fx-m .fx-sel .fx-pick{display:flex!important;position:relative;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #d3dbe1;border-radius:10px;background:#fff;color:#12303d;font-weight:700}
-    .fx-pickT{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .fx-pick::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid #12303d;border-bottom:2px solid #12303d;transform:rotate(45deg) translateY(-2px)}
-    .fx-pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}}
-  .fx-sel .head{display:block;margin:0 0 10px;text-align:left}
-  .fx-cols{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:0 12px;font-size:.8em;line-height:1.2}
-  .fx-sel .head h2{margin:0 0 2px;font-size:1.05em;font-weight:700;line-height:1.2}
-  .fx-opts{display:flex;flex-direction:column;gap:8px}
-  .fx-opt{--gt-ok:#2E7D67;--gt-mal:#9E3B33;appearance:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:center;width:100%;margin:0;padding:10px 12px;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid #d3dbe1;border-radius:10px;cursor:pointer;transition:background .15s}
-  .fx-opt:hover{background:#f6f9fb}
-  .fx-opt:focus-visible{outline:2px solid #12303d;outline-offset:2px}
-  .fx-opt[aria-pressed="true"]{background:rgba(18,48,61,.08);border-color:#12303d;box-shadow:inset 3px 0 0 #12303d}
-  .fx-rk{font-weight:800;color:#6f8695;min-width:1ch}
-  .fx-nm{min-width:0}
-  .fx-nm b{display:block;font-size:1.02em;line-height:1.2}
-  .fx-nm small{display:block;margin-top:2px;font-size:.8em;color:#6f8695}
-  .fx-tr{text-align:right}
-  .fx-tr b{display:block;font-weight:800;font-size:1.05em;line-height:1.15;white-space:nowrap;color:#12303d}
-  .fx-tr b.ok{color:var(--gt-ok)} .fx-tr b.mal{color:var(--gt-mal)}
-  .fx-tr small{display:block;margin-top:2px;font-size:.8em;color:#6f8695;white-space:nowrap}
-  .fx-th{margin:0 0 8px!important;font-size:17px!important}
-  /* Panel angosto (1/3 en escritorio): la tendencia va debajo del nombre, en una fila; en celular (tarjeta ancha) queda al lado */
-  .fx-sel{container-type:inline-size}
-  @container (max-width:280px){
-    .fx-opt{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"rk nm" "tr tr";row-gap:5px}
-    .fx-rk{grid-area:rk} .fx-nm{grid-area:nm}
-    .fx-tr{grid-area:tr;display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;padding-top:5px;border-top:1px solid #e5e7eb}
-    .fx-opt{padding:9px 10px}
-    .fx-tr b,.fx-tr small{display:inline;margin:0}
-    .fx-tr b{font-size:.95em}
-    .fx-tr small{font-size:.75em}}
-  /* Cápsula limpia (dim.selLimpio): una columna, sin número ni unidad; selección sutil con borde fino uniforme y fondo suave */
-  .fx-opt.fx-lim{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:10px 12px}
-  .fx-opt.fx-lim .fx-nm b{font-size:1.02em}
-  .fx-opt.fx-lim .fx-tr{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;padding:0;border:0}
-  .fx-opt.fx-lim .fx-tr b,.fx-opt.fx-lim .fx-tr small{display:inline;margin:0}
-  .fx-opt.fx-lim .fx-tr b{font-size:.95em}
-  .fx-opt.fx-lim .fx-tr small{font-size:.8em}
-  .fx-opt.fx-lim[aria-pressed="true"]{background:rgba(18,48,61,.05);border-color:#9fb1bc;box-shadow:none}
-  /* Foco limpio (dim.focoLimpio): cifra del mes a la izquierda y las dos comparativas enfrente; estilos propios */
-  .fx-hero2{display:block}
-  .fx-t2{margin:0 0 10px;font-size:1.05em;font-weight:700;line-height:1.25}
-  .fx-top2{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}
-  .fx-top2:not(:has(.fx-orig)){grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}   /* sin Exterior: cifra grande (y su unidad) centrada */
-  .fx-big2{font-weight:800;font-size:clamp(1.8rem,7vw,2.4rem);line-height:1;color:#12303d;white-space:nowrap}
-  .fx-big2 span{display:block;margin:6px 0 0;font-size:.45em;line-height:1.1;font-weight:700;color:#6f8695}
-  .fx-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;min-width:0}
-  .fx-c{display:flex;flex-direction:column;gap:1px;min-width:0}
-  .fx-c span{font-size:.8em;line-height:1.25}
-  .fx-c b{font-size:1.02em;line-height:1.2;white-space:nowrap}
-  /* Origen (Colombia | Exterior) lado a lado; se apilan solas cuando no caben (celular) */
-  .fx-orig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;min-width:0}
-  .fx-o{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;min-width:0;padding:8px 10px;border:1px solid #e5e7eb;border-radius:10px}
-  .fx-o span{font-size:.8em;line-height:1.25;font-weight:600}
-  .fx-o b{font-size:1.1em;line-height:1.2;white-space:nowrap;color:#12303d}
-  .fx-o small{font-size:.85em;line-height:1.2;color:#6f8695;white-space:nowrap}
-  @media(max-width:600px){.fx-top2{column-gap:10px}.fx-orig{gap:8px}.fx-o{padding:6px 8px}.fx-o b{font-size:1em;white-space:normal}}
-  @media(min-width:601px){
-    body .top.fx{gap:8px!important}
-    body .top.fx>.fx-foco,body .top.fx>.fx-tray{padding-top:10px!important;padding-bottom:10px!important}
-    .fx-foco .fx-tabs{margin:0 0 6px}
-    .fx-tray .head{margin-bottom:2px}
-    .fx-th{margin:0 0 4px!important}
-    .fx-foco .gf,.fx-tray .gf{margin-top:0}}
-  /* Por tema: paneles más cerca de la barra de pestañas (sin hueco superior) y tarjeta inferior con aire abajo, sin recorte, antes del bloque publicitario */
-  @media(min-width:601px){
-    body[data-av-vista="comp"] #app{margin-top:0!important;padding-top:12px!important;padding-bottom:32px!important;box-sizing:border-box}
-    body[data-av-vista="comp"] .top.fx{margin-top:0!important;padding-top:0!important;margin-bottom:28px!important}
-    body[data-av-vista="comp"] .top.fx>.fx-foco,body[data-av-vista="comp"] .top.fx>.fx-sel{margin-top:0!important}
-    body[data-av-vista="comp"] .top.fx>.fx-tray{padding-bottom:20px!important;overflow:visible!important}
-    body[data-av-vista="comp"] .fx-tray svg{overflow:visible}}
-  .fx-thead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 10px}
-  .fx-thead .fx-t2{margin:0;min-width:0}
-  .fx-back{appearance:none;margin:0;padding:5px 12px;font:inherit;font-weight:600;font-size:.88em;color:#12303d;background:#fff;border:1px solid #d3dbe1;border-radius:999px;cursor:pointer;white-space:nowrap}
-  .fx-back[hidden]{display:none}
-  .fx-back:hover{background:#f6f9fb}
-  .fx-back:focus-visible{outline:2px solid #12303d;outline-offset:2px}
-  /* Vista de países: solo título + volver + lista; se ocultan cifras de octubre, comparativas, fuente y origen */
-  .fx-o-btn{appearance:none;margin:0;font:inherit;color:inherit;text-align:center;background:#fff;cursor:pointer;transition:background .15s,border-color .15s}
-  .fx-o-btn:hover{background:#f6f9fb}
-  .fx-o-btn[aria-pressed="true"]{background:rgba(18,48,61,.06);border-color:#9fb1bc}
-  .fx-o-btn:focus-visible{outline:2px solid #12303d;outline-offset:2px}
-  .fx-orig .fx-o:only-child{grid-column:1 / -1}
-  #fxPais{display:none}
-  .fx-vext #fxPais{display:block}
-  .fx-vext #fxDep{display:none}
-  .fx-phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 6px}
-  .fx-phead .fx-h{margin:0}
-  #fxPais:not(:empty){margin-top:2px}
-  .fx-vpais .fx-top2,.fx-vpais .fx-src2,.fx-vpais .fx-tog,.fx-vpais #fxDep{display:none!important}
-  #fxDep:not(:empty){margin-top:2px}
-  #fxDep .fx-note{margin:6px 2px 0}
-  .fx-vpais .fx-pais{margin-top:0;padding-top:0;border-top:0}
-  .fx-src2{display:block;margin-top:10px;font-size:.78em;line-height:1.3}
-  .fx-tog{appearance:none;display:block;width:100%;margin:0;padding:8px 12px;font:inherit;font-weight:600;font-size:.92em;text-align:left;color:#12303d;background:#fff;border:1px solid #d3dbe1;border-radius:10px;cursor:pointer}
-  .fx-tog:hover{background:#f6f9fb}
-  .fx-tog:focus-visible{outline:2px solid #12303d;outline-offset:2px}
-  .fx-tog::after{content:'▸';float:right;color:#6f8695}
-  .fx-pais-body{margin-top:8px}
-  .fx-pais-body[hidden]{display:none}
-  .fx-note{margin:12px 2px 0;font-size:.82em;line-height:1.3}
-  #fxGeo:not(:empty){margin-top:2px}
-  .fx-geo{margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb}
-  /* Mismo ancho en Departamentos y Países: se reserva siempre el espacio de la barra de desplazamiento (la lista de países es más corta y, sin esto, el panel y las filas se ensanchan al quitarse la barra);
-     y las listas nunca empujan el ancho de la tarjeta */
-  #app{scrollbar-gutter:stable}
-  #fxDep,#fxPais,.fx-geo{min-width:0;max-width:100%}
-  .fx-geo .glist{scrollbar-gutter:stable;overflow-x:hidden}
-  .fx-geo .tr.g .nm{min-width:0}
-  .fx-h{margin:0 0 6px;font-size:1em;font-weight:700;line-height:1.2}
-  .fx-hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-  .fx-hc{display:flex;flex-direction:column;align-items:flex-end;flex:none;font-size:.78em;line-height:1.25;color:#6f8695;text-align:right;white-space:nowrap}
-  .fx-hc b{font-weight:600}
-  .fx-geo .glist{max-height:340px;overflow-y:auto}
-  .fx-geo .gwrap>.ref{display:none}
-  .fx-geo .tr.g{padding:5px 6px;gap:2px 10px}
-  .fx-geo .tr.g .vl strong{font-size:16px}
-  .fx-geo .tr.g .nm{gap:3px}
-  .fx-geo .tr.g .nm>small{font-size:11.5px}
-  /* Pestañas de la trayectoria: sin recortar el texto (se parte en dos líneas si hace falta) */
-  .fx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-  body .top.fx .fx-tabs button{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2!important;padding:5px 10px!important;text-align:center}`;
-  if (Object.values(dims).some(d => d.foco) && !document.getElementById('avFocoCss')) { const sf = document.createElement('style'); sf.id = 'avFocoCss'; sf.textContent = FOCO_CSS; document.head.appendChild(sf); }
 
   // ---- Vista departamental en bloques (dim.tres, opcional) ----
   // dim.tres = {resumen: (x, D) => {kick, ttl, big, unit, cel: [{l, v, u}], src}, graficas: (x, D) => [{lbl, titulo, sub, datos, ov}]}
@@ -1084,81 +588,6 @@ function init(cfg) {
   // Debajo: una gráfica de barras independiente por cada elemento de graficas() (cada una con su título, su unidad y su propia escala). Selector a la derecha (escritorio).
   // En celular sigue siendo un carrusel de fichas: resumen + lista, y una ficha por gráfica
   const esTres = () => !!(dims[st.vista] && dims[st.vista].tres);
-  const TRES_CSS = `
-  .dp-wrap{container-type:inline-size;min-width:0}
-  .dp-kick{margin:0 0 2px;font-size:.8em;line-height:1.2;color:#6f8695}
-  .dp-t{margin:0 0 10px;font-size:1.2em;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
-  /* Cifra grande a la izquierda y los 3 temas a su derecha, uno al lado del otro; si el panel es angosto (< 400 px), la cifra va arriba y los 3 temas debajo */
-  .dp-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 14px;align-items:center}
-  @container (min-width:400px){.dp-row{grid-template-columns:minmax(0,max-content) minmax(0,1fr)}.dp-big{max-width:7.5em}}
-  .dp-row.dp-nb{grid-template-columns:minmax(0,1fr)!important}   /* r.big null: sin cifra grande, los temas ocupan todo el ancho */
-  .dp-big b{display:block;font-weight:800;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1;color:#12303d;white-space:nowrap}
-  .dp-big span{display:block;margin-top:5px;font-size:.85em;line-height:1.15;font-weight:600;color:#6f8695}
-  /* Cada tema: nombre, cifra, unidad y, debajo, el % que representa del total de ese tema (x.p, opcional) */
-  .dp-cel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
-  .dp-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0;padding:8px 5px;border:1px solid #e5e7eb;border-radius:10px}
-  .dp-l{display:flex;align-items:center;justify-content:center;min-height:2.3em;font-size:.75em;line-height:1.15;font-weight:600;color:#12303d;white-space:normal;overflow-wrap:anywhere}
-  .dp-c b{font-size:1.1em;line-height:1.15;color:#12303d;white-space:nowrap}
-  .dp-c small{font-size:.75em;line-height:1.2;color:#6f8695;white-space:nowrap}
-  .dp-p{align-self:stretch;margin-top:3px;padding-top:4px;border-top:1px solid #e5e7eb;font-size:.82em;line-height:1.2;font-weight:700;color:#12303d;white-space:nowrap}
-  .dp-mun{margin-top:14px;padding-top:12px;border-top:1px solid #e5e7eb;min-width:0;max-width:100%}
-  .dp-mh{margin:0 0 6px;font-size:1em;font-weight:700;line-height:1.2}
-  .dp-mun .gwrap{min-width:0;max-width:100%}
-  .dp-mun .gwrap>.ref{display:none}
-  .dp-mun .glist{height:auto!important;max-height:300px!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-gutter:stable}
-  .dp-mun .tr.g{padding:5px 6px;gap:2px 10px}
-  .dp-mun .tr.g .vl strong{font-size:16px}
-  .dp-mun .tr.g .nm{gap:3px;min-width:0}
-  .dp-mun .tr.g .nm>small{font-size:11.5px}
-  .dp-chips{display:flex;flex-wrap:wrap;gap:1px 10px;white-space:nowrap;font-size:12px;line-height:1.35;color:#6f8695}
-  .dp-chips b{color:#1b2f3d;font-weight:700}
-  .dp-chips i{font-style:normal;color:#6f8695}
-  .dp-src{display:block;margin-top:10px;font-size:.78em;line-height:1.3}
-  .dp-g svg{overflow:visible;width:100%;height:auto;display:block}
-  .dp-3{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}   /* gráficas: una debajo de otra */
-  .dp-mini{min-width:0}
-  .dp-mt{display:flex;align-items:baseline;gap:6px;margin:0 0 2px;font-size:.95em;font-weight:700;line-height:1.2;white-space:nowrap;min-width:0}
-  .dp-mn{overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .dp-mu{flex:none;font-size:.85em;font-weight:500;color:#6f8695}
-  .dp-ms{margin:2px 0 4px;font-size:.8em;line-height:1.2;color:#6f8695}
-  .dp-mini .gf{margin:0}
-  .dp-ley{margin:4px 0 0;font-size:.82em;line-height:1.3}
-  .top.dp .cl .clfoot,.top.dp .cl .head small:empty{display:none!important}
-  /* Celular: los botones salen de la tarjeta del selector y quedan debajo de ella; las 3 gráficas pasan a carrusel (deslizar) con puntos */
-  .dp-tabsm{display:none!important}
-  .dp-dots{display:none}
-  @media(max-width:600px){
-    body .top.dp .cl .fx-tabs{display:none!important}
-    body .top.dp>.dp-tabsm{display:flex!important;flex-wrap:nowrap;gap:6px;width:100%;box-sizing:border-box;margin:0;padding:0}
-    body .top.dp>.dp-tabsm button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:8px 10px!important}
-    body .top.dp .dp-3{display:flex!important;grid-template-columns:none!important;gap:12px;overflow-x:auto!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
-    body .top.dp .dp-3::-webkit-scrollbar{display:none}
-    body .top.dp .dp-3>.dp-mini{flex:0 0 100%!important;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
-    .dp-dots{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}
-    .dp-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#c5ced6;transition:width .2s,background .2s}
-    .dp-dots button[aria-current="true"]{width:22px;background:#13303f}}
-  /* dim.tres.tabs: botones sobre el selector (como Por tema); la vista inactiva se oculta y la activa ocupa el espacio de las dos tarjetas */
-  body .top.dp .car>.card.dp-off{display:none!important}
-  .top.dp>.cnav{display:none!important}
-  .top.dp .cl .fx-tabs{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 12px;width:100%;box-sizing:border-box}
-  body .top.dp .cl .fx-tabs button{flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:6px 8px!important}
-  @media(max-width:600px){.dp-mun .glist{max-height:230px!important}.dp-3{grid-template-columns:1fr;gap:8px}.dp-mt{min-height:0}}
-  @media(min-width:601px){
-    /* Misma disposición que Por tema: bloques a la izquierda (2/3), selector a la derecha (1/3); sin alturas fijas, para que nada quede recortado */
-    body .top.dp{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;grid-template-areas:"main sel"!important;gap:14px!important;direction:ltr!important;align-items:stretch!important;height:auto!important;max-height:none!important;overflow:visible!important}
-    body .top.dp>.cnav{display:none!important}
-    body .top.dp>.cl{grid-area:sel!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;box-sizing:border-box}
-    /* El selector se estira a la altura de la columna izquierda; su lista ocupa el resto y desplaza por dentro */
-    body .top.dp>.cl{display:flex!important;flex-direction:column!important}
-    body .top.dp .cl #lista{flex:1 1 0!important;height:auto!important;min-height:280px!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important}
-    body .top.dp>.carw{grid-area:main!important;display:block!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important}
-    body .top.dp .car{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;scroll-snap-type:none!important}
-    body .top.dp .car>.card{display:block!important;order:0!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;box-sizing:border-box;overflow:visible!important}
-    body .top.dp .car>.card.dp-g{padding-bottom:18px!important}
-    /* Margen superior equilibrado (ya lo fija sel-der) y aire inferior para que los paneles cierren limpios sobre el footer */
-    body[data-av-vista="dep"] #app{padding-bottom:32px!important;box-sizing:border-box}
-    body[data-av-vista="dep"] .top.dp{margin-bottom:28px!important}}`;
-  if (Object.values(dims).some(d => d.tres) && !document.getElementById('avTresCss')) { const s5 = document.createElement('style'); s5.id = 'avTresCss'; s5.textContent = TRES_CSS; document.head.appendChild(s5); }
   function tresRender() {
     const v = st.vista, c = dims[v];
     $('#app').innerHTML = `
@@ -1273,13 +702,13 @@ function init(cfg) {
       <small class="mute src">${h.com ? esc(h.com) + '<br>' : ''}${h.extra ? h.extra + '<br>' : ''}${esc(src)}${cfg.nota ? '<br>' + cfg.nota : ''}</small>`;
     // cfg.estandar (opcional): en Nacional, botones sobre el título: Trayectoria (fila 1) y Top de cada dimensión (fila 2). Siempre hay uno activo; el resto de fichas se oculta
     const modos = !enE && st.vista === 'gen' && cfg.estandar ? [{k: 'graf', lbl: 'Trayectoria'}, ...(cfg.nacNav ? nacDims() : K.filter(hayTop)).map(k => ({k, lbl: 'Top ' + (cfg.nacNav ? nacDef(k).plural : dims[k].topLbl || dims[k].plural)}))] : null;
-    if (modos && !modos.some(m => m.k === st.gm)) st.gm = 'graf';
+    if (modos && (nacHist() || !modos.some(m => m.k === st.gm))) st.gm = 'graf';
     const btnGm = m => `<button data-gm="${m.k}" aria-pressed="${st.gm === m.k}">${esc(m.lbl)}</button>`;
-    const tabsGm = modos && cfg.nacSolo && modos.length < 2 ? '' : modos && cfg.nacNav ? nacNavHtml() : modos ? `<div class="gmtabs" role="group" aria-label="Contenido de Nacional"><div class="tabs">${btnGm(modos[0])}</div>${modos.length > 1 ? `<div class="tabs">${modos.slice(1).map(btnGm).join('')}</div>` : ''}</div>` : '';
+    const tabsGm = modos && nacHist() ? '' : modos && cfg.nacSolo && modos.length < 2 ? '' : modos && cfg.nacNav ? nacNavHtml() : modos ? `<div class="gmtabs" role="group" aria-label="Contenido de Nacional"><div class="tabs">${btnGm(modos[0])}</div>${modos.length > 1 ? `<div class="tabs">${modos.slice(1).map(btnGm).join('')}</div>` : ''}</div>` : '';
     $('#hero').innerHTML = `${enE ? `<div class="kick kv"><span class="kk">${esc(c.kick)}</span><span class="kc">${esc(h.ttl)}</span></div>` : ''}${tabsH}${tabsGm}
       <div class="ttl">${esc(h.ttl)}</div>${cuerpo}`;
     if (modos && cfg.nacNav && $('#nbar')) $('#nbar').innerHTML = nacBarraBtns();   // escritorio: Historial + conmutador de dimensión como barra sobre el panel izquierdo (en celular siguen en el hero)
-    if (modos && $('#top')) { $('#top').dataset.gm = st.gm; if (cfg.nacNav) $('#top').dataset.nn = '1'; }   // el CSS (escritorio) acomoda el Top activo en el lugar de las gráficas
+    if (modos && $('#top')) { $('#top').dataset.gm = st.gm; if (cfg.nacNav && !nacHist()) $('#top').dataset.nn = '1'; }   // el CSS (escritorio) acomoda el Top activo en el lugar de las gráficas
     if (modos) document.querySelectorAll('.car > .cs1, .car > .cs2, .car > .ctop').forEach(x => {
       const ver = x.classList.contains('ctop') ? x.dataset.k === st.gm : st.gm === 'graf';
       if (ver) x.style.removeProperty('display'); else x.style.setProperty('display', 'none', 'important');
@@ -1357,6 +786,9 @@ function init(cfg) {
   //     cel: (x, D) => html de la 3.ª columna, nac: D => html de la fila fija "Total nacional" (opcional),
   //     pie: (D, {a, plural, its, k}) => texto bajo la tabla (opcional)}]}
   // El nombre de cada fila es un botón con data-e / data-v y la fila entera abre el detalle (listener de tr[data-rowbtn]); sin scroll horizontal.
+  // cfg.nacNav.soloHistorial (opcional): Nacional queda solo con el Historial (las dos gráficas + la tarjeta del indicador): sin la barra Historial | Ciudades | Divisiones ..., sin los botones del hero y sin las tablas por sección
+  // (esas viven en el botón General de cada sección, con dims[v].panelNac). Vale para escritorio y celular
+  const nacHist = () => !!(cfg.nacNav && cfg.nacNav.soloHistorial);
   const nacDef = k => (cfg.nacNav.def || {})[k] || dims[k];
   const nacItems = k => ((D.dimensiones || {})[nacDef(k).k] || {}).items || [];
   const nacDims = () => (cfg.nacNav.dims || K.filter(hayTop)).filter(k => nacDef(k) && nacItems(k).length);
@@ -1391,6 +823,9 @@ function init(cfg) {
       + (o.buscar ? `<p class="tbq-vacio mute" hidden>Ninguna coincide con la búsqueda.</p>` : '')
       + (o.pie ? `<p class="tpie">${o.pie}</p>` : '') + (o.nota ? `<small class="mute">${esc(o.nota)}</small>` : '') + `</div>`;
   }
+  // Panel derecho General (dims[v].panelNac): las preguntas de Nacional de la sección v; solo la elegida está activa mientras la izquierda muestra su tabla (st.dm === 'nac')
+  const panelPreg = v => { const M = nacMet(v), on = st.dm === 'nac'; return nacMets(v).map(m => `<button type="button" data-pn="${esc(m.k)}" aria-pressed="${on && m.k === M.k}">${esc(nacTxt(m.lbl))}</button>`).join(''); };
+  function nacPanelPaint(v) { const el = $('#heroNac'); if (el) { el.innerHTML = `<h3 class="cgt">${esc(nacDef(v).plural)} · ${esc(nacTxt(nacMet(v).lbl))}</h3>` + nacTablaHtml(v); nacFiltra(); } }
   const nrm = t => String(t == null ? '' : t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function nacFiltra() {   // aplica la búsqueda (st.tq: todas las palabras, sin tildes ni mayúsculas) y el filtro (st.tg) a las tablas con buscador
     const ps = nrm(st.tq).split(/\s+/).filter(Boolean), g = st.tg || '';
@@ -1458,7 +893,7 @@ function init(cfg) {
   // cfg.vistaDD (opcional): las pestañas del header (Nacional · Ciudades · ...) pasan, en escritorio, a un desplegable arriba del panel derecho (la tarjeta del indicador en Nacional, la lista en las demás vistas).
   // Las pestañas del header siguen en el HTML (celular las usa; ahí el desplegable se oculta) y definen las opciones.
   function vddHtml() {
-    if (!cfg.vistaDD) return '';
+    if (!cfg.vistaDD && !cfg.vistaBarra) return '';
     const bs = [...document.querySelectorAll('header.hd [data-vista]')].filter(x => x.style.display !== 'none'), cur = bs.find(x => x.dataset.vista === st.vista) || bs[0];
     if (bs.length < 2) return '';
     return `<div class="mdd vdd"><button type="button" class="mdd-btn" aria-haspopup="listbox" aria-expanded="false"><span>${esc(cur.textContent.trim())}</span><i class="mdd-ch" aria-hidden="true"></i></button>`
@@ -1650,9 +1085,25 @@ function init(cfg) {
     if (b.dataset.fvt != null) { st.fxv = b.dataset.fvt; focoPaint(); return; }   // pestañas del panel superior
     if (b.dataset.ftab != null) { st.fxt = +b.dataset.ftab; focoTray(); return; }   // pestañas de la trayectoria temporal (vista con foco)
     if (b.dataset.ctab != null) { st.ctab = b.dataset.ctab; comboPaint(); return; }   // pestañas de la tarjeta superior (combo)
-    if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; st.ctab = 'serie'; st.fxt = 0; st.fxv = '12m'; st.dtab = 'mes'; st.dm = 'tray'; render(); $('#app').scrollTo({top: 0}); return; }
+    if (b.dataset.vista) { if (b.dataset.vista === st.vista) return; st.vista = b.dataset.vista; st.htab = 'ent'; st.ctab = 'serie'; st.fxt = 0; st.fxv = '12m'; st.dtab = 'mes'; st.dm = 'tray'; st.cl = 'lista'; render(); $('#app').scrollTo({top: 0}); return; }
+    if (b.dataset.cl != null) {   // General | Por <sección> en el panel derecho (dims[v].panelNac)
+      const nuevo = b.dataset.cl === 'menu' ? 'menu' : 'lista'; if (nuevo === (st.cl === 'menu' ? 'menu' : 'lista')) return;
+      st.cl = nuevo; const t = $('#top'); if (t) t.dataset.cl = st.cl;
+      if (nuevo === 'menu') {   // General: se oculta la barra de la izquierda y carga la primera pregunta (¿Cómo quedaron en <mes>?) con la tabla de Nacional de la sección
+        const m = nacMets(st.vista)[0]; if (m) { st.nm = m.k; st.dm = 'nac'; if (t) t.dataset.dm = 'nac'; nacPanelPaint(st.vista); }
+      } else if (st.dm === 'nac') { st.dm = 'tray'; if (t) t.dataset.dm = 'tray'; }   // Por <sección>: reaparece la barra y la izquierda vuelve a Trayectoria
+      document.querySelectorAll('button[data-dm]').forEach(x => x.setAttribute('aria-pressed', x.dataset.dm === st.dm));
+      document.querySelectorAll('button[data-cl]').forEach(x => x.setAttribute('aria-pressed', x.dataset.cl === st.cl));
+      document.querySelectorAll('.cl .pn button').forEach(x => x.setAttribute('aria-pressed', st.dm === 'nac' && x.dataset.pn === st.nm));
+      return; }
+    if (b.dataset.pn != null) {   // pregunta del menú General (dims[v].panelNac): la izquierda muestra la tabla de Nacional de la sección con esa medida
+      st.nm = b.dataset.pn; st.dm = 'nac'; const t = $('#top'); if (t) t.dataset.dm = 'nac';
+      document.querySelectorAll('button[data-dm]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      document.querySelectorAll('.cl .pn button').forEach(x => x.setAttribute('aria-pressed', x.dataset.pn === st.nm));
+      nacPanelPaint(st.vista); return; }
     if (b.dataset.dm != null) {   // Trayectoria / Último mes procesado (vistas por dimensión con dims[v].trayMes)
       st.dm = b.dataset.dm; const t = $('#top'); if (t) t.dataset.dm = st.dm;
+      document.querySelectorAll('.cl .pn button').forEach(x => x.setAttribute('aria-pressed', 'false'));
       document.querySelectorAll('button[data-dm]').forEach(x => x.setAttribute('aria-pressed', x.dataset.dm === st.dm)); return; }
     if (cfg.medidas && b.dataset.nm != null) {   // menú de medidas sobre el listado (dims[v].medidas)
       st.nm = b.dataset.nm; if (medOn(st.vista)) { lista(); const n = document.querySelector(`#mmenu button[data-nm="${st.nm}"]`); if (n) n.focus({preventScroll: true}); } return; }
@@ -1666,10 +1117,13 @@ function init(cfg) {
     if (b.dataset.htab) { st.htab = b.dataset.htab; hero(); const c = $('.car'); if (c) c.scrollTo({left: 0, behavior: 'smooth'}); return; }
     if (b.dataset.e != null) {
       const v = b.dataset.v || st.vista;   // desde los Top de Nacional se abre el detalle en la pestaña de esa dimensión
+      if (st.dm === 'nac' && st.vista === v) { st.dm = 'tray'; st.cl = 'lista'; st._sc = true; const t = $('#top'); if (t) { t.dataset.dm = 'tray'; t.dataset.cl = 'lista'; }   // elegir un ítem de la tabla de Nacional: reaparece la barra, el panel derecho pasa a la lista (con el ítem resaltado) y la izquierda vuelve a las gráficas
+        document.querySelectorAll('button[data-dm]').forEach(x => x.setAttribute('aria-pressed', x.dataset.dm === 'tray')); document.querySelectorAll('button[data-cl]').forEach(x => x.setAttribute('aria-pressed', x.dataset.cl === 'lista')); document.querySelectorAll('.cl .pn button').forEach(x => x.setAttribute('aria-pressed', 'false')); }
       st.sel[v] = entSerie(v, items(v)[b.dataset.e]); st.htab = 'ent'; st.ctab = 'serie';
-      if (st.vista !== v) { st.vista = v; st.dm = 'tray'; render(); $('#app').scrollTo({top: 0}); return; }
+      if (st.vista !== v) { st.vista = v; st.dm = 'tray'; st.cl = 'lista'; render(); $('#app').scrollTo({top: 0}); return; }
     } else return;
     marcar(); hero(); serie();
+    if (st._sc) { st._sc = false; const r = $('#lista [aria-pressed=true]'); if (r && r.scrollIntoView) r.scrollIntoView({block: 'nearest'}); }
   });
   document.addEventListener('input', e => { if (e.target.matches && e.target.matches('input[data-tq]')) { st.tq = e.target.value; nacFiltra(); } });   // buscador de las tablas de Nacional (dims[k].buscar)
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('select[data-tg]')) { st.tg = e.target.value; nacFiltra(); } });
@@ -1680,5 +1134,957 @@ function init(cfg) {
     marcar(); hero(); serie();
   });
 }
-window.AV = {init, esc, fmt, sg, cls, flecha, nm, vp, carNav};
+return {init, esc, fmt, sg, cls, flecha, nm, vp, carNav};
+})();
+
+const PAGINAS = {};
+
+/* ===================== PÁGINA: economia ===================== */
+PAGINAS.economia = function () {
+/* ===================== 2. CONFIGURACIÓN ===================== */
+const {fmt, sg, cls, flecha, nm, vp, esc} = AV;
+const SEC = {primarias: 'Primarias', secundarias: 'Secundarias', terciarias: 'Terciarias'};
+const secTxt = s => SEC[s] || s;
+
+// Fila del índice ISE dentro del panel del indicador
+const idx = v => v == null ? '' : `<div><span class="mute">Índice ISE</span><b>${fmt(v)}</b></div>`;
+// Filas del panel de un sector o una actividad
+const filasEnt = x => idx(x.indice) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
+  + (x.brecha_vs_total != null ? vp('Frente al total', x.brecha_vs_total, sg(x.brecha_vs_total)) : '');
+
+// Gráfica propia de Economía (el motor la usa vía cfg.graf).
+// campo = 'indice' grafica el nivel del índice ISE; 'var' grafica el crecimiento anual (%) y pinta cada punto por su signo; por defecto la tasa anual ('valor', %)
+function grafica(d, mm, campo = 'valor') {
+  if (d.length < 2) return '<p class="mute">Sin datos suficientes.</p>';
+  const ix = campo === 'indice' && d.every(p => p.indice != null);   // si el JSON aún no trae 'indice', vuelve a la tasa anual
+  const vr = campo === 'var' && !mm;
+  const val = p => ix ? p.indice : p.valor;
+  const hace = p => ix ? p.indice_hace_12 : p.valor_hace_12;
+  const dif = p => ix ? (p.indice_hace_12 == null ? null : p.indice - p.indice_hace_12) : p.var_anual_pp;
+  const u = ix ? '' : ' %', ud = ix ? 'pts' : 'pp';
+  const W = 520, H = 190, L = mm ? 40 : 24, R = mm ? 40 : 24, T = 30, B = mm ? 58 : 34, paso = d.length > 13 ? Math.ceil(d.length / 8) : 1;
+  const vs = d.map(val), mn = Math.min(...vs), mx = Math.max(...vs), pad = (mx - mn || 1) * .25;
+  const x = i => L + i * (W - L - R) / (d.length - 1), y = v => T + (H - T - B) * (1 - (v - (mn - pad)) / (mx - mn + 2 * pad));
+  const col = n => n > 0.004 ? 'var(--up-l)' : n < -0.004 ? 'var(--dn-l)' : 'var(--ink)';
+  const colT = n => n > 0.004 ? 'var(--up-t)' : n < -0.004 ? 'var(--dn-t)' : 'var(--ink)';
+  let seg = '', pts = '', lab = '';
+  // 12 meses: si cada punto trae var_anual_pp (cambio vs. el mismo mes del año anterior), la línea va neutra y el color lo ponen los puntos
+  const yoy = !mm && d.some(p => dif(p) != null);
+  const zl = (mn - pad < 0 && mx + pad > 0) ? `<line x1="${L}" y1="${y(0)}" x2="${W - R}" y2="${y(0)}" stroke="#b8c6cd" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${L}" y="${y(0) - 5}" font-size="12">0</text>` : '';
+  d.forEach((p, i) => {
+    if (i) seg += `<line x1="${x(i - 1)}" y1="${y(val(d[i - 1]))}" x2="${x(i)}" y2="${y(val(p))}" stroke="${yoy ? '#aebfc8' : val(p) > val(d[i - 1]) ? 'var(--up-l)' : 'var(--dn-l)'}" stroke-width="${yoy ? 3 : 3.5}" stroke-linecap="round"/>`;
+    const ult = i === d.length - 1;
+    const cp = (mm || vr) && p.valor != null ? col(p.valor) : yoy && dif(p) != null ? col(dif(p)) : null;
+    const tip = yoy && hace(p) != null ? `<title>${esc(p.mes)} ${p.anio}: ${fmt(val(p))}${u} · hace un año: ${fmt(hace(p))}${u} (${sg(dif(p))} ${ud})</title>` : '';
+    pts += `<circle cx="${x(i)}" cy="${y(val(p))}" r="${ult ? 7 : 4.5}" fill="${ult ? '#fff' : cp || 'var(--ink)'}" stroke="${ult ? cp || 'var(--acc)' : 'none'}" stroke-width="3.5">${tip}</circle>`;
+    if (mm || vr || i === 0 || ult || val(p) === mx || val(p) === mn) {
+      const bajo = vr && !ult && val(p) <= Math.min(i ? val(d[i - 1]) : Infinity, i < d.length - 1 ? val(d[i + 1]) : Infinity);   // mínimo local: la cifra va debajo del punto
+      lab += `<text class="v" x="${x(i)}" y="${y(val(p)) + (bajo ? 22 : -12)}" text-anchor="${i === 0 ? 'start' : ult ? 'end' : 'middle'}"${vr ? ` style="fill:${colT(val(p))};font-size:14px"` : ''}>${fmt(val(p))}</text>`;
+    }
+    if ((d.length - 1 - i) % paso === 0) lab += `<text x="${x(i)}" y="${mm ? H - 30 : H - 8}" text-anchor="middle">${mm ? p.anio : esc(p.mes)}</text>`;
+    if (mm && p.valor != null) lab += `<text class="v" x="${x(i)}" y="${H - 9}" text-anchor="middle" style="fill:${colT(p.valor)};font-size:15px">${sg(p.valor)} %</text>`;
+  });
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Serie de ${mm ? 'años' : 'meses'}">${zl}${seg}${pts}${lab}</svg>`;
+  const nota = t => `<p class="ref" style="margin:2px 0 0;font-size:13px">${t}</p>`;
+  if (mm && d.some(p => p.valor != null)) return `<div class="gf">${svg}${nota('Cifra sobre cada punto: índice ISE · debajo del año: variación anual (frente al mismo mes del año anterior)')}</div>`;
+  if (vr) return `<div class="gf">${svg}${nota('<span class="up">●</span> crecimiento anual positivo &nbsp; <span class="dn">●</span> negativo &nbsp; (cifras en %)')}</div>`;
+  return yoy ? `<div class="gf">${svg}${nota('<span class="up">●</span> por encima del mismo mes del año anterior &nbsp; <span class="dn">●</span> por debajo')}</div>` : svg;
+}
+
+AV.init({
+  estandar: true, vistaBarra: true,   // botones Trayectoria | Top ... en Total y disposición estándar de escritorio (como inflación)
+  ind: 'economia', title: 'Economía', docTitle: 'Economía', nacTitle: 'Total economía',
+  deltaMes: D => D.hero.cambio_mes_pp,
+  g: {dec: 2, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: false},
+  prevTitle: 'Crecimiento anual de meses anteriores · vs. hace un año',
+  nota: 'Variaciones en pp = puntos porcentuales',
+  esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*(desempleo|inflaci[oó]n|costo de vida)\s+nacional\b/i.test(x.titulo || '') || /^\s*crecimiento de la econom[ií]a/i.test(x.titulo || ''),
+  esVarMes: x => /(variacion|var)_(del_)?(mes|mensual)|^mensual$/i.test(x.tipo || '') || /^\s*variaci[oó]n\s+(del\s+)?mes\b/i.test(x.titulo || ''),
+  nac: D => { const h = D.hero; return {ttl: 'Crecimiento de la economía', big: fmt(h.crecimiento_anual), unit: '%', bigCls: cls(h.crecimiento_anual), com: h.comentario_popular,
+    filas: idx(h.indice) + (h.cambio_mes_pp != null ? vp('Vs. mes anterior', h.cambio_mes_pp, sg(h.cambio_mes_pp)) : '')}; },
+  graf: (d, mm, ctx) => ctx === 'nac' ? grafica(d, mm, mm ? 'indice' : 'var') : grafica(d, mm),
+  dims: {
+    sec: {
+      k: 'sectores', una: 'Sector', plural: 'Sectores', ning: 'Ningún sector', titulo: 'Por sector', medida: 'Crecimiento anual', kick: 'Crecimiento por sector',
+      ref: D => ((D.dimensiones.sectores || {}).referencias || []).map(r => `${esc(r.nombre)}: ${fmt(r.var_anual)} %`).join(' · '),
+      nom: x => nm(x.sector), val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
+      ord: (a, b) => a.puesto_anual - b.puesto_anual, serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`, top: true,
+      topTxt: {up: 'aceleraron', dn: 'se desaceleraron', upS: 'aceleró', dnS: 'se desaceleró'},
+      hero: x => ({ttl: nm(x.sector), big: fmt(x.var_anual), unit: '%', bigCls: cls(x.var_anual), com: x.comentario_popular, filas: filasEnt(x)}),
+      // Las actividades del sector van en la pestaña "Actividades" del panel (ficha propia en celular)
+      hijos: {label: 'Actividades', nota: 'Crecimiento anual de cada actividad; debajo, cambio frente a hace un año en pp (puntos porcentuales).',
+        get: x => { const gs = [...(x.actividades || [])].sort((a, b) => b.var_anual - a.var_anual), mx = Math.max(...gs.map(g => Math.abs(g.var_anual)), .01);
+          return gs.map(g => ({nombre: g.actividad, valTxt: fmt(g.var_anual) + ' %', val: g.var_anual, bar: g.var_anual, delta: g.var_anual_pp, sub: `${flecha(g.var_anual_pp)} ${sg(g.var_anual_pp)} pp`, w: 100 * Math.abs(g.var_anual) / mx})); }}
+    },
+    act: {
+      k: 'actividades', una: 'Actividad', plural: 'Actividades', ning: 'Ninguna actividad', titulo: 'Por actividad', medida: 'Crecimiento anual', kick: 'Crecimiento por actividad',
+      ref: D => ((D.dimensiones.actividades || {}).referencias || []).map(r => `${esc(r.nombre)}: ${fmt(r.var_anual)} %`).join(' · '),
+      nom: x => x.actividad, sub: x => secTxt(x.sector), val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
+      ord: (a, b) => a.puesto_anual - b.puesto_anual, serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`, top: true,
+      topTxt: {up: 'aceleraron', dn: 'se desaceleraron', upS: 'aceleró', dnS: 'se desaceleró'},
+      hero: x => ({ttl: x.actividad, big: fmt(x.var_anual), unit: '%', bigCls: cls(x.var_anual), com: x.comentario_popular, extra: `Sector: ${esc(secTxt(x.sector))}`, filas: filasEnt(x)})
+    }
+  }
+});
+
+};
+
+/* ===================== PÁGINA: inflacion ===================== */
+PAGINAS.inflacion = function () {
+/* ===================== 2. CONFIGURACIÓN ===================== */
+const {fmt, sg, cls, flecha, nm, vp, esc} = AV;
+const pp = v => vp('', v, '').replace('<span class="mute"></span>', '');
+
+// ---- Nacional: tablas compactas de 3 columnas (Divisiones y Ciudades) según la medida elegida en el menú ----
+// El signo y el "igual" salen del valor redondeado a 2 decimales: lo que se lee (0,00) coincide con la marca (■), sin "−0,00".
+const r2 = v => v == null ? null : Math.round(v * 100) / 100;
+const NA = '<span class="mute">—</span>';
+const celPP = (v, u = '') => { const r = r2(v); return r == null ? NA : `<span class="${cls(r)}">${flecha(r)} ${sg(r)}${u}</span>`; };
+const sub = t => `<small class="mute">${t}</small>`;
+// Nombres largos de subclases (hay descripciones de más de 200 caracteres): se acortan en tablas y listas; el nombre completo queda en la ficha
+const corto = (t, n = 72) => { t = String(t || ''); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '').replace(/[\s,;:(.\-–]+$/, '') + '…'; };
+const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+const abrev = m => m.slice(0, 3);   // Septiembre -> Sep
+const mesAct = D => { const p = D.periodo || {}; return p.mes_num ? MESES[p.mes_num - 1] : String(p.mes_nombre || p.etiqueta || 'Último mes').trim().split(/\s+/)[0]; };
+const mesPrev = D => { const p = D.periodo || {}; return p.mes_num ? MESES[(p.mes_num + 10) % 12] : 'Mes anterior'; };
+const vent = a => (a && a.ventana_meses) || 4;
+const ampAny = D => ((D.dimensiones.grupos || D.dimensiones.divisiones || {}).amplitud) || {};   // la ventana y el cambio nacional son los mismos en todas las dimensiones
+const brecha = x => x.brecha_vs_total != null ? x.brecha_vs_total : x.brecha_vs_nacional;   // divisiones | ciudades
+const vb = (n, s, p) => n === 1 ? s : p;                                                      // concordancia: 1 sube / 2 suben
+const celTasa = x => `<strong>${fmt(x.var_anual)} %</strong>` + sub(`mes ${fmt(x.var_mensual)} %`);
+const tasaNac = D => `<strong>${fmt(D.hero.tasa_inflacion)} %</strong>` + sub(`mes ${fmt(D.hero.variacion_mensual)} %`);
+
+// Filas del cruce "últimos N meses": de mayor a menor cambio; los que no tienen dato (falta el mes T-N) van al final con "—"
+const celdasVentana = rows => rows.sort((a, b) => a.cv == null || b.cv == null ? (a.cv == null) - (b.cv == null) : b.cv - a.cv)
+  .map(r => ({nombre: r.nombre, abre: r.abre, cel: celPP(r.cv, ' pp')}));
+
+// Nacional: [Historial] · [Ciudades | Divisiones | Grupos | Subclases] · desplegable con las 4 preguntas; la tabla de la medida elegida va a la izquierda
+const nacNav = {
+  historial: 'Historial',
+  soloHistorial: true,   // Nacional queda solo con el Historial: las tablas por sección viven en el botón General de cada sección
+  dims: ['ciu', 'div', 'gru', 'sub'],   // el conmutador de Nacional alterna Ciudades · Divisiones · Grupos · Subclases; cada fila abre la ficha en su pestaña
+  nota: 'Toca una fila para ver el detalle. pp = puntos porcentuales.',
+  metricas: [
+    {k: 'inf', lbl: D => `¿Cómo quedaron en ${mesAct(D)}?`, h3: 'Inflación anual',
+      ord: (a, b, c) => c.ord(a, b),                                   // por puesto (var_anual de mayor a menor)
+      puesto: x => x.puesto_anual != null ? x.puesto_anual : x.puesto_tasa,
+      cel: x => `<strong>${fmt(x.var_anual)} %</strong>` + sub(`mes ${fmt(x.var_mensual)} %`),
+      nac: D => tasaNac(D),
+      pie: (D, {a, plural}) => a.n_mens ? `${a.n_mens_sobre} de ${a.n_mens} ${plural} ${vb(a.n_mens_sobre, 'supera', 'superan')} la variación mensual nacional (${fmt(D.hero.variacion_mensual)} %).` : ''},
+    {k: 'mes', lbl: D => `¿Cuánto subieron de ${abrev(mesPrev(D))} a ${abrev(mesAct(D))}?`, h3: 'Cambio del mes',
+      val: x => x.cambio_mes_pp,
+      cel: x => celPP(x.cambio_mes_pp, ' pp') + sub(`anual ${fmt(x.var_anual)} %`),
+      nac: D => celPP(D.hero.cambio_mes_pp, ' pp') + sub(`anual ${fmt(D.hero.tasa_inflacion)} %`),
+      pie: (D, {a, plural}) => a.n_cmp ? `${a.n_sube} de ${a.n_cmp} ${plural} ${vb(a.n_sube, 'sube', 'suben')} su tasa anual frente al mes anterior y ${a.n_baja} ${vb(a.n_baja, 'baja', 'bajan')} (cambios de ${fmt(a.banda_pp)} pp o más).` : ''},
+    {k: 'ven', lbl: D => `¿Cuánto subieron en los últimos ${vent(ampAny(D))} meses?`, h3: (D, a) => `Cambio (${vent(a)} meses)`,
+      val: x => x.cambio_ventana_pp,
+      cel: x => celPP(x.cambio_ventana_pp, ' pp'),
+      nac: D => celPP(ampAny(D).nac_cambio_ventana_pp, ' pp'),
+      pie: (D, {its, plural}) => { const n = its.filter(x => x.a_contrapelo).length; return n ? `${n} ${plural} ${vb(n, 'va', 'van')} a contrapelo del total nacional en este período.` : ''; }},
+    {k: 'nac', lbl: 'Brecha frente al promedio nacional', h3: 'Vs. nacional',
+      val: x => brecha(x),
+      cel: x => celPP(brecha(x), ' pp') + sub(`anual ${fmt(x.var_anual)} %`),
+      pie: (D, {a, plural}) => a.n_brecha ? `${a.n_anual_sobre} de ${a.n_brecha} ${plural} ${vb(a.n_anual_sobre, 'está', 'están')} por encima de la tasa anual nacional (${fmt(D.hero.tasa_inflacion)} %).` : ''},
+    // Solo en Subclases (dims): cuánto aporta cada una, en puntos porcentuales, a la inflación anual (las contribuciones suman la tasa nacional, salvo redondeo)
+    {k: 'con', dims: ['sub'], lbl: '¿Cuánto aporta cada una a la inflación?', h3: 'Aporte (pp)',
+      val: x => x.contrib_anual_pp,
+      puesto: x => x.puesto_contribucion,
+      cel: x => celPP(x.contrib_anual_pp, ' pp') + sub(`anual ${fmt(x.var_anual)} %`),
+      nac: D => `<strong>${fmt(D.hero.tasa_inflacion)} %</strong>` + sub('suma de las subclases'),
+      pie: (D, {its}) => { const t = its.filter(x => x.contrib_anual_pp != null).sort((p, q) => q.contrib_anual_pp - p.contrib_anual_pp).slice(0, 10);
+        return t.length < 10 ? '' : `Las 10 subclases que más aportan suman ${fmt(t.reduce((s, x) => s + x.contrib_anual_pp, 0))} pp de los ${fmt(D.hero.tasa_inflacion)} % de la inflación anual.`; }}
+  ]
+};
+
+AV.init({
+  ind: 'inflacion', title: 'Costo de Vida', docTitle: 'Inflación', nacTitle: 'Nacional',
+  deltaMes: D => D.hero.cambio_mes_pp,
+  g: {dec: 2, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: true,
+    por: {nac: {alto: 190}, div: {alto: 190}, ciu: {alto: 190}, gru: {alto: 190}, sub: {alto: 190}}},   // gráficas de Nacional más bajas (mismo alto que en celular), como en Por tema
+  // Nacional: panel derecho con [Historial] · [Ciudades | Divisiones | Grupos | Subclases] · desplegable de las preguntas; a la izquierda, las gráficas (Historial) o la tabla compacta de la medida. Ciudades, Divisiones, Grupos y Subclases: listado simple
+  estandar: true, vistaDD: true,   // vistaDD: las pestañas del header pasan a un desplegable sobre el panel derecho (escritorio)
+  nacNav,
+  nota: 'Variaciones en pp = puntos porcentuales',
+  esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*(inflaci[oó]n|costo de vida)\s+nacional\b/i.test(x.titulo || ''),
+  esVarMes: x => /(variacion|var)_(del_)?(mes|mensual)|^mensual$/i.test(x.tipo || '') || /^\s*variaci[oó]n\s+(del\s+)?mes\b/i.test(x.titulo || ''),
+  nac: D => { const h = D.hero; return {
+    ttl: 'Inflación nacional', big: fmt(h.tasa_inflacion), unit: '%', com: h.comentario_popular,
+    filas: ''}; },   // sin sub-métricas: el panel derecho queda con la cifra nacional y la lista de componentes
+  dims: {
+    div: {
+      panelNac: true, k: 'divisiones', una: 'División', plural: 'Divisiones', ning: 'Ninguna división', titulo: 'Por división', medida: 'Inflación anual', kick: 'Inflación por división de gasto',
+      ref: D => `Total nacional: ${fmt(D.hero.tasa_inflacion)} %`,
+      nom: x => nm(x.division), val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
+      ord: (a, b) => a.puesto_anual - b.puesto_anual, serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`,
+      hero: x => ({ttl: nm(x.division), big: fmt(x.var_anual), unit: '%', com: x.comentario_popular,
+        filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
+          + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
+          + vp('Frente al total nacional', x.brecha_vs_total, sg(x.brecha_vs_total))}),
+      // Botones sobre la lista: Trayectoria (Últimos 12 meses + Mismo mes por año) y el mes (ficha + lista)
+      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }},
+      // Botón "Ciudades · últimos 4 meses": cuánto subió la división elegida en cada ciudad en la ventana (divisiones[].ciudades[].cambio_ventana_pp)
+      ventana: {lbl: D => `Ciudades · últimos ${vent(ampAny(D))} meses`, plural: 'Ciudades', una: 'Ciudad', h3: D => `Cambio (${vent(ampAny(D))} meses)`,
+        nota: 'Cambio de la inflación anual de la división en cada ciudad, en pp. Toca una fila para ver la ciudad.',
+        get: (d, D) => celdasVentana((d.ciudades || []).map(c => ({nombre: c.ciudad, cv: c.cambio_ventana_pp, abre: {v: 'ciu', e: ((D.dimensiones.ciudades || {}).items || []).findIndex(x => x.ciudad === c.ciudad)}}))),
+        ref: d => ({nom: 'Total nacional', cel: celPP(d.cambio_ventana_pp, ' pp')})},
+      // Botón "Ciudades": la inflación de la división elegida en cada ciudad (divisiones[].ciudades); cada fila abre la ficha de esa ciudad
+      cruce: {lbl: 'Ciudades', plural: 'Ciudades', una: 'Ciudad', h3: 'Inflación anual',
+        nota: 'Inflación anual de la división en cada ciudad; debajo, la variación del mes. Toca una fila para ver la ciudad.',
+        get: (d, D) => (d.ciudades || []).map(c => ({nombre: c.ciudad, cel: celTasa(c), abre: {v: 'ciu', e: ((D.dimensiones.ciudades || {}).items || []).findIndex(x => x.ciudad === c.ciudad)}})),
+        ref: d => ({nom: 'Total nacional', cel: celTasa(d)})},
+      hijos: {label: 'Grupos', nota: 'Variación anual de cada grupo; debajo, cambio frente a hace un año en pp (puntos porcentuales).',
+        get: x => { const gs = [...(x.grupos || [])].sort((a, b) => b.var_anual - a.var_anual), mx = Math.max(...gs.map(g => Math.abs(g.var_anual)), .01);
+          return gs.map(g => ({nombre: nm(g.grupo), valTxt: fmt(g.var_anual) + ' %', delta: g.var_anual_pp, sub: `${flecha(g.var_anual_pp)} ${sg(g.var_anual_pp)} pp`, w: 100 * Math.abs(g.var_anual) / mx})); }}
+    },
+    ciu: {
+      panelNac: true, k: 'ciudades', una: 'Ciudad', plural: 'Ciudades', ning: 'Ninguna ciudad', titulo: 'Por ciudad', medida: 'Inflación anual', kick: 'Inflación por ciudad',
+      ref: D => { const r = ((D.dimensiones.ciudades || {}).referencias || []).filter(r => /nacional/i.test(r.nombre)); return r.map(r => `${esc(r.nombre)}: ${fmt(r.var_anual)} %`).join(' · '); },
+      nom: x => x.ciudad, val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
+      ord: (a, b) => a.puesto_tasa - b.puesto_tasa, serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`,
+      hero: x => ({ttl: x.ciudad, big: fmt(x.var_anual), unit: '%', com: x.comentario_popular,
+        filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
+          + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
+          + vp('Frente al total nacional', x.brecha_vs_nacional, sg(x.brecha_vs_nacional))}),
+      // Botones sobre la lista: Trayectoria (Últimos 12 meses + Mismo mes por año) y el mes (ficha + lista)
+      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }},
+      // Botón "Divisiones · últimos 4 meses": cuánto subió cada división en la ciudad elegida en la ventana (ciudades[].divisiones[].cambio_ventana_pp)
+      ventana: {lbl: D => `Divisiones · últimos ${vent(ampAny(D))} meses`, plural: 'Divisiones', una: 'División', h3: D => `Cambio (${vent(ampAny(D))} meses)`,
+        nota: 'Cambio de la inflación anual de cada división en la ciudad, en pp. Toca una fila para ver la división.',
+        get: (c, D) => celdasVentana((c.divisiones || []).map(x => ({nombre: nm(x.division), cv: x.cambio_ventana_pp, abre: {v: 'div', e: ((D.dimensiones.divisiones || {}).items || []).findIndex(d => d.codigo === x.codigo)}}))),
+        ref: c => ({nom: 'Total ' + c.ciudad, cel: celPP(c.cambio_ventana_pp, ' pp')})},
+      // Botón "Divisiones": la inflación de cada división en la ciudad elegida (ciudades[].divisiones); cada fila abre la ficha de esa división (si el nombre cruzó con la tabla de divisiones)
+      cruce: {lbl: 'Divisiones', plural: 'Divisiones', una: 'División', h3: 'Inflación anual',
+        nota: 'Inflación anual de cada división en la ciudad; debajo, la variación del mes. Toca una fila para ver la división.',
+        get: (c, D) => (c.divisiones || []).map(x => ({nombre: nm(x.division), cel: celTasa(x), abre: {v: 'div', e: ((D.dimensiones.divisiones || {}).items || []).findIndex(d => d.codigo === x.codigo)}})),
+        ref: c => ({nom: 'Total ' + c.ciudad, cel: celTasa(c)})},
+      // Dato que ya venía en el JSON y no se mostraba: la inflación de cada división dentro de la ciudad
+      hijos: {label: 'Divisiones', nota: 'Inflación anual de cada división de gasto en la ciudad; debajo, la variación del mes.',
+        get: x => { const ds = [...(x.divisiones || [])].sort((a, b) => b.var_anual - a.var_anual), mx = Math.max(...ds.map(g => Math.abs(g.var_anual)), .01);
+          return ds.map(g => ({nombre: nm(g.division), valTxt: fmt(g.var_anual) + ' %', sub: `mes ${fmt(g.var_mensual)} %`, w: 100 * Math.abs(g.var_anual) / mx})); }}
+    },
+    gru: {
+      panelNac: true, k: 'grupos', una: 'Grupo', plural: 'Grupos', ning: 'Ningún grupo', titulo: 'Por grupo', medida: 'Inflación anual', kick: 'Inflación por grupo de gasto',
+      ref: D => `Total nacional: ${fmt(D.hero.tasa_inflacion)} %`,
+      nom: x => nm(x.grupo), sub: x => nm(x.division),   // la división va como línea pequeña: el nombre del grupo solo es ambiguo
+      val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
+      ord: (a, b) => (a.puesto_anual == null ? 1e9 : a.puesto_anual) - (b.puesto_anual == null ? 1e9 : b.puesto_anual),
+      serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`,
+      hero: (x, D) => { const i = ((D.dimensiones.divisiones || {}).items || []).findIndex(d => d.codigo === x.division_codigo);
+        return {ttl: nm(x.grupo), big: fmt(x.var_anual), unit: '%', com: x.comentario_popular,
+        filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
+          + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
+          + vp('Frente al total nacional', brecha(x), sg(brecha(x)))
+          + `<div><span class="mute">División</span><b>${i >= 0 ? `<button type="button" class="dlink" data-e="${i}" data-v="div" title="Ver el detalle de la división">${esc(nm(x.division))}</button>` : esc(nm(x.division))}</b></div>`}; },   // el grupo abre la ficha de su división
+      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }}
+    },
+    sub: {
+      panelNac: true, k: 'subclases', una: 'Subclase', plural: 'Subclases', ning: 'Ninguna subclase', titulo: 'Por subclase', medida: 'Inflación anual', kick: 'Inflación por subclase de gasto',
+      ref: D => `Total nacional: ${fmt(D.hero.tasa_inflacion)} %`,
+      nom: x => corto(nm(x.subclase)), sub: x => corto(nm(x.grupo), 60),   // el grupo va como línea pequeña; el nombre completo de la subclase (a veces de más de 200 caracteres) queda en la ficha
+      val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
+      ord: (a, b) => (a.puesto_anual == null ? 1e9 : a.puesto_anual) - (b.puesto_anual == null ? 1e9 : b.puesto_anual),
+      serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`,
+      // Buscador + filtro por división sobre la tabla de Nacional (188 filas): el texto busca en subclase, grupo y división, sin tildes ni mayúsculas
+      buscar: {ph: 'Buscar subclase, grupo o división…', aria: 'Buscar subclases', todas: 'Todas las divisiones',
+        q: x => `${x.subclase} ${x.grupo} ${x.division}`, g: x => x.division_codigo, gl: x => nm(x.division)},
+      hero: (x, D) => { const ig = ((D.dimensiones.grupos || {}).items || []).findIndex(g => g.codigo === x.grupo_codigo), id = ((D.dimensiones.divisiones || {}).items || []).findIndex(d => d.codigo === x.division_codigo),
+          lk = (i, v, t, ttl) => i >= 0 ? `<button type="button" class="dlink" data-e="${i}" data-v="${v}" title="${ttl}">${esc(nm(t))}</button>` : esc(nm(t)),
+          largo = nm(x.subclase) !== corto(nm(x.subclase), 90);
+        return {ttl: corto(nm(x.subclase), 90), big: fmt(x.var_anual), unit: '%', com: x.comentario_popular,
+        filas: `<div><span class="mute">Variación del mes</span><b>${fmt(x.var_mensual)} %</b></div>`
+          + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
+          + vp('Frente al total nacional', brecha(x), sg(brecha(x)))
+          + `<div><span class="mute">Acumulada en el año</span><b>${fmt(x.var_acumulada)} %</b></div>`
+          + `<div><span class="mute">Aporte a la inflación anual</span><b>${fmt(x.contrib_anual_pp)} pp</b></div>`
+          + `<div><span class="mute">Aporte del mes</span><b>${fmt(x.contrib_mensual_pp)} pp</b></div>`
+          + `<div><span class="mute">Grupo</span><b>${lk(ig, 'gru', x.grupo, 'Ver el detalle del grupo')}</b></div>`   // la subclase abre la ficha de su grupo y de su división
+          + `<div><span class="mute">División</span><b>${lk(id, 'div', x.division, 'Ver el detalle de la división')}</b></div>`
+          + (largo ? `<div><span class="mute">Descripción</span><b>${esc(nm(x.subclase))}</b></div>` : '')}; },
+      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }}
+    }
+  }
+});
+
+};
+
+/* ===================== PÁGINA: narcotrafico ===================== */
+PAGINAS.narcotrafico = function () {
+/* ===================== 2. CONFIGURACIÓN ===================== */
+const {fmt, sg, cls, flecha, vp, esc} = AV;
+// Unidad base: toneladas (sin índice; las cifras son reales)
+const UN = D => (D.hero && D.hero.unidad) || 't';
+// Decimales de los % de las gráficas de línea (departamentos): 3 si < 0,1, 2 si < 10 y 1 si >= 10
+const dq = n => n == null || n === 0 ? 1 : Math.abs(n) < 0.1 ? 3 : Math.abs(n) < 10 ? 2 : 1;
+// Toneladas físicas (cocaína y base de coca): 3 decimales si < 1, 2 si < 10, 1 si >= 10
+const tdec = n => n == null || n === 0 ? 0 : Math.abs(n) < 1 ? 3 : Math.abs(n) < 10 ? 2 : 1;
+const tq = n => fmt(n, tdec(n));
+const pct = (v, d = 2) => v == null ? '—' : sg(v, d) + ' %';
+const SRC = D => `${D.periodo.etiqueta} · Colombia y exterior · Fuente: ${D.fuente}`;
+const celda = (l, t, c = '') => `<div><span class="mute">${l}</span><b${c ? ` class="${c}"` : ''}>${t}</b></div>`;
+// Destrucción de Infraestructura: "unidades" ("unidad" cuando es 1)
+// Solo la cifra (sin unidad): para listados cuyo encabezado ya dice la unidad (unCab)
+const natNum = (v, x) => v == null ? '—' : x.unidad_nativa === 'und' ? fmt(v, 0) : tq(v);
+const unCab = x => x.unidad_nativa === 'und' ? 'Unidades' : 'Toneladas';
+const natTxt = (v, x) => v == null ? '—' : x.unidad_nativa === 'und' ? `${fmt(v, 0)} ${Math.round(v) === 1 ? 'unidad' : 'unidades'}` : `${tq(v)} t`;
+// Nombres cortos solo en la lista de Nacional; en los demás paneles se dejan largos
+const NCORTO = {cocaina: 'Cocaína', base_coca: 'Base de coca', laboratorios: 'Laboratorios'};
+// Títulos estandarizados de los 3 temas (cápsulas de Por tema y título del foco)
+const NTEMA = {cocaina: 'Incautación Cocaína', base_coca: 'Incautación Base de Coca', laboratorios: 'Destrucción de Infraestructura'};
+// Nombres cortos para el selector de temas del celular
+const NTEMA_C = {cocaina: 'Incauta Coca', base_coca: 'Incauta Base', laboratorios: 'Destrucción Infra'};
+const nomUn = x => x.unidad_nativa === 'und' ? 'Laboratorios' : 'Toneladas';
+
+// Desglose físico de un territorio: cocaína, base de coca y laboratorios (omite lo que está en cero)
+const desglose = x => [x.cocaina_t > 0 ? `Cocaína ${tq(x.cocaina_t)} t` : '', x.base_coca_t > 0 ? `Base de coca ${tq(x.base_coca_t)} t` : '',
+  x.laboratorios > 0 ? `Infraestructura ${fmt(x.laboratorios, 0)} ${Math.round(x.laboratorios) === 1 ? 'unidad' : 'unidades'}` : ''].filter(Boolean).join(' · ');
+
+// Resumen de un departamento (último mes): por tema, la cantidad real (cocaína y base de coca en t; infraestructura en unidades)
+// y debajo el % que esa cantidad representa del total nacional del tema en el mes (Colombia + exterior, igual que la cifra grande y que Por tema)
+const resumenDep = (x, D) => { const l = Math.round(x.laboratorios || 0),
+    pc = (v, cod) => { const t = (((D.dimensiones || {}).componentes || {}).items || []).find(i => i.codigo === cod), tot = t && t.cantidad_nativa, p = tot > 0 ? 100 * (v || 0) / tot : null;
+      return p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`; };
+  return {kick: '', ttl: `${x.nombre} - ${D.periodo.mes_nombre}`, big: null,   // sin cifra grande: solo las 3 fichas por tema
+    cel: [{l: 'Cocaína', v: tq(x.cocaina_t || 0), u: 't', p: pc(x.cocaina_t, 'cocaina')}, {l: 'Base de coca', v: tq(x.base_coca_t || 0), u: 't', p: pc(x.base_coca_t, 'base_coca')},
+      {l: 'Infraestructura destruida', v: fmt(l, 0), u: l === 1 ? 'unidad' : 'unidades', p: pc(l, 'laboratorios')}],
+    src: 'Debajo de cada cifra: % del total nacional de ese tema en el mes (Colombia + exterior). En municipios: % del total del departamento; "El resto" agrupa los de cifras menores a 0,0005 t.'}; };
+
+// Ventana móvil por tema (Dptos): tres gráficas independientes, cada una con su unidad (t o unidades) y su propia escala real.
+// Los temas vienen en item.serie_anios[].temas en este orden: cocaína, base de coca, laboratorios (se muestra como destrucción de infraestructura)
+const TEMAS_TRIM = [{j: 0, c: 'cocaina'}, {j: 1, c: 'base_coca'}, {j: 2, c: 'laboratorios'}];
+const graficasDep = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.length - 1], mm = String(f ? f.mes : '').replace(/\s+\d{2}\b/g, ''), a0 = f && f.anio, a1 = l && l.anio;
+  return TEMAS_TRIM.map(({j, c}) => { const und = c === 'laboratorios';
+    const datos = sa.map((p, i) => { const v = ((p.temas || [])[j] || {}).valor || 0, pv = i ? ((sa[i - 1].temas || [])[j] || {}).valor : null;
+      return {mes: p.mes, rango: p.mes, anio: p.anio, valor: v, valor_hace_12: pv, var_anual_pct: pv > 0 ? +((v - pv) / pv * 100).toFixed(2) : null, und}; });
+    return {lbl: NTEMA[c], titulo: NTEMA[c], sub: und ? 'unidades' : 'toneladas (t)', datos, ov: {alto: 128, compacto: true}}; }); };
+const tituloTresTrim = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.length - 1], mm = String(f ? f.mes : '').replace(/\s+\d{2}\b/g, '');
+  return [x.nombre, 'Ventana móvil, por año'].filter(Boolean).join(' · ') + '\n' + [mm, f && l ? `${f.anio}–${l.anio}` : ''].filter(Boolean).join(' · '); };   // dos líneas: departamento + nombre del bloque / rango de meses + años
+const LEY_TRIM = '<span class="up">●</span> por encima del mismo periodo del año anterior &nbsp; <span class="dn">●</span> por debajo';
+
+// Hijos de la entidad elegida (departamento -> municipios), ordenados por toneladas; la barra es su % de las toneladas del mes
+// Bajo el nombre va el desglose real (cocaína, base, laboratorios) y a la derecha el % de las toneladas del mes
+const hijosGet = (x, campo = 'participacion_total_pct') => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h[campo] || 0), .01);
+  return hs.map(h => ({nombre: h.nombre, valTxt: `${fmt(h[campo], 1)} %`, delta: 0, det: desglose(h), sub: '', w: 100 * (h[campo] || 0) / mx})); };
+
+// Municipios de un departamento (Dptos > mes): cantidad real de cada tema y, al lado, su % respecto al total del departamento en ese tema (sin barra).
+// Los municipios cuyas cifras se verían en cero (menos de 0,0005 t y sin infraestructura) se agrupan en "El resto", que suma sus cantidades; los de infraestructura (aunque sea 1 unidad) van aparte. Sin datos: no se listan
+const hijosDep = x => { const T = {c: x.cocaina_t || 0, b: x.base_coca_t || 0, l: Math.round(x.laboratorios || 0)},
+    pct = (v, t) => { const p = t > 0 ? 100 * v / t : null; return p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`; },
+    ton = v => v > 0 && Number(v.toFixed(tdec(v))) > 0,
+    mk = (c, b, l) => [ton(c) ? {l: 'Coca', v: `${tq(c)} t`, p: pct(c, T.c)} : null, ton(b) ? {l: 'Base', v: `${tq(b)} t`, p: pct(b, T.b)} : null,
+      l > 0 ? {l: 'Infra', v: `${fmt(l, 0)} ${l === 1 ? 'ud' : 'uds'}`, p: pct(l, T.l)} : null].filter(Boolean),
+    con = [...(x.hijos || [])].filter(h => h.cocaina_t > 0 || h.base_coca_t > 0 || h.laboratorios > 0).sort((a, b) => b.cantidad - a.cantidad)
+      .map(h => ({h, chips: mk(h.cocaina_t || 0, h.base_coca_t || 0, Math.round(h.laboratorios || 0))})),
+    out = con.filter(e => e.chips.length).map(e => ({nombre: e.h.nombre, valTxt: '', delta: 0, sub: '', w: 0, chips: e.chips})),
+    resto = con.filter(e => !e.chips.length).map(e => e.h), sm = k => resto.reduce((a, h) => a + (h[k] || 0), 0);
+  if (resto.length) { const chips = mk(sm('cocaina_t'), sm('base_coca_t'), Math.round(sm('laboratorios'))); if (chips.length) out.push({nombre: 'El resto', valTxt: '', delta: 0, sub: '', w: 0, chips, sinRk: true}); }
+  out.total = con.length;   // municipios con datos (El resto cuenta todos los que agrupa)
+  return out; };
+
+// Dónde se incautó un tema: Colombia y exterior (ambos suman el tema). Cantidad real; debajo, la variación frente al mismo mes del año anterior.
+const hijosComp = x => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h.participacion_pct || 0), .01);
+  return hs.map(h => ({nombre: h.nombre, val: h.cantidad_nativa, valTxt: natTxt(h.cantidad_nativa, x), delta: 0,
+    det: '',
+    sub: `${fmt(h.participacion_pct, 1)} %`, w: 100 * (h.participacion_pct || 0) / mx})); };
+// Departamentos de un tema (Por tema > mes): cantidad real y % de aporte al total del tema, de mayor a menor
+const CAMPO_DEP = {cocaina: 'cocaina_t', base_coca: 'base_coca_t', laboratorios: 'laboratorios'};
+// Una fila solo se muestra si su cifra, con los decimales que se ven, no queda en 0 (p. ej. 0,0004 t se vería "0,000"). Unidades (und): enteras, basta con > 0
+const verCifra = (v, x) => v > 0 && (x.unidad_nativa === 'und' || Number(v.toFixed(tdec(v))) > 0);
+// Aviso de los departamentos con cifra mayor que 0 pero demasiado pequeña para mostrarse (menos de 0,0005 t = medio kilo)
+const omitidosTxt = (x, D) => { const c = CAMPO_DEP[x.codigo], n = ((D.dimensiones.departamentos || {}).items || []).filter(h => h[c] > 0 && !verCifra(h[c], x)).length;
+  return n ? ` No se muestran ${n} ${n === 1 ? 'departamento' : 'departamentos'} con menos de 0,0005 t (medio kilo).` : ''; };
+const deptosTema = (x, D) => { const c = CAMPO_DEP[x.codigo], tot = x.cantidad_nativa;
+  const hs = ((D.dimensiones.departamentos || {}).items || []).filter(h => verCifra(h[c], x)).sort((a, b) => b[c] - a[c]), mx = hs.length ? hs[0][c] : 1;
+  return hs.map(h => { const p = tot > 0 ? 100 * h[c] / tot : null;
+    return {nombre: h.nombre, valTxt: natNum(h[c], x), delta: 0, det: '', sub: p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`, w: 100 * h[c] / mx}; }); };
+// Países del exterior (cada tema trae los suyos): cantidad real y peso dentro del exterior
+const paisesGet = x => { const hs = (x.paises || []).filter(h => verCifra(h.cantidad, x)).sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h.participacion_pct || 0), .01);
+  return hs.map(h => ({nombre: h.nombre, valTxt: natNum(h.cantidad, x), delta: 0, det: '', sub: `${fmt(h.participacion_pct, 1)} %`, w: 100 * (h.participacion_pct || 0) / mx})); };
+
+// Campos comunes de las dimensiones
+const base = k => ({
+  k, medida: D => `${UN(D)} incautadas`, ref: () => '',
+  nom: x => x.nombre, val: x => x.cantidad, valTxt: x => tq(x.cantidad), vr: x => x.var_anual_pct,
+  opt: x => `${tq(x.cantidad)} t · ${x.nombre}`,
+  ord: (a, b) => a.puesto_cantidad - b.puesto_cantidad, serie: x => x.serie_12m, top: false
+});
+
+// Listado de Dptos: ordenado por la participación total de los últimos 5 meses (JSON: participacion_ventana_pct = promedio simple de su % en cocaína, base de coca
+// y laboratorios sobre Colombia). El detalle (cifra grande, cantidades, municipios) sigue siendo del último mes. Con un JSON anterior (sin ventana) usa el % del mes
+const pvDep = x => x.participacion_ventana_pct != null ? x.participacion_ventana_pct : x.participacion_pct;
+const pctDep = x => { const n = pvDep(x); return `${fmt(n, n != null && n < 1 ? 2 : 1)} %`; };
+const medidaDep = D => { const vt = (D.dimensiones.departamentos || {}).ventana; return vt && vt.etiqueta ? `Últimos ${vt.meses} meses · ${vt.etiqueta} · % de participación total` : ''; };
+// Fila de un departamento (Dptos): secuencial, nombre y % de participación total (sin barra)
+const filaDep = x => ({solo: true, valTxt: pctDep(x)});
+
+// Textos de la trayectoria temporal de "Por tema". Unidad según el tema: toneladas (cocaína, base de coca) o laboratorios (und)
+const TIT_PER = {cocaina: 'Toneladas incautadas', base_coca: 'Toneladas incautadas', laboratorios: 'Laboratorios destruidos'};
+const unTxt = x => x.unidad_nativa === 'und' ? 'unidades' : 'toneladas (t)';
+const anioDe = p => { if (!p) return null; if (p.anio) return +p.anio; const m = /(\d{2})\s*$/.exec(String(p.rango || p.mes || '')); return m ? 2000 + +m[1] : null; };
+// Tramos: 'Ago–Oct 26' vs 'May–Jul 26' (serie_periodo = [tramo anterior, tramo actual])
+const tituloPeriodo = (D, s) => { const sp = s.d.serie_periodo || [], t = TIT_PER[s.d.codigo] || s.d.nombre;
+  return [t + ': comparativa de tramos', (sp.length > 1 ? `${sp[1].rango} vs. ${sp[0].rango} · ` : '') + unTxt(s.d)]; };
+// Ventana móvil: mismos 5 meses (p. ej. Jun–Oct) en cada año, 2022–2026
+const tituloTrim = (D, s) => { const sa = s.d.serie_anios || [], f = sa[0], l = sa[sa.length - 1], a0 = anioDe(f), a1 = anioDe(l),
+  mm = String((l && (l.rango || l.mes)) || '').replace(/\s+\d{2}\b/g, '');
+  return [NTEMA[s.d.codigo] || s.d.nombre, ['Ventana móvil, por año', mm, a0 && a1 ? `${a0}–${a1}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
+
+// Trimestre móvil: los mismos 3 meses (p. ej. Ago–Oct) en cada año, 2022–2026 (serie_trim del JSON, vista v4.17)
+const tituloTrimestre = (D, s) => { const st = s.d.serie_trim || [], f = st[0], l = st[st.length - 1], a0 = anioDe(f), a1 = anioDe(l),
+  mm = String((l && (l.rango || l.mes)) || '').replace(/\s+\d{2}\b/g, '');
+  return [NTEMA[s.d.codigo] || s.d.nombre, ['Trimestre móvil, por año', mm, a0 && a1 ? `${a0}–${a1}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
+
+// Mismo mes por año (Por tema): el último mes cargado (p. ej. Octubre) y los 4 años anteriores; misma gráfica de barras que el trimestre móvil
+// Meses anteriores (Por tema, bajo la cifra grande): los 4 meses previos al último, cada uno con su cantidad y su variación frente al mes inmediatamente anterior a él
+const mesesPrevios = (d, n = 4) => { const s = (d.serie_12m || []).filter(p => p.valor != null), out = [];
+  for (let i = s.length - 2; i >= Math.max(1, s.length - 1 - n); i--) { const p = s[i], a = s[i - 1], v = a && a.valor > 0 ? (p.valor - a.valor) / a.valor * 100 : null;
+    out.push(`<div class="tm-pr"><span class="tm-m">${esc(abrMes(p.mes))}</span><b>${natTxt(p.valor, d, true)}</b><span class="tm-v ${cls(v)}">${v == null ? '—' : `${flecha(v)} ${pct(v, 1)}`}</span></div>`); }
+  return out.length ? `<div class="tm-prev"><div class="tm-pt">Meses anteriores · vs. mes inmediatamente anterior</div>${out.join('')}</div>` : ''; };
+const tituloMismoMes = (D, s) => { const m = s.d.serie_mismo_mes || [], f = m[0], l = m[m.length - 1];
+  return [NTEMA[s.d.codigo] || s.d.nombre, ['Mismo mes por año', D.periodo && D.periodo.mes_nombre, f && l ? `${f.anio}–${l.anio}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
+
+// Foco del mes (Por tema): cifra del mes, vs. mes anterior (últimos 2 puntos de serie_12m) y vs. mismo mes del año anterior (dato interanual del JSON)
+const abrMes = m => { const s = String(m || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1, 3).toLowerCase() : ''; };
+const focoTema = (x, D) => {
+  const s = (x.serie_12m || []).filter(p => p.valor != null), u = s[s.length - 1], p0 = s[s.length - 2], per = D.periodo, mes = per.mes_nombre || (u ? u.mes : ''),
+    anio = per.anio || (u && u.anio) || '', und = x.unidad_nativa === 'und';
+  const vMes = u && p0 && p0.valor > 0 ? (u.valor - p0.valor) / p0.valor * 100 : null,
+    lMes = p0 ? `vs. ${abrMes(p0.mes)} ${p0.anio || ''}`.trim() + ` (${natTxt(p0.valor, x, true)})` : 'vs. mes anterior',
+    lAnio = `vs. ${abrMes(u ? u.mes : mes)} ${anio ? anio - 1 : ''}`.trim() + (x.cantidad_nativa_hace_12 != null ? ` (${natTxt(x.cantidad_nativa_hace_12, x, true)})` : '');
+  const tema = NTEMA[x.codigo] || x.nombre, tit = `${mes} - ${tema}`;
+  return {kick: mes, kc: tit, ttl: tit, dv: vMes == null || !p0 ? null : {v: vMes, l: abrMes(p0.mes)},   // dv: variación de la cifra grande frente al mes inmediatamente anterior (al lado del número)
+       
+    big: und ? fmt(x.cantidad_nativa, 0) : tq(x.cantidad_nativa), unit: und ? (Math.round(x.cantidad_nativa) === 1 ? 'unidad' : 'unidades') : 'toneladas',
+    filas: (vMes == null ? celda(lMes, '—') : vp(lMes, vMes, pct(vMes, 1)))
+      + (x.var_anual_pct == null ? celda(lAnio, '—') : vp(lAnio, x.var_anual_pct, pct(x.var_anual_pct, 1))),
+    src: `${per.etiqueta} · Fuente: ${String(D.fuente).replace(/\s*\(.*\)\s*$/, '')}`};   // una sola línea (sin los códigos de los datasets)
+};
+
+AV.init({
+  ind: 'narcotrafico', title: 'Narcotráfico', docTitle: 'Narcotráfico',
+  vista0: 'gral', tabMes: 'comp', sinTotal: true, vistaBarra: true,   // tabMes: la pestaña "Por tema" toma el nombre del último mes cargado (p. ej. Octubre)
+    // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
+  pmov: {meses: 5, card: 'Ventana móvil', ant: 'mismo periodo del año anterior'},   // ventana móvil (los últimos 5 meses, p. ej. Jun–Oct) de cada año; igual a cfg.ven_n del SQL
+  deltaMes: () => null,   // sin índice no hay flecha de variación mensual en el título
+  // Panorama (cfg.panorama): botones de tema + trimestre móvil por año + últimos 12 meses (izquierda); tendencia de 5 meses + hallazgo panorama (derecha). Todo sigue al botón elegido.
+  // cfg.general ya no dibuja una vista: solo aporta la configuración de la tendencia y de las unidades.
+  // tendencia: 3 tarjetas con la misma lógica del index (pendiente de Theil-Sen de los últimos 5 meses, en % por mes); en narcotráfico más es mejora (verde) y menos deterioro (rojo)
+  panorama: {dim: 'comp', orden: ['cocaina', 'base_coca', 'laboratorios'],
+    btn: {cocaina: 'Incautación', base_coca: 'Base', laboratorios: 'Destrucción'},
+    graficas: [
+      {lbl: 'Trimestre móvil', titulo: tituloTrimestre, datos: d => d.serie_trim, anual: true, req: 'serie_trim', ov: {alto: 190}},   // serie_trim: vista v4.17 (3 meses que terminan en el último mes, por año)
+      {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 190}}],
+    nota: (d, D) => `Fuente: ${esc(String(D.fuente).replace(/\s*\(.*\)\s*$/, '').replace(/\s*[-–]\s*Mindefensa\s*$/i, ''))}`},
+  general: {dim: 'comp', orden: ['cocaina', 'base_coca', 'laboratorios'], escalaPropia: true,
+    tendencia: {n: 5, decPend: 1, bajaEsBuena: false},
+    graf: 'Incautaciones por variable: ventana móvil, por año',
+    // Títulos propios de General (laboratorios = infraestructura destruida)
+    card: x => ({nom: {cocaina: 'Incautación Cocaína', base_coca: 'Base de coca incautada', laboratorios: 'Destrucción de infraestructura'}[x.codigo] || x.nombre,
+      sub: x.unidad_nativa === 'und' ? 'Unidades' : 'Toneladas',   // etiqueta de unidad bajo el título
+      big: x.unidad_nativa === 'und' ? fmt(x.cantidad_nativa, 0) : tq(x.cantidad_nativa), unit: x.unidad_nativa === 'und' ? 'Infraestructuras' : 'Toneladas'}),
+    serie: (x, mx) => ({nombre: NCORTO[x.codigo] || x.nombre, unidad: x.unidad_nativa === 'und' ? 'labs' : 't', dec: x.unidad_nativa === 'und' ? 0 : tdec(mx)}),
+    refHero: D => `Tendencia: cambio mensual promedio de los últimos 5 meses, en % por mes respecto a su promedio (pendiente de Theil-Sen). Verde si sube, rojo si baja. Unidades: cocaína y base de coca en toneladas (t), infraestructura destruida en unidades (und). Toca un tema para ver su detalle.`},
+  g: {dec: (d, ctx, s) => { const mx = Math.max(0, ...d.map(p => p.valor)); return s && s.tipo === 'comp' ? (s.d.unidad_nativa === 'und' ? 0 : tdec(mx)) : s && s.tipo === 'dep' ? (d.some(p => p.und) ? 0 : tdec(mx)) : dq(mx); },
+    unit: (ctx, D, s, d) => s && s.tipo === 'comp' ? (s.d.unidad_nativa === 'und' ? ' unidades' : ' t') : s && s.tipo === 'dep' ? (d && d.some(p => p.und) ? ' unidades' : ' t') : ' ' + UN(D), vd: 1, vs: ' %', vf: 'var_anual_pct', useBanda: false,
+    ley: '<span class="up">●</span> por encima del mismo mes del año anterior &nbsp; <span class="dn">●</span> por debajo', nulo: () => '', calcMM: false,
+    por: {dep: {barras: true},   // Dptos: barras verticales por ventana móvil (una gráfica por tema)
+          comp: {barras: true}}},                     // Temas: la gráfica de ventana móvil también son barras
+  tit: {ent: D => `${UN(D)} por mes: últimos 12 meses`},
+  // No hay indicador principal; los destacados que no son de un tema se muestran todos
+  esNac: x => x.tipo === 'indicador',
+  esVarMes: () => false,
+  dims: {
+    comp: {...base('componentes'), una: 'Tema', plural: 'Temas', ning: 'Ningún tema', titulo: 'Tema', kick: 'Tema',
+      medida: () => '',
+      orden: ['cocaina', 'base_coca', 'laboratorios'],   // orden del selector: 1 Cocaína, 2 Base de coca, 3 Laboratorios
+      nom: x => NTEMA[x.codigo] || x.nombre,
+      nomCorto: x => NTEMA_C[x.codigo] || NTEMA[x.codigo] || x.nombre,   // selector desplegable (celular)
+      valTxt: x => natTxt(x.cantidad_nativa, x, true),
+      val: x => Math.abs(x.var_anual_pct || 0),
+      // Panel derecho = selector de tema con su tendencia (Theil-Sen, 5 meses; misma lógica de General) y su unidad
+      focoLimpio: true,   // foco del mes: título "Mes - Tema", cifra a la izquierda y comparativas enfrente; países colapsables
+      selLimpio: true,   // cápsulas simples: título, y debajo rango + tendencia (sin número ni unidad)
+      selNota: D => `Tendencia: cambio mensual promedio de los últimos 5 meses, en % por mes respecto a su promedio (pendiente de Theil-Sen). Verde si sube, rojo si baja. Toca un tema para ver el foco de ${esc(D.periodo.mes_nombre)} y su trayectoria.`,
+      // Columna izquierda: foco del mes (+ origen Colombia/Exterior y países si hay) y trayectoria temporal
+      foco: focoTema,
+      graficas: [
+        {lbl: 'Ventana móvil', titulo: tituloTrim, datos: d => d.serie_anios, anual: true, ov: {alto: 270}},
+        {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 225}}
+      ],
+      fxMes: {prev: d => mesesPrevios(d), graf: {lbl: 'Mismo mes por año', titulo: tituloMismoMes, datos: d => d.serie_mismo_mes, mm: true, ov: {alto: 190, vf: 'var_anual_pct', vd: 1, vs: ' %'}}},   // línea con un punto por año (el último, hueco); bajo cada año, el cambio % frente al año anterior,   // Por tema: botones de tema + mismo mes por año + departamentos (izquierda) y cifra del mes (derecha); sin Trayectoria
+      fxTop: 1, fxTray: 0, fxTrayLbl: 'Trayectoria',   // botones principales: [Trayectoria | <Mes>]. Trayectoria = 12 meses arriba + ventana móvil debajo; <Mes> = resumen del mes + departamentos   // panel superior = pestañas [Últimos 12 meses (graficas[1]) | mes]; panel inferior = Ventana móvil fijo (graficas[0])
+      hijos: {label: x => x.codigo === 'laboratorios' ? 'Dónde se destruyeron' : 'Dónde se incautó', get: hijosComp,
+        titulo: x => (x.codigo === 'laboratorios' ? 'Dónde se destruyeron' : 'Origen') + ' · Colombia vs. Exterior',
+        nota: (d, D) => `Cantidad real en Colombia y en el exterior; ambas suman el total de ${esc(d.nombre.toLowerCase())}. A la derecha, su peso dentro del total (la barra muestra ese mismo peso); debajo, el cambio frente al mismo mes del año anterior.`},
+      // Departamentos del mes para el tema elegido: cantidad real y % de aporte al total del tema (Colombia + exterior)
+      fxDep: {label: 'Departamentos', titulo: 'Departamentos', get: deptosTema, rank: true, unidad: unCab, subCab: '% del total', conteo: false,
+        nota: (d, D) => `Cantidad real por departamento y, debajo, su % de aporte al total de ${esc(d.nombre.toLowerCase())} del mes (Colombia + exterior). Los departamentos suman solo lo ocurrido en Colombia.${omitidosTxt(d, D)} La barra muestra la cantidad relativa al mayor.`},
+      // Países: solo si el tema trae países (cocaína); sin elementos no se muestra nada
+      hijos2: {label: 'Países', titulo: 'Países del exterior', get: paisesGet, unidad: unCab, subCab: '% del exterior', conteo: false,
+        nota: (d, D) => `Cantidad real por país del exterior; a la derecha, su peso dentro del exterior. La barra muestra ese mismo peso.`}},
+    // Departamentos y municipios: solo informativos (cifra real + % de las toneladas del mes), sin comparación con el año anterior
+    // Vista en bloques (dim.tres): resumen del departamento + municipios con scroll arriba, y tres gráficas de ventana móvil (una por tema) debajo; selector a la derecha
+    dep: {...base('departamentos'), selDer: true, fila: filaDep, vr: () => null, medida: D => medidaDep(D), ref: () => '',
+      // Orden por % de participación total de la ventana (mayor a menor); no se listan los departamentos sin participación
+      filtro: x => pvDep(x) > 0 || x.participacion_ventana_pct != null, ord: (a, b) => pvDep(b) - pvDep(a) || a.puesto_cantidad - b.puesto_cantidad,
+      valTxt: x => pctDep(x), opt: x => `${pctDep(x)} · ${x.nombre}`, sub: x => desglose(x), una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Aporte por departamento',
+      tres: {resumen: resumenDep, graficas: graficasDep, titulo: tituloTresTrim, ley: LEY_TRIM, lbl: 'Ventana móvil',
+        tabs: {tray: 'Trayectoria', mes: D => D.periodo.mes_nombre}},   // botones [Trayectoria | Octubre] sobre el selector, como Por tema: Octubre = fichas + municipios; Trayectoria = las 3 gráficas, una debajo de otra
+      hijos: {label: 'Municipios', get: hijosDep, nota: ''}}
+  }
+});
+
+};
+
+/* ===================== PÁGINA: terrorismo ===================== */
+PAGINAS.terrorismo = function () {
+/* ===================== 2. CONFIGURACIÓN ===================== */
+const {fmt, sg, cls, flecha, vp, esc} = AV;
+
+// ---------- 1. Formatos y unidades (sin índice: las cifras son reales; cada tema trae la suya: terrorismo = eventos, masacres = víctimas, Fuerza Pública = afectados) ----------
+const fm0 = n => fmt(n, 0);
+const pct = (v, d = 2) => v == null ? '—' : sg(v, d) + ' %';
+const SRC = D => `${D.periodo.etiqueta} · Colombia · Fuente: ${D.fuente}`;
+const celda = (l, t, c = '') => `<div><span class="mute">${l}</span><b${c ? ` class="${c}"` : ''}>${t}</b></div>`;
+const und = x => x.unidad || 'hechos';
+const natTxt = (v, x) => v == null ? '—' : `${fm0(v)} ${und(x)}`;
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const UN_T = {F: 'afectados', T: 'eventos', M: 'víctimas'};
+
+// ---------- 2. Nombres de los temas ----------
+// Nombres cortos solo en la lista de Panorama / General; en los demás paneles se dejan largos
+const NCORTO = {F: 'Fuerza Pública', T: 'Terrorismo', M: 'Masacres'};
+// Títulos estandarizados de los 3 temas (cápsulas de Por tema y título del foco)
+const NTEMA = {F: 'Afectación Fuerza Pública', T: 'Terrorismo', M: 'Masacres'};
+// Nombres cortos para el selector de temas del celular
+const NTEMA_C = {F: 'Afectación F. Pública', T: 'Terrorismo', M: 'Masacres'};
+const TIT_UN = {F: 'Afectados Fuerza Pública', T: 'Eventos de terrorismo', M: 'Víctimas de masacres'};
+// Campo del departamento con cada tema (lo arma kpi.vw_terrorismo_detalle v5.0)
+const CAMPO_DEP = {F: 'fuerza_publica', T: 'terrorismo', M: 'masacres'};
+
+// Desglose de un territorio: afectación a la Fuerza Pública, terrorismo y masacres (omite lo que está en cero)
+const desglose = x => [x.fuerza_publica > 0 ? `AFP ${fm0(x.fuerza_publica)}` : '', x.terrorismo > 0 ? `Ter ${fm0(x.terrorismo)}` : '', x.masacres > 0 ? `Mcre ${fm0(x.masacres)}` : ''].filter(Boolean).join(' · ');
+
+// ---------- 3. Dptos: resumen, ventana móvil por tema y municipios ----------
+// Resumen de un departamento (último mes): por tema, la cantidad real y debajo el % que representa del total nacional del tema en el mes
+const resumenDep = (x, D) => { const it = (((D.dimensiones || {}).componentes || {}).items || []),
+    pc = (v, cod) => { const t = it.find(i => i.codigo === cod), tot = t && t.cantidad, p = tot > 0 ? 100 * (v || 0) / tot : null; return p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`; };
+  return {kick: '', ttl: `${x.nombre} - ${D.periodo.mes_nombre}`, big: null,   // sin cifra grande: solo las 3 fichas por tema
+    cel: [{l: 'Afectación F. Pública', v: fm0(x.fuerza_publica || 0), u: 'afectados', p: pc(x.fuerza_publica, 'F')},
+      {l: 'Terrorismo', v: fm0(x.terrorismo || 0), u: 'eventos', p: pc(x.terrorismo, 'T')},
+      {l: 'Masacres', v: fm0(x.masacres || 0), u: 'víctimas', p: pc(x.masacres, 'M')}],
+    src: 'Debajo de cada cifra: % del total nacional de ese tema en el mes. En municipios: % del total del departamento en ese tema.'}; };
+
+// Ventana móvil por tema (Dptos): tres gráficas independientes, cada una con su unidad y su propia escala real.
+// Los temas vienen en item.serie_anios[].temas en este orden: afectación, terrorismo, masacres
+const TEMAS_TRIM = [{j: 0, c: 'F'}, {j: 1, c: 'T'}, {j: 2, c: 'M'}];
+const graficasDep = x => { const sa = x.serie_anios || [];
+  return TEMAS_TRIM.map(({j, c}) => {
+    const datos = sa.map((p, i) => { const v = ((p.temas || [])[j] || {}).valor || 0, pv = i ? ((sa[i - 1].temas || [])[j] || {}).valor : null;
+      return {mes: p.mes, rango: p.mes, anio: p.anio, valor: v, valor_hace_12: pv, var_anual_pct: pv > 0 ? +((v - pv) / pv * 100).toFixed(2) : null}; });
+    return {lbl: NTEMA[c], titulo: NTEMA[c], sub: UN_T[c], datos, ov: {alto: 128, compacto: true}}; }); };
+const tituloTresTrim = x => { const sa = x.serie_anios || [], f = sa[0], l = sa[sa.length - 1], mm = String(f ? f.mes : '').replace(/\s+\d{2}\b/g, '');
+  return [x.nombre, 'Ventana móvil, por año'].filter(Boolean).join(' · ') + '\n' + [mm, f && l ? `${f.anio}–${l.anio}` : ''].filter(Boolean).join(' · '); };   // dos líneas: departamento + nombre del bloque / rango de meses + años
+const LEY_TRIM = '<span class="up">●</span> por encima del mismo periodo del año anterior &nbsp; <span class="dn">●</span> por debajo';
+
+// Municipios de un departamento (Dptos > mes): cantidad real de cada tema y, al lado, su % respecto al total del departamento en ese tema (sin barra)
+const hijosDep = x => { const T = {F: x.fuerza_publica || 0, T: x.terrorismo || 0, M: x.masacres || 0},
+    pc = (v, t) => { const p = t > 0 ? 100 * v / t : null; return p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`; },
+    out = [...(x.municipios || [])].filter(m => m.cantidad > 0).sort((a, b) => b.cantidad - a.cantidad).map(m => ({nombre: m.nombre, valTxt: '', delta: 0, sub: '', w: 0,
+      chips: [m.fuerza_publica > 0 ? {l: 'AFP', v: fm0(m.fuerza_publica), p: pc(m.fuerza_publica, T.F)} : null,
+              m.terrorismo > 0 ? {l: 'Ter', v: fm0(m.terrorismo), p: pc(m.terrorismo, T.T)} : null,
+              m.masacres > 0 ? {l: 'Mcre', v: fm0(m.masacres), p: pc(m.masacres, T.M)} : null].filter(Boolean)}));
+  out.total = out.length; return out; };
+
+// ---------- 4. Por tema: hijos del tema y departamentos del tema ----------
+// Hijos de un tema (armas y medios / departamentos de masacres / acciones): cantidad real; a la derecha su peso dentro del tema; debajo, el cambio frente al mismo mes del año anterior
+const hijosComp = x => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h.participacion_pct || 0), .01);
+  return hs.map(h => ({nombre: h.nombre, valTxt: fm0(h.cantidad), delta: 0,
+    det: h.var_anual_pct == null ? '' : `${pct(h.var_anual_pct, 1)} vs. hace un año`,
+    sub: `${fmt(h.participacion_pct, 1)} %`, w: 100 * (h.participacion_pct || 0) / mx})); };
+// Departamentos de un tema (Por tema > mes): cantidad real y % de aporte al total nacional del tema, de mayor a menor
+const deptosTema = (x, D) => { const c = CAMPO_DEP[x.codigo], tot = x.cantidad;
+  const hs = ((D.dimensiones.departamentos || {}).items || []).filter(h => h[c] > 0).sort((a, b) => b[c] - a[c]), mx = hs.length ? hs[0][c] : 1;
+  return hs.map(h => { const p = tot > 0 ? 100 * h[c] / tot : null;
+    return {nombre: h.nombre, valTxt: fm0(h[c]), delta: 0, det: '', sub: p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`, w: 100 * h[c] / mx}; }); };
+
+// ---------- 5. Campos comunes de las dimensiones y listado de Dptos ----------
+const base = k => ({
+  k, medida: () => 'Hechos del mes', ref: () => '',
+  nom: x => x.nombre, val: x => x.cantidad, valTxt: x => fm0(x.cantidad), vr: x => x.var_anual_pct,
+  opt: x => `${fm0(x.cantidad)} · ${x.nombre}`,
+  ord: (a, b) => a.puesto_cantidad - b.puesto_cantidad, serie: x => x.serie_12m, top: false
+});
+// Listado de Dptos: ordenado por la participación total de los últimos 5 meses (JSON: participacion_ventana_pct = promedio simple de su % en afectación, terrorismo
+// y masacres sobre el total nacional). El detalle (cantidades, municipios) sigue siendo del último mes. Con un JSON anterior (sin ventana) usa el % del mes
+const pvDep = x => x.participacion_ventana_pct != null ? x.participacion_ventana_pct : x.participacion_pct;
+const pctDep = x => { const n = pvDep(x); return `${fmt(n, n != null && n < 1 ? 2 : 1)} %`; };
+const medidaDep = D => { const vt = (D.dimensiones.departamentos || {}).ventana; return vt && vt.etiqueta ? `Últimos ${vt.meses} meses · ${vt.etiqueta} · % de participación total` : ''; };
+// Fila de un departamento (Dptos): secuencial, nombre y % de participación total (sin barra)
+const filaDep = x => ({solo: true, valTxt: pctDep(x)});
+
+// ---------- 6. Textos de la trayectoria temporal de "Panorama" y "Por tema" ----------
+const unTxt = x => und(x);
+const anioDe = p => { if (!p) return null; if (p.anio) return +p.anio; const m = /(\d{2})\s*$/.exec(String(p.rango || p.mes || '')); return m ? 2000 + +m[1] : null; };
+// Ventana móvil: mismos 5 meses (p. ej. Jun–Oct) en cada año
+const tituloTrim = (D, s) => { const sa = s.d.serie_anios || [], f = sa[0], l = sa[sa.length - 1], a0 = anioDe(f), a1 = anioDe(l),
+  mm = String((l && (l.rango || l.mes)) || '').replace(/\s+\d{2}\b/g, '');
+  return [NTEMA[s.d.codigo] || s.d.nombre, ['Ventana móvil, por año', mm, a0 && a1 ? `${a0}–${a1}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
+
+// Meses anteriores (Por tema, bajo la cifra grande): los 4 meses previos al último, cada uno con su cantidad y su variación frente al mes inmediatamente anterior a él
+const abrMes = m => { const s = String(m || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1, 3).toLowerCase() : ''; };
+const mesesPrevios = (d, n = 4) => { const s = (d.serie_12m || []).filter(p => p.valor != null), out = [];
+  for (let i = s.length - 2; i >= Math.max(1, s.length - 1 - n); i--) { const p = s[i], a = s[i - 1], v = a && a.valor > 0 ? (p.valor - a.valor) / a.valor * 100 : null;
+    out.push(`<div class="tm-pr"><span class="tm-m">${esc(abrMes(p.mes))}</span><b>${natTxt(p.valor, d)}</b><span class="tm-v ${cls(v)}">${v == null ? '—' : `${flecha(v)} ${pct(v, 1)}`}</span></div>`); }
+  return out.length ? `<div class="tm-prev"><div class="tm-pt">Meses anteriores · vs. mes inmediatamente anterior</div>${out.join('')}</div>` : ''; };
+// Mismo mes por año (Por tema): el último mes cargado (p. ej. Octubre) y los 4 años anteriores (serie_mismo_mes del JSON)
+const tituloMismoMes = (D, s) => { const m = s.d.serie_mismo_mes || [], f = m[0], l = m[m.length - 1];
+  return [NTEMA[s.d.codigo] || s.d.nombre, ['Mismo mes por año', D.periodo && D.periodo.mes_nombre, f && l ? `${f.anio}–${l.anio}` : '', unTxt(s.d)].filter(Boolean).join(' · ')]; };
+
+// ---------- 7. Foco del mes (Por tema): cifra del mes, vs. mes anterior (últimos 2 puntos de serie_12m) y vs. mismo mes del año anterior (dato interanual del JSON) ----------
+const focoTema = (x, D) => {
+  const s = (x.serie_12m || []).filter(p => p.valor != null), u = s[s.length - 1], p0 = s[s.length - 2], per = D.periodo, mes = per.mes_nombre || (u ? u.mes : ''),
+    anio = per.anio || (u && u.anio) || '';
+  const vMes = u && p0 && p0.valor > 0 ? (u.valor - p0.valor) / p0.valor * 100 : null,
+    lMes = p0 ? `vs. ${abrMes(p0.mes)} ${p0.anio || ''}`.trim() + ` (${natTxt(p0.valor, x)})` : 'vs. mes anterior',
+    lAnio = `vs. ${abrMes(u ? u.mes : mes)} ${anio ? anio - 1 : ''}`.trim() + (x.cantidad_hace_12 != null ? ` (${natTxt(x.cantidad_hace_12, x)})` : '');
+  const tema = NTEMA[x.codigo] || x.nombre, tit = `${mes} - ${tema}`;
+  return {kick: mes, kc: tit, ttl: tit, dv: vMes == null || !p0 ? null : {v: vMes, l: abrMes(p0.mes)},   // dv: variación de la cifra grande frente al mes inmediatamente anterior (al lado del número)
+    big: fm0(x.cantidad), unit: und(x),
+    filas: (vMes == null ? celda(lMes, '—') : vp(lMes, vMes, pct(vMes, 1)))
+      + (x.var_anual_pct == null ? celda(lAnio, '—') : vp(lAnio, x.var_anual_pct, pct(x.var_anual_pct, 1))),
+    src: `${per.etiqueta} · Fuente: ${String(D.fuente).replace(/\s*\(.*\)\s*$/, '')}`};   // una sola línea (sin los códigos de los datasets)
+};
+
+// ---------- 8. Configuración del motor ----------
+AV.init({
+  ind: 'terrorismo', title: 'Terrorismo', docTitle: 'Terrorismo',
+  vista0: 'gral', tabMes: 'comp', sinTotal: true, vistaBarra: true,   // tabMes: la pestaña "Por tema" toma el nombre del último mes cargado (p. ej. Octubre)
+    // sin índice: no hay ficha Total; se abre en Panorama (resumen de los 3 temas); "Por tema" = detalle del mes de cada tema
+  pmov: {meses: 5, card: 'Ventana móvil', ant: 'mismo periodo del año anterior'},   // ventana móvil (los últimos 5 meses, p. ej. Jun–Oct) de cada año; igual a cfg.ven_n del SQL
+  deltaMes: () => null,   // sin índice no hay flecha de variación mensual en el título
+  // Panorama (cfg.panorama): botones de tema + ventana móvil por año + últimos 12 meses (izquierda); tendencia de 5 meses (derecha). Todo sigue al botón elegido.
+  // El hallazgo del panel derecho sale de D.hallazgos (grupo 'panorama', variable = código del tema; vista v5.3): la lectura de las tendencias anuales de ese tema. Si el tema no trae, el panel muestra solo título, tendencia y fuente.
+  // cfg.general ya no dibuja una vista: solo aporta la configuración de la tendencia y de las unidades.
+  // tendencia: 3 tarjetas con la misma lógica del index (pendiente de Theil-Sen de los últimos 5 meses, en % por mes); en terrorismo menos es mejora (verde) y más deterioro (rojo)
+  panorama: {dim: 'comp', orden: ['F', 'T', 'M'],
+    btn: NCORTO,
+    graficas: [
+      {lbl: 'Ventana móvil', titulo: tituloTrim, datos: d => d.serie_anios, anual: true, ov: {alto: 190}},   // serie_anios: los 5 meses que terminan en el último mes, por año
+      {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 190}}],
+    nota: (d, D) => `Fuente: ${esc(String(D.fuente).replace(/\s*\(.*\)\s*$/, '').replace(/\s*[-–]\s*Mindefensa\s*$/i, ''))}`},
+  general: {dim: 'comp', orden: ['F', 'T', 'M'], escalaPropia: true,
+    tendencia: {n: 5, decPend: 1, bajaEsBuena: true},
+    graf: 'Hechos por tema: ventana móvil, por año',
+    card: x => ({nom: NTEMA[x.codigo] || x.nombre,
+      sub: {F: 'Afectados', T: 'Eventos', M: 'Víctimas'}[x.codigo] || cap(und(x)),
+      big: fm0(x.cantidad), unit: cap(und(x))}),
+    serie: x => ({nombre: NCORTO[x.codigo] || x.nombre, unidad: und(x), dec: 0}),
+    refHero: D => `Tendencia: cambio mensual promedio de los últimos 5 meses, en % por mes respecto a su promedio (pendiente de Theil-Sen). Rojo si sube, verde si baja. Unidades: terrorismo en eventos, masacres en víctimas, Fuerza Pública en afectados. Toca un tema para ver su detalle.`},
+  g: {dec: () => 0, unit: (ctx, D, s) => ' ' + ((s && s.d && und(s.d)) || 'hechos'), vd: 1, vs: ' %', vf: 'var_anual_pct', useBanda: false,
+    ley: '<span class="up">●</span> por encima del mismo mes del año anterior &nbsp; <span class="dn">●</span> por debajo', nulo: () => '', calcMM: false,
+    por: {dep: {barras: true},   // Dptos: barras verticales por ventana móvil (una gráfica por tema)
+          comp: {barras: true}}},   // Temas: la gráfica de ventana móvil también son barras
+  tit: {ent: () => 'Hechos por mes: últimos 12 meses'},
+  // No hay indicador principal: todos los destacados se muestran, incluido el panorama (v5.3, bloque 'conjunto', como en narcotráfico).
+  // Solo se excluye el panorama de bloque 'panorama' (vista con cfg.h_panorama = false), que repite una tarjeta de Destacados
+  esNac: x => x.bloque === 'panorama',
+  esVarMes: () => false,
+  dims: {
+    comp: {...base('componentes'), una: 'Tema', plural: 'Temas', ning: 'Ningún tema', titulo: 'Tema', kick: 'Tema',
+      medida: () => '',
+      orden: ['F', 'T', 'M'],   // orden del selector: 1 Afectación Fuerza Pública, 2 Terrorismo, 3 Masacres
+      nom: x => NTEMA[x.codigo] || x.nombre,
+      nomCorto: x => NTEMA_C[x.codigo] || NTEMA[x.codigo] || x.nombre,   // selector desplegable (celular)
+      valTxt: x => natTxt(x.cantidad, x),
+      val: x => Math.abs(x.var_anual_pct || 0),
+      // Panel derecho = selector de tema con su tendencia (Theil-Sen, 5 meses; misma lógica de General) y su unidad
+      focoLimpio: true,   // foco del mes: título "Mes - Tema", cifra a la izquierda y comparativas enfrente
+      selLimpio: true,    // cápsulas simples: título, y debajo rango + tendencia (sin número ni unidad)
+      selNota: D => `Tendencia: cambio mensual promedio de los últimos 5 meses, en % por mes respecto a su promedio (pendiente de Theil-Sen). Rojo si sube, verde si baja. Toca un tema para ver el foco de ${esc(D.periodo.mes_nombre)} y su trayectoria.`,
+      // Columna izquierda: foco del mes (+ hijos del tema) y trayectoria temporal
+      foco: focoTema,
+      graficas: [
+        {lbl: 'Ventana móvil', titulo: tituloTrim, datos: d => d.serie_anios, anual: true, ov: {alto: 215}},
+        {lbl: 'Últimos 12 meses', titulo: (D, s) => [NTEMA[s.d.codigo] || s.d.nombre, `Últimos 12 meses · ${unTxt(s.d)}`], datos: d => d.serie_12m, ov: {alto: 190}}
+      ],
+      // Por tema (el mes): botones de tema + mismo mes por año + departamentos (izquierda) y cifra del mes con los meses anteriores (derecha); sin Trayectoria
+      fxMes: {prev: d => mesesPrevios(d), graf: {lbl: 'Mismo mes por año', titulo: tituloMismoMes, datos: d => d.serie_mismo_mes, mm: true, ov: {alto: 190, vf: 'var_anual_pct', vd: 1, vs: ' %'}}},   // línea con un punto por año (el último, hueco); bajo cada año, el cambio % frente al año anterior
+      fxTop: 1, fxTray: 0, fxTrayLbl: 'Trayectoria',   // botones principales: [Trayectoria | <Mes>]. Trayectoria = 12 meses arriba + ventana móvil debajo; <Mes> = resumen del mes + departamentos
+      hijos: {label: x => x.hijos_titulo || 'Detalle', get: hijosComp,
+        titulo: x => x.hijos_titulo || 'Detalle',
+        nota: (d, D) => `Cantidad real del mes en cada categoría de ${esc(d.nombre.toLowerCase())}. A la derecha, su peso dentro del total (la barra muestra ese mismo peso); debajo, el cambio frente al mismo mes del año anterior.`},
+      // Departamentos del mes para el tema elegido: cantidad real y % de aporte al total nacional del tema
+      fxDep: {label: 'Departamentos', titulo: 'Departamentos', get: deptosTema, rank: true, unidad: x => cap(und(x)), subCab: '% del total', conteo: false,
+        nota: (d, D) => `Cantidad real por departamento (${esc(und(d))}) y, debajo, su % de aporte al total nacional de ${esc(d.nombre.toLowerCase())} del mes. La barra muestra la cantidad relativa al mayor.`}},
+    // Departamentos y municipios: cifra real del mes por tema, % del total nacional y municipios; sin comparación con el año anterior en el listado
+    // Vista en bloques (dim.tres): resumen del departamento + municipios con scroll arriba, y tres gráficas de ventana móvil (una por tema) debajo; selector a la derecha
+    dep: {...base('departamentos'), selDer: true, fila: filaDep, vr: () => null, medida: D => medidaDep(D), ref: () => '',
+      // Orden por % de participación total de la ventana (mayor a menor); no se listan los departamentos sin hechos en la ventana
+      filtro: x => pvDep(x) > 0 || x.participacion_ventana_pct != null, ord: (a, b) => pvDep(b) - pvDep(a) || a.puesto_cantidad - b.puesto_cantidad,
+      valTxt: x => pctDep(x), opt: x => `${pctDep(x)} · ${x.nombre}`, sub: x => desglose(x), una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Aporte por departamento',
+      tres: {resumen: resumenDep, graficas: graficasDep, titulo: tituloTresTrim, ley: LEY_TRIM, lbl: 'Ventana móvil',
+        tabs: {tray: 'Trayectoria', mes: D => D.periodo.mes_nombre}},   // botones [Trayectoria | Octubre] sobre el selector, como Por tema: Octubre = fichas + municipios; Trayectoria = las 3 gráficas, una debajo de otra
+      hijos: {label: 'Municipios', get: hijosDep, nota: ''}}
+  }
+});
+
+};
+
+/* ===================== PÁGINA: crimen ===================== */
+PAGINAS.crimen = function () {
+/* ===================== 2. CONFIGURACIÓN ===================== */
+const {fmt, sg, cls, flecha, vp, esc} = AV;
+// En crimen subir es lo malo (gris) y bajar lo bueno (ámbar): son los colores por defecto de shell.css para las páginas de detalle
+const fm0 = n => fmt(n, 0);
+const pct = (v, d = 2) => v == null ? '—' : sg(v, d) + ' %';
+const celda = (l, t, c = '') => `<div><span class="mute">${l}</span><b${c ? ` class="${c}"` : ''}>${t}</b></div>`;
+const TOP_REF = 'Variación porcentual de los casos frente al mismo mes de hace un año; debajo, el cambio en número de casos. Toca un delito, departamento o ciudad para ver su detalle.';
+
+// Panel de un delito, departamento o ciudad
+const heroEnt = (x, ciu) => ({
+  ttl: x.nombre, big: fm0(x.cantidad), unit: 'casos', com: x.comentario_popular,
+  extra: ciu && x.departamento ? `Departamento: ${esc(x.departamento)}` : '',
+  filas: vp('Vs. hace un año', x.var_anual_pct, pct(x.var_anual_pct))
+    + celda('Hace un año', fm0(x.cantidad_hace_12))
+    + celda('Diferencia en casos', `${flecha(x.diferencia)} ${sg(x.diferencia, 0)}`, cls(x.diferencia))
+    + celda('Del total nacional', `${fmt(x.participacion_pct, 1)} %`)});
+
+// Hijos de la entidad elegida (delito -> departamentos; departamento y ciudad -> delitos), ordenados por casos; la barra es su peso dentro de la entidad
+const hijosGet = x => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h.participacion_pct || 0), .01);
+  return hs.map(h => ({nombre: h.nombre, valTxt: fm0(h.cantidad), delta: h.var_anual_pct,
+    sub: `${flecha(h.var_anual_pct)} ${h.var_anual_pct == null ? 'nuevo' : sg(h.var_anual_pct, 1) + ' %'}`, w: 100 * (h.participacion_pct || 0) / mx})); };
+const hijos = label => ({label, get: hijosGet, nota: d => `Casos del mes; debajo, variación frente a hace un año. La barra muestra su peso dentro de ${esc(d.nombre)}.`});
+
+// Campos comunes de delitos, departamentos y ciudades
+const base = k => ({
+  k, medida: 'Casos del mes', ref: D => (((D.dimensiones || {})[k] || {}).referencias || []).map(r => `${esc(r.nombre)}: ${sg(r.var_anual_pct)} % en casos`).join(' · '),
+  nom: x => x.nombre, val: x => x.cantidad, valTxt: x => fm0(x.cantidad), vr: x => x.var_anual_pct,
+  ord: (a, b) => a.puesto_cantidad - b.puesto_cantidad, serie: x => x.serie_12m,
+  topSub: x => `${sg(x.diferencia, 0)} casos`, top: true, topRef: TOP_REF,
+  topTxt: {upS: 'aumentó sus casos', dnS: 'redujo sus casos'},
+  nuevos: {txt: x => `${fm0(x.cantidad)} casos`}
+});
+
+AV.init({
+  estandar: true, vistaBarra: true,   // botones Trayectoria | Top ... en Total y disposición estándar de escritorio (como inflación)
+  ind: 'crimen', title: 'Criminalidad', docTitle: 'Criminalidad', nacTitle: 'Índice de criminalidad',
+  deltaMes: D => D.hero.var_mensual_pct,
+  // El índice se grafica con 2 decimales; los casos de cada delito, departamento o ciudad con 0
+  g: {dec: (d, ctx) => ctx === 'ent' ? 0 : 2, unit: ctx => ctx === 'ent' ? ' casos' : '', vd: 1, vs: ' %', vf: 'var_anual_pct', nulo: 'nuevo', calcMM: false, mmNota: 'Cifra sobre cada punto: índice del mes · debajo del año: variación frente al mismo mes del año anterior',
+    por: {nac: {alto: 190}, tem: {alto: 190}, dep: {alto: 190}, ciu: {alto: 190}}},   // gráficas más bajas, como en inflación
+  prevTitle: 'Índice anterior · vs. hace un año',
+  tit: {ent: 'Casos por mes: últimos 12 meses'},
+  // El índice nacional no va en Destacados (ya está en el panel)
+  esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*[ií]ndice de criminalidad/i.test(x.titulo || ''),
+  esVarMes: x => /(variacion|var)_(del_)?(mes|mensual)|^mensual$/i.test(x.tipo || '') || /^\s*variaci[oó]n\s+(del\s+)?mes\b/i.test(x.titulo || ''),
+  nac: D => { const h = D.hero; return {ttl: 'Índice de criminalidad', big: fmt(h.indice), com: h.comentario_popular,
+    extra: h.indice_hace_12 != null ? `Índice hace un año: ${fmt(h.indice_hace_12)}` : '',
+    filas: vp('Vs. hace un año', h.var_anual_pct, pct(h.var_anual_pct)) + vp('Vs. mes anterior', h.var_mensual_pct, pct(h.var_mensual_pct))
+      + celda('Casos del mes', fm0(h.casos)) + celda('Casos hace un año', fm0(h.casos_hace_12))}; },
+  dims: {
+    tem: {...base('tematicas'), una: 'Delito', plural: 'Delitos', ning: 'Ningún delito', titulo: 'Por delito', kick: 'Casos por delito',
+      hero: x => heroEnt(x, false), hijos: hijos('Departamentos')},
+    dep: {...base('departamentos'), topLbl: 'Dptos', una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Casos por departamento',
+      hero: x => heroEnt(x, false), hijos: hijos('Delitos')},
+    ciu: {...base('ciudades'), una: 'Ciudad', plural: 'Ciudades', ning: 'Ninguna ciudad', titulo: 'Por ciudad', kick: 'Casos por ciudad',
+      sub: x => x.departamento, hero: x => heroEnt(x, true), hijos: hijos('Delitos')}
+  }
+});
+
+};
+
+/* ===================== PÁGINA: desempleo ===================== */
+PAGINAS.desempleo = function () {
+/* ===================== 2. CONFIGURACIÓN ===================== */
+const {fmt, sg, cls, flecha, vp, esc} = AV;
+const pers = m => m == null ? '—' : Math.round(m * 1000).toLocaleString('es-CO');
+const persSg = m => m == null ? '—' : (m > 0 ? '+' : m < 0 ? '−' : '') + pers(Math.abs(m));
+const COL_M = '#f2b01e', COL_H = '#2f6fd6';
+const colSexo = n => /muj/i.test(n) ? COL_M : COL_H;
+// Sexo (celular): tabla única con la tasa y las medidas de cada sexo en columnas
+function sexTabla(items) {
+  const c = (v, t) => `<td class="${cls(v)}">${flecha(v)} ${t}</td>`;
+  const fila = (l, f) => `<tr><th scope="row">${l}</th>${items.map(f).join('')}</tr>`;
+  return `<table class="sxt">
+    <colgroup><col class="c0"><col><col></colgroup>
+    <thead><tr><th></th>${items.map(x => `<th scope="col" style="--c:${colSexo(x.sexo)}"><i></i>${esc(x.sexo)}</th>`).join('')}</tr></thead>
+    <tbody>
+      <tr class="rt"><th scope="row">Tasa de desempleo</th>${items.map(x => `<td>${fmt(x.tasa_desempleo, 1)}<span>%</span></td>`).join('')}</tr>
+      ${fila('Personas desocupadas', x => `<td>${pers(x.desocupados_miles)}</td>`)}
+      ${fila('Vs. mes anterior', x => c(x.cambio_mes_pp, sg(x.cambio_mes_pp)))}
+      ${fila('Vs. hace un año', x => c(x.var_anual_pp, sg(x.var_anual_pp)))}
+      ${fila('Personas vs. hace un año', x => c(x.desocupados_var_anual_miles, persSg(x.desocupados_var_anual_miles)))}
+      ${fila('Participación (TGP)', x => `<td>${fmt(x.tgp, 1)} %</td>`)}
+      ${fila('Ocupación', x => `<td>${fmt(x.tasa_ocup, 1)} %</td>`)}
+      ${fila('Subempleo', x => `<td>${fmt(x.subempleo, 1)} %</td>`)}
+    </tbody></table>`;
+}
+
+// Dos series en una misma escala: mujeres (amarillo) y hombres (azul)
+function graficaSexo(items) {
+  const S = items.map(x => ({n: x.sexo, c: colSexo(x.sexo), d: x.serie_12m || []}));
+  const N = Math.min(...S.map(k => k.d.length));
+  if (S.length < 2 || N < 2) return '<p class="mute">Sin datos suficientes.</p>';
+  const mob = matchMedia('(max-width:600px)').matches;
+  const W = 440, H = mob ? 400 : 290, L = 26, R = 26, T = 34, B = 34;
+  const vs = S.flatMap(k => k.d.slice(0, N).map(p => p.valor)), mn = Math.min(...vs), mx = Math.max(...vs), pad = (mx - mn || 1) * .22;
+  const x = i => L + i * (W - L - R) / (N - 1), y = v => T + (H - T - B) * (1 - (v - (mn - pad)) / (mx - mn + 2 * pad));
+  const media = k => k.d.slice(0, N).reduce((a, p) => a + p.valor, 0) / N;
+  const halo = 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round';
+  let lines = '', pts = '', lab = '';
+  S.forEach((k, j) => {
+    const o = S[1 - j], alta = media(k) >= media(o);
+    lines += `<polyline fill="none" stroke="${k.c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${k.d.slice(0, N).map((p, i) => `${x(i)},${y(p.valor)}`).join(' ')}"/>`;
+    k.d.slice(0, N).forEach((p, i) => {
+      const ult = i === N - 1, v = p.valor, a = k.d[i - 1] && k.d[i - 1].valor, b = k.d[i + 1] && k.d[i + 1].valor;
+      pts += `<circle cx="${x(i)}" cy="${y(v)}" r="${ult ? 7 : 4.5}" fill="${ult ? '#fff' : k.c}" stroke="${ult ? k.c : '#fff'}" stroke-width="${ult ? 3.5 : 1.5}"/>`;
+      if (i === 0 || ult || v === mx || v === mn || (v === Math.max(...k.d.slice(0, N).map(q => q.valor))) || (v === Math.min(...k.d.slice(0, N).map(q => q.valor)))) {
+        let arriba = alta;
+        if (a != null && b != null) { if (v >= a && v >= b) arriba = true; else if (v <= a && v <= b) arriba = false; }
+        const dy = y(o.d[i].valor) - y(v);            // >0: la otra serie queda debajo
+        if (arriba && dy < 0 && -dy < 32) arriba = false;
+        if (!arriba && dy > 0 && dy < 32) arriba = true;
+        lab += `<text class="v" style="${halo}" x="${x(i)}" y="${y(v) + (arriba ? -12 : 23)}" text-anchor="${i === 0 ? 'start' : ult ? 'end' : 'middle'}">${fmt(v, 1)}</text>`;
+      }
+    });
+  });
+  // Brecha (mujeres menos hombres): conector vertical en el primer mes, el último, la mayor y la menor
+  const M = S.find(k => /muj/i.test(k.n)) || S[0], Hh = S.find(k => k !== M);
+  const br = Array.from({length: N}, (_, i) => M.d[i].valor - Hh.d[i].valor);
+  const idx = [...new Set([0, br.indexOf(Math.max(...br)), br.indexOf(Math.min(...br)), N - 1])].sort((a, b) => a - b);
+  let con = '';
+  idx.forEach(i => {
+    const y1 = y(M.d[i].valor), y2 = y(Hh.d[i].valor), xm = x(i), ult = i === N - 1;
+    con += `<line x1="${xm}" y1="${y1}" x2="${xm}" y2="${y2}" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 4"/>`;
+    lab += `<text class="v" style="${halo};font-size:14px" x="${xm + (ult ? -9 : 9)}" y="${(y1 + y2) / 2 + 5}" text-anchor="${ult ? 'end' : 'start'}">${fmt(br[i], 1)} pp</text>`;
+  });
+  lines = con + lines;
+  S[0].d.slice(0, N).forEach((p, i) => { lab += `<text style="font-size:${mob ? 12 : 13}px" x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(p.mes)}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tasa de desempleo de mujeres y hombres, últimos 12 meses">${lines}${pts}${lab}</svg>`;
+}
+
+
+// Vista Sexo: carrusel Mujeres y hombres → Últimos 12 meses (con brecha) → Brecha de género
+function vistaSexo(D) {
+  const dim = D.dimensiones, per = D.periodo, br = dim.sexo.brecha, pp = (l, x) => `<div><span>${l}</span><b class="${cls(x)}">${flecha(x)} ${sg(x)}</b></div>`;
+  $('#app').innerHTML = `
+  <div class="top g sexo sexo2" id="top">
+    <div class="cnav" id="cnav"></div>
+    <div class="carw"><div class="car">
+      <section class="card sxc" data-lbl="Mujeres y hombres" aria-label="Por sexo">
+        <div class="sx">${dim.sexo.items.map(x => `
+          <div class="pn" style="--c:${colSexo(x.sexo)}">
+            <div><div class="n"><i></i>${esc(x.sexo)}</div><div class="t">${fmt(x.tasa_desempleo, 1)}<span>%</span></div><div class="ds">${pers(x.desocupados_miles)} personas desocupadas</div></div>
+            <div class="pv">${pp('Vs. mes anterior', x.cambio_mes_pp)}${pp('Vs. hace un año', x.var_anual_pp)}
+              <div><span>Personas vs. hace un año</span><b class="${cls(x.desocupados_var_anual_miles)}">${flecha(x.desocupados_var_anual_miles)} ${persSg(x.desocupados_var_anual_miles)}</b></div>
+              <div><span>Participación (TGP)</span><b>${fmt(x.tgp, 1)} %</b></div><div><span>Ocupación</span><b>${fmt(x.tasa_ocup, 1)} %</b></div><div><span>Subempleo</span><b>${fmt(x.subempleo, 1)} %</b></div>
+            </div>
+          </div>`).join('')}</div>
+        ${sexTabla(dim.sexo.items)}
+        <p class="ref">Variaciones en puntos porcentuales (pp), salvo las de personas. ${esc(per.etiqueta)} · Fuente: ${esc(D.fuente)}</p>
+      </section>
+      <section class="card cg" data-lbl="Últimos 12 meses" aria-label="Serie por sexo">
+        <div class="head"><h2>Mujeres y hombres: últimos 12 meses</h2>
+          <div class="leg">${dim.sexo.items.map(x => `<span style="--c:${colSexo(x.sexo)}"><i></i>${esc(x.sexo)}</span>`).join('')}<span class="br"><i></i>Brecha</span></div></div>
+        <div id="chart">${graficaSexo(dim.sexo.items)}</div>
+      </section>${br ? `
+      <section class="card hero" data-lbl="Brecha de género" aria-label="Brecha de género">
+        <div class="ttl">Brecha de género</div>
+        <div class="big">${fmt(br.brecha_pp, 1)}<span>pp</span></div>
+        <div class="vars">${vp('Vs. hace un año', br.variacion_anual_brecha_pp, sg(br.variacion_anual_brecha_pp))}${vp('Vs. mes anterior', br.cambio_mes_pp, sg(br.cambio_mes_pp))}
+          <div><span class="mute">Mujeres</span><b>${fmt(br.td_mujeres, 1)} %</b></div><div><span class="mute">Hombres</span><b>${fmt(br.td_hombres, 1)} %</b></div></div>
+        <small class="mute src">${br.comentario_popular ? esc(br.comentario_popular) + '<br>' : ''}Mujeres menos hombres, en puntos porcentuales · ${esc(per.etiqueta)} · Fuente: ${esc(D.fuente)}</small>
+      </section>` : ''}
+    </div></div>
+  </div>`;
+}
+const $ = s => document.querySelector(s);
+AV.init({
+  estandar: true, vistaBarra: true,   // botones Trayectoria | Top ... en Nacional y disposición estándar de escritorio (como inflación)
+  ind: 'desempleo', title: 'Desempleo', docTitle: 'Desempleo', nacTitle: 'Nacional',
+  deltaMes: D => D.hero.cambio_mes_pp,
+  g: {dec: 1, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: true,
+    por: {nac: {alto: 190}, ciu: {alto: 190}}},   // gráficas más bajas, como en inflación
+  prevTitle: 'Tasa de meses anteriores · vs. hace un año',
+  nota: 'Variaciones en pp = puntos porcentuales',
+  esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*desempleo\s+nacional\b/i.test(x.titulo || ''),
+  nac: D => { const h = D.hero; return {ttl: 'Desempleo nacional', big: fmt(h.tasa_desempleo, 1), unit: '%', com: h.comentario_popular,
+    filas: vp('Vs. mes anterior', h.cambio_mes_pp, sg(h.cambio_mes_pp)) + vp('Vs. hace un año', h.var_anual_pp, sg(h.var_anual_pp))}; },
+  custom: {sex: vistaSexo},
+  dims: {
+    ciu: {
+      k: 'ciudades', una: 'Ciudad', plural: 'Ciudades', ning: 'Ninguna ciudad', titulo: 'Por ciudad', medida: 'Tasa de desempleo', kick: 'Desempleo por ciudad',
+      ref: D => { const t = ((D.dimensiones.ciudades || {}).referencias || []).find(r => /23/.test(r.nombre)); return t ? `Referencia, ${esc(t.nombre)}: ${fmt(t.tasa_desempleo, 1)} % · ${pers(t.desocupados_miles)} personas.` : ''; },
+      nom: x => x.ciudad, val: x => x.tasa_desempleo, valTxt: x => fmt(x.tasa_desempleo, 1) + ' %', vr: x => x.var_anual_pp,
+      ord: (a, b) => a.puesto_tasa - b.puesto_tasa, serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.tasa_desempleo, 1)} %`, top: true,
+      hero: (x, D) => ({ttl: x.ciudad, big: fmt(x.tasa_desempleo, 1), unit: '%', com: x.comentario_popular,
+        src: `Trimestre móvil que termina en ${D.periodo.mes_nombre} ${D.periodo.anio} · Fuente: ${D.fuente}`,
+        filas: `<div><span class="mute">Desocupados</span><b>${pers(x.desocupados_miles)}</b></div>`
+          + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
+          + vp('Personas vs. hace un año', x.desocupados_var_anual_miles, persSg(x.desocupados_var_anual_miles))}),
+      // Datos que ya venían en el JSON y no se mostraban
+      hijos: {label: 'Mercado laboral', rank: false, nota: 'Trimestre móvil que termina en el mes del periodo.',
+        get: x => [['Participación (TGP)', x.tgp], ['Ocupación', x.tasa_ocup], ['Subempleo', x.subempleo]].filter(r => r[1] != null)
+          .map(r => ({nombre: r[0], valTxt: fmt(r[1], 1) + ' %', w: Math.min(100, r[1])}))}
+    }
+  }
+});
+
+};
+
+const pagina = PAGINAS[document.documentElement.dataset.pg];
+if (pagina) pagina();
+
+/* ===================== PUBLICIDAD (encabezado, igual que el inicio; lee ../ads.json) ===================== */
+(function () {
+  const wrap = document.getElementById('adWrap'), cont = document.getElementById('adA');
+  if (!wrap || !cont) return;
+  const MOVIL = '(max-width:600px)', mq = matchMedia(MOVIL);
+  // Las rutas de ads.json son relativas a la raíz del sitio; desde detalle/ hay que subir un nivel
+  const ruta = u => !u || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(u) ? u : '../' + u;
+  // Los videos e imágenes de los anuncios están en assets/img/ads/: se toma el nombre del archivo y se busca allí
+  const media = u => !u || /^(https?:|data:|\/\/)/i.test(u) ? u : '../assets/img/ads/' + u.split('/').pop();
+  const crear = a => {
+    const src = media(mq.matches && a.mobile ? a.mobile : a.desktop);
+    const video = /\.(mp4|webm)(\?|$)/i.test(src);
+    const m = document.createElement(video ? 'video' : 'img');
+    m.src = src;
+    if (video) {
+      m.autoplay = m.loop = m.muted = m.defaultMuted = m.playsInline = true;
+      m.setAttribute('playsinline', '');
+      m.setAttribute('aria-label', a.alt || 'Publicidad');
+      m.addEventListener('canplay', () => { const p = m.play(); if (p) p.catch(() => {}); });
+    } else m.alt = a.alt || 'Publicidad';
+    if (!a.enlace) return m;
+    const l = document.createElement('a');
+    l.href = ruta(a.enlace);
+    if (!/^mailto:/i.test(a.enlace)) l.target = '_blank';
+    l.rel = 'sponsored noopener';
+    l.appendChild(m);
+    return l;
+  };
+  fetch(`../ads.json?v=${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).then(cfg => {
+    const a = cfg.anuncio || (cfg.espacio1 && cfg.espacio1[0]);
+    if (!a || !a.desktop) { wrap.hidden = true; return; }
+    const pintar = () => cont.replaceChildren(crear(a));
+    pintar();
+    mq.addEventListener('change', pintar);
+  }).catch(e => console.error('Error publicidad:', e));
+})();
+
+/* Alinea el borde derecho del anuncio con el de las tarjetas (descuenta la barra de desplazamiento de #app) */
+(function () {
+  const wrap = document.getElementById('adWrap'), app = document.getElementById('app');
+  if (!wrap || !app) return;
+  const alinear = () => {
+    const s = getComputedStyle(app);
+    const fin = app.getBoundingClientRect().left + app.clientLeft + app.clientWidth - parseFloat(s.paddingRight);
+    const margen = Math.max(0, document.documentElement.clientWidth - fin);
+    const movil = matchMedia('(max-width:600px)').matches;
+    wrap.style.paddingRight = margen + 'px';
+    wrap.style.flexBasis = (movil ? 242 : 468) + margen + 'px';
+  };
+  new ResizeObserver(alinear).observe(app);
+  addEventListener('resize', alinear);
+  alinear();
 })();
