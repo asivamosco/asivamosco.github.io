@@ -1520,3 +1520,35 @@ body.det header.hd .hd-left{min-width:max-content}
 @media (min-width:601px) and (max-width:1024px) and (orientation:portrait){
   body.det header.hd{margin-bottom:0}
 }
+
+/* ===== Inflación: Historial = ficha compacta arriba + las dos gráficas (se quitó la pestaña del mes) ===== */
+@media (min-width:601px){
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns){grid-template-rows:34px auto minmax(260px,1fr) auto;align-content:start}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) .car>.cs1{grid-row:3}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) .car>.cs2{grid-row:4}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns)>.cl{grid-row:1/5}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.vdd):has(>.dm-btns)>.cl{grid-row:2/5}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) .car>#hero{display:grid!important;grid-column:1;grid-row:2;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ttl vars" "big vars" "src src";column-gap:22px;row-gap:0;align-items:center;padding:12px 18px 10px}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .kick{display:none}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .ttl{grid-area:ttl;font-size:18px;line-height:1.15;margin:0}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .big{grid-area:big;font-size:46px;line-height:1;margin:0}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .big span{font-size:20px}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .vars{grid-area:vars;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;margin:0}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .vars>div{display:flex;flex-direction:column;gap:2px;margin:0;padding:0 0 3px}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .vars span{font-size:11px;line-height:1.1}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .vars b{font-size:16px;line-height:1.15;white-space:nowrap}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .src{grid-area:src;display:block;margin:6px 0 0;font-size:10.5px;line-height:1.25}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .vars{gap:0 8px;padding-right:2px}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .vars b{font-size:14.5px}
+:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) #hero .vars span{font-size:10.5px}
+}
+
+/* Inflación, Ciudades: el listado del panel derecho va sin título, sin "Total nacional" y sin variación (solo el porcentaje) */
+:where([data-pg="inflacion"]) body.det .cl[data-simple]>:is(.head,.clfoot){display:none!important}
+
+/* Inflación: en General (tabla de Nacional) y en Ciudades/Divisiones · últimos N meses, la tarjeta izquierda crece hasta el alto de su tabla (antes quedaba corta y la tabla se salía de la tarjeta) */
+:where([data-pg="inflacion"]) body.det .top:is([data-dm="nac"],[data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns){grid-template-rows:34px max-content auto}
+/* General: el panel derecho solo trae las 4 preguntas, así que termina a la altura de la tarjeta */
+:where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns){grid-template-rows:34px max-content}
+:where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns)>.cl{grid-row:1/3}
+:where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.vdd):has(>.dm-btns)>.cl{grid-row:2/3}

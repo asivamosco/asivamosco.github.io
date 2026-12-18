@@ -168,11 +168,11 @@ function init(cfg) {
       const c = dims[v];
       // dims[v].panelNac (opcional, con trayMes y cfg.nacNav; solo escritorio): el panel derecho trae dos botones, General (el menú de preguntas de Nacional de esta sección) | Por <sección> (la lista de siempre).
       // Elegir una pregunta muestra a la izquierda la tabla de Nacional de la sección (data-dm="nac"); elegir un ítem o un botón de la barra vuelve a las gráficas o a la ficha
-      const md = !!(c.trayMes && c.panelNac && cfg.nacNav), dmb = c.trayMes ? `<button type="button" data-dm="tray" aria-pressed="${(st.dm || 'tray') === 'tray'}">Trayectoria</button><button type="button" data-dm="mes" aria-pressed="${st.dm === 'mes'}">${esc(typeof c.trayMes.mes === 'function' ? c.trayMes.mes(D) : c.trayMes.mes || 'Último mes procesado')}</button>${c.cruce ? `<button type="button" data-dm="cruce" aria-pressed="${st.dm === 'cruce'}">${esc(c.cruce.lbl)}</button>` : ''}${c.ventana ? `<button type="button" data-dm="ven" aria-pressed="${st.dm === 'ven'}">${esc(nacTxt(c.ventana.lbl))}</button>` : ''}` : '';
+      const md = !!(c.trayMes && c.panelNac && cfg.nacNav), dmb = c.trayMes ? `<button type="button" data-dm="tray" aria-pressed="${(st.dm || 'tray') === 'tray'}">${esc(c.trayMes.lbl || 'Trayectoria')}</button>${c.trayMes.sinMes ? '' : `<button type="button" data-dm="mes" aria-pressed="${st.dm === 'mes'}">${esc(typeof c.trayMes.mes === 'function' ? c.trayMes.mes(D) : c.trayMes.mes || 'Último mes procesado')}</button>`}${c.cruce ? `<button type="button" data-dm="cruce" aria-pressed="${st.dm === 'cruce'}">${esc(c.cruce.lbl)}</button>` : ''}${c.ventana ? `<button type="button" data-dm="ven" aria-pressed="${st.dm === 'ven'}">${esc(nacTxt(c.ventana.lbl))}</button>` : ''}` : '';
       $('#app').innerHTML = `
       <div class="top${c.combo ? ' cbx' : ''}${c.selDer ? ' sel-der' : ''}" id="top">
         ${c.trayMes ? `<div class="dm-btns" role="group" aria-label="Contenido">${dmb}</div>` : ''}
-        <section class="card cl" aria-label="${esc(tit0(c))}">
+        <section class="card cl"${c.listaSimple ? ' data-simple="1"' : ''} aria-label="${esc(tit0(c))}">
           ${md ? `<div class="cl-sw" role="group" aria-label="Panel"><button type="button" data-cl="menu" aria-pressed="${st.cl === 'menu'}">General</button><button type="button" data-cl="lista" aria-pressed="${st.cl !== 'menu'}">${esc(tit0(c))}</button></div><div class="pn npreg" role="group" aria-label="Pregunta">${panelPreg(v)}</div>` : ''}
           <div class="head"><h2>${esc(tit0(c))}</h2><small class="mute">${med(c)}</small></div>
           <div class="clfoot"><small class="mute clm">${med(c)}</small>${c.medidas && cfg.medidas ? '' : `<p class="ref">${c.ref(D)}</p>`}</div>
@@ -765,7 +765,7 @@ function init(cfg) {
       return `<button class="row${rc ? ' ' + rc : ''}" style="--a:${a.toFixed(2)}" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.nom(x))}" aria-pressed="${sel === x}">
         <span class="rk">${i + 1}</span>
         <span class="nm"><span>${esc(c.nom(x))}</span>${subx(c, x)}</span>
-        <span class="vl"><strong>${c.valTxt(x)}</strong><small class="${c.vsub ? '' : vcl(vr, G)}">${c.vsub ? c.vsub(x) : vr == null ? (typeof G.nulo === 'function' ? G.nulo(x) : G.nulo || '') : sg(vr, G.vd) + G.vs}</small></span></button>`;
+        <span class="vl"><strong>${c.valTxt(x)}</strong>${c.listaSimple ? '' : `<small class="${c.vsub ? '' : vcl(vr, G)}">${c.vsub ? c.vsub(x) : vr == null ? (typeof G.nulo === 'function' ? G.nulo(x) : G.nulo || '') : sg(vr, G.vd) + G.vs}</small>`}</span></button>`;
     }).join('');
     const r = l.querySelector('[aria-pressed=true]');
     if (r && medOn(v)) l.scrollTop = Math.max(0, l.scrollTop + r.getBoundingClientRect().top - l.getBoundingClientRect().top - (l.clientHeight - r.offsetHeight) / 2);
@@ -1321,7 +1321,7 @@ AV.init({
           + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
           + vp('Frente al total nacional', x.brecha_vs_total, sg(x.brecha_vs_total))}),
       // Botones sobre la lista: Trayectoria (Últimos 12 meses + Mismo mes por año) y el mes (ficha + lista)
-      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }},
+      trayMes: {lbl: 'Historial', sinMes: true, mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }},
       // Botón "Ciudades · últimos 4 meses": cuánto subió la división elegida en cada ciudad en la ventana (divisiones[].ciudades[].cambio_ventana_pp)
       ventana: {lbl: D => `Ciudades · últimos ${vent(ampAny(D))} meses`, plural: 'Ciudades', una: 'Ciudad', h3: D => `Cambio (${vent(ampAny(D))} meses)`,
         nota: 'Cambio de la inflación anual de la división en cada ciudad, en pp. Toca una fila para ver la ciudad.',
@@ -1337,7 +1337,7 @@ AV.init({
           return gs.map(g => ({nombre: nm(g.grupo), valTxt: fmt(g.var_anual) + ' %', delta: g.var_anual_pp, sub: `${flecha(g.var_anual_pp)} ${sg(g.var_anual_pp)} pp`, w: 100 * Math.abs(g.var_anual) / mx})); }}
     },
     ciu: {
-      panelNac: true, k: 'ciudades', una: 'Ciudad', plural: 'Ciudades', ning: 'Ninguna ciudad', titulo: 'Por ciudad', medida: 'Inflación anual', kick: 'Inflación por ciudad',
+      listaSimple: true, panelNac: true, k: 'ciudades', una: 'Ciudad', plural: 'Ciudades', ning: 'Ninguna ciudad', titulo: 'Por ciudad', medida: 'Inflación anual', kick: 'Inflación por ciudad',
       ref: D => { const r = ((D.dimensiones.ciudades || {}).referencias || []).filter(r => /nacional/i.test(r.nombre)); return r.map(r => `${esc(r.nombre)}: ${fmt(r.var_anual)} %`).join(' · '); },
       nom: x => x.ciudad, val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
       ord: (a, b) => a.puesto_tasa - b.puesto_tasa, serie: x => x.serie_12m, topSub: x => `hoy ${fmt(x.var_anual)} %`,
@@ -1346,7 +1346,7 @@ AV.init({
           + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
           + vp('Frente al total nacional', x.brecha_vs_nacional, sg(x.brecha_vs_nacional))}),
       // Botones sobre la lista: Trayectoria (Últimos 12 meses + Mismo mes por año) y el mes (ficha + lista)
-      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }},
+      trayMes: {lbl: 'Historial', sinMes: true, mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }},
       // Botón "Divisiones · últimos 4 meses": cuánto subió cada división en la ciudad elegida en la ventana (ciudades[].divisiones[].cambio_ventana_pp)
       ventana: {lbl: D => `Divisiones · últimos ${vent(ampAny(D))} meses`, plural: 'Divisiones', una: 'División', h3: D => `Cambio (${vent(ampAny(D))} meses)`,
         nota: 'Cambio de la inflación anual de cada división en la ciudad, en pp. Toca una fila para ver la división.',
@@ -1375,7 +1375,7 @@ AV.init({
           + vp('Vs. mes anterior', x.cambio_mes_pp, sg(x.cambio_mes_pp)) + vp('Vs. hace un año', x.var_anual_pp, sg(x.var_anual_pp))
           + vp('Frente al total nacional', brecha(x), sg(brecha(x)))
           + `<div><span class="mute">División</span><b>${i >= 0 ? `<button type="button" class="dlink" data-e="${i}" data-v="div" title="Ver el detalle de la división">${esc(nm(x.division))}</button>` : esc(nm(x.division))}</b></div>`}; },   // el grupo abre la ficha de su división
-      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }}
+      trayMes: {lbl: 'Historial', sinMes: true, mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }}
     },
     sub: {
       panelNac: true, k: 'subclases', una: 'Subclase', plural: 'Subclases', ning: 'Ninguna subclase', titulo: 'Por subclase', medida: 'Inflación anual', kick: 'Inflación por subclase de gasto',
@@ -1400,7 +1400,7 @@ AV.init({
           + `<div><span class="mute">Grupo</span><b>${lk(ig, 'gru', x.grupo, 'Ver el detalle del grupo')}</b></div>`   // la subclase abre la ficha de su grupo y de su división
           + `<div><span class="mute">División</span><b>${lk(id, 'div', x.division, 'Ver el detalle de la división')}</b></div>`
           + (largo ? `<div><span class="mute">Descripción</span><b>${esc(nm(x.subclase))}</b></div>` : '')}; },
-      trayMes: {mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }}
+      trayMes: {lbl: 'Historial', sinMes: true, mm: d => d.serie_mismo_mes, mes: D => { const p = D.periodo || {}, t = String(p.mes_nombre || p.etiqueta || '').trim().split(/\s+/)[0]; return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : 'Último mes'; }}
     }
   }
 });
