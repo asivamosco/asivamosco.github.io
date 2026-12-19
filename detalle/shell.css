@@ -678,7 +678,7 @@ body:where(.det) .ctop .t5 .nm>span:first-child{white-space:normal;overflow:visi
 :where([data-pg="inflacion"]) body.det .top[data-cl="menu"] .cl>:is(.head,.clfoot,.selW,.mmenu,.list){display:none!important}
 :where([data-pg="inflacion"]) body.det .top:has(>.dm-btns) .car>#heroNac{display:none!important}
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns){grid-template-rows:34px auto auto;align-content:start}
-:where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns) .car>:is(.cs1,.cs2,#hero,#heroHijos,#heroCruce,#heroVen){display:none!important}
+:where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns) .car>:is(.cs1,.cs2,#hero,#heroHijos,#heroCruce,#heroVen,#heroLis){display:none!important}
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns) .car>#heroNac{display:block!important;grid-column:1;grid-row:2}
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns) #heroNac .tscroll{max-height:min(560px,calc(100dvh - 270px))}
 /* En General la barra de la izquierda se oculta y la tabla sube a su lugar (fila 1) */
@@ -716,10 +716,10 @@ body:where(.det) .ctop .t5 .nm>span:first-child{white-space:normal;overflow:visi
 :where([data-pg="inflacion"]) body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroHijos .glist{max-height:260px}
 /* Cruce (Ciudades / Divisiones) y ventana (últimos N meses): solo la tabla a la izquierda; en las otras modalidades la tarjeta se oculta (en celular es una ficha más del carrusel) */
 :where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) .car>#heroCruce,:where([data-pg="inflacion"]) body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroCruce,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroCruce,:where([data-pg="inflacion"]) body.det .top[data-dm="tray"]:has(>.dm-btns) .car>#heroVen,:where([data-pg="inflacion"]) body.det .top[data-dm="mes"]:has(>.dm-btns) .car>#heroVen,:where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroVen{display:none!important}
-:where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns){grid-template-rows:34px auto auto;align-content:start}
-:where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns) .car>:is(.cs1,.cs2,#hero,#heroHijos){display:none!important}
+:where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"],[data-dm="lis"]):has(>.dm-btns){grid-template-rows:34px auto auto;align-content:start}
+:where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"],[data-dm="lis"]):has(>.dm-btns) .car>:is(.cs1,.cs2,#hero,#heroHijos){display:none!important}
 :where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroCruce,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroVen{display:block!important;grid-column:1;grid-row:2}
-:where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns) :is(#heroCruce,#heroVen) .tscroll{max-height:min(560px,calc(100dvh - 270px))}
+:where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"],[data-dm="lis"]):has(>.dm-btns) :is(#heroCruce,#heroVen,#heroLis) .tscroll{max-height:min(560px,calc(100dvh - 270px))}
 }
 
 /* ===== tablas.css (inflacion) ===== */
@@ -1547,8 +1547,45 @@ body.det header.hd .hd-left{min-width:max-content}
 :where([data-pg="inflacion"]) body.det .cl[data-simple]>:is(.head,.clfoot){display:none!important}
 
 /* Inflación: en General (tabla de Nacional) y en Ciudades/Divisiones · últimos N meses, la tarjeta izquierda crece hasta el alto de su tabla (antes quedaba corta y la tabla se salía de la tarjeta) */
-:where([data-pg="inflacion"]) body.det .top:is([data-dm="nac"],[data-dm="cruce"],[data-dm="ven"]):has(>.dm-btns){grid-template-rows:34px max-content auto}
+:where([data-pg="inflacion"]) body.det .top:is([data-dm="nac"],[data-dm="cruce"],[data-dm="ven"],[data-dm="lis"]):has(>.dm-btns){grid-template-rows:34px max-content auto}
 /* General: el panel derecho solo trae las 4 preguntas, así que termina a la altura de la tarjeta */
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns){grid-template-rows:34px max-content}
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns)>.cl{grid-row:1/3}
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.vdd):has(>.dm-btns)>.cl{grid-row:2/3}
+/* Por ciudad · Divisiones: el título "Divisiones · <Ciudad>" lleva al frente [<Mes>] | [Últimos N meses] (dims[v].ventanaSub); mismo estilo que la barra de botones */
+:where([data-pg="inflacion"]) body.det .cgt.cgt-sub{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;min-width:0}
+:where([data-pg="inflacion"]) body.det .cgt-sub .cgt-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where([data-pg="inflacion"]) body.det .cgt-btns{display:flex;flex:none;margin-left:auto;border-radius:8px;overflow:hidden;background:#e3e9ed;height:30px}
+:where([data-pg="inflacion"]) body.det .cgt-btns button{height:30px;padding:0 12px;border:0;border-radius:0;background:transparent;color:#12303d;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent;cursor:pointer;transition:background .15s}
+:where([data-pg="inflacion"]) body.det .cgt-btns button+button{border-left:1px solid rgba(18,48,61,.12)}
+:where([data-pg="inflacion"]) body.det .cgt-btns button:hover{background:rgba(18,48,61,.07)}
+:where([data-pg="inflacion"]) body.det .cgt-btns button[aria-pressed="true"]{background:#14303f;color:#fff;box-shadow:inset 0 -3px 0 #e0852a}
+:where([data-pg="inflacion"]) body.det .cgt-btns button:focus-visible{outline:2px solid #12303d;outline-offset:-2px}
+@media (max-width:600px){:where([data-pg="inflacion"]) body.det .cgt-btns{display:none}}   /* celular: las tarjetas van en carrusel, no hacen falta */
+/* Divisiones: pestaña de lista (dims[v].lista: Grupos en Divisiones, Subclases en Grupos) = tarjeta #heroLis a la izquierda, como Ciudades; solo escritorio */
+@media(min-width:601px){
+:where([data-pg="inflacion"]) body.det .top:not([data-dm="lis"]):has(>.dm-btns) .car>#heroLis{display:none!important}
+:where([data-pg="inflacion"]) body.det .top[data-dm="lis"]:has(>.dm-btns) .car>:is(#heroCruce,#heroVen){display:none!important}
+:where([data-pg="inflacion"]) body.det .top[data-dm="lis"]:has(>.dm-btns) .car>#heroLis{display:block!important;grid-column:1;grid-row:2}
+}
+/* Alto estándar de la tarjeta izquierda en Ciudades / Últimos 4 meses / Grupos: el mismo en las tres pestañas y para cualquier número de filas; la tabla y su nota arriba, el espacio sobrante queda abajo */
+@media(min-width:601px){
+:where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroCruce,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroVen,:where([data-pg="inflacion"]) body.det .top[data-dm="lis"]:has(>.dm-btns) .car>#heroLis{height:calc(min(560px,100dvh - 270px) + 120px);box-sizing:border-box;display:flex!important;flex-direction:column;min-height:0}
+:where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) #heroCruce .tbw,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) #heroVen .tbw,:where([data-pg="inflacion"]) body.det .top[data-dm="lis"]:has(>.dm-btns) #heroLis .tbw{flex:1 1 auto;min-height:0}
+:where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) #heroCruce .tscroll,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) #heroVen .tscroll,:where([data-pg="inflacion"]) body.det .top[data-dm="lis"]:has(>.dm-btns) #heroLis .tscroll{flex:0 1 auto;min-height:0;max-height:none}
+}
+/* Historial de Grupos y Subclases: la ficha trae 5 y 9 datos (no 4), así que no caben junto al número grande. Se reorganiza en dos bloques:
+   arriba el título a la izquierda y la cifra grande a la derecha; debajo los datos en rejilla de 4 columnas a todo el ancho; los enlaces (Grupo, División) ocupan 2 columnas, o toda la fila en Grupos */
+@media(min-width:601px){
+:where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) .car>#hero{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ttl big" "vars vars" "src src";column-gap:18px;row-gap:8px;align-items:center}
+:where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) #hero .ttl{align-self:center;min-width:0;overflow-wrap:anywhere}
+:where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) #hero .big{justify-self:end;white-space:nowrap}
+:where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) #hero .vars{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:8px 0 0;border-top:1px solid #e5e7eb;align-items:start}
+:where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) #hero .vars>div{min-width:0}
+:where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) #hero .vars>div:has(.dlink){grid-column:span 2}
+:where([data-pg="inflacion"]) body.det[data-av-vista="gru"] .top[data-dm="tray"]:has(>.dm-btns) #hero .vars>div:has(.dlink){grid-column:1/-1}
+:where([data-pg="inflacion"]) body.det[data-av-vista="sub"] .top[data-dm="tray"]:has(>.dm-btns) #hero .vars>div:nth-child(n+10){grid-column:1/-1}   /* Descripción completa de la subclase */
+:where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) #hero .vars .dlink{display:inline;overflow-wrap:anywhere}
+:where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) #hero .vars>div:has(.dlink) b{white-space:normal;line-height:1.2}
+:where([data-pg="inflacion"]) body.det[data-av-vista="sub"] .top[data-dm="tray"]:has(>.dm-btns) #hero .vars>div:nth-child(n+10) b{white-space:normal;font-size:13px;font-weight:600;line-height:1.25}
+}

@@ -1,0 +1,47 @@
+{
+  "id": "terrorismo",
+  "t": "Terrorismo",
+  "c": "Terrorismo",
+  "sub": "Suma mensual de eventos de terrorismo, víctimas de masacres y uniformados afectados",
+  "fuente": "Policía Nal. / Mindefensa",
+  "mejor": "bajar",
+  "d": 0,
+  "u": "",
+  "du": " hechos",
+  "A": [
+    139.0,
+    196.0,
+    120.0,
+    129.0,
+    218.0
+  ],
+  "P": [
+    224.0,
+    132.0,
+    108.0,
+    77.0,
+    79.0
+  ],
+  "periodos": {
+    "A": [
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "P": [
+      "2022-07-01",
+      "2022-08-01",
+      "2022-09-01",
+      "2022-10-01",
+      "2022-11-01"
+    ]
+  },
+  "meta": {
+    "tipo_serie": "level",
+    "mes_max_A": 4,
+    "mes_max_P": 4,
+    "generado": "2026-12-19T17:12:26+00:00"
+  }
+}

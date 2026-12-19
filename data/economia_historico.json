@@ -1,32 +1,32 @@
 [
   {
-    "mes": "Mayo",
-    "anio": 2026,
-    "indice": 129.5144,
-    "var_anual": 4.3959
-  },
-  {
     "mes": "Junio",
     "anio": 2026,
-    "indice": 127.4736,
-    "var_anual": 3.5628
+    "indice": 127.4658,
+    "var_anual": 3.5797
   },
   {
     "mes": "Julio",
     "anio": 2026,
-    "indice": 130.6608,
-    "var_anual": 0.2483
+    "indice": 130.6686,
+    "var_anual": 0.2482
   },
   {
     "mes": "Agosto",
     "anio": 2026,
-    "indice": 126.6154,
-    "var_anual": -0.5633
+    "indice": 126.6257,
+    "var_anual": -0.5607
   },
   {
     "mes": "Septiembre",
     "anio": 2026,
-    "indice": 127.2694,
-    "var_anual": 1.4429
+    "indice": 127.2513,
+    "var_anual": 1.4405
+  },
+  {
+    "mes": "Octubre",
+    "anio": 2026,
+    "indice": 128.742,
+    "var_anual": 0.5897
   }
 ]

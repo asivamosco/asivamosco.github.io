@@ -1,0 +1,43 @@
+{
+  "id": "economia",
+  "t": "Economía",
+  "c": "Economía",
+  "sub": "Actividad económica (ISE desestacionalizado, acumulado)",
+  "fuente": "Dane",
+  "mejor": "subir",
+  "d": 2,
+  "u": " %",
+  "du": " pp",
+  "A": [
+    0.0,
+    -2.7,
+    0.02,
+    -0.35
+  ],
+  "P": [
+    0.0,
+    1.66,
+    2.64,
+    1.55
+  ],
+  "periodos": {
+    "A": [
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01"
+    ],
+    "P": [
+      "2022-07-01",
+      "2022-08-01",
+      "2022-09-01",
+      "2022-10-01"
+    ]
+  },
+  "meta": {
+    "tipo_serie": "acum",
+    "mes_max_A": 3,
+    "mes_max_P": 3,
+    "generado": "2026-12-19T17:12:26+00:00"
+  }
+}

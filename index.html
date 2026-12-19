@@ -54,7 +54,7 @@
 
     /* =========================================================
        PESTAÑAS bajo el header (alineadas con el ancho de las tarjetas)
-       Izquierda: vistas (Tendencia | Interanual) -> role="tablist". Derecha: enlaces a otras secciones (Petro vs Abelardo, Ayuda), con ›.
+       Izquierda: interruptor "Interanual" (role="switch"). Derecha: enlaces a otras secciones (Petro vs Abelardo, Ayuda), con ›.
        Activa: texto petróleo + subrayado naranja; inactivas: gris azulado.
        ========================================================= */
     .vtabs{display:flex;align-items:flex-end;gap:2px;width:100%;margin:10px auto 12px;border-bottom:2px solid #cdd5dc;
@@ -75,11 +75,23 @@
     .vtab .vt-ico{width:16px;height:16px;flex:none}
     .vtab .vt-chev{font-size:17px;font-weight:800;line-height:1;margin-top:-1px;opacity:.7}
     .vtab .vt-q{display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:12px;font-weight:800;line-height:1}
+    /* Interruptor "Interanual" (reemplaza a las pestañas Tendencia | Interanual): apagado = Tendencia de 5 meses, encendido = ventana de 5 meses por año */
+    .vsw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 10px 0 4px;margin:0 0 -2px;background:none;border:0;border-radius:6px 6px 0 0;
+      color:#2f3b46;text-shadow:0 0 3px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.7);font:800 13px/1 "Roboto Condensed","Segoe UI",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
+      transition:color .12s,background-color .12s}
+    .vsw:hover{color:#12303d;background:rgba(18,48,61,.06)}
+    .vsw:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+    .vsw .vsw-track{position:relative;flex:none;width:36px;height:20px;border-radius:10px;background:#9fb1bd;box-shadow:inset 0 0 0 1.5px #5d7686;transition:background-color .15s}
+    .vsw .vsw-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(18,48,61,.35);transition:transform .15s}
+    .vsw[aria-checked="true"]{color:#12303d}
+    .vsw[aria-checked="true"] .vsw-track{background:var(--naranja);box-shadow:none}
+    .vsw[aria-checked="true"] .vsw-knob{transform:translateX(16px)}
     @media (min-width:901px){ .vtabs{max-width:714px} }   /* mismo ancho que las 3 tarjetas de 226 + 2 huecos de 14 */
 
     @media (max-width:600px){
       .vtabs{margin:6px auto 6px}
       .vtab{height:34px;padding:0 9px;gap:5px;font-size:11px;letter-spacing:.05em}
+      .vsw{height:34px;gap:7px;font-size:11px;letter-spacing:.05em}
       .vtab .vt-ico,.vtab .vt-chev,.vtab .vt-txt-ay{display:none}
     }
     @media (max-width:380px){
@@ -112,9 +124,21 @@
     body.app .cats .cat .big-pct{font-size:.65em;font-weight:700;margin-left:1px}
     body.app .cats .cat .spark{margin-top:8px}
 
-    /* Etiqueta "Tendencia" (arriba de la cifra) y rango de meses (debajo de la cifra) */
+    /* Etiqueta con el último mes (OCT, arriba de la cifra) y leyenda "vs 5.51 % Oct 2025" (debajo de la cifra) */
     body.app .cats .cat .tend-lbl{width:100%;text-align:center;font-size:12px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#6f8695;margin-top:8px}
     body.app .cats .cat .rango{width:100%;text-align:center;font-size:13px;font-weight:600;line-height:1.1;color:#4f6876;margin-top:3px;min-height:1.1em;white-space:nowrap}
+
+    /* Tarjeta en Tendencia: bloque central (conteo "4 de 5" + sentido "al alza" con el color del indicador) y, encima del gráfico, el ancla temporal (Jul–Nov) en gris suave */
+    body.app .cats .cat .rango.conteo{font-size:clamp(20px,3.1vw,25px);font-weight:800;color:#12303d;line-height:1;margin-top:8px}
+    body.app .cats .cat .sentido{width:100%;text-align:center;font-size:clamp(18px,2.8vw,22px);font-weight:800;line-height:1.1;color:#6f8695;margin-top:3px;min-height:1.1em;white-space:nowrap}
+    body.app .cats .cat .sentido.ok{color:var(--ok-txt)}
+    body.app .cats .cat .sentido.mal{color:var(--mal-txt)}
+    body.app .cats .cat .ancla{width:100%;text-align:center;font-size:11px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#9db0bb;margin-top:10px}
+    @media (max-width:600px) and (orientation:portrait){
+      body.app .cats .cat .rango.conteo{font-size:clamp(15px,4.4vw,18px);margin-top:4px}
+      body.app .cats .cat .sentido{font-size:clamp(14px,4vw,16px)}
+      body.app .cats .cat .ancla{font-size:9.5px;margin-top:6px}
+    }
 
     /* Gráfica: todas las barras con el mismo gris neutro suave (sin color de tendencia ni destacar el último mes); la línea y los puntos llevan el color de tendencia desde app.js */
     .spark .g-bar{fill:rgba(100,116,139,.14)}
@@ -152,7 +176,7 @@
       /* Nombre del indicador un poco más grande */
       body.app .cats .cat .card.glass h2{font-size:18px}
       /* Intervalo de la vista Interanual: no más grande que las demás tendencias */
-      body.app .cats .cat #bigIntNarco{font-size:clamp(22px,3.5vw,27px);margin-top:6px}
+      body.app .cats .cat .big-int{font-size:clamp(22px,3.5vw,27px);margin-top:6px}
       body.app .cats .cat .spark{margin-top:12px}
       body.app .cats .cat .card .sub{margin-top:6px}
       /* Las pestañas van pegadas al header; el espacio lo da su propio margen */
@@ -171,7 +195,7 @@
     body.app .cats .cat .big.ok{color:var(--ok-txt)}
     body.app .cats .cat .big.mal{color:var(--mal-txt)}
 
-    /* Vista INTERANUAL (pestaña "Interanual"; hoy solo la card Narco): cambia tendencia -> ventana móvil por año.
+    /* Vista INTERANUAL (interruptor "Interanual"; las 6 cards): cambia tendencia -> ventana móvil por año.
        Solo se activa en las cards con .has-inter (las marca app.js cuando hay datos de serie_anios) */
     .solo-inter{display:none}
     body.con-inter .has-inter .solo-inter{display:block}
@@ -226,9 +250,10 @@
 
   <!-- Pestañas: vistas del tablero (izquierda) y enlaces a otras secciones (derecha) -->
   <nav class="vtabs" aria-label="Secciones">
-    <div class="vt-grp" role="tablist" aria-label="Vista de los indicadores" aria-controls="indicadores">
-      <button type="button" class="vtab" id="tabTend" role="tab" aria-selected="true" aria-controls="indicadores" title="Tendencia de los últimos 5 meses">Tendencia</button>
-      <button type="button" class="vtab" id="tabInter" role="tab" aria-selected="false" aria-controls="indicadores" tabindex="-1" title="Interanual: la misma ventana de 5 meses en cada año">Interanual</button>
+    <div class="vt-grp">
+      <button type="button" class="vsw" id="swInter" role="switch" aria-checked="false" title="Interanual: la misma ventana de 5 meses en cada año">
+        <span class="vsw-track" aria-hidden="true"><span class="vsw-knob"></span></span><span>Interanual</span>
+      </button>
     </div>
     <div class="vt-grp vt-end">
       <a class="vtab vt-link" href="pulso/index.html" title="Comparación desempeño">
@@ -249,30 +274,42 @@
 
         <a class="card glass" id="cardInflacion" href="detalle/inflacion.html?ind=inflacion" data-dashboard aria-label="Costo de Vida">
           <div class="head"><h2>Costo de Vida</h2><span class="go" aria-hidden="true">›</span></div>
-          <div class="tend-lbl">Tendencia</div>
-          <div class="rango" id="rangoInflacion"></div>
-          <div class="big" id="bigInflacion">–</div>
-          <div class="spark" id="sparkInflacion"></div>
+          <div class="tend-lbl solo-inter">Interanual</div>
+          <div class="rango conteo solo-tend" id="rangoInflacion"></div>
+          <div class="sentido solo-tend" id="sentInflacion"></div>
+          <div class="big big-int solo-inter" id="bigIntInflacion"></div>
+          <div class="rango solo-inter">Último mes · var. en pp</div>
+          <div class="ancla solo-tend" id="bigInflacion">–</div>
+          <div class="spark solo-tend" id="sparkInflacion"></div>
+          <div class="spark solo-inter" id="sparkIntInflacion"></div>
           <div class="frase-desc" id="descInflacion"></div>
           <div class="sub">Fuente: Dane</div>
         </a>
 
         <a class="card glass" id="cardDesempleo" href="detalle/desempleo.html?ind=desempleo" data-dashboard aria-label="Desempleo">
           <div class="head"><h2>Desempleo</h2><span class="go" aria-hidden="true">›</span></div>
-          <div class="tend-lbl">Tendencia</div>
-          <div class="rango" id="rangoDesempleo"></div>
-          <div class="big" id="bigDesempleo">–</div>
-          <div class="spark" id="sparkDesempleo"></div>
+          <div class="tend-lbl solo-inter">Interanual</div>
+          <div class="rango conteo solo-tend" id="rangoDesempleo"></div>
+          <div class="sentido solo-tend" id="sentDesempleo"></div>
+          <div class="big big-int solo-inter" id="bigIntDesempleo"></div>
+          <div class="rango solo-inter">Último mes · var. en pp</div>
+          <div class="ancla solo-tend" id="bigDesempleo">–</div>
+          <div class="spark solo-tend" id="sparkDesempleo"></div>
+          <div class="spark solo-inter" id="sparkIntDesempleo"></div>
           <div class="frase-desc" id="descDesempleo"></div>
           <div class="sub">Fuente: Dane</div>
         </a>
 
         <a class="card glass" id="cardEconomia" href="detalle/economia.html?ind=economia" data-dashboard aria-label="Economía">
           <div class="head"><h2>Economía</h2><span class="go" aria-hidden="true">›</span></div>
-          <div class="tend-lbl">Tendencia</div>
-          <div class="rango" id="rangoEconomia"></div>
-          <div class="big" id="bigEconomia">–</div>
-          <div class="spark" id="sparkEconomia"></div>
+          <div class="tend-lbl solo-inter">Interanual</div>
+          <div class="rango conteo solo-tend" id="rangoEconomia"></div>
+          <div class="sentido solo-tend" id="sentEconomia"></div>
+          <div class="big big-int solo-inter" id="bigIntEconomia"></div>
+          <div class="rango solo-inter">Índice · var. anual</div>
+          <div class="ancla solo-tend" id="bigEconomia">–</div>
+          <div class="spark solo-tend" id="sparkEconomia"></div>
+          <div class="spark solo-inter" id="sparkIntEconomia"></div>
           <div class="frase-desc" id="descEconomia"></div>
           <div class="sub">Fuente: Dane</div>
         </a>
@@ -284,22 +321,26 @@
 
         <a class="card glass" id="cardSeguridad" href="detalle/crimen.html?ind=crimen" data-dashboard aria-label="Criminalidad">
           <div class="head"><h2>Criminalidad</h2><span class="go" aria-hidden="true">›</span></div>
-          <div class="tend-lbl">Tendencia</div>
-          <div class="rango" id="rangoSeguridad"></div>
-          <div class="big" id="bigSeguridad">–</div>
-          <div class="spark" id="sparkSeguridad"></div>
+          <div class="tend-lbl solo-inter">Interanual</div>
+          <div class="rango conteo solo-tend" id="rangoSeguridad"></div>
+          <div class="sentido solo-tend" id="sentSeguridad"></div>
+          <div class="big big-int solo-inter" id="bigIntSeguridad"></div>
+          <div class="rango solo-inter">Índice · var. anual</div>
+          <div class="ancla solo-tend" id="bigSeguridad">–</div>
+          <div class="spark solo-tend" id="sparkSeguridad"></div>
+          <div class="spark solo-inter" id="sparkIntSeguridad"></div>
           <div class="frase-desc" id="descSeguridad"></div>
           <div class="sub">Fuente: Policía Nal.</div>
         </a>
 
         <a class="card glass" id="cardNarco" href="detalle/narcotrafico.html?ind=narcotrafico" data-dashboard aria-label="Narcotráfico">
           <div class="head"><h2>Incautación Cocaína</h2><span class="go" aria-hidden="true">›</span></div>
-          <div class="tend-lbl solo-tend">Tendencia</div>
           <div class="tend-lbl solo-inter">Interanual</div>
-          <div class="rango solo-tend" id="rangoNarco"></div>
-          <div class="big solo-tend" id="bigNarco">–</div>
-          <div class="big solo-inter" id="bigIntNarco"></div>
+          <div class="rango conteo solo-tend" id="rangoNarco"></div>
+          <div class="sentido solo-tend" id="sentNarco"></div>
+          <div class="big big-int solo-inter" id="bigIntNarco"></div>
           <div class="rango solo-inter">Toneladas · var. anual</div>
+          <div class="ancla solo-tend" id="bigNarco">–</div>
           <div class="spark solo-tend" id="sparkNarco"></div>
           <div class="spark solo-inter" id="sparkIntNarco"></div>
           <div class="frase-desc" id="descNarco"></div>
@@ -308,10 +349,14 @@
 
         <a class="card glass" id="cardTerrorismo" href="detalle/terrorismo.html?ind=terrorismo" data-dashboard aria-label="Terrorismo">
           <div class="head"><h2>Terrorismo</h2><span class="go" aria-hidden="true">›</span></div>
-          <div class="tend-lbl">Tendencia</div>
-          <div class="rango" id="rangoTerrorismo"></div>
-          <div class="big" id="bigTerrorismo">–</div>
-          <div class="spark" id="sparkTerrorismo"></div>
+          <div class="tend-lbl solo-inter">Interanual</div>
+          <div class="rango conteo solo-tend" id="rangoTerrorismo"></div>
+          <div class="sentido solo-tend" id="sentTerrorismo"></div>
+          <div class="big big-int solo-inter" id="bigIntTerrorismo"></div>
+          <div class="rango solo-inter">Hechos · var. anual</div>
+          <div class="ancla solo-tend" id="bigTerrorismo">–</div>
+          <div class="spark solo-tend" id="sparkTerrorismo"></div>
+          <div class="spark solo-inter" id="sparkIntTerrorismo"></div>
           <div class="frase-desc" id="descTerrorismo"></div>
           <div class="sub">Fuente: Mindefensa / Policía Nal.</div>
         </a>
@@ -331,33 +376,18 @@
 
 <script src="assets/js/background.js?v=1"></script>
 <script>
-/* Pestañas de vista: "Tendencia" (por defecto, 5 meses) e "Interanual" (las cards con datos interanuales, hoy Narco, muestran la ventana móvil de cada año).
-   Mismo efecto que el interruptor anterior: body.con-inter. Teclado: flechas izquierda/derecha, Inicio y Fin. */
+/* Interruptor "Interanual": apagado = Tendencia (5 meses, por defecto); encendido = cada card con datos interanuales muestra la ventana de 5 meses de cada año.
+   Efecto: body.con-inter (las cards sin datos interanuales siguen en Tendencia). Teclado: Espacio / Enter (botón nativo). */
 (function(){
-  var tt=document.getElementById('tabTend'), ti=document.getElementById('tabInter');
-  if(!tt||!ti) return;
-  var tabs=[tt,ti];
-  function elegir(t,enfocar){
-    tabs.forEach(function(b){
-      var s=b===t;
-      b.setAttribute('aria-selected',s?'true':'false');
-      b.tabIndex=s?0:-1;
-    });
-    document.body.classList.toggle('con-inter',t===ti);
-    if(enfocar) t.focus();
-  }
-  tabs.forEach(function(b){
-    b.addEventListener('click',function(){ elegir(b,false); });
-    b.addEventListener('keydown',function(e){
-      var k=e.key;
-      if(k==='ArrowLeft'||k==='ArrowRight'||k==='Home'||k==='End'){
-        e.preventDefault();
-        elegir((k==='ArrowLeft'||k==='Home')?tt:ti,true);
-      }
-    });
+  var sw=document.getElementById('swInter');
+  if(!sw) return;
+  sw.addEventListener('click',function(){
+    var on=sw.getAttribute('aria-checked')!=='true';
+    sw.setAttribute('aria-checked',on?'true':'false');
+    document.body.classList.toggle('con-inter',on);
   });
 })();
 </script>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
   "indicador": "desempleo",
   "fuente": "Dane",
-  "generado_en": "2026-12-16T22:02:58+00:00",
+  "generado_en": "2026-12-19T16:42:46+00:00",
   "periodo": {
     "anio": 2026,
     "mes_num": 10,
@@ -3482,6 +3482,53 @@
         "rango_anio_ant": "Ago–Oct 25",
         "valor_anio_ant": 8.3252,
         "var_vs_anio_ant_pp": 0.2663
+      }
+    ],
+    "serie_anios": [
+      {
+        "mes": "Jun–Oct 22",
+        "anio": 2022,
+        "rango": "Jun–Oct 22",
+        "valor": 10.6702,
+        "valor_hace_12": 12.9046,
+        "var_anual_pct": -17.32,
+        "var_anual_pp": -2.2344
+      },
+      {
+        "mes": "Jun–Oct 23",
+        "anio": 2023,
+        "rango": "Jun–Oct 23",
+        "valor": 9.3352,
+        "valor_hace_12": 10.6702,
+        "var_anual_pct": -12.51,
+        "var_anual_pp": -1.3349
+      },
+      {
+        "mes": "Jun–Oct 24",
+        "anio": 2024,
+        "rango": "Jun–Oct 24",
+        "valor": 9.6235,
+        "valor_hace_12": 9.3352,
+        "var_anual_pct": 3.09,
+        "var_anual_pp": 0.2883
+      },
+      {
+        "mes": "Jun–Oct 25",
+        "anio": 2025,
+        "rango": "Jun–Oct 25",
+        "valor": 8.4743,
+        "valor_hace_12": 9.6235,
+        "var_anual_pct": -11.94,
+        "var_anual_pp": -1.1492
+      },
+      {
+        "mes": "Jun–Oct 26",
+        "anio": 2026,
+        "rango": "Jun–Oct 26",
+        "valor": 8.3812,
+        "valor_hace_12": 8.4743,
+        "var_anual_pct": -1.1,
+        "var_anual_pp": -0.0931
       }
     ]
   }

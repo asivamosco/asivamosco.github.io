@@ -1,0 +1,41 @@
+{
+  "temas": [
+    {
+      "id": "inflacion",
+      "archivo": "inflacion.json",
+      "mes_max_A": 4,
+      "mes_max_P": 4
+    },
+    {
+      "id": "desempleo",
+      "archivo": "desempleo.json",
+      "mes_max_A": 3,
+      "mes_max_P": 3
+    },
+    {
+      "id": "economia",
+      "archivo": "economia.json",
+      "mes_max_A": 3,
+      "mes_max_P": 3
+    },
+    {
+      "id": "criminalidad",
+      "archivo": "criminalidad.json",
+      "mes_max_A": 4,
+      "mes_max_P": 4
+    },
+    {
+      "id": "narcotrafico",
+      "archivo": "narcotrafico.json",
+      "mes_max_A": 4,
+      "mes_max_P": 4
+    },
+    {
+      "id": "terrorismo",
+      "archivo": "terrorismo.json",
+      "mes_max_A": 4,
+      "mes_max_P": 4
+    }
+  ],
+  "corte": "2026-12-19"
+}

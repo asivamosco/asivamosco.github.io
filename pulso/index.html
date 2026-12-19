@@ -774,22 +774,24 @@ main{row-gap:0!important}
 @media(prefers-reduced-motion:reduce){.vsl .vsm .vst{animation:none}}
 /* ===== Portada móvil (vertical): fotos de fondo, marcador en vidrio y temas que gana cada presidente ===== */
 #portada{display:none}
-@media(max-width:760px) and (orientation:portrait){
+.pd-m,.pd-r{display:none}
+#portada{display:none}
+@media((max-width:760px) and (orientation:portrait)),(min-width:761px){
   body.portada-on main{display:none}
   body.portada-on #portada{display:flex;flex-direction:column;position:relative;flex:1 1 auto;min-height:0;overflow:hidden;isolation:isolate}
   .pt-bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:-1}
   .pt-h{position:relative;overflow:hidden}
   .pt-h.p{background:linear-gradient(180deg,#ecdcb8 0%,#c9a468 55%,#a37a38 100%)}
   .pt-h.a{background:linear-gradient(180deg,#a9cbdc 0%,#3f86a6 55%,#17465b 100%)}
-  .pt-img{position:absolute;left:0;top:34px;width:100%;height:clamp(280px,46svh,420px);object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+  .pt-img{position:absolute;left:0;top:0;width:100%;height:clamp(300px,50svh,440px);transform:translateY(-4.9%);object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
   .pt-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,48,61,0) 40%,rgba(18,48,61,.38) 100%)}
-  .pt-card{margin:8px 10px 0;padding:7px 10px 8px;border-radius:12px;text-align:center;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px -10px rgba(18,48,61,.45)}
+  .pt-card{width:max-content;max-width:calc(100% - 20px);margin:8px auto 0;padding:5px 18px 6px;border-radius:14px;text-align:center;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px -10px rgba(18,48,61,.45)}
   .pt-t{display:block;font:700 11px/1.1 "Roboto Condensed",system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
-  .pt-card .sc{display:flex;justify-content:center;align-items:center;gap:8px;margin:3px 0 1px;font:400 30px/1 Anton,Impact,sans-serif;color:var(--ink)}
-  .pt-card .sc .n{display:grid;place-items:center;min-width:40px;height:34px;padding:0 8px;border-radius:7px;color:#fff}
+  .pt-card .sc{display:flex;justify-content:center;align-items:center;gap:8px;margin:2px 0 0;font:400 26px/1 Anton,Impact,sans-serif;color:var(--ink)}
+  .pt-card .sc .n{display:grid;place-items:center;min-width:36px;height:32px;padding:0 7px;border-radius:7px;color:#fff}
   .pt-card .sc .n.p{background:var(--cP)}.pt-card .sc .n.a{background:var(--cA)}
-  .pt-s{display:block;font-size:10.5px;color:#4f6573}
-  .pt-cols{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(90px,1fr) auto;column-gap:8px;row-gap:0;padding:0 8px}
+  .pt-s{display:none;font-size:10.5px;color:#4f6573}
+  .pt-cols{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;column-gap:8px;row-gap:0;padding:0 8px}
   .pt-col{display:contents;--c:var(--cP);--ct:#7a5a24}
   .pt-col.p>*{grid-column:1}.pt-col.a>*{grid-column:2}.pt-col>.pt-face{grid-row:1}.pt-col>.pt-list{grid-row:2}
   .pt-col.a{--c:var(--cA);--ct:#1f5671;align-items:stretch}
@@ -803,19 +805,25 @@ main{row-gap:0!important}
   .ptopic{display:flex;flex-direction:column;gap:1px;padding:5px 9px 6px;text-align:left;cursor:pointer;box-shadow:inset 3px 0 0 var(--c)}
   .pt-col.a .ptopic{text-align:right;box-shadow:inset -3px 0 0 var(--c)}
   .ptopic b{font-size:12.5px;line-height:1.15;font-weight:700}
-  .ptopic span{font-size:12px;font-weight:800;color:var(--ct);font-variant-numeric:tabular-nums}
-  .ptopic span small{font-size:9.5px;font-weight:500;color:#4f6573}
+  .pd-w{font-size:12px;font-weight:800;color:var(--ct);font-variant-numeric:tabular-nums}
+  .pd-w small{font-size:9.5px;font-weight:500;color:#4f6573}
   .ptopic:active{background:#fff}
   .pt-none{padding:8px 9px;font-size:11.5px;color:#4f6573;text-align:center}
   .pt-neu{margin:0 10px 6px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:10.5px;line-height:1.3;color:#3f5563;text-align:center}
   .pt-neu:empty{display:none}
-  .pbar{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px calc(7px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(18,48,61,.1)}
-  .pbar .sg{display:flex;gap:4px;padding:3px;border-radius:10px;background:rgba(18,48,61,.07)}
-  .pbar .sg button{min-width:84px;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:#4f6573;font:700 12.5px/1 inherit;cursor:pointer}
-  .pbar .sg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(18,48,61,.14),0 3px 8px -2px rgba(18,48,61,.2)}
+  .pnav{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px calc(7px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(18,48,61,.1)}
+  .pnav .sg{display:flex;gap:4px;padding:3px;border-radius:10px;background:rgba(18,48,61,.07)}
+  .pnav .sg button{min-width:84px;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:#4f6573;font:700 12.5px/1 inherit;cursor:pointer}
+  .pnav .sg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(18,48,61,.14),0 3px 8px -2px rgba(18,48,61,.2)}
 
   /* Por Mes sobre el mismo fondo: caras arriba y la tabla de marcadores en una card de vidrio */
   .pt-tab{display:none}
+  .pt-tab[hidden]{display:none!important}
+  /* Serie de un tema: la tarjeta .mid (título, gráfico, leyenda) se traslada aquí */
+  #portada>.mid{display:none}
+  body.ptm #portada>.mid{display:flex;flex:0 1 auto;min-height:0;max-height:60%;margin:6px 8px 8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px -10px rgba(18,48,61,.45);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  #portada>.mid .vtabs,#portada>.mid #barras,#portada>.mid #pulso-pct,#portada>.mid #tabla{display:none}
+  #portada>.mid #chart{flex:none;height:clamp(180px,30svh,300px);min-height:150px}
   body.ptm .pt-list,body.ptm .pt-neu{display:none}
   body.ptm .pt-list{flex:0 0 0}
   body.ptm .pt-name small{display:none}
@@ -823,7 +831,7 @@ main{row-gap:0!important}
   body.ptm .pt-tab::-webkit-scrollbar{display:none}
   body.ptm .pt-tab .lg{text-align:center;font-size:11px;color:#6f8695;padding-top:4px}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body.ptm .pt-tab{background:rgba(255,255,255,.96)}}
-  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pt-card,.ptopic,.pt-none,.pt-neu,.pbar{background:rgba(255,255,255,.95)}}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pt-card,.ptopic,.pt-none,.pt-neu,.pnav{background:rgba(255,255,255,.95)}}
 }
 
 /* ===== Publicidad en el header (igual que detalle/: lee ../ads.json). Escritorio 468×60, celular 242×60 ===== */
@@ -835,6 +843,52 @@ header.hd .hd-ad .sp img,header.hd .hd-ad .sp video{display:block;width:100%;hei
 @media (max-width:600px), (max-width:1024px) and (orientation:portrait){
   header.hd .hd-ad{flex-basis:242px;margin:5px var(--gx,10px) 5px 8px}
   header.hd .hd-ad .sp{aspect-ratio:242/60}
+}
+
+/* Escritorio: la portada se queda dentro del ancho estándar (--col); las cifras van tras los botones Pulso / Por Mes */
+@media(min-width:761px){
+  body.app>#portada{width:100%;max-width:var(--col);margin:0 auto 12px;border-radius:0 0 14px 14px;max-height:860px;box-shadow:0 12px 36px -14px rgba(18,48,61,.5)}
+  /* marcador compacto en una sola línea, para subir las fotos */
+  .pt-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:max-content;max-width:calc(100% - 20px);margin:8px auto 0;padding:8px 24px 9px;border-radius:16px}
+  .pt-t{white-space:nowrap;font-size:12.5px}.pt-s{display:none}
+  .pt-card .sc{margin:0;font-size:32px;gap:10px}.pt-card .sc .n{min-width:44px;height:40px;padding:0 8px;border-radius:9px}
+  body.app>#portada{--ph:clamp(290px,46svh,440px)}
+  .pt-img{top:0;height:var(--ph);transform:translateY(-4.9%)}   /* sube la foto hasta que el puño de Petro toque el header */
+  /* Resumen: la zona de nombres y temas arranca justo donde terminan los presidentes (foto sube 4,9 %) y las listas usan el resto del alto */
+  .pt-cols{grid-template-rows:calc(var(--ph) * .951 - 44px) minmax(0,1fr)}
+  .pt-list{max-height:none}
+  /* Pulso y Por Mes: las cifras debajo de las fotos grandes */
+  body.ptm .pt-cols{flex:1 1 0;min-height:clamp(130px,23svh,230px);grid-template-rows:minmax(0,1fr) auto}
+  body.ptm .pt-tab,body.ptm #portada>.mid{flex:0 1 auto;min-height:0;max-height:none;margin:6px 10px 8px}
+  body.ptm #portada>.mid #chart{height:clamp(200px,34svh,330px)}
+  .pt-tab[hidden]{display:none!important}
+  body.ptm .pt-tab .vsl{margin:0}
+  /* botones en pila vertical, centrados sobre la línea entre los dos presidentes (se libera la barra de abajo) */
+  .pnav{position:absolute;left:50%;top:106px;transform:translateX(-50%);z-index:3;flex-direction:column;gap:7px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .pnav .sg{flex-direction:column;gap:3px;padding:4px;border-radius:12px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 22px -8px rgba(18,48,61,.55)}
+  .pnav .sg button{min-width:92px;padding:7px 12px;font-size:12.5px}
+  .pnav .info{background:rgba(255,255,255,.88);border-radius:50%;box-shadow:0 4px 12px -4px rgba(18,48,61,.5)}
+  .pt-cols{padding-bottom:8px}
+  /* Pulso en escritorio: cada tema ganado trae las cifras y las barras de Pulso (Petro | Abelardo) */
+  .pd-w{display:none}
+  .ptopic{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:8px;row-gap:6px;padding:7px 10px 9px}
+  .pt-col.a .ptopic{grid-template-columns:auto 1fr}
+  .ptopic b{grid-column:1;grid-row:1;font-size:13.5px}
+  .pd-m{display:block;grid-column:2;grid-row:1;text-align:right;font-size:10px;font-weight:500;color:#4f6573;white-space:nowrap}
+  .pt-col.a .ptopic b{grid-column:2;text-align:right}
+  .pt-col.a .pd-m{grid-column:1;text-align:left}
+  .pd-r{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:1fr 1fr;gap:12px}
+  .pd-s{display:flex;flex-direction:row;align-items:center;gap:7px;min-width:0}.pd-s.a{flex-direction:row-reverse}
+  .pd-s .pd-v{flex:none;min-width:56px}.pd-s.a .pd-v{text-align:right}
+  .pd-v{font-size:15px;font-weight:700;color:#52687a;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pd-v small{font-size:10px;font-weight:600}
+  .pd-v>span{font-size:8px;vertical-align:2px}
+  .pd-v.gana{font-weight:800;font-size:16px}.pd-v.p.gana{color:#7a5a24}.pd-v.a.gana{color:#1f5671}
+  .pd-t{position:relative;display:block;flex:1 1 auto;min-width:0;height:9px;border-radius:3px;background:rgba(18,48,61,.09);overflow:hidden}
+  .pd-t::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),rgba(255,255,255,.78) calc(12.5% - 1px),rgba(255,255,255,.78) 12.5%)}
+  .pd-b{position:absolute;top:0;bottom:0;width:calc(var(--r) * 100%);border-radius:3px}
+  .pd-b.p{right:0;background:#e3cfa5}.pd-b.p.gana{background:linear-gradient(270deg,#dcbc82,#b98d49)}
+  .pd-b.a{left:0;background:#aac4d3}.pd-b.a.gana{background:linear-gradient(90deg,#1f5671,#3f86a6)}
 }
 </style>
 </head>
@@ -855,9 +909,9 @@ header.hd .hd-ad .sp img,header.hd .hd-ad .sp video{display:block;width:100%;hei
     <div class="pt-col p"><div class="pt-face"><div class="pt-name" id="ptNP"></div></div><div class="pt-list" id="ptP"></div></div>
     <div class="pt-col a"><div class="pt-face"><div class="pt-name" id="ptNA"></div></div><div class="pt-list" id="ptA"></div></div>
   </div>
-  <div class="pt-tab" id="ptMes"></div>
+  <div class="pt-tab" id="ptMes" hidden></div>
   <div class="pt-neu" id="ptN"></div>
-  <div class="pbar"><div class="sg" role="tablist" aria-label="Vista"><button role="tab" data-vista="b">Pulso</button><button role="tab" data-vista="t">Por Mes</button></div><button class="info info-t" aria-label="Cómo se compara">i</button></div>
+  <div class="pnav"><div class="sg" role="tablist" aria-label="Vista"><button role="tab" data-vista="b">Pulso</button><button role="tab" data-vista="t">Por Mes</button></div><button class="info info-t" aria-label="Cómo se compara">i</button></div>
 </section>
 
 <main aria-live="polite">
@@ -1074,8 +1128,13 @@ function drawPortada(){
     const L = g[k].sort((x, y) => marg(y) - marg(x)), n = L.length;
     $('#ptN' + S).innerHTML = `${nom}<small>${L.length === 1 ? 'Gana 1 tema' : 'Gana ' + L.length + ' temas'}</small>`;
     $('#pt' + S).innerHTML = (L.length ? L.slice(0, n).map(({q, i}) => {
-      const m = mx(q), d = q[S][m] - q[S][0];
-      return `<button class="ptopic" data-i="${i}" aria-label="${q.t}: ${nomVentaja(k)}, ${sg(d, q.d)}${q.du || ''}. Ver serie"><b>${q.c}</b><span>${sg(d, q.d)}${q.du ? ' ' + q.du : ''} <small>a ${etq(m)}</small></span></button>`;
+      const m = mx(q), d = q[S][m] - q[S][0], dp = q.P[m] - q.P[0], da = q.A[m] - q.A[0], mayor = Math.max(Math.abs(dp), Math.abs(da)) || 1;
+      const regla = q.mejor === 'bajar' ? '↓ menos es mejor' : '↑ más es mejor';
+      const val = (dd, kk, ser) => `<span class="pd-v ${kk}${k === kk ? ' gana' : ''}"><span class="${cls(q, ser)}">●</span> ${Math.abs(dd) < eps(q.d) ? fmt(0, q.d) : sg(dd, q.d)}${q.du ? ' <small>' + q.du + '</small>' : ''}</span>`;
+      const bar = (dd, kk) => `<span class="pd-t"><i class="pd-b ${kk}${k === kk ? ' gana' : ''}" style="--r:${(Math.abs(dd) / mayor).toFixed(3)}"></i></span>`;
+      return `<button class="ptopic" data-i="${i}" aria-label="${q.t}: Petro ${sg(dp, q.d)}${q.du || ''}, Abelardo ${sg(da, q.d)}${q.du || ''}. ${nomVentaja(k)}. Ver serie"><b>${q.c}</b>` +
+        `<span class="pd-w">${sg(d, q.d)}${q.du ? ' ' + q.du : ''} <small>a ${etq(m)}</small></span><span class="pd-m">a ${etq(m)} · ${regla}</span>` +
+        `<span class="pd-r"><span class="pd-s p">${val(dp, 'p', q.P)}${bar(dp, 'p')}</span><span class="pd-s a">${val(da, 'a', q.A)}${bar(da, 'a')}</span></span></button>`;
     }).join('') : '<div class="pt-none">Aún sin temas ganados</div>') +
       '';
   });
@@ -1084,15 +1143,20 @@ function drawPortada(){
   $('#ptN').textContent = [g.e.length ? 'Empate: ' + nm(g.e) : '', g.n.length ? 'Sin datos: ' + nm(g.n) : ''].filter(Boolean).join(' · ');
 }
 
+const mqPort = matchMedia('(min-width:761px), (max-width:760px) and (orientation:portrait)');   // cuándo aplica la portada
 function render(){
   document.querySelector('main').classList.toggle('vt', vista === 't');
   document.querySelector('main').classList.toggle('vb', vista === 'b');
   document.querySelector('main').classList.toggle('vp', vista === 'p');
   $('.bcap').textContent = vista === 't' ? 'Marcadores mes a mes' : vista === 'p' ? 'Reparto de rendimiento por tema' : 'Comparación en el mismo periodo';
-  document.body.classList.toggle('portada-on', vista === 'b' || vista === 't');
-  document.body.classList.toggle('ptm', vista === 't');
+  const ser = vista === 's' && mqPort.matches, mid = $('.mid');   // la serie de un tema también va sobre las fotos grandes
+  document.body.classList.toggle('portada-on', vista === 'b' || vista === 't' || ser);
+  document.body.classList.toggle('ptm', vista === 't' || ser);
+  if (ser && mid.parentNode !== $('#portada')) $('#ptMes').after(mid);
+  else if (!ser && mid.parentNode === $('#portada')) $('main').insertBefore(mid, $('article.pers.a'));
+  $('#ptMes').hidden = vista !== 't';
   $('#ptS').textContent = vista === 't' ? 'Marcadores mes a mes' : 'Temas que gana cada presidente';
-  document.querySelectorAll('.vtabs [data-vista], .pbar [data-vista]').forEach(b => b.setAttribute('aria-selected', b.dataset.vista === vista));
+  document.querySelectorAll('.vtabs [data-vista], .pnav [data-vista]').forEach(b => b.setAttribute('aria-selected', b.dataset.vista === vista));
   if (!IND.length) return;
   drawPortada();
   const ind = IND[sel], v = veredicto(ind), m = mx(ind);
@@ -1114,13 +1178,14 @@ function render(){
   } else drawChart(ind);
 }
 document.addEventListener('click', e => {
-  const vv = e.target.closest('.vtabs [data-vista], .pbar [data-vista]'), tt = e.target.closest('.tt, .bc, .vsr, .pitem, .ptopic');
+  const vv = e.target.closest('.vtabs [data-vista], .pnav [data-vista]'), tt = e.target.closest('.tt, .bc, .vsr, .pitem, .ptopic');
   if (vv){ vista = vv.dataset.vista; render(); return; }
   if (tt){ sel = +tt.dataset.i; vista = 's'; render(); return; }
 });
 document.addEventListener('click', e => { if (e.target.closest('.info-t')) $('#dlg').showModal(); });
 $('#infoBtn').addEventListener('click', () => $('#dlg').showModal());
 const mqD = matchMedia('(min-width:761px)');
+try { mqPort.addEventListener('change', () => { if (IND.length) render(); }); } catch (_) {}
 function ubicaTabs(){ const v = $('.vtabs'); if (mqD.matches) $('.tcol').appendChild(v); else $('.mid').prepend(v); }
 try { mqD.addEventListener('change', ubicaTabs); }
 catch (_) { try { mqD.addListener(ubicaTabs); } catch (__) { window.addEventListener('resize', ubicaTabs); } }
