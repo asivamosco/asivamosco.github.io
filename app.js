@@ -1,8 +1,8 @@
 /* =========================================================
    Así Vamos · Estado de la Nación
    6 indicadores (todos leen sus 5 meses del JSON de detalle correspondiente). Cada card no muestra titular de veredicto (sin "Mejora/Empeora"); la línea conserva su color por tramos:
-   muestra como bloque central el conteo de meses (4 de 5 meses: meses que se movieron en el sentido indicado) y debajo el sentido
-   (al alza / a la baja, según la mayoría de las flechas ▲/▼) con el color del indicador (verde/rojo según bajaEsBuena); el ancla temporal (p. ej. Jul–Nov) va como micro-etiqueta gris encima del gráfico,
+   muestra arriba el ancla temporal (p. ej. Jul–Nov, gris suave), luego el conteo de meses (4 de 5 meses: meses que se movieron en el sentido indicado) y debajo el sentido
+   (al alza / a la baja, según la mayoría de las flechas ▲/▼) con el color del indicador (verde/rojo según bajaEsBuena),
    y en la gráfica (barras + línea con el valor de cada mes, cada tramo en verde/rojo según su cambio frente al mes anterior) una flecha ▲/▼ bajo cada mes (frente al mes anterior). Con el interruptor DESCRIPCIÓN activo,
    cada card muestra además una frase corta y neutral con el movimiento de sus 5 meses (hoy el interruptor ya no la activa: ahora es INTERANUAL).
    INTERANUAL (los 6 indicadores): con el interruptor activo, la card cambia la tendencia por la ventana móvil de 5 meses de cada año
@@ -13,7 +13,7 @@
    ========================================================= */
 
 const N_PUNTOS = 5;        // meses mostrados
-const RANGO_MIN = 0.10;    // la escala Y nunca muestra menos del 10 % del promedio
+const RANGO_MIN = 0.10;    // la escala Y nunca muestra menos del 10 % del promedio (por indicador se puede cambiar con rangoMin; Economía usa 0.02 porque su índice es ~128 y se mueve pocos puntos)
 
 /* Por indicador:
    dec         decimales de los valores que se ven en la gráfica
@@ -42,7 +42,7 @@ const INDICADORES = [
   // --- Ámbito nacional ---
   // Economía (ISE): generado por load_economia.py. Muestra el índice del ISE (serie original) tal como lo publica el DANE.
   // Los 5 meses salen del campo 'indice' de serie.doce_meses (ahí 'valor' es la variación anual).
-  { id: 'Economia', archivo: 'economia_historico.json', campo: 'indice', dec: 2, decPend: 2, unidad: '%', pct: true, bajaEsBuena: false, redondear: true,
+  { id: 'Economia', archivo: 'economia_historico.json', campo: 'indice', dec: 2, decPend: 2, unidad: '%', pct: true, bajaEsBuena: false, redondear: true, rangoMin: 0.02,
     detalle: 'detalle/data/detalle_economia.json', detalleCampo: 'indice', interanual: d => mismoMes(d && d.serie && d.serie.mismo_mes, 'indice') },
   // Terrorismo: solo los hechos de terrorismo (componente 'T' de detalle_terrorismo.json, su serie_12m[].valor), no el total combinado
   // con Fuerza Pública y Masacres. Si el detalle falla, se usa el histórico de siempre.
@@ -121,15 +121,14 @@ function listo(cfg, filas) {
 }
 
 /* ---------- Vista INTERANUAL (interruptor del header) ---------- */
-/* Barras grises (base 0) de la ventana móvil de cada año con una línea sobre sus puntas: cada tramo toma el color de si ese año subió o bajó
+/* Barras grises (escala ajustada al min–max de la serie; base 0 solo si los valores están cerca de 0) del último mes de cada año con una línea sobre sus puntas: cada tramo toma el color de si ese año subió o bajó
    frente al anterior (verde mejora / rojo deterioro según bajaEsBuena; color base azul oscuro si no cambió o no hay criterio). Valor sobre la barra, año debajo y,
    más abajo, la variación vs. el mismo periodo del año anterior (var_anual_pct) en verde/rojo. Mismo lienzo (200 x 98) que la gráfica de tendencia. */
-function graficoInteranual(items, dec, bajaEsBuena, pp) {
+function graficoInteranual(items, dec, bajaEsBuena, pp, rangoMin) {
   const W = 200, H = 98, yTop = 22, yBase = 70, yMes = 83, yFl = 95, bw = 24;
   const off = 5 - items.length;                       // si hay menos de 5 ventanas, quedan pegadas a la derecha (la última, abajo a la derecha)
   const cx = i => 22 + (i + off) * 39;
-  const mx = Math.max(...items.map(p => p.valor)) || 1;
-  const y = v => yBase - v / mx * (yBase - yTop);
+  const y = escalaY(items.map(p => p.valor), yTop, yBase, rangoMin);   // misma escala que la gráfica de 5 meses: ajustada al min–max de la serie (la base sube si todos los valores son altos, como el índice de Economía)
   const f = n => n.toFixed(1), ult = items.length - 1;
   const barras = items.map((p, i) => `<rect class="g-bar" x="${f(cx(i) - bw / 2)}" y="${f(y(p.valor))}" width="${bw}" height="${f(yBase - y(p.valor))}" rx="1.5"/>`).join('');
   // Línea sobre las puntas de las barras: un tramo por par de años, con el color de su sentido (mismos colores de la línea de Tendencia)
@@ -164,7 +163,7 @@ function pintarInteranual(cfg, anios, mesTxt) {
   const $ = pref => document.getElementById(pref + cfg.id);
   const sp = $('sparkInt'), big = $('bigInt'), card = document.getElementById(`card${cfg.id}`);
   if (!sp || !big || !card) return;
-  sp.innerHTML = graficoInteranual(items, cfg.dec, cfg.bajaEsBuena, cfg.pp);
+  sp.innerHTML = graficoInteranual(items, cfg.dec, cfg.bajaEsBuena, cfg.pp, cfg.rangoMin);
   // Último mes cargado del tema (p. ej. 'Nov'): el mismo mes de cada año
   big.textContent = mesTxt || '';
   card.classList.add('has-inter');
@@ -196,11 +195,11 @@ function fmt(v, dec, redondear = false) {
 }
 
 /* Escala Y común de barras y línea (la usa la gráfica de 5 meses) */
-function escalaY(vals, yTop, yBase) {
+function escalaY(vals, yTop, yBase, rangoMin = RANGO_MIN) {
   const prom = vals.reduce((a, b) => a + b, 0) / vals.length;
   let min = Math.min(...vals), max = Math.max(...vals);
-  if (max - min < Math.abs(prom) * RANGO_MIN) {
-    const c = (max + min) / 2, h = Math.abs(prom) * RANGO_MIN / 2;
+  if (max - min < Math.abs(prom) * rangoMin) {
+    const c = (max + min) / 2, h = Math.abs(prom) * rangoMin / 2;
     min = c - h; max = c + h;
   }
   let base = min - (max - min) * 0.8;
@@ -232,13 +231,13 @@ const claseSentido = (s, bajaEsBuena) => (s === 0 || typeof bajaEsBuena !== 'boo
 
 /* ---------- Gráfica: barras + línea con el valor sobre cada punto + flecha bajo cada mes ---------- */
 /* previo: valor del mes anterior al primero de la gráfica (null si no hay) para la flecha del primer mes */
-function grafico(vals, meses, dec, redondear, previo, bajaEsBuena) {
+function grafico(vals, meses, dec, redondear, previo, bajaEsBuena, rangoMin) {
   const W = 200, H = 98, yTop = 22, yBase = 70, yMes = 83, yFl = 95, bw = 24;
   const cx = i => 22 + i * 39;               // centros de las 5 barras (margen de 10 a cada lado)
 
   /* Escala común para barras y línea. Rango mínimo del 10 % del promedio (para no exagerar variaciones mínimas).
      La base de las barras es 0 cuando la variación es grande; si es pequeña se sube para que las barras no queden iguales. */
-  const y = escalaY(vals, yTop, yBase);
+  const y = escalaY(vals, yTop, yBase, rangoMin);
 
   const f = n => n.toFixed(1);
   const ult = vals.length - 1;
@@ -289,7 +288,7 @@ function descripcion(vals, meses, dec, redondear, sufijo) {
          `${up} ${m(up)} en ascenso, ${dn} en descenso` + (eq ? `, ${eq} sin cambio` : '') + '.';
 }
 
-/* Pinta una card (Tendencia): conteo de meses (4 de 5) y sentido (al alza / a la baja) con el color del indicador, ancla temporal (Jul–Nov) sobre el gráfico, más la gráfica.
+/* Pinta una card (Tendencia): ancla temporal (Jul–Nov), conteo de meses (4 de 5 meses) y sentido (al alza / a la baja) con el color del indicador, más la gráfica.
    Sentido = el que tenga más meses (mismas flechas ▲/▼ de la gráfica; el primer mes se compara con 'previo'); en empate desempata último vs primer mes.
    El conteo son los meses que se movieron en ESE sentido. Sin cambio visible: 'sin cambio' en gris y se cuentan los meses sin cambio.
    o = { bajaEsBuena, sufijo, previo } */
@@ -316,7 +315,7 @@ function pintarCard(id, vals, meses, dec, redondear, o) {
 
   // La gráfica colorea cada tramo según su cambio mensual (ver grafico)
   const sp = $('spark');
-  if (sp) sp.innerHTML = grafico(vals, meses, dec, redondear, o.previo, o.bajaEsBuena);
+  if (sp) sp.innerHTML = grafico(vals, meses, dec, redondear, o.previo, o.bajaEsBuena, o.rangoMin);
 
   // Frase descriptiva (visible solo con el interruptor DESCRIPCIÓN activo)
   const ds = $('desc');
@@ -324,7 +323,7 @@ function pintarCard(id, vals, meses, dec, redondear, o) {
 
   const big = $('big');
   if (big) {
-    big.textContent = rango;   // micro-etiqueta gris encima del gráfico (.ancla)
+    big.textContent = rango;   // ancla gris suave arriba de la tarjeta (.ancla)
   }
   const rg = $('rango');
   if (rg) rg.textContent = conteo;
@@ -357,7 +356,7 @@ function renderizarIndicador(cfg, data) {
   const vals = serie.map(r => r.v);
   const ultimo = serie[serie.length - 1];
   const r = pintarCard(cfg.id, vals, serie.map(r => r.mes), cfg.dec, cfg.redondear,
-    { bajaEsBuena: cfg.bajaEsBuena, sufijo: cfg.sufijo, previo });
+    { bajaEsBuena: cfg.bajaEsBuena, sufijo: cfg.sufijo, previo, rangoMin: cfg.rangoMin });
 
   const card = document.getElementById(`card${cfg.id}`);
   if (card) {
