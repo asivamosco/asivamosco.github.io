@@ -68,9 +68,9 @@ function init(cfg) {
   const esNac = cfg.esNac || (() => false), esVarMes = cfg.esVarMes || (() => false);
   let D, st = {vista: cfg.vista0 || 'gen', g: null, sel: {}, htab: 'ent'};   // cfg.vista0 (opcional): vista inicial, p. ej. 'comp' cuando no hay Total
   // dims[v].porTema (opcional) = {lista: [{c, l}], def}: la dimensión trae un listado POR TEMA (D.dimensiones[k].por_tema[c] = {ventana, items}) y un selector de tema (st.tdep)
-  // dentro de la vista. Sin por_tema en el JSON (versión anterior) se usa D.dimensiones[k].items como siempre.
+  // dentro de la vista.
   const tdepDe = c => c.porTema ? (st.tdep || c.porTema.def || c.porTema.lista[0].c) : null;
-  const items = v => { const dd = (D.dimensiones || {})[dims[v].k] || {}, t = tdepDe(dims[v]); return (t && dd.por_tema ? (dd.por_tema[t] || {}).items : dd.items) || []; };
+  const items = v => { const dd = (D.dimensiones || {})[dims[v].k] || {}, t = tdepDe(dims[v]); return (t ? ((dd.por_tema || {})[t] || {}).items : dd.items) || []; };
   // dims[v].orden (opcional): lista de códigos que fija el orden de los elementos (p. ej. ['cocaina','base_coca','laboratorios']); el resto va después, con dims[v].ord
   const ord = v => { const c = dims[v], its = c.filtro ? items(v).filter(c.filtro) : items(v);   // dims[v].filtro (opcional): oculta del selector los elementos que no lo cumplen
     if (c.orden) { const f = c.orden.map(k => its.find(x => x.codigo === k)).filter(Boolean); if (f.length) return [...f, ...its.filter(x => !f.includes(x)).sort(c.ord)]; }
@@ -129,13 +129,18 @@ function init(cfg) {
     })
     .catch(() => { $('#app').innerHTML = `<div class="card err">No se pudo cargar <b>${esc(URL_JSON)}</b>.<br><span class="mute">Publícalo en la carpeta data/ junto a esta página (si abres el HTML desde el disco, el navegador bloquea la lectura: usa un servidor local).</span></div>`; });
 
-  // Narcotráfico v5.0: cada tema trae su propio mes (D.periodo_temas). Si los meses difieren, el título y la pestaña no nombran un mes único.
+  // Cada tema puede traer su propio mes (D.periodo_temas). Si coinciden, el título y la pestaña nombran el mes de siempre;
+  // si difieren, el título lleva el mes de cada tema (cfg.etqTemas = {codigo: 'Texto corto'}, p. ej. "Coca Nov · Base Oct") y la pestaña el rango de meses (p. ej. "Oct–Nov").
   const mesUnico = D => { const pt = Object.values((D && D.periodo_temas) || {}); return pt.every(p => p.anio === pt[0].anio && p.mes_num === pt[0].mes_num); };
+  const abr3 = m => { const t = String(m || '').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1, 3).toLowerCase() : ''; };
+  const mesesTemas = D => cfg.etqTemas && !mesUnico(D) ? Object.entries(cfg.etqTemas).filter(([c]) => D.periodo_temas[c]).map(([c, l]) => `${l} ${abr3(D.periodo_temas[c].mes_nombre)}`).join(' · ') : '';
+  const rangoMeses = D => { const pt = Object.values(D.periodo_temas || {}).sort((a, b) => (a.anio * 12 + a.mes_num) - (b.anio * 12 + b.mes_num)); return pt.length ? `${abr3(pt[0].mes_nombre)}–${abr3(pt[pt.length - 1].mes_nombre)}` : 'Último mes'; };
   function titulo() {
     const p = D.periodo || {}, norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const busca = t => (norm(t).match(/\b(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z]*\b/) || [])[1];
     const m = mesUnico(D) ? (busca(p.mes_nombre) || busca(p.etiqueta)) : null, t = $('#hdTitle');
-    t.textContent = m ? `${cfg.title} - ${m[0].toUpperCase()}${m.slice(1)}` : cfg.title;
+    const mt = m ? '' : mesesTemas(D);
+    t.textContent = m ? `${cfg.title} - ${m[0].toUpperCase()}${m.slice(1)}` : mt ? `${cfg.title} - ${mt}` : cfg.title;
     const dlt = cfg.deltaMes(D);
     if (dlt != null && Math.abs(dlt) >= 0.005) {
       const ar = document.createElement('span');
@@ -150,7 +155,7 @@ function init(cfg) {
     const v = st.vista;
     document.body.dataset.avVista = v;   // permite CSS por vista (p. ej. body[data-av-vista="comp"])
     document.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vista === v));
-    if (cfg.tabMes && D && D.periodo && D.periodo.mes_nombre) document.querySelectorAll(`[data-vista="${cfg.tabMes}"]`).forEach(b => { b.textContent = mesUnico(D) ? D.periodo.mes_nombre : 'Último mes'; });   // p. ej. Por tema -> Octubre (si los temas llegan a meses distintos: 'Último mes')
+    if (cfg.tabMes && D && D.periodo && D.periodo.mes_nombre) document.querySelectorAll(`[data-vista="${cfg.tabMes}"]`).forEach(b => { b.textContent = mesUnico(D) ? D.periodo.mes_nombre : rangoMeses(D); });   // p. ej. Por tema -> Octubre (si los temas llegan a meses distintos: el rango, p. ej. 'Oct–Nov')
     if (v === 'gen') {
       // Carrusel: Indicador → Últimos 12 meses → Mismo mes por año → Top de cada dimensión
       const tops = nacHist() ? '' : (cfg.nacNav ? nacDims() : K.filter(hayTop)).map(k => { const pl = cfg.nacNav ? nacDef(k).plural : dims[k].plural, lb = cfg.nacNav ? pl : 'Top ' + pl.toLowerCase(); return `
@@ -1455,18 +1460,16 @@ PAGINAS.narcotrafico = function () {
 const {fmt, sg, cls, flecha, vp, esc} = AV;
 // Unidad base: toneladas (sin índice; las cifras son reales)
 const UN = D => (D.hero && D.hero.unidad) || 't';
-// v5.0: cada tema trae su propio último mes (D.periodo_temas = {cocaina, base_coca, laboratorios}); D.periodo es el más antiguo de los tres.
-// Si los meses coinciden todo se ve como siempre; si difieren, cada tema, su foco y sus gráficas llevan su mes.
-const perTema = (D, cod) => (D.periodo_temas && D.periodo_temas[cod]) || D.periodo;
+// Cada tema trae su propio último mes (D.periodo_temas = {cocaina, base_coca, laboratorios}); D.periodo es el más antiguo de los tres.
+// Si los meses coinciden todo se ve como siempre; si difieren, cada tema, su foco y sus gráficas llevan su mes (y el título del header los lista).
+const perTema = (D, cod) => D.periodo_temas[cod];
 const mesUnico = D => { const pt = Object.values(D.periodo_temas || {}); return pt.every(p => p.anio === pt[0].anio && p.mes_num === pt[0].mes_num); };
-const etqMes = D => mesUnico(D) ? D.periodo.mes_nombre : 'Último mes';
 // Decimales de los % de las gráficas de línea (departamentos): 3 si < 0,1, 2 si < 10 y 1 si >= 10
 const dq = n => n == null || n === 0 ? 1 : Math.abs(n) < 0.1 ? 3 : Math.abs(n) < 10 ? 2 : 1;
 // Toneladas físicas (cocaína y base de coca): 3 decimales si < 1, 2 si < 10, 1 si >= 10
 const tdec = n => n == null || n === 0 ? 0 : Math.abs(n) < 1 ? 3 : Math.abs(n) < 10 ? 2 : 1;
 const tq = n => fmt(n, tdec(n));
 const pct = (v, d = 2) => v == null ? '—' : sg(v, d) + ' %';
-const SRC = D => `${D.periodo.etiqueta} · Colombia y exterior · Fuente: ${D.fuente}`;
 const celda = (l, t, c = '') => `<div><span class="mute">${l}</span><b${c ? ` class="${c}"` : ''}>${t}</b></div>`;
 // Destrucción de Infraestructura: "unidades" ("unidad" cuando es 1)
 // Solo la cifra (sin unidad): para listados cuyo encabezado ya dice la unidad (unCab)
@@ -1491,19 +1494,18 @@ const FICHAS_DEP = [{c: 'cocaina', f: 'cocaina_t', l: 'Cocaína'}, {c: 'base_coc
 const resumenDep = (x, D) => {
   const pc = (v, cod) => { const t = (((D.dimensiones || {}).componentes || {}).items || []).find(i => i.codigo === cod), tot = t && t.cantidad_nativa, p = tot > 0 ? 100 * (v || 0) / tot : null;
       return p == null ? '' : `${fmt(p, p < 1 ? 2 : 1)} %`; },
-    fs = FICHAS_DEP.filter(t => x[t.f] != null),   // v5.0: el JSON por tema trae solo la cifra del tema del listado (las otras, null); uno anterior trae las tres
-    uno = fs.length === 1,
-    lm = t => (mesUnico(D) || uno) ? t.l : `${t.l} · ${abrMes(perTema(D, t.c).mes_nombre)}`;   // si los temas llegan a meses distintos, cada ficha dice el suyo
-  return {kick: '', ttl: uno ? `${x.nombre} - ${perTema(D, fs[0].c).mes_nombre}` : mesUnico(D) ? `${x.nombre} - ${D.periodo.mes_nombre}` : x.nombre, big: null,   // sin cifra grande: solo las fichas por tema
+    fs = FICHAS_DEP.filter(t => x[t.f] != null);
+  // El JSON por tema trae solo la cifra del tema del listado (las otras, null): una sola ficha, con el mes de ese tema
+  return {kick: '', ttl: fs.length === 1 ? `${x.nombre} - ${perTema(D, fs[0].c).mes_nombre}` : x.nombre, big: null,   // sin cifra grande: solo la ficha del tema
     cel: fs.map(t => { const v = x[t.f] || 0, l = Math.round(v);
-      return t.und ? {l: lm(t), v: fmt(l, 0), u: l === 1 ? 'unidad' : 'unidades', p: pc(l, t.c)} : {l: lm(t), v: tq(v), u: 't', p: pc(v, t.c)}; }),
+      return t.und ? {l: t.l, v: fmt(l, 0), u: l === 1 ? 'unidad' : 'unidades', p: pc(l, t.c)} : {l: t.l, v: tq(v), u: 't', p: pc(v, t.c)}; }),
     src: 'Debajo de cada cifra: % del total nacional de ese tema en el mes (Colombia + exterior). En municipios: % del total del departamento; "El resto" agrupa los de cifras menores a 0,0005 t.'}; };
 
 // Ventana móvil por tema (Dptos): tres gráficas independientes, cada una con su unidad (t o unidades) y su propia escala real.
 // Los temas vienen en item.serie_anios[].temas en este orden: cocaína, base de coca, laboratorios (se muestra como destrucción de infraestructura)
 const TEMAS_TRIM = [{j: 0, c: 'cocaina'}, {j: 1, c: 'base_coca'}, {j: 2, c: 'laboratorios'}];
-// v5.0: cada tema trae su ventana móvil por año con SUS meses (item.serie_anios_temas[tema] = [{mes, anio, valor}]); con un JSON anterior se lee serie_anios[].temas
-const serieDepTema = (x, c, j) => (x.serie_anios_temas && x.serie_anios_temas[c]) || (x.serie_anios || []).map(p => ({mes: p.mes, anio: p.anio, valor: ((p.temas || [])[j] || {}).valor || 0}));
+// Cada tema trae su ventana móvil por año con SUS meses en item.serie_anios[] (el valor del tema, en temas[j]; el listado por tema solo llena el suyo)
+const serieDepTema = (x, c, j) => (x.serie_anios || []).map(p => ({mes: p.mes, anio: p.anio, valor: ((p.temas || [])[j] || {}).valor || 0}));
 const temasDe = x => TEMAS_TRIM.filter(({c}) => x[CAMPO_DEP[c]] != null);   // v5.0: el JSON por tema trae un solo tema por departamento (las otras cifras, null)
 const graficasDep = x => temasDe(x).map(({j, c}) => { const und = c === 'laboratorios', sa = serieDepTema(x, c, j);
   const datos = sa.map((p, i) => { const v = p.valor || 0, pv = i ? sa[i - 1].valor : null;
@@ -1513,11 +1515,6 @@ const tituloTresTrim = x => { const ss = temasDe(x).map(({j, c}) => serieDepTema
     mms = [...new Set(ss.map(t => String(t[0].mes).replace(/\s+\d{2}\b/g, '')))], mm = mms.length === 1 ? mms[0] : '';   // si cada tema llega a un mes distinto no se nombra un rango único (cada gráfica trae el suyo)
   return [x.nombre, 'Ventana móvil, por año'].filter(Boolean).join(' · ') + '\n' + [mm, f && l ? `${f.anio}–${l.anio}` : ''].filter(Boolean).join(' · '); };   // dos líneas: departamento + nombre del bloque / rango de meses + años
 const LEY_TRIM = '<span class="up">●</span> por encima del mismo periodo del año anterior &nbsp; <span class="dn">●</span> por debajo';
-
-// Hijos de la entidad elegida (departamento -> municipios), ordenados por toneladas; la barra es su % de las toneladas del mes
-// Bajo el nombre va el desglose real (cocaína, base, laboratorios) y a la derecha el % de las toneladas del mes
-const hijosGet = (x, campo = 'participacion_total_pct') => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantidad - a.cantidad), mx = Math.max(...hs.map(h => h[campo] || 0), .01);
-  return hs.map(h => ({nombre: h.nombre, valTxt: `${fmt(h[campo], 1)} %`, delta: 0, det: desglose(h), sub: '', w: 100 * (h[campo] || 0) / mx})); };
 
 // Municipios de un departamento (Dptos > mes): cantidad real de cada tema y, al lado, su % respecto al total del departamento en ese tema (sin barra).
 // Los municipios cuyas cifras se verían en cero (menos de 0,0005 t y sin infraestructura) se agrupan en "El resto", que suma sus cantidades; los de infraestructura (aunque sea 1 unidad) van aparte. Sin datos: no se listan
@@ -1541,8 +1538,8 @@ const hijosComp = x => { const hs = [...(x.hijos || [])].sort((a, b) => b.cantid
     sub: `${fmt(h.participacion_pct, 1)} %`, w: 100 * (h.participacion_pct || 0) / mx})); };
 // Departamentos de un tema (Por tema > mes): cantidad real y % de aporte al total del tema, de mayor a menor
 const CAMPO_DEP = {cocaina: 'cocaina_t', base_coca: 'base_coca_t', laboratorios: 'laboratorios'};
-// v5.0: cada tema trae su listado de departamentos (dimensiones.departamentos.por_tema[tema].items, solo con las cifras de ese tema); con un JSON anterior, items únicos
-const depItems = (D, cod) => { const dd = D.dimensiones.departamentos || {}; return ((dd.por_tema || {})[cod] || {}).items || dd.items || []; };
+// Cada tema trae su listado de departamentos (dimensiones.departamentos.por_tema[tema].items, solo con las cifras de ese tema)
+const depItems = (D, cod) => (((D.dimensiones.departamentos || {}).por_tema || {})[cod] || {}).items || [];
 // Una fila solo se muestra si su cifra, con los decimales que se ven, no queda en 0 (p. ej. 0,0004 t se vería "0,000"). Unidades (und): enteras, basta con > 0
 const verCifra = (v, x) => v > 0 && (x.unidad_nativa === 'und' || Number(v.toFixed(tdec(v))) > 0);
 // Aviso de los departamentos con cifra mayor que 0 pero demasiado pequeña para mostrarse (menos de 0,0005 t = medio kilo)
@@ -1564,23 +1561,19 @@ const base = k => ({
   ord: (a, b) => a.puesto_cantidad - b.puesto_cantidad, serie: x => x.serie_12m, top: false
 });
 
-// Listado de Dptos (v5.0: POR TEMA, con el selector de tema de la vista): ordenado por la participación del departamento en ese tema en los últimos 5 meses
-// (JSON: participacion_ventana_pct = su % del tema sobre Colombia; ya no hay promedio entre temas). El detalle (cifra grande, cantidades, municipios) sigue siendo del último mes. Con un JSON anterior (sin ventana) usa el % del mes
-const pvDep = x => x.participacion_ventana_pct != null ? x.participacion_ventana_pct : x.participacion_pct;
+// Listado de Dptos (POR TEMA, con el selector de tema de la vista): ordenado por la participación del departamento en ese tema en los últimos 5 meses
+// (JSON: participacion_ventana_pct = su % del tema sobre Colombia). El detalle (cifra grande, cantidades, municipios) sigue siendo del último mes
+const pvDep = x => x.participacion_ventana_pct;
 const pctDep = x => { const n = pvDep(x); return `${fmt(n, n != null && n < 1 ? 2 : 1)} %`; };
 const TN_DEP = {cocaina: 'cocaína incautada', base_coca: 'base de coca incautada', laboratorios: 'infraestructura destruida'};
-const medidaDep = (D, t) => { const dd = D.dimensiones.departamentos || {}, vt = t && dd.por_tema ? (dd.por_tema[t] || {}).ventana : dd.ventana;
-  return vt && vt.etiqueta ? `Últimos ${vt.meses} meses · ${vt.etiqueta} · % de participación${t && dd.por_tema ? ' en ' + TN_DEP[t] : ' total'}` : ''; };
+const medidaDep = (D, t) => { const vt = (((D.dimensiones.departamentos || {}).por_tema || {})[t] || {}).ventana;
+  return vt && vt.etiqueta ? `Últimos ${vt.meses} meses · ${vt.etiqueta} · % de participación en ${TN_DEP[t]}` : ''; };
 // Fila de un departamento (Dptos): secuencial, nombre y % de participación total (sin barra)
 const filaDep = x => ({solo: true, valTxt: pctDep(x)});
 
-// Textos de la trayectoria temporal de "Por tema". Unidad según el tema: toneladas (cocaína, base de coca) o laboratorios (und)
-const TIT_PER = {cocaina: 'Toneladas incautadas', base_coca: 'Toneladas incautadas', laboratorios: 'Laboratorios destruidos'};
+// Unidad según el tema: toneladas (cocaína, base de coca) o laboratorios (und)
 const unTxt = x => x.unidad_nativa === 'und' ? 'unidades' : 'toneladas (t)';
 const anioDe = p => { if (!p) return null; if (p.anio) return +p.anio; const m = /(\d{2})\s*$/.exec(String(p.rango || p.mes || '')); return m ? 2000 + +m[1] : null; };
-// Tramos: 'Ago–Oct 26' vs 'May–Jul 26' (serie_periodo = [tramo anterior, tramo actual])
-const tituloPeriodo = (D, s) => { const sp = s.d.serie_periodo || [], t = TIT_PER[s.d.codigo] || s.d.nombre;
-  return [t + ': comparativa de tramos', (sp.length > 1 ? `${sp[1].rango} vs. ${sp[0].rango} · ` : '') + unTxt(s.d)]; };
 // Ventana móvil: mismos 5 meses (p. ej. Jun–Oct) en cada año, 2022–2026
 const tituloTrim = (D, s) => { const sa = s.d.serie_anios || [], f = sa[0], l = sa[sa.length - 1], a0 = anioDe(f), a1 = anioDe(l),
   mm = String((l && (l.rango || l.mes)) || '').replace(/\s+\d{2}\b/g, '');
@@ -1619,7 +1612,8 @@ const focoTema = (x, D) => {
 
 AV.init({
   ind: 'narcotrafico', title: 'Narcotráfico', docTitle: 'Narcotráfico',
-  vista0: 'gral', tabMes: 'comp', sinTotal: true, vistaBarra: true,   // tabMes: la pestaña "Por tema" toma el nombre del último mes cargado (p. ej. Octubre)
+  vista0: 'gral', tabMes: 'comp', sinTotal: true, vistaBarra: true,   // tabMes: la pestaña "Por tema" toma el nombre del último mes cargado (p. ej. Octubre) o, si los temas difieren, el rango (Oct–Nov)
+  etqTemas: {cocaina: 'Coca', base_coca: 'Base', laboratorios: 'Labs'},   // título del header con el mes de cada tema cuando difieren (p. ej. "Narcotráfico - Coca Nov · Base Oct · Labs Nov")
     // sin índice: no hay ficha Total; se abre en General (resumen de los 3 temas); "Por tema" = detalle de cada tema
   pmov: {meses: 5, card: 'Ventana móvil', ant: 'mismo periodo del año anterior'},   // ventana móvil (los últimos 5 meses, p. ej. Jun–Oct) de cada año; igual a cfg.ven_n del SQL
   deltaMes: () => null,   // sin índice no hay flecha de variación mensual en el título
@@ -1661,7 +1655,7 @@ AV.init({
       // Panel derecho = selector de tema con su tendencia (Theil-Sen, 5 meses; misma lógica de General) y su unidad
       focoLimpio: true,   // foco del mes: título "Mes - Tema", cifra a la izquierda y comparativas enfrente; países colapsables
       selLimpio: true,   // cápsulas simples: título, y debajo rango + tendencia (sin número ni unidad)
-      selNota: D => `Tendencia: cambio mensual promedio de los últimos 5 meses, en % por mes respecto a su promedio (pendiente de Theil-Sen). Verde si sube, rojo si baja. Toca un tema para ver el foco de ${mesUnico(D) ? esc(D.periodo.mes_nombre) : 'su último mes'} y su trayectoria.`,
+      selNota: D => `Tendencia: cambio mensual promedio de los últimos 5 meses, en % por mes respecto a su promedio (pendiente de Theil-Sen). Verde si sube, rojo si baja. Toca un tema para ver el foco de ${mesUnico(D) ? esc(D.periodo.mes_nombre) : 'su último mes (' + esc(Object.entries(NCORTO).map(([c, l]) => `${l} ${abrMes(perTema(D, c).mes_nombre)}`).join(' · ')) + ')'} y su trayectoria.`,
       // Columna izquierda: foco del mes (+ origen Colombia/Exterior y países si hay) y trayectoria temporal
       foco: focoTema,
       graficas: [
@@ -1683,11 +1677,11 @@ AV.init({
     // Vista en bloques (dim.tres): resumen del departamento + municipios con scroll arriba, y tres gráficas de ventana móvil (una por tema) debajo; selector a la derecha
     dep: {...base('departamentos'), selDer: true, porTema: {lista: [{c: 'cocaina', l: 'Cocaína'}, {c: 'base_coca', l: 'Base de coca'}, {c: 'laboratorios', l: 'Infraestructura'}]},
       fila: filaDep, vr: () => null, medida: (D, t) => medidaDep(D, t), ref: () => '',
-      // Orden por % de participación total de la ventana (mayor a menor); no se listan los departamentos sin participación
-      filtro: x => pvDep(x) > 0 || x.participacion_ventana_pct != null, ord: (a, b) => pvDep(b) - pvDep(a) || a.puesto_cantidad - b.puesto_cantidad,
+      // Orden por % de participación total de la ventana (mayor a menor); no se listan los departamentos sin participación en el tema
+      filtro: x => pvDep(x) != null, ord: (a, b) => pvDep(b) - pvDep(a) || a.puesto_cantidad - b.puesto_cantidad,
       valTxt: x => pctDep(x), opt: x => `${pctDep(x)} · ${x.nombre}`, sub: x => desglose(x), una: 'Departamento', plural: 'Departamentos', ning: 'Ningún departamento', titulo: 'Por departamento', kick: 'Aporte por departamento',
       tres: {resumen: resumenDep, graficas: graficasDep, titulo: tituloTresTrim, ley: LEY_TRIM, lbl: 'Ventana móvil',
-        tabs: {tray: 'Trayectoria', mes: (D, t) => t && D.periodo_temas ? perTema(D, t).mes_nombre : etqMes(D)}},   // botones [Trayectoria | Octubre] sobre el selector, como Por tema: Octubre = fichas + municipios; Trayectoria = las 3 gráficas, una debajo de otra
+        tabs: {tray: 'Trayectoria', mes: (D, t) => perTema(D, t).mes_nombre}},   // botones [Trayectoria | <mes del tema elegido>] sobre el selector: el mes = ficha + municipios; Trayectoria = las gráficas
       hijos: {label: 'Municipios', get: hijosDep, nota: ''}}
   }
 });

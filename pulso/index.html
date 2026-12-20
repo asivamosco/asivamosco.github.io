@@ -775,15 +775,18 @@ main{row-gap:0!important}
 /* ===== Portada móvil (vertical): fotos de fondo, marcador en vidrio y temas que gana cada presidente ===== */
 #portada{display:none}
 .pd-m,.pd-r{display:none}
+.n-l{display:none}
+
 #portada{display:none}
 @media((max-width:760px) and (orientation:portrait)),(min-width:761px){
   body.portada-on main{display:none}
-  body.portada-on #portada{display:flex;flex-direction:column;position:relative;flex:1 1 auto;min-height:0;overflow:hidden;isolation:isolate}
+  body.portada-on>header.hd{margin-bottom:0!important}   /* sin hueco entre el header y las fotos (tablet vertical) */
+  body.portada-on #portada{--ph:clamp(300px,52svh,620px);display:flex;flex-direction:column;position:relative;flex:1 1 auto;min-height:0;overflow:hidden;isolation:isolate}
   .pt-bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:-1}
   .pt-h{position:relative;overflow:hidden}
   .pt-h.p{background:linear-gradient(180deg,#ecdcb8 0%,#c9a468 55%,#a37a38 100%)}
   .pt-h.a{background:linear-gradient(180deg,#a9cbdc 0%,#3f86a6 55%,#17465b 100%)}
-  .pt-img{position:absolute;left:0;top:0;width:100%;height:clamp(300px,50svh,440px);transform:translateY(-4.9%);object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+  .pt-img{position:absolute;left:0;top:0;width:100%;height:var(--ph);transform:translateY(-4.9%);object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
   .pt-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,48,61,0) 40%,rgba(18,48,61,.38) 100%)}
   .pt-card{width:max-content;max-width:calc(100% - 20px);margin:8px auto 0;padding:5px 18px 6px;border-radius:14px;text-align:center;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px -10px rgba(18,48,61,.45)}
   .pt-t{display:block;font:700 11px/1.1 "Roboto Condensed",system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
@@ -791,22 +794,24 @@ main{row-gap:0!important}
   .pt-card .sc .n{display:grid;place-items:center;min-width:36px;height:32px;padding:0 7px;border-radius:7px;color:#fff}
   .pt-card .sc .n.p{background:var(--cP)}.pt-card .sc .n.a{background:var(--cA)}
   .pt-s{display:none;font-size:10.5px;color:#4f6573}
-  .pt-cols{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;column-gap:8px;row-gap:0;padding:0 8px}
+  .pt-cols{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:calc(var(--ph) * .951 - 44px) minmax(0,1fr);column-gap:8px;row-gap:0;padding:0 8px}
   .pt-col{display:contents;--c:var(--cP);--ct:#7a5a24}
   .pt-col.p>*{grid-column:1}.pt-col.a>*{grid-column:2}.pt-col>.pt-face{grid-row:1}.pt-col>.pt-list{grid-row:2}
   .pt-col.a{--c:var(--cA);--ct:#1f5671;align-items:stretch}
   .pt-face{flex:1 1 auto;min-height:90px;display:flex;align-items:flex-end}
   .pt-name{width:100%;padding:4px 8px;border-radius:8px;background:var(--c);color:#fff;font:700 12px/1.1 "Roboto Condensed",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-align:center;box-shadow:0 4px 10px -4px rgba(18,48,61,.5)}
   .pt-name small{display:block;font-weight:500;font-size:10px;letter-spacing:.02em;text-transform:none;opacity:.92}
-  .pt-list{max-height:clamp(176px,26svh,270px);overscroll-behavior:contain;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding:6px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pt-list{overscroll-behavior:contain;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding:6px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .pt-list::-webkit-scrollbar{display:none}
   .pt-list.mas{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent)}
   .ptopic,.pt-none{flex:none;border:0;border-radius:8px;font:inherit;color:var(--ink);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  .ptopic{display:flex;flex-direction:column;gap:1px;padding:5px 9px 6px;text-align:left;cursor:pointer;box-shadow:inset 3px 0 0 var(--c)}
-  .pt-col.a .ptopic{text-align:right;box-shadow:inset -3px 0 0 var(--c)}
-  .ptopic b{font-size:12.5px;line-height:1.15;font-weight:700}
-  .pd-w{font-size:12px;font-weight:800;color:var(--ct);font-variant-numeric:tabular-nums}
-  .pd-w small{font-size:9.5px;font-weight:500;color:#4f6573}
+  .ptopic{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:6px;padding:9px 11px;text-align:left;cursor:pointer}
+  .pt-col.a .ptopic{grid-template-columns:auto 1fr}
+  .pt-col.a .ptopic{text-align:right}
+  .pt-col.a .ptopic b{grid-column:2}.pt-col.a .pd-p{grid-column:1;text-align:left}
+  .ptopic b{grid-row:1;grid-column:1;font-size:12.5px;line-height:1.15;font-weight:700}
+  .pd-w{display:none}
+  .pd-p{grid-row:1;grid-column:2;text-align:right;font-size:10px;font-weight:500;color:#4f6573;white-space:nowrap}
   .ptopic:active{background:#fff}
   .pt-none{padding:8px 9px;font-size:11.5px;color:#4f6573;text-align:center}
   .pt-neu{margin:0 10px 6px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:10.5px;line-height:1.3;color:#3f5563;text-align:center}
@@ -821,11 +826,12 @@ main{row-gap:0!important}
   .pt-tab[hidden]{display:none!important}
   /* Serie de un tema: la tarjeta .mid (título, gráfico, leyenda) se traslada aquí */
   #portada>.mid{display:none}
-  body.ptm #portada>.mid{display:flex;flex:0 1 auto;min-height:0;max-height:60%;margin:6px 8px 8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px -10px rgba(18,48,61,.45);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  body.ptm #portada>.mid{display:flex;flex:0 0 auto;min-height:0;max-height:calc(100% - 100px);margin:6px 8px 8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px -10px rgba(18,48,61,.45);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
   #portada>.mid .vtabs,#portada>.mid #barras,#portada>.mid #pulso-pct,#portada>.mid #tabla{display:none}
-  #portada>.mid #chart{flex:none;height:clamp(180px,30svh,300px);min-height:150px}
+  #portada>.mid #chart{flex:none;height:clamp(150px,28svh,300px);min-height:130px}
   body.ptm .pt-list,body.ptm .pt-neu{display:none}
   body.ptm .pt-list{flex:0 0 0}
+  body.ptm .pt-cols{flex:0 1 calc(var(--ph) * .951 - 44px);min-height:96px;grid-template-rows:minmax(0,1fr) auto}   /* la zona de nombres arranca donde terminan las fotos */
   body.ptm .pt-name small{display:none}
   body.ptm .pt-tab{display:block;flex:none;max-height:58%;overflow-y:auto;margin:6px 8px 8px;padding:8px 10px 6px;border-radius:12px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px -10px rgba(18,48,61,.45);scrollbar-width:none}
   body.ptm .pt-tab::-webkit-scrollbar{display:none}
@@ -858,9 +864,10 @@ header.hd .hd-ad .sp img,header.hd .hd-ad .sp video{display:block;width:100%;hei
   .pt-cols{grid-template-rows:calc(var(--ph) * .951 - 44px) minmax(0,1fr)}
   .pt-list{max-height:none}
   /* Pulso y Por Mes: las cifras debajo de las fotos grandes */
-  body.ptm .pt-cols{flex:1 1 0;min-height:clamp(130px,23svh,230px);grid-template-rows:minmax(0,1fr) auto}
-  body.ptm .pt-tab,body.ptm #portada>.mid{flex:0 1 auto;min-height:0;max-height:none;margin:6px 10px 8px}
-  body.ptm #portada>.mid #chart{height:clamp(200px,34svh,330px)}
+  body.ptm .pt-cols{flex:0 1 calc(var(--ph) * .951 - 44px);min-height:clamp(86px,14svh,200px);grid-template-rows:minmax(0,1fr) auto}
+  body.ptm .pt-tab{flex:0 1 auto;min-height:0;max-height:none;margin:6px 10px 8px}
+  body.ptm #portada>.mid{flex:0 0 auto;min-height:0;max-height:calc(100% - 96px);margin:6px 10px 8px}   /* la serie toma el alto que necesita y las fotos ceden */
+  body.ptm #portada>.mid #chart{height:clamp(150px,30svh,330px);min-height:130px}
   .pt-tab[hidden]{display:none!important}
   body.ptm .pt-tab .vsl{margin:0}
   /* botones en pila vertical, centrados sobre la línea entre los dos presidentes (se libera la barra de abajo) */
@@ -870,7 +877,8 @@ header.hd .hd-ad .sp img,header.hd .hd-ad .sp video{display:block;width:100%;hei
   .pnav .info{background:rgba(255,255,255,.88);border-radius:50%;box-shadow:0 4px 12px -4px rgba(18,48,61,.5)}
   .pt-cols{padding-bottom:8px}
   /* Pulso en escritorio: cada tema ganado trae las cifras y las barras de Pulso (Petro | Abelardo) */
-  .pd-w{display:none}
+  .pd-w,.pd-p{display:none}
+  .n-l{display:inline}.n-c{display:none}   /* escritorio: nombre completo; celular: solo Petro / Abelardo */
   .ptopic{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:8px;row-gap:6px;padding:7px 10px 9px}
   .pt-col.a .ptopic{grid-template-columns:auto 1fr}
   .ptopic b{grid-column:1;grid-row:1;font-size:13.5px}
@@ -890,6 +898,16 @@ header.hd .hd-ad .sp img,header.hd .hd-ad .sp video{display:block;width:100%;hei
   .pd-b.p{right:0;background:#e3cfa5}.pd-b.p.gana{background:linear-gradient(270deg,#dcbc82,#b98d49)}
   .pd-b.a{left:0;background:#aac4d3}.pd-b.a.gana{background:linear-gradient(90deg,#1f5671,#3f86a6)}
 }
+
+/* ===== Por Mes: todos los meses, scroll horizontal y columna de temas fija ===== */
+.tbs{overflow-x:auto;overflow-y:hidden;--c1:150px;--cw:84px;--stk:#fff;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tbs .tb{min-width:calc(var(--c1) + var(--n) * (var(--cw) + 6px))}
+.tbs .r{grid-template-columns:var(--c1) repeat(var(--n),minmax(var(--cw),1fr))}
+.tbs .r>:first-child{position:sticky;left:0;z-index:2;align-self:stretch;background:var(--stk);box-shadow:6px 0 6px -6px rgba(18,48,61,.28)}
+.tbs .r.z>:first-child{background:#eceff1}
+.tb .th small{display:block;font-size:10px;font-weight:500;line-height:1}
+@media(max-width:480px){.tbs{--c1:124px;--cw:72px}}
+body.ptm .tbs{--stk:#f3f6f8}
 </style>
 </head>
 <body class="app">
@@ -1103,8 +1121,10 @@ function drawPulsoPct(){
 }
 
 function drawTabla(){
-  const s0 = Math.max(1, MA - 2), ms = [s0, s0 + 1, s0 + 2], NOM = {p:'Petro', a:'Abelardo', e:'Empate', n:'Sin dato'}, LT = {p:'Petro', a:'Abelardo', e:'Empate', n:'—'};
-  let h = '<div class="r"><div class="th"></div>' + ms.map(m => `<div class="th">${etq(m)}</div>`).join('') + '</div>';
+  const ms = Array.from({length: Math.max(1, MA)}, (_, i) => i + 1), NOM = {p:'Petro', a:'Abelardo', e:'Empate', n:'Sin dato'}, LT = {p:'Petro', a:'Abelardo', e:'Empate', n:'—'};
+  const base = IND.reduce((b, q) => (!b || q.A.length > b.A.length) ? q : b, null);
+  const yr = m => { const f = base && base.periodos && base.periodos.A && base.periodos.A[m]; return f ? f.split('-')[0].slice(2) : ''; };
+  let h = '<div class="r"><div class="th"></div>' + ms.map(m => `<div class="th">${etq(m)}${yr(m) && (m === 1 || yr(m) !== yr(m - 1)) ? '<small>’' + yr(m) + '</small>' : ''}</div>`).join('') + '</div>';
   h += '<div class="r"><div class="th mkl"><span>Marcador</span></div>' +
     ms.map(m => { const c = {p:0,a:0,e:0,n:0}; IND.forEach(q => c[veredictoM(q, m)]++); return `<div class="mk" aria-label="${etq(m)}: Petro ${c.p}, Abelardo ${c.a}">${c.p}-${c.a}</div>`; }).join('') + '</div>';
   h += '<div class="ln"></div>';
@@ -1112,7 +1132,7 @@ function drawTabla(){
     h += `<div class="r${i % 2 ? '' : ' z'}"><button class="tt" data-i="${i}" aria-label="Ver serie de ${q.t}"><span>${q.c}</span><i aria-hidden="true">›</i></button>` +
       ms.map(m => { const v = veredictoM(q, m); return `<div class="sq ${v}" role="img" aria-label="${q.c}, ${etq(m)}: ${NOM[v]}">${LT[v]}</div>`; }).join('') + '</div>';
   });
-  $('#tabla').innerHTML = `<div class="tb">${h}</div><div class="lg"><span>Marcador: Petro-Abelardo</span></div>`;
+  $('#tabla').innerHTML = `<div class="tbs"><div class="tb" style="--n:${ms.length}">${h}</div></div><div class="lg"><span>Marcador: Petro-Abelardo</span></div>`;
 }
 
 // ===== Portada móvil: temas que gana cada presidente (los más ventajosos primero; el resto con "Ver todos") =====
@@ -1124,16 +1144,16 @@ function drawPortada(){
   const g = {p:[], a:[], e:[], n:[]};
   IND.forEach((q, i) => g[veredicto(q)].push({q, i}));
   const marg = ({q}) => { const m = mx(q), a = mejora(q, q.A, m), p = mejora(q, q.P, m); return Math.abs(a - p) / ((Math.abs(a) + Math.abs(p)) || 1); };
-  [['p', 'P', 'Gustavo Petro'], ['a', 'A', 'Abelardo']].forEach(([k, S, nom]) => {
+  [['p', 'P', 'Gustavo Petro', 'Petro'], ['a', 'A', 'Abelardo De la Espriella', 'Abelardo']].forEach(([k, S, nom, corto]) => {
     const L = g[k].sort((x, y) => marg(y) - marg(x)), n = L.length;
-    $('#ptN' + S).innerHTML = `${nom}<small>${L.length === 1 ? 'Gana 1 tema' : 'Gana ' + L.length + ' temas'}</small>`;
+    $('#ptN' + S).innerHTML = `<span class="n-l">${nom}</span><span class="n-c">${corto}</span><small>${L.length === 1 ? 'Gana 1 tema' : 'Gana ' + L.length + ' temas'}</small>`;
     $('#pt' + S).innerHTML = (L.length ? L.slice(0, n).map(({q, i}) => {
       const m = mx(q), d = q[S][m] - q[S][0], dp = q.P[m] - q.P[0], da = q.A[m] - q.A[0], mayor = Math.max(Math.abs(dp), Math.abs(da)) || 1;
       const regla = q.mejor === 'bajar' ? '↓ menos es mejor' : '↑ más es mejor';
       const val = (dd, kk, ser) => `<span class="pd-v ${kk}${k === kk ? ' gana' : ''}"><span class="${cls(q, ser)}">●</span> ${Math.abs(dd) < eps(q.d) ? fmt(0, q.d) : sg(dd, q.d)}${q.du ? ' <small>' + q.du + '</small>' : ''}</span>`;
       const bar = (dd, kk) => `<span class="pd-t"><i class="pd-b ${kk}${k === kk ? ' gana' : ''}" style="--r:${(Math.abs(dd) / mayor).toFixed(3)}"></i></span>`;
       return `<button class="ptopic" data-i="${i}" aria-label="${q.t}: Petro ${sg(dp, q.d)}${q.du || ''}, Abelardo ${sg(da, q.d)}${q.du || ''}. ${nomVentaja(k)}. Ver serie"><b>${q.c}</b>` +
-        `<span class="pd-w">${sg(d, q.d)}${q.du ? ' ' + q.du : ''} <small>a ${etq(m)}</small></span><span class="pd-m">a ${etq(m)} · ${regla}</span>` +
+        `<span class="pd-p">a ${etq(m)}</span><span class="pd-w">${sg(d, q.d)}${q.du ? ' ' + q.du : ''} <small>a ${etq(m)}</small></span><span class="pd-m">a ${etq(m)} · ${regla}</span>` +
         `<span class="pd-r"><span class="pd-s p">${val(dp, 'p', q.P)}${bar(dp, 'p')}</span><span class="pd-s a">${val(da, 'a', q.A)}${bar(da, 'a')}</span></span></button>`;
     }).join('') : '<div class="pt-none">Aún sin temas ganados</div>') +
       '';
@@ -1175,6 +1195,7 @@ function render(){
     $('#src').textContent = 'Cambio desde la posesión · Fuentes: Dane, Policía Nal. y Mindefensa';
     drawTabla();
     $('#ptMes').innerHTML = $('#tabla').innerHTML;
+    requestAnimationFrame(() => document.querySelectorAll('#ptMes .tbs, #tabla .tbs').forEach(e => { e.scrollLeft = e.scrollWidth; }));
   } else drawChart(ind);
 }
 document.addEventListener('click', e => {

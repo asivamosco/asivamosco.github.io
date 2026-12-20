@@ -1,8 +1,13 @@
 {
   "indicador": "narcotrafico",
   "alcance": "Colombia y exterior",
-  "fuente": "Datos Abiertos Colombia - Mindefensa (26zg-9p9r)",
-  "generado_en": "2026-12-19T16:42:46+00:00",
+  "fuente": "Datos Abiertos Colombia - Mindefensa",
+  "fuentes_temas": {
+    "cocaina": "Datos Abiertos Colombia - Mindefensa (26zg-9p9r)",
+    "base_coca": "Datos Abiertos Colombia - Mindefensa (nxbk-nikm)",
+    "laboratorios": "Datos Abiertos Colombia - Mindefensa (s29y-2xjd)"
+  },
+  "generado_en": "2026-12-19T21:38:27+00:00",
   "fecha_corte": "2026-12-19",
   "periodo": {
     "anio": 2026,
