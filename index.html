@@ -53,57 +53,88 @@
     }
 
     /* =========================================================
-       PESTAÑAS bajo el header (alineadas con el ancho de las tarjetas)
-       Izquierda: interruptor "Interanual" (role="switch"). Derecha: enlaces a otras secciones (Petro vs Abelardo, Ayuda), con ›.
-       Activa: texto petróleo + subrayado naranja; inactivas: gris azulado.
+       BARRA bajo el header (alineada con el ancho de las tarjetas)
+       Izquierda: interruptor "Interanual" (role="switch"). Derecha: botón "Petro vs Abelardo" (colores de esa página) y Guía.
        ========================================================= */
-    .vtabs{display:flex;align-items:flex-end;gap:2px;width:100%;margin:10px auto 12px;border-bottom:2px solid #cdd5dc;
+    .vtabs{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;margin:6px auto 8px;padding:5px 2px 7px;
       overflow-x:auto;scrollbar-width:none}
     .vtabs::-webkit-scrollbar{display:none}
-    .vt-grp{display:flex;align-items:flex-end;gap:2px;flex:none}
+    .vt-grp{display:flex;align-items:center;gap:8px;flex:none}
     .vt-end{margin-left:auto}
-    .vtab{position:relative;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;margin:0 0 -2px;
-      background:none;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;
-      color:#5d7686;font:800 13px/1 "Roboto Condensed","Segoe UI",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;
-      white-space:nowrap;cursor:pointer;transition:color .12s,background-color .12s,border-color .12s}
-    .vtab:hover{color:#12303d;background:rgba(18,48,61,.06)}
-    .vtab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-    .vtab[aria-selected="true"]{color:#12303d;background:rgba(255,255,255,.6);border-bottom-color:var(--naranja)}
-    /* pestañas que llevan a otra página */
-    .vtab.vt-link{color:#0f6b7a}
-    .vtab.vt-link:hover{color:#12303d}
-    .vtab .vt-ico{width:16px;height:16px;flex:none}
-    .vtab .vt-chev{font-size:17px;font-weight:800;line-height:1;margin-top:-1px;opacity:.7}
-    .vtab .vt-q{display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:12px;font-weight:800;line-height:1}
-    /* Interruptor "Interanual" (reemplaza a las pestañas Tendencia | Interanual): apagado = Tendencia de 5 meses, encendido = ventana de 5 meses por año */
-    .vsw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 10px 0 4px;margin:0 0 -2px;background:none;border:0;border-radius:6px 6px 0 0;
-      color:#2f3b46;text-shadow:0 0 3px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.7);font:800 13px/1 "Roboto Condensed","Segoe UI",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
-      transition:color .12s,background-color .12s}
-    .vsw:hover{color:#12303d;background:rgba(18,48,61,.06)}
-    .vsw:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-    .vsw .vsw-track{position:relative;flex:none;width:36px;height:20px;border-radius:10px;background:#9fb1bd;box-shadow:inset 0 0 0 1.5px #5d7686;transition:background-color .15s}
-    .vsw .vsw-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(18,48,61,.35);transition:transform .15s}
-    .vsw[aria-checked="true"]{color:#12303d}
-    .vsw[aria-checked="true"] .vsw-track{background:var(--naranja);box-shadow:none}
-    .vsw[aria-checked="true"] .vsw-knob{transform:translateX(16px)}
+    .vsw,.duelo,.ayuda{box-sizing:border-box;height:40px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;
+      font:700 14px/1 "Barlow Semi Condensed","Segoe UI",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;
+      -webkit-tap-highlight-color:transparent}
+    .vsw:focus-visible,.duelo:focus-visible,.ayuda:focus-visible{outline:2px solid #12303d;outline-offset:2px}
+
+    /* Interruptor "Interanual": apagado = Tendencia de 5 meses, encendido = ventana de 5 meses por año */
+    .vsw{display:inline-flex;align-items:center;gap:10px;padding:0 16px 0 7px;background:rgba(255,255,255,.92);border:1px solid #d3dce3;
+      color:#4f6876;box-shadow:0 1px 2px rgba(18,48,61,.06),0 4px 12px -6px rgba(18,48,61,.18);
+      transition:color .2s,border-color .2s,box-shadow .2s}
+    .vsw:hover{color:#12303d;border-color:#a9bac5}
+    .vsw .vsw-track{position:relative;flex:none;width:44px;height:26px;border-radius:999px;background:#c5d0d8;
+      box-shadow:inset 0 1px 3px rgba(18,48,61,.22);transition:background-color .25s}
+    .vsw .vsw-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;
+      box-shadow:0 1px 2px rgba(18,48,61,.3),0 2px 6px rgba(18,48,61,.18);transition:transform .3s cubic-bezier(.34,1.45,.64,1),width .15s}
+    .vsw:active .vsw-knob{width:24px}
+    .vsw[aria-checked="true"]{color:#12303d;border-color:#12303d}
+    .vsw[aria-checked="true"] .vsw-track{background:#12303d}
+    .vsw[aria-checked="true"] .vsw-knob{transform:translateX(18px)}
+    .vsw[aria-checked="true"]:active .vsw-knob{transform:translateX(14px)}
+
+    /* Botón "Petro vs Abelardo": dorado y petróleo de la página de comparación, dos mitades iguales de color plano */
+    .duelo{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:stretch;
+      border-radius:8px;
+      background:linear-gradient(90deg,#c9a361 50%,#1a4f66 50%);overflow:hidden;isolation:isolate;
+      box-shadow:0 1px 2px rgba(18,48,61,.18),0 6px 16px -8px rgba(18,48,61,.45);transition:transform .2s,box-shadow .2s}
+    .duelo:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(18,48,61,.18),0 10px 20px -8px rgba(18,48,61,.55)}
+    .duelo:active{transform:translateY(0)}
+    .duelo-a,.duelo-b{display:flex;align-items:center;justify-content:center;gap:6px}
+    .duelo-a{padding:0 18px;color:#231a08}
+    .duelo-b{position:relative;padding:0 18px;color:#fff}
+    .duelo-vs{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);z-index:1;display:grid;place-items:center;width:22px;height:22px;
+      border-radius:50%;background:#fff;color:#12303d;font-size:10px;letter-spacing:0;box-shadow:0 1px 4px rgba(18,48,61,.35)}
+
+    .ayuda{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 15px 0 11px;background:rgba(255,255,255,.92);
+      border:1px solid #d3dce3;color:#4f6876;transition:color .2s,border-color .2s}
+    .ayuda:hover{color:#12303d;border-color:#a9bac5}
+    .ayuda .vt-book{width:19px;height:19px;flex:none}
     @media (min-width:901px){ .vtabs{max-width:714px} }   /* mismo ancho que las 3 tarjetas de 226 + 2 huecos de 14 */
 
     @media (max-width:600px){
-      .vtabs{margin:6px auto 6px}
-      .vtab{height:34px;padding:0 9px;gap:5px;font-size:11px;letter-spacing:.05em}
-      .vsw{height:34px;gap:7px;font-size:11px;letter-spacing:.05em}
-      .vtab .vt-ico,.vtab .vt-chev,.vtab .vt-txt-ay{display:none}
+      .vtabs{gap:6px;margin:2px auto;padding:4px var(--gx,8px) 6px}
+      .vt-grp{gap:6px}
+      .vsw,.duelo,.ayuda{height:36px;font-size:12px;letter-spacing:.04em}
+      .vsw{gap:6px;padding:0 9px 0 4px}
+      .vsw .vsw-track{width:36px;height:22px}
+      .vsw .vsw-knob{width:16px;height:16px}
+      .vsw:active .vsw-knob{width:18px}
+      .vsw[aria-checked="true"] .vsw-knob{transform:translateX(14px)}
+      .vsw[aria-checked="true"]:active .vsw-knob{transform:translateX(12px)}
+      .duelo-a,.duelo-b{padding:0 11px}
+      .duelo-vs{width:19px;height:19px;font-size:9px}
+      .ayuda .vt-txt-ay{display:none}
+      .ayuda{width:36px;padding:0}
     }
     @media (max-width:380px){
-      .vtab{padding:0 6px;font-size:10px;letter-spacing:.03em}
+      .vtabs{gap:4px}
+      .vt-grp{gap:4px}
+      .vsw,.duelo{font-size:10px;letter-spacing:0}
+      .vsw{gap:4px;padding:0 7px 0 3px}
+      .vsw .vsw-track{width:28px;height:18px}
+      .vsw .vsw-knob,.vsw:active .vsw-knob{width:12px;height:12px}
+      .vsw[aria-checked="true"] .vsw-knob,.vsw[aria-checked="true"]:active .vsw-knob{transform:translateX(10px)}
+      .duelo-a,.duelo-b{padding:0 9px}
+      .duelo-vs{width:15px;height:15px;font-size:7.5px}
+      .ayuda{width:28px;height:28px}
     }
+    @media (prefers-reduced-motion:reduce){ .vsw,.vsw *,.duelo,.duelo *{transition:none !important} }
 
     /* =========================================================
        Estilo panel: 2 paneles (3 indicadores por fila) separados por una línea vertical.
        Cada indicador: título, número grande (último mes), etiqueta y barras con línea (5 meses).
        ========================================================= */
     body.app .cats .cat{position:relative;overflow:hidden;background:rgba(255,255,255,.88);border:1px solid var(--borde-card);border-radius:var(--radius);box-shadow:var(--sombra)}
-    body.app .cats .cat::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--borde-top);z-index:1;pointer-events:none}
+    body.app .cats .cat::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#1f7a8c;z-index:1;pointer-events:none}
     body.app .cats .cat .grid{gap:0 !important}
     @media not all and (max-width:600px) and (orientation:portrait){
       body.app .cats .cat .grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
@@ -255,12 +286,13 @@
       </button>
     </div>
     <div class="vt-grp vt-end">
-      <a class="vtab vt-link" href="pulso/index.html" title="Comparación desempeño">
-        <svg class="vt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-4"/><path d="M13 17V7"/><path d="M18 17v-7"/></svg>
-        <span>Petro vs Abelardo</span><span class="vt-chev" aria-hidden="true">›</span>
+      <a class="duelo" href="pulso/index.html" title="Comparación desempeño" aria-label="Petro vs Abelardo: comparación de desempeño">
+        <span class="duelo-a">Petro</span>
+        <span class="duelo-b"><span class="duelo-vs">VS</span>Abelardo
+        </span>
       </a>
-      <a class="vtab vt-link" href="ayuda.html" aria-label="Ayuda" title="Ayuda">
-        <span class="vt-q" aria-hidden="true">?</span><span class="vt-txt-ay">Ayuda</span>
+      <a class="ayuda" href="ayuda.html" aria-label="Guía" title="Guía">
+        <svg class="vt-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="vt-txt-ay">Guía</span>
       </a>
     </div>
   </nav>
