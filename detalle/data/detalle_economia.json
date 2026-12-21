@@ -1,7 +1,7 @@
 {
   "indicador": "economia",
   "fuente": "Dane",
-  "generado_en": "2026-12-21T12:36:14+00:00",
+  "generado_en": "2026-12-21T19:42:24+00:00",
   "periodo": {
     "anio": 2026,
     "mes_num": 10,
@@ -29,49 +29,35 @@
   },
   "hallazgos": [
     {
-      "tipo": "indicador",
-      "titulo": "Crecimiento de la economía",
-      "texto": "El crecimiento anual más bajo para un octubre desde 2023.",
-      "rama": "nivel_mes"
-    },
-    {
-      "tipo": "mensual",
-      "titulo": "Variación del mes",
-      "texto": "La economía cayó 0.37 % en octubre frente al mes anterior (serie desestacionalizada).",
-      "valor": -0.37,
-      "unidad": "%"
-    },
-    {
-      "tipo": "sector_alto",
-      "titulo": "Sector con mayor crecimiento anual",
-      "texto": "Actividades terciarias: 1.55 % anual (0.02 % en el mes).",
-      "valor": 1.55,
-      "unidad": "%",
-      "sector": "Actividades terciarias"
-    },
-    {
-      "tipo": "actividad_alta",
-      "titulo": "Actividad con mayor crecimiento anual",
-      "texto": "Electricidad, gas y agua: 3.15 % anual (-0.09 % en el mes).",
-      "valor": 3.15,
-      "unidad": "%",
-      "actividad": "Electricidad, gas y agua"
-    },
-    {
-      "tipo": "actividad_baja",
-      "titulo": "Actividad con menor crecimiento anual",
-      "texto": "Información y comunicaciones: -4.23 % anual (-0.76 % en el mes).",
-      "valor": -4.23,
-      "unidad": "%",
-      "actividad": "Información y comunicaciones"
-    },
-    {
-      "tipo": "actividad_mes",
-      "titulo": "Actividad con mayor variación del mes",
-      "texto": "Actividades financieras: 1.17 % frente al mes anterior (-0.53 % anual).",
-      "valor": 1.17,
-      "unidad": "%",
-      "actividad": "Actividades financieras"
+      "tipo": "panorama_estable",
+      "grupo": "panorama",
+      "nivel": "panorama",
+      "texto": "En los últimos 5 años la economía se ha movido poco.",
+      "valor": 128.152,
+      "bloque": "conjunto",
+      "patron": "panorama",
+      "titulo": "Economía: se mantiene estable",
+      "unidad": "índice",
+      "subtipo": "estable",
+      "textoNm": false,
+      "variable": "economia",
+      "direccion": "estable",
+      "evidencia": {
+        "modo": "estable",
+        "anios": [
+          120.21,
+          120.848,
+          122.294,
+          126.836,
+          128.152
+        ],
+        "meses_abajo": 0,
+        "meses_arriba": 5,
+        "meses_validos": 12
+      },
+      "prioridad": 1,
+      "intensidad": 1,
+      "origen_bloque": "panorama"
     }
   ],
   "dimensiones": {

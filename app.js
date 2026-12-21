@@ -249,7 +249,7 @@ const claseSentido = (s, bajaEsBuena) => (s === 0 || typeof bajaEsBuena !== 'boo
 /* ---------- Gráfica: barras + línea con el valor sobre cada punto + flecha bajo cada mes ---------- */
 /* previo: valor del mes anterior al primero de la gráfica (null si no hay) para la flecha del primer mes */
 function grafico(vals, meses, dec, redondear, previo, bajaEsBuena, rangoMin) {
-  const W = 200, H = 158, yTop = 22, yBase = 130, yMes = 143, yFl = 155, bw = 24;
+  const W = 200, H = 140, yTop = 22, yBase = 112, yMes = 125, yFl = 137, bw = 24;
   const cx = i => 22 + i * 39;               // centros de las 5 barras (margen de 10 a cada lado)
 
   /* Escala común para barras y línea. Rango mínimo del 10 % del promedio (para no exagerar variaciones mínimas).

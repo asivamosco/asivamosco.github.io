@@ -1,7 +1,7 @@
 {
   "indicador": "desempleo",
   "fuente": "Dane",
-  "generado_en": "2026-12-21T12:36:14+00:00",
+  "generado_en": "2026-12-21T19:42:24+00:00",
   "periodo": {
     "anio": 2026,
     "mes_num": 10,
@@ -24,33 +24,35 @@
   },
   "hallazgos": [
     {
-      "tipo": "indicador",
-      "titulo": "Desempleo nacional",
-      "texto": "Prácticamente igual que hace un año.",
-      "rama": "estable"
-    },
-    {
-      "tipo": "brecha",
-      "titulo": "Brecha de género",
-      "texto": "Prácticamente igual que hace un año.",
-      "valor": 4.7102,
-      "unidad": "pp"
-    },
-    {
-      "tipo": "ciudad_sube",
-      "titulo": "Mayor aumento anual",
-      "texto": "Tunja: +3.56 pp frente a hace un año (hoy 12.2 %).",
-      "valor": 3.5558,
-      "unidad": "pp",
-      "ciudad": "Tunja"
-    },
-    {
-      "tipo": "ciudad_baja",
-      "titulo": "Mayor reducción anual",
-      "texto": "Riohacha: -1.65 pp frente a hace un año (hoy 10.5 %).",
-      "valor": -1.6512,
-      "unidad": "pp",
-      "ciudad": "Riohacha"
+      "tipo": "panorama_baja",
+      "grupo": "panorama",
+      "nivel": "panorama",
+      "texto": "En los últimos 5 años el desempleo bajó entre 2022 y 2025 y en el resto del periodo se mantuvo parejo.",
+      "valor": 8.3812,
+      "bloque": "conjunto",
+      "patron": "panorama",
+      "titulo": "Desempleo: baja entre 2022 y 2025",
+      "unidad": "%",
+      "subtipo": "tramo",
+      "textoNm": false,
+      "variable": "desempleo",
+      "direccion": "baja",
+      "evidencia": {
+        "modo": "tramo",
+        "anios": [
+          10.6702,
+          9.3352,
+          9.6235,
+          8.4743,
+          8.3812
+        ],
+        "meses_abajo": 8,
+        "meses_arriba": 1,
+        "meses_validos": 12
+      },
+      "prioridad": 1,
+      "intensidad": 1,
+      "origen_bloque": "panorama"
     }
   ],
   "dimensiones": {

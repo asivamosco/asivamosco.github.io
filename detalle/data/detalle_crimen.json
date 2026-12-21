@@ -1,7 +1,7 @@
 {
   "indicador": "crimen",
   "fuente": "Policía Nacional",
-  "generado_en": "2026-12-21T12:36:14+00:00",
+  "generado_en": "2026-12-21T19:42:24+00:00",
   "periodo": {
     "anio": 2026,
     "mes_num": 11,
@@ -26,98 +26,35 @@
   },
   "hallazgos": [
     {
-      "tipo": "indicador",
-      "titulo": "Índice de criminalidad",
-      "texto": "El índice de criminalidad bajó 19,90 % frente a noviembre de 2025 (50.838 casos en el mes).",
-      "valor": -19.9,
-      "unidad": "%"
-    },
-    {
-      "tipo": "mensual",
-      "titulo": "Variación del mes",
-      "texto": "El índice bajó 23,69 % frente al mes anterior.",
-      "valor": -23.69,
-      "unidad": "%"
-    },
-    {
-      "tipo": "record_mes",
-      "titulo": "Frente a otros noviembre",
-      "texto": "El índice de criminalidad más bajo para un noviembre en toda la serie (desde 2019)."
-    },
-    {
-      "tipo": "record_serie",
-      "titulo": "Frente a toda la serie",
-      "texto": "El índice de criminalidad más bajo desde diciembre de 2025."
-    },
-    {
-      "tipo": "racha",
-      "titulo": "Racha",
-      "texto": "El índice lleva 3 meses seguidos por debajo del mismo mes del año anterior.",
-      "valor": 3,
-      "unidad": "meses"
-    },
-    {
-      "tipo": "tematica_baja",
-      "titulo": "Delito con mayor reducción",
-      "texto": "Extorsión: 40,15 % menos casos (741 frente a 1.238).",
-      "valor": -40.15,
-      "unidad": "%",
-      "tematica": "Extorsión"
-    },
-    {
-      "tipo": "tematica_alta",
-      "titulo": "Delito con mayor aumento",
-      "texto": "Secuestro extorsivo: 163,16 % más casos (100 frente a 38).",
-      "valor": 163.16,
-      "unidad": "%",
-      "tematica": "Secuestro extorsivo"
-    },
-    {
-      "tipo": "depto_baja",
-      "titulo": "Departamento con mayor reducción",
-      "texto": "Antioquia: 51,21 % menos casos (4.945 frente a 10.136).",
-      "valor": -51.21,
-      "unidad": "%",
-      "departamento": "Antioquia"
-    },
-    {
-      "tipo": "depto_alta",
-      "titulo": "Departamento con mayor aumento",
-      "texto": "Norte de Santander: 58,87 % más casos (1.684 frente a 1.060).",
-      "valor": 58.87,
-      "unidad": "%",
-      "departamento": "Norte de Santander"
-    },
-    {
-      "tipo": "depto_aporte",
-      "titulo": "Quién pesa más en el cambio",
-      "texto": "Antioquia explica el 38,19 % de la reducción de casos del país (5.191 casos de 13.594).",
-      "valor": 38.19,
-      "unidad": "%",
-      "departamento": "Antioquia"
-    },
-    {
-      "tipo": "deptos_suben",
-      "titulo": "Departamentos al alza",
-      "texto": "En 12 de 33 departamentos aumentaron los casos frente a hace un año.",
-      "valor": 12,
-      "unidad": "departamentos"
-    },
-    {
-      "tipo": "ciudad_baja",
-      "titulo": "Ciudad con mayor reducción",
-      "texto": "Medellín: 58,64 % menos casos (2.489 frente a 6.018).",
-      "valor": -58.64,
-      "unidad": "%",
-      "ciudad": "Medellín"
-    },
-    {
-      "tipo": "ciudad_alta",
-      "titulo": "Ciudad con mayor aumento",
-      "texto": "Cúcuta: 85,51 % más casos (1.050 frente a 566).",
-      "valor": 85.51,
-      "unidad": "%",
-      "ciudad": "Cúcuta"
+      "tipo": "panorama_baja",
+      "grupo": "panorama",
+      "nivel": "panorama",
+      "texto": "La criminalidad está en su nivel más bajo de los últimos 5 años.",
+      "valor": 4.8029,
+      "bloque": "conjunto",
+      "patron": "panorama",
+      "titulo": "Criminalidad: en su nivel más bajo de 5 años",
+      "unidad": "índice",
+      "subtipo": "irregular",
+      "textoNm": false,
+      "variable": "crimen",
+      "direccion": "baja",
+      "evidencia": {
+        "modo": "irregular",
+        "anios": [
+          5.2438,
+          5.6967,
+          5.3202,
+          5.1546,
+          4.8029
+        ],
+        "meses_abajo": 3,
+        "meses_arriba": 5,
+        "meses_validos": 12
+      },
+      "prioridad": 1,
+      "intensidad": 1,
+      "origen_bloque": "panorama"
     }
   ],
   "dimensiones": {
@@ -143,14 +80,14 @@
           "comentario_popular": "12.674 casos en noviembre (38,72 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 3739,
               "cantidad_hace_12": 5415,
               "var_anual_pct": -30.95,
               "participacion_pct": 29.5
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 1228,
               "cantidad_hace_12": 2188,
               "var_anual_pct": -43.88,
@@ -297,7 +234,7 @@
               "participacion_pct": 0.5
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 57,
               "cantidad_hace_12": 104,
               "var_anual_pct": -45.19,
@@ -474,7 +411,7 @@
           "comentario_popular": "9.608 casos en noviembre (16,23 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 2760,
               "cantidad_hace_12": 3950,
               "var_anual_pct": -30.13,
@@ -495,7 +432,7 @@
               "participacion_pct": 7.8
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 656,
               "cantidad_hace_12": 869,
               "var_anual_pct": -24.51,
@@ -656,7 +593,7 @@
               "participacion_pct": 0.3
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 28,
               "cantidad_hace_12": 40,
               "var_anual_pct": -30,
@@ -805,14 +742,14 @@
           "comentario_popular": "7.837 casos en noviembre (2,95 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 1518,
               "cantidad_hace_12": 1909,
               "var_anual_pct": -20.48,
               "participacion_pct": 19.4
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 745,
               "cantidad_hace_12": 737,
               "var_anual_pct": 1.09,
@@ -966,7 +903,7 @@
               "participacion_pct": 0.7
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 51,
               "cantidad_hace_12": 59,
               "var_anual_pct": -13.56,
@@ -1136,14 +1073,14 @@
           "comentario_popular": "6.273 casos en noviembre (10,21 % más que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 1311,
               "cantidad_hace_12": 1467,
               "var_anual_pct": -10.63,
               "participacion_pct": 20.9
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 670,
               "cantidad_hace_12": 506,
               "var_anual_pct": 32.41,
@@ -1276,7 +1213,7 @@
               "participacion_pct": 1.0
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 59,
               "cantidad_hace_12": 38,
               "var_anual_pct": 55.26,
@@ -1467,7 +1404,7 @@
           "comentario_popular": "5.549 casos en noviembre (19,31 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 993,
               "cantidad_hace_12": 1401,
               "var_anual_pct": -29.12,
@@ -1488,7 +1425,7 @@
               "participacion_pct": 7.7
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 400,
               "cantidad_hace_12": 525,
               "var_anual_pct": -23.81,
@@ -1607,7 +1544,7 @@
               "participacion_pct": 1.2
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 46,
               "cantidad_hace_12": 47,
               "var_anual_pct": -2.13,
@@ -1798,14 +1735,14 @@
           "comentario_popular": "2.034 casos en noviembre (26,33 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 421,
               "cantidad_hace_12": 453,
               "var_anual_pct": -7.06,
               "participacion_pct": 20.7
             },
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 385,
               "cantidad_hace_12": 403,
               "var_anual_pct": -4.47,
@@ -1910,7 +1847,7 @@
               "participacion_pct": 1.1
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 22,
               "cantidad_hace_12": 43,
               "var_anual_pct": -48.84,
@@ -2108,7 +2045,7 @@
           "comentario_popular": "1.754 casos en noviembre (19,50 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 464,
               "cantidad_hace_12": 549,
               "var_anual_pct": -15.48,
@@ -2129,7 +2066,7 @@
               "participacion_pct": 6.3
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 101,
               "cantidad_hace_12": 200,
               "var_anual_pct": -49.5,
@@ -2276,7 +2213,7 @@
               "participacion_pct": 0.9
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 12,
               "cantidad_hace_12": 8,
               "var_anual_pct": 50,
@@ -2432,7 +2369,7 @@
           "comentario_popular": "1.502 casos en noviembre (25,01 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 234,
               "cantidad_hace_12": 354,
               "var_anual_pct": -33.9,
@@ -2446,7 +2383,7 @@
               "participacion_pct": 11.8
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 143,
               "cantidad_hace_12": 141,
               "var_anual_pct": 1.42,
@@ -2600,7 +2537,7 @@
               "participacion_pct": 0.8
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 8,
               "cantidad_hace_12": 23,
               "var_anual_pct": -65.22,
@@ -2763,7 +2700,7 @@
           "comentario_popular": "1.208 casos en noviembre (1,17 % más que hace un año).",
           "hijos": [
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 199,
               "cantidad_hace_12": 240,
               "var_anual_pct": -17.08,
@@ -2784,7 +2721,7 @@
               "participacion_pct": 9.0
             },
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 99,
               "cantidad_hace_12": 97,
               "var_anual_pct": 2.06,
@@ -2882,7 +2819,7 @@
               "participacion_pct": 2.0
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 19,
               "cantidad_hace_12": 27,
               "var_anual_pct": -29.63,
@@ -3073,14 +3010,14 @@
           "comentario_popular": "891 casos en noviembre (32,04 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 309,
               "cantidad_hace_12": 338,
               "var_anual_pct": -8.58,
               "participacion_pct": 34.7
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 83,
               "cantidad_hace_12": 133,
               "var_anual_pct": -37.59,
@@ -3234,7 +3171,7 @@
               "participacion_pct": 0.7
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 5,
               "cantidad_hace_12": 4,
               "var_anual_pct": 25,
@@ -3383,7 +3320,7 @@
           "comentario_popular": "741 casos en noviembre (40,15 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 110,
               "cantidad_hace_12": 205,
               "var_anual_pct": -46.34,
@@ -3397,7 +3334,7 @@
               "participacion_pct": 11.9
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 81,
               "cantidad_hace_12": 135,
               "var_anual_pct": -40,
@@ -3495,7 +3432,7 @@
               "participacion_pct": 1.9
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 13,
               "cantidad_hace_12": 17,
               "var_anual_pct": -23.53,
@@ -3686,14 +3623,14 @@
           "comentario_popular": "635 casos en noviembre (23,59 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 256,
               "cantidad_hace_12": 315,
               "var_anual_pct": -18.73,
               "participacion_pct": 40.3
             },
             {
-              "nombre": "Valle",
+              "nombre": "Valle del Cauca",
               "cantidad": 149,
               "cantidad_hace_12": 141,
               "var_anual_pct": 5.67,
@@ -3749,7 +3686,7 @@
               "participacion_pct": 2.2
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 11,
               "cantidad_hace_12": 10,
               "var_anual_pct": 10,
@@ -3989,7 +3926,7 @@
               "participacion_pct": 1.0
             },
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 1,
               "cantidad_hace_12": 1,
               "var_anual_pct": 0,
@@ -4259,7 +4196,7 @@
           "comentario_popular": "11 casos en noviembre (38,89 % menos que hace un año).",
           "hijos": [
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 5,
               "cantidad_hace_12": 7,
               "var_anual_pct": -28.57,
@@ -4394,7 +4331,7 @@
               "participacion_pct": 16.7
             },
             {
-              "nombre": "Bogota",
+              "nombre": "Bogotá D.C.",
               "cantidad": 1,
               "cantidad_hace_12": 0,
               "var_anual_pct": null,
@@ -4415,7 +4352,7 @@
               "participacion_pct": 16.7
             },
             {
-              "nombre": "Guajira",
+              "nombre": "La Guajira",
               "cantidad": 1,
               "cantidad_hace_12": 0,
               "var_anual_pct": null,
@@ -4678,7 +4615,7 @@
       ],
       "items": [
         {
-          "nombre": "Bogota",
+          "nombre": "Bogotá D.C.",
           "cantidad": 12185,
           "cantidad_hace_12": 16411,
           "diferencia": -4226,
@@ -5081,7 +5018,7 @@
           ]
         },
         {
-          "nombre": "Valle",
+          "nombre": "Valle del Cauca",
           "cantidad": 4876,
           "cantidad_hace_12": 6274,
           "diferencia": -1398,
@@ -9057,7 +8994,7 @@
           ]
         },
         {
-          "nombre": "Guajira",
+          "nombre": "La Guajira",
           "cantidad": 332,
           "cantidad_hace_12": 422,
           "diferencia": -90,
@@ -10789,7 +10726,7 @@
       "items": [
         {
           "nombre": "Bogotá D.C.",
-          "departamento": "Bogota",
+          "departamento": "Bogotá D.C.",
           "cantidad": 12185,
           "cantidad_hace_12": 16411,
           "diferencia": -4226,
@@ -10995,7 +10932,7 @@
         },
         {
           "nombre": "Cali",
-          "departamento": "Valle",
+          "departamento": "Valle del Cauca",
           "cantidad": 3090,
           "cantidad_hace_12": 3964,
           "diferencia": -874,

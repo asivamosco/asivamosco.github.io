@@ -165,6 +165,12 @@
       body.app .cats .cat .ancla{font-size:9.5px;margin-top:5px}
     }
 
+    /* Unidad de cada tema, debajo del título (en Interanual la unidad ya va en .rango) */
+    body.app .cats .cat .unidad{width:100%;text-align:left;font-size:12px;font-weight:600;line-height:1.2;color:#6f8695;margin-top:2px}
+    @media (max-width:600px) and (orientation:portrait){
+      body.app .cats .cat .unidad{font-size:10px;margin-top:1px}
+    }
+
     /* Gráfica: todas las barras con el mismo gris neutro suave (sin color de tendencia ni destacar el último mes); la línea y los puntos llevan el color de tendencia desde app.js */
     .spark .g-bar{fill:rgba(100,116,139,.14)}
     .spark .g-eje{stroke:#dfe6eb;stroke-width:1}
@@ -211,8 +217,8 @@
     }
 
 
-    /* Gráfica de Tendencia más alta (misma proporción que el lienzo 200 x 158 de app.js) */
-    body.app .cats .cat .spark.solo-tend{height:auto;max-height:none;aspect-ratio:200/158}
+    /* Gráfica de Tendencia más alta (misma proporción que el lienzo 200 x 140 de app.js) */
+    body.app .cats .cat .spark.solo-tend{height:auto;max-height:none;aspect-ratio:200/140}
     body.app .cats .cat .spark.solo-tend svg{display:block;width:100%;height:100%}
 
     /* Títulos en gris oscuro estándar */
@@ -305,6 +311,7 @@
 
         <a class="card glass" id="cardInflacion" href="detalle/inflacion.html?ind=inflacion" data-dashboard aria-label="Costo de Vida">
           <div class="head"><h2>Costo de Vida</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="unidad solo-tend">Inflación anual (%)</div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigInflacion">–</div>
           <div class="big big-int solo-inter" id="bigIntInflacion"></div>
@@ -317,6 +324,7 @@
 
         <a class="card glass" id="cardDesempleo" href="detalle/desempleo.html?ind=desempleo" data-dashboard aria-label="Desempleo">
           <div class="head"><h2>Desempleo</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="unidad solo-tend">Tasa de desempleo (%)</div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigDesempleo">–</div>
           <div class="big big-int solo-inter" id="bigIntDesempleo"></div>
@@ -329,6 +337,7 @@
 
         <a class="card glass" id="cardEconomia" href="detalle/economia.html?ind=economia" data-dashboard aria-label="Economía">
           <div class="head"><h2>Economía</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="unidad solo-tend">Índice ISE</div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigEconomia">–</div>
           <div class="big big-int solo-inter" id="bigIntEconomia"></div>
@@ -346,6 +355,7 @@
 
         <a class="card glass" id="cardSeguridad" href="detalle/crimen.html?ind=crimen" data-dashboard aria-label="Criminalidad">
           <div class="head"><h2>Criminalidad</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="unidad solo-tend">Índice de criminalidad</div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigSeguridad">–</div>
           <div class="big big-int solo-inter" id="bigIntSeguridad"></div>
@@ -358,6 +368,7 @@
 
         <a class="card glass" id="cardNarco" href="detalle/narcotrafico.html?ind=narcotrafico" data-dashboard aria-label="Narcotráfico">
           <div class="head"><h2>Incautación Cocaína</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="unidad solo-tend">Toneladas por mes</div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigNarco">–</div>
           <div class="big big-int solo-inter" id="bigIntNarco"></div>
@@ -370,6 +381,7 @@
 
         <a class="card glass" id="cardTerrorismo" href="detalle/terrorismo.html?ind=terrorismo" data-dashboard aria-label="Terrorismo">
           <div class="head"><h2>Terrorismo</h2><span class="go" aria-hidden="true">›</span></div>
+          <div class="unidad solo-tend">Hechos por mes</div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigTerrorismo">–</div>
           <div class="big big-int solo-inter" id="bigIntTerrorismo"></div>
@@ -406,6 +418,6 @@
   });
 })();
 </script>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>
