@@ -1,0 +1,5413 @@
+{
+  "hero": {
+    "casos": 10,
+    "unidad": "víctimas",
+    "cantidad": 32,
+    "metodologia": "datos-reales",
+    "direccion_mes": "sube",
+    "var_anual_pct": 23.08,
+    "direccion_anual": "sube",
+    "var_mensual_pct": 77.78,
+    "cantidad_hace_12": 26,
+    "cantidad_anterior": 18,
+    "comentario_popular": "En noviembre se registraron 32 víctimas (23,08 % más que hace un año)."
+  },
+  "tema": "masacres",
+  "serie": {
+    "mismo_mes": [
+      {
+        "anio": 2022,
+        "valor": 32,
+        "var_anual_pct": null
+      },
+      {
+        "anio": 2023,
+        "valor": 38,
+        "var_anual_pct": 18.75
+      },
+      {
+        "anio": 2024,
+        "valor": 31,
+        "var_anual_pct": -18.42
+      },
+      {
+        "anio": 2025,
+        "valor": 26,
+        "var_anual_pct": -16.13
+      },
+      {
+        "anio": 2026,
+        "valor": 32,
+        "var_anual_pct": 23.08
+      }
+    ],
+    "doce_meses": [
+      {
+        "mes": "Dic",
+        "anio": 2025,
+        "valor": 19,
+        "valor_hace_12": 24,
+        "var_anual_pct": -20.83
+      },
+      {
+        "mes": "Ene",
+        "anio": 2026,
+        "valor": 40,
+        "valor_hace_12": 36,
+        "var_anual_pct": 11.11
+      },
+      {
+        "mes": "Feb",
+        "anio": 2026,
+        "valor": 18,
+        "valor_hace_12": 15,
+        "var_anual_pct": 20.0
+      },
+      {
+        "mes": "Mar",
+        "anio": 2026,
+        "valor": 50,
+        "valor_hace_12": 20,
+        "var_anual_pct": 150.0
+      },
+      {
+        "mes": "Abr",
+        "anio": 2026,
+        "valor": 63,
+        "valor_hace_12": 25,
+        "var_anual_pct": 152.0
+      },
+      {
+        "mes": "May",
+        "anio": 2026,
+        "valor": 28,
+        "valor_hace_12": 25,
+        "var_anual_pct": 12.0
+      },
+      {
+        "mes": "Jun",
+        "anio": 2026,
+        "valor": 23,
+        "valor_hace_12": 18,
+        "var_anual_pct": 27.78
+      },
+      {
+        "mes": "Jul",
+        "anio": 2026,
+        "valor": 15,
+        "valor_hace_12": 29,
+        "var_anual_pct": -48.28
+      },
+      {
+        "mes": "Ago",
+        "anio": 2026,
+        "valor": 30,
+        "valor_hace_12": 64,
+        "var_anual_pct": -53.13
+      },
+      {
+        "mes": "Sep",
+        "anio": 2026,
+        "valor": 23,
+        "valor_hace_12": 21,
+        "var_anual_pct": 9.52
+      },
+      {
+        "mes": "Oct",
+        "anio": 2026,
+        "valor": 18,
+        "valor_hace_12": 17,
+        "var_anual_pct": 5.88
+      },
+      {
+        "mes": "Nov",
+        "anio": 2026,
+        "valor": 32,
+        "valor_hace_12": 26,
+        "var_anual_pct": 23.08
+      }
+    ]
+  },
+  "fuente": "Datos Abiertos Colombia - Mindefensa (u8eq-92tb)",
+  "alcance": "Colombia",
+  "periodo": {
+    "anio": 2026,
+    "mes_num": 11,
+    "etiqueta": "Noviembre 2026",
+    "mes_nombre": "Noviembre"
+  },
+  "hallazgos": [
+    {
+      "_o": [
+        1,
+        3,
+        0,
+        3,
+        0
+      ],
+      "tipo": "panorama_baja",
+      "grupo": "panorama",
+      "nivel": "panorama",
+      "texto": "Las masacres están en su nivel más bajo de los últimos 5 años. Durante el último año el pico fue en abril.",
+      "valor": 118.0,
+      "bloque": "conjunto",
+      "patron": "panorama",
+      "titulo": "Masacres: en su nivel más bajo de 5 años",
+      "unidad": "víctimas",
+      "subtipo": "irregular",
+      "textoNm": false,
+      "variable": "M",
+      "direccion": "baja",
+      "evidencia": {
+        "modo": "irregular",
+        "anios": [
+          182,
+          142,
+          142,
+          157,
+          118
+        ],
+        "meses_abajo": 3,
+        "meses_arriba": 9,
+        "meses_validos": 12
+      },
+      "prioridad": 1,
+      "intensidad": 1,
+      "origen_bloque": "panorama"
+    },
+    {
+      "_o": [
+        2,
+        3,
+        0,
+        3,
+        1
+      ],
+      "tipo": "pico_sube",
+      "grupo": "M",
+      "nivel": "mes",
+      "texto": "Masacres: 32 víctimas en noviembre de 2026, el valor más alto desde mayo de 2026 (máximo anterior: 30 víctimas), +23,1 % frente a noviembre de 2025 y +3,2 % frente a noviembre de 2024.",
+      "valor": 32.0,
+      "bloque": "temporal",
+      "patron": "pico",
+      "titulo": "Masacres · Último mes",
+      "unidad": "víctimas",
+      "subtipo": "maximo",
+      "variable": "M",
+      "direccion": "sube",
+      "evidencia": {
+        "n": 121,
+        "ant": 18.0,
+        "etq": "noviembre de 2026",
+        "v12": 26,
+        "v24": 31,
+        "acum": null,
+        "prio": 2,
+        "tier": 2,
+        "etq12": "noviembre de 2025",
+        "etq24": "noviembre de 2024",
+        "l_cur": 1,
+        "ref_n": 6,
+        "ritmo": null,
+        "valor": 32.0,
+        "l_prev": 2,
+        "m_last": 77.7778,
+        "patron": "pico",
+        "rec_cnt": 6,
+        "ref_max": 120,
+        "ritmo_n": 0,
+        "subtipo": "maximo",
+        "acum_pct": null,
+        "prev_ext": 30.0,
+        "direccion": "sube",
+        "rec_desde": 6,
+        "rec_nivel": "mes",
+        "intensidad": 1.33,
+        "rec_alcance": 6,
+        "rec_dif_pct": 6.67,
+        "var_ant_pct": 77.78
+      },
+      "prioridad": 2,
+      "intensidad": 1.33
+    },
+    {
+      "_o": [
+        2,
+        3,
+        0,
+        3,
+        3
+      ],
+      "tipo": "pico_baja",
+      "grupo": "M",
+      "nivel": "interanual_5a",
+      "texto": "Masacres: la ventana julio–noviembre de 2026 suma 118 víctimas, el valor más bajo frente a los 4 años previos, todo el historial disponible (el tope es de 10 años) (mínimo anterior: 142 víctimas).",
+      "valor": 118.0,
+      "bloque": "temporal",
+      "patron": "pico",
+      "titulo": "Masacres · Ventana, por año",
+      "unidad": "víctimas",
+      "subtipo": "minimo",
+      "variable": "M",
+      "direccion": "baja",
+      "evidencia": {
+        "n": 11,
+        "ant": 157.0,
+        "etq": "julio–noviembre de 2026",
+        "v12": 157,
+        "v24": 142,
+        "acum": null,
+        "prio": 1,
+        "etq12": "julio–noviembre de 2025",
+        "etq24": "julio–noviembre de 2024",
+        "l_cur": 1,
+        "ref_n": 4,
+        "ritmo": null,
+        "valor": 118.0,
+        "l_prev": 1,
+        "m_last": 24.8408,
+        "patron": "pico",
+        "ref_max": 10,
+        "ritmo_n": 0,
+        "subtipo": "minimo",
+        "acum_pct": null,
+        "prev_ext": 142.0,
+        "direccion": "baja",
+        "intensidad": 3.38,
+        "var_ant_pct": -24.84
+      },
+      "prioridad": 1,
+      "intensidad": 3.38
+    },
+    {
+      "_o": [
+        3,
+        1,
+        1,
+        3,
+        1
+      ],
+      "sub": "departamento",
+      "tipo": "ruptura_baja",
+      "grupo": "departamentos",
+      "texto": "Bajó respecto al promedio que traía hasta 2025 en un 64 % (de 16 víctimas al año a 6 víctimas en los últimos 12 meses).",
+      "valor": 6.0,
+      "bloque": "dimensiones",
+      "patron": "ruptura",
+      "titulo": "Bogotá D.C. Baja en masacres",
+      "unidad": "víctimas",
+      "subtipo": "pierde",
+      "textoNm": false,
+      "variable": "M",
+      "direccion": "baja",
+      "evidencia": {
+        "ant": 16.4348,
+        "ctx": "repunta",
+        "rec": 6.0,
+        "ult": 3.0,
+        "base": 16.4348,
+        "peso": 10.4408,
+        "prio": 2,
+        "b_ini": "2022-01-01",
+        "rec_n": 12,
+        "top_b": true,
+        "top_r": false,
+        "valor": 6.0,
+        "base_n": 46,
+        "patron": "ruptura",
+        "rank_b": 8,
+        "rank_r": 17,
+        "rank_ac": 8,
+        "subtipo": "pierde",
+        "en_focos": false,
+        "bloques_n": 3,
+        "corte_pct": 60.0,
+        "direccion": "baja",
+        "mes_lider": "2026-03-01",
+        "bloque_max": 15.0,
+        "bloque_min": 12.0,
+        "cambio_pct": -63.5,
+        "intensidad": 2.25,
+        "perfil_ult": "golpes",
+        "primer_mes": "2022-03-01",
+        "umbral_pct": 35.0,
+        "eventos_ult": 2,
+        "perfil_base": "golpes",
+        "umbral_dcob": 4,
+        "mes_lider_pct": 50.0,
+        "mun_principal": {
+          "k": "BOGOTA D.C.|Bogotá D.C.",
+          "r": {
+            "ant": 16.4348,
+            "ctx": "repunta",
+            "rec": 6.0,
+            "ult": 3.0,
+            "base": 16.4348,
+            "peso": 10.4408,
+            "prio": 2,
+            "b_ini": "2022-01-01",
+            "rec_n": 12,
+            "top_b": true,
+            "top_r": true,
+            "valor": 6.0,
+            "base_n": 46,
+            "patron": "ruptura",
+            "rank_b": 1,
+            "rank_r": 12,
+            "rank_ac": 1,
+            "subtipo": "pierde",
+            "bloques_n": 3,
+            "corte_pct": 60.0,
+            "direccion": "baja",
+            "mes_lider": "2026-03-01",
+            "bloque_max": 15.0,
+            "bloque_min": 12.0,
+            "cambio_pct": -63.5,
+            "intensidad": 2.75,
+            "perfil_ult": "golpes",
+            "primer_mes": "2022-03-01",
+            "umbral_pct": 35.0,
+            "eventos_ult": 2,
+            "perfil_base": "golpes",
+            "umbral_dcob": 4,
+            "mes_lider_pct": 50.0,
+            "meses_dato_ult": 2,
+            "umbral_puestos": 4,
+            "cant_evento_ult": 3.0,
+            "meses_dato_base": 17,
+            "cant_evento_base": 3.7059,
+            "umbral_mes_lider": 50.0,
+            "eventos_base_anual": 4.4,
+            "top_cuarto_ult_pct": 100.0,
+            "top_cuarto_base_pct": 76.2
+          },
+          "lbl": "Bogota D.C. (Bogotá D.C.)"
+        },
+        "meses_dato_ult": 2,
+        "umbral_puestos": 4,
+        "cant_evento_ult": 3.0,
+        "meses_dato_base": 17,
+        "cant_evento_base": 3.7059,
+        "umbral_mes_lider": 50.0,
+        "eventos_base_anual": 4.4,
+        "top_cuarto_ult_pct": 100.0,
+        "top_cuarto_base_pct": 76.2
+      },
+      "prioridad": 2,
+      "intensidad": 2.25
+    },
+    {
+      "_o": [
+        3,
+        1,
+        1,
+        3,
+        2
+      ],
+      "sub": "departamento",
+      "tipo": "ruptura_sube",
+      "grupo": "departamentos",
+      "texto": "Subió respecto al promedio que traía hasta 2025 en un 68 % (de 33 víctimas al año a 56 víctimas en los últimos 12 meses). Dentro del departamento, Cajibio pesa más en el cambio (+2967 %). Este noviembre no hubo registros.",
+      "valor": 56.0,
+      "bloque": "dimensiones",
+      "patron": "ruptura",
+      "titulo": "Cauca sube en masacres",
+      "unidad": "víctimas",
+      "subtipo": "gana",
+      "textoNm": false,
+      "variable": "M",
+      "direccion": "sube",
+      "evidencia": {
+        "ant": 33.3913,
+        "ctx": "cede",
+        "rec": 56.0,
+        "ult": 0.0,
+        "base": 33.3913,
+        "peso": 22.6647,
+        "prio": 2,
+        "b_ini": "2022-01-01",
+        "rec_n": 12,
+        "top_b": true,
+        "top_r": true,
+        "valor": 56.0,
+        "base_n": 46,
+        "patron": "ruptura",
+        "rank_b": 3,
+        "rank_r": 1,
+        "rank_ac": 3,
+        "subtipo": "gana",
+        "en_focos": false,
+        "bloques_n": 3,
+        "corte_pct": 60.0,
+        "direccion": "sube",
+        "mes_lider": "2026-04-01",
+        "bloque_max": 40.0,
+        "bloque_min": 25.0,
+        "cambio_pct": 67.7,
+        "intensidad": 1.93,
+        "perfil_ult": "intermedio",
+        "primer_mes": "2022-01-01",
+        "umbral_pct": 35.0,
+        "eventos_ult": 8,
+        "perfil_base": "intermedio",
+        "umbral_dcob": 4,
+        "mes_lider_pct": 58.9,
+        "mun_principal": {
+          "k": "CAJIBIO|Cauca",
+          "r": {
+            "ant": 0.7826,
+            "ctx": "cede",
+            "rec": 24.0,
+            "ult": 0.0,
+            "base": 0.7826,
+            "peso": 23.2414,
+            "prio": 2,
+            "b_ini": "2022-01-01",
+            "rec_n": 12,
+            "top_b": false,
+            "top_r": true,
+            "valor": 24.0,
+            "base_n": 46,
+            "patron": "ruptura",
+            "rank_b": 148,
+            "rank_r": 1,
+            "rank_ac": 6,
+            "subtipo": "gana",
+            "bloques_n": 1,
+            "corte_pct": 60.0,
+            "direccion": "sube",
+            "mes_lider": "2026-04-01",
+            "bloque_max": 3.0,
+            "bloque_min": 3.0,
+            "cambio_pct": 2966.7,
+            "intensidad": 20.0,
+            "perfil_ult": "golpes",
+            "primer_mes": "2022-11-01",
+            "umbral_pct": 35.0,
+            "eventos_ult": 2,
+            "perfil_base": "golpes",
+            "umbral_dcob": 4,
+            "mes_lider_pct": 87.5,
+            "meses_dato_ult": 2,
+            "umbral_puestos": 4,
+            "cant_evento_ult": 12.0,
+            "meses_dato_base": 1,
+            "cant_evento_base": 3.0,
+            "umbral_mes_lider": 50.0,
+            "eventos_base_anual": 0.3,
+            "top_cuarto_ult_pct": 100.0,
+            "top_cuarto_base_pct": 100.0
+          },
+          "lbl": "Cajibio (Cauca)"
+        },
+        "meses_dato_ult": 8,
+        "umbral_puestos": 4,
+        "cant_evento_ult": 7.0,
+        "meses_dato_base": 27,
+        "cant_evento_base": 4.7407,
+        "umbral_mes_lider": 50.0,
+        "eventos_base_anual": 7.0,
+        "top_cuarto_ult_pct": 73.2,
+        "top_cuarto_base_pct": 64.1
+      },
+      "prioridad": 2,
+      "intensidad": 1.93
+    },
+    {
+      "_o": [
+        3,
+        2,
+        1,
+        3,
+        1
+      ],
+      "sub": "municipio",
+      "tipo": "ruptura_baja",
+      "grupo": "municipios",
+      "texto": "Los 2 municipios de los que más registraban masacres bajaron en conjunto un 87 %. Amalfi (Antioquia): casi sin registros. Barrancabermeja (Santander): -73 %.",
+      "valor": 3.0,
+      "bloque": "dimensiones",
+      "patron": "ruptura",
+      "titulo": "Amalfi y Barrancabermeja bajan en masacres",
+      "unidad": "víctimas",
+      "subtipo": "grupo",
+      "textoNm": false,
+      "variable": "M",
+      "direccion": "baja",
+      "evidencia": {
+        "territorios": [
+          {
+            "k": "AMALFI|Antioquia",
+            "ant": 12.6667,
+            "ctx": "sigue",
+            "rec": 0.0,
+            "ult": 0.0,
+            "base": 12.6667,
+            "peso": 12.6667,
+            "prio": 2,
+            "b_ini": "2022-01-01",
+            "rec_n": 12,
+            "top_b": true,
+            "top_r": false,
+            "valor": 0.0,
+            "base_n": 46,
+            "patron": "ruptura",
+            "rank_b": 3,
+            "rank_r": 78,
+            "rank_ac": 10,
+            "subtipo": "pierde",
+            "bloques_n": 2,
+            "corte_pct": 60.0,
+            "direccion": "baja",
+            "mes_lider": null,
+            "bloque_max": 13.0,
+            "bloque_min": 6.0,
+            "cambio_pct": -100.0,
+            "intensidad": 18.75,
+            "perfil_ult": "sin_datos",
+            "primer_mes": "2024-05-01",
+            "territorio": "Amalfi (Antioquia)",
+            "umbral_pct": 35.0,
+            "eventos_ult": 0,
+            "perfil_base": "emergente",
+            "umbral_dcob": 4,
+            "mes_lider_pct": null,
+            "meses_dato_ult": 0,
+            "umbral_puestos": 4,
+            "cant_evento_ult": null,
+            "meses_dato_base": 3,
+            "cant_evento_base": 6.3333,
+            "umbral_mes_lider": 50.0,
+            "eventos_base_anual": 2.0,
+            "top_cuarto_ult_pct": null,
+            "top_cuarto_base_pct": 100.0
+          },
+          {
+            "k": "BARRANCABERMEJA|Santander",
+            "ant": 11.0769,
+            "ctx": "sigue",
+            "rec": 3.0,
+            "ult": 0.0,
+            "base": 11.0769,
+            "peso": 8.0799,
+            "prio": 2,
+            "b_ini": "2022-01-01",
+            "rec_n": 12,
+            "top_b": true,
+            "top_r": false,
+            "valor": 3.0,
+            "base_n": 46,
+            "patron": "ruptura",
+            "rank_b": 5,
+            "rank_r": 34,
+            "rank_ac": 18,
+            "subtipo": "pierde",
+            "bloques_n": 2,
+            "corte_pct": 60.0,
+            "direccion": "baja",
+            "mes_lider": "2026-04-01",
+            "bloque_max": 9.0,
+            "bloque_min": 3.0,
+            "cambio_pct": -72.9,
+            "intensidad": 7.25,
+            "perfil_ult": "golpes",
+            "primer_mes": "2024-10-01",
+            "territorio": "Barrancabermeja (Santander)",
+            "umbral_pct": 35.0,
+            "eventos_ult": 1,
+            "perfil_base": "emergente",
+            "umbral_dcob": 4,
+            "mes_lider_pct": 100.0,
+            "meses_dato_ult": 1,
+            "umbral_puestos": 4,
+            "cant_evento_ult": 3.0,
+            "meses_dato_base": 3,
+            "cant_evento_base": 4.0,
+            "umbral_mes_lider": 50.0,
+            "eventos_base_anual": 2.8,
+            "top_cuarto_ult_pct": 100.0,
+            "top_cuarto_base_pct": 100.0
+          }
+        ],
+        "agregado_grupo": {
+          "n": 2,
+          "base": 23.7436,
+          "reciente": 3.0,
+          "cambio_pct": -87
+        }
+      },
+      "prioridad": 2,
+      "intensidad": 18.75
+    },
+    {
+      "_o": [
+        3,
+        2,
+        1,
+        3,
+        2
+      ],
+      "sub": "municipio",
+      "tipo": "ruptura_sube",
+      "grupo": "municipios",
+      "texto": "Subió respecto al promedio que traía hasta 2025 en un 104 % (de 8 víctimas al año a 17 víctimas en los últimos 12 meses).",
+      "valor": 17.0,
+      "bloque": "dimensiones",
+      "patron": "ruptura",
+      "titulo": "Cucuta (Norte de Santander) sube en masacres",
+      "unidad": "víctimas",
+      "subtipo": "gana",
+      "textoNm": false,
+      "variable": "M",
+      "direccion": "sube",
+      "evidencia": {
+        "ant": 8.3478,
+        "ctx": "sostiene",
+        "rec": 17.0,
+        "ult": 3.0,
+        "base": 8.3478,
+        "peso": 8.6692,
+        "prio": 2,
+        "b_ini": "2022-01-01",
+        "rec_n": 12,
+        "top_b": true,
+        "top_r": true,
+        "valor": 17.0,
+        "base_n": 46,
+        "patron": "ruptura",
+        "rank_b": 7,
+        "rank_r": 2,
+        "rank_ac": 3,
+        "subtipo": "gana",
+        "en_focos": false,
+        "bloques_n": 3,
+        "corte_pct": 60.0,
+        "direccion": "sube",
+        "mes_lider": "2026-04-01",
+        "bloque_max": 12.0,
+        "bloque_min": 7.0,
+        "cambio_pct": 103.6,
+        "intensidad": 2.96,
+        "perfil_ult": "golpes",
+        "primer_mes": "2022-08-01",
+        "umbral_pct": 35.0,
+        "eventos_ult": 5,
+        "perfil_base": "golpes",
+        "umbral_dcob": 4,
+        "mes_lider_pct": 23.5,
+        "meses_dato_ult": 5,
+        "umbral_puestos": 4,
+        "cant_evento_ult": 3.4,
+        "meses_dato_base": 10,
+        "cant_evento_base": 3.2,
+        "umbral_mes_lider": 50.0,
+        "eventos_base_anual": 2.6,
+        "top_cuarto_ult_pct": 64.7,
+        "top_cuarto_base_pct": 100.0
+      },
+      "prioridad": 2,
+      "intensidad": 2.96
+    }
+  ],
+  "indicador": "terrorismo",
+  "dimensiones": {
+    "componentes": {
+      "items": [
+        {
+          "hijos": [
+            {
+              "nombre": "Antioquia",
+              "cantidad": 7,
+              "var_anual_pct": 16.67,
+              "cantidad_hace_12": 6,
+              "participacion_pct": 21.88
+            },
+            {
+              "nombre": "Bolívar",
+              "cantidad": 6,
+              "var_anual_pct": 100.0,
+              "cantidad_hace_12": 3,
+              "participacion_pct": 18.75
+            },
+            {
+              "nombre": "Norte de Santander",
+              "cantidad": 6,
+              "var_anual_pct": null,
+              "cantidad_hace_12": 0,
+              "participacion_pct": 18.75
+            },
+            {
+              "nombre": "Tolima",
+              "cantidad": 4,
+              "var_anual_pct": null,
+              "cantidad_hace_12": 0,
+              "participacion_pct": 12.5
+            },
+            {
+              "nombre": "Bogotá D.C.",
+              "cantidad": 3,
+              "var_anual_pct": null,
+              "cantidad_hace_12": 0,
+              "participacion_pct": 9.38
+            },
+            {
+              "nombre": "Santander",
+              "cantidad": 3,
+              "var_anual_pct": null,
+              "cantidad_hace_12": 0,
+              "participacion_pct": 9.38
+            },
+            {
+              "nombre": "Valle del Cauca",
+              "cantidad": 3,
+              "var_anual_pct": -25.0,
+              "cantidad_hace_12": 4,
+              "participacion_pct": 9.38
+            }
+          ],
+          "codigo": "M",
+          "nombre": "Masacres",
+          "unidad": "víctimas",
+          "cantidad": 32,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 19,
+              "valor_hace_12": 24,
+              "var_anual_pct": -20.83
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 40,
+              "valor_hace_12": 36,
+              "var_anual_pct": 11.11
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 18,
+              "valor_hace_12": 15,
+              "var_anual_pct": 20.0
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 50,
+              "valor_hace_12": 20,
+              "var_anual_pct": 150.0
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 63,
+              "valor_hace_12": 25,
+              "var_anual_pct": 152.0
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 28,
+              "valor_hace_12": 25,
+              "var_anual_pct": 12.0
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 23,
+              "valor_hace_12": 18,
+              "var_anual_pct": 27.78
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 15,
+              "valor_hace_12": 29,
+              "var_anual_pct": -48.28
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 30,
+              "valor_hace_12": 64,
+              "var_anual_pct": -53.13
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 23,
+              "valor_hace_12": 21,
+              "var_anual_pct": 9.52
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 18,
+              "valor_hace_12": 17,
+              "var_anual_pct": 5.88
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 32,
+              "valor_hace_12": 26,
+              "var_anual_pct": 23.08
+            }
+          ],
+          "diferencia": 6,
+          "puesto_var": 1,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "rango": "Jul–Nov 22",
+              "valor": 182,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "rango": "Jul–Nov 23",
+              "valor": 142,
+              "valor_hace_12": 182,
+              "var_anual_pct": -21.98
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "rango": "Jul–Nov 24",
+              "valor": 142,
+              "valor_hace_12": 142,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "rango": "Jul–Nov 25",
+              "valor": 157,
+              "valor_hace_12": 142,
+              "var_anual_pct": 10.56
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "rango": "Jul–Nov 26",
+              "valor": 118,
+              "valor_hace_12": 157,
+              "var_anual_pct": -24.84
+            }
+          ],
+          "hijos_titulo": "Departamentos",
+          "var_anual_pct": 23.08,
+          "direccion_anual": "sube",
+          "puesto_cantidad": 1,
+          "serie_mismo_mes": [
+            {
+              "anio": 2022,
+              "valor": 32,
+              "var_anual_pct": null
+            },
+            {
+              "anio": 2023,
+              "valor": 38,
+              "var_anual_pct": 18.75
+            },
+            {
+              "anio": 2024,
+              "valor": 31,
+              "var_anual_pct": -18.42
+            },
+            {
+              "anio": 2025,
+              "valor": 26,
+              "var_anual_pct": -16.13
+            },
+            {
+              "anio": 2026,
+              "valor": 32,
+              "var_anual_pct": 23.08
+            }
+          ],
+          "cantidad_hace_12": 26,
+          "participacion_pct": null,
+          "comentario_popular": "32 víctimas en noviembre (23,08 % más que hace un año)."
+        }
+      ],
+      "referencias": []
+    },
+    "departamentos": {
+      "items": [
+        {
+          "hijos": [],
+          "nombre": "Valle del Cauca",
+          "unidad": "víctimas",
+          "cantidad": 3,
+          "masacres": 3,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 10,
+              "var_anual_pct": -70.0
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 6,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 9,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 4,
+              "valor_hace_12": 3,
+              "var_anual_pct": 33.33
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 6,
+              "var_anual_pct": -50.0
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 6,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 9,
+              "valor_hace_12": 15,
+              "var_anual_pct": -40.0
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 6,
+              "valor_hace_12": 6,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 4,
+              "var_anual_pct": -25.0
+            }
+          ],
+          "diferencia": -1,
+          "municipios": [
+            {
+              "nombre": "Toro",
+              "cantidad": 3,
+              "masacres": 3,
+              "terrorismo": null,
+              "var_anual_pct": null,
+              "fuerza_publica": null,
+              "cantidad_hace_12": 0
+            }
+          ],
+          "puesto_var": 3,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 20,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 20,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 16,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 20,
+                  "var_anual_pct": -20.0
+                }
+              ],
+              "valor": 16,
+              "valor_hace_12": 20,
+              "var_anual_pct": -20.0
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 9,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 16,
+                  "var_anual_pct": -43.75
+                }
+              ],
+              "valor": 9,
+              "valor_hace_12": 16,
+              "var_anual_pct": -43.75
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 28,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 9,
+                  "var_anual_pct": 211.11
+                }
+              ],
+              "valor": 28,
+              "valor_hace_12": 9,
+              "var_anual_pct": 211.11
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 18,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 28,
+                  "var_anual_pct": -35.71
+                }
+              ],
+              "valor": 18,
+              "valor_hace_12": 28,
+              "var_anual_pct": -35.71
+            }
+          ],
+          "var_anual_pct": -25.0,
+          "fuerza_publica": null,
+          "direccion_anual": "baja",
+          "puesto_cantidad": 1,
+          "cantidad_hace_12": 4,
+          "participacion_pct": 9.38,
+          "comentario_popular": "Es el departamento con mayor participación en masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 15.25
+        },
+        {
+          "hijos": [],
+          "nombre": "Antioquia",
+          "unidad": "víctimas",
+          "cantidad": 7,
+          "masacres": 7,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 10,
+              "valor_hace_12": 5,
+              "var_anual_pct": 100.0
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 6,
+              "valor_hace_12": 3,
+              "var_anual_pct": 100.0
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 4,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 4,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 4,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 20,
+              "var_anual_pct": -85.0
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 4,
+              "var_anual_pct": -25.0
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 7,
+              "valor_hace_12": 6,
+              "var_anual_pct": 16.67
+            }
+          ],
+          "diferencia": 1,
+          "municipios": [
+            {
+              "nombre": "Barbosa",
+              "cantidad": 4,
+              "masacres": 4,
+              "terrorismo": null,
+              "var_anual_pct": null,
+              "fuerza_publica": null,
+              "cantidad_hace_12": 0
+            },
+            {
+              "nombre": "Medellin",
+              "cantidad": 3,
+              "masacres": 3,
+              "terrorismo": null,
+              "var_anual_pct": null,
+              "fuerza_publica": null,
+              "cantidad_hace_12": 0
+            }
+          ],
+          "puesto_var": 2,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 14,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 6,
+                  "var_anual_pct": 133.33
+                }
+              ],
+              "valor": 14,
+              "valor_hace_12": 6,
+              "var_anual_pct": 133.33
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 29,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 14,
+                  "var_anual_pct": 107.14
+                }
+              ],
+              "valor": 29,
+              "valor_hace_12": 14,
+              "var_anual_pct": 107.14
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 30,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 29,
+                  "var_anual_pct": 3.45
+                }
+              ],
+              "valor": 30,
+              "valor_hace_12": 29,
+              "var_anual_pct": 3.45
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 13,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 30,
+                  "var_anual_pct": -56.67
+                }
+              ],
+              "valor": 13,
+              "valor_hace_12": 30,
+              "var_anual_pct": -56.67
+            }
+          ],
+          "var_anual_pct": 16.67,
+          "fuerza_publica": null,
+          "direccion_anual": "sube",
+          "puesto_cantidad": 2,
+          "cantidad_hace_12": 6,
+          "participacion_pct": 21.88,
+          "comentario_popular": "Puesto 2 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 11.02
+        },
+        {
+          "hijos": [],
+          "nombre": "Norte de Santander",
+          "unidad": "víctimas",
+          "cantidad": 6,
+          "masacres": 6,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 6,
+              "valor_hace_12": 3,
+              "var_anual_pct": 100.0
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 5,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 4,
+              "valor_hace_12": 3,
+              "var_anual_pct": 33.33
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 10,
+              "valor_hace_12": 6,
+              "var_anual_pct": 66.67
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 4,
+              "var_anual_pct": -25.0
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 3,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 6,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 6,
+          "municipios": [
+            {
+              "nombre": "Cucuta",
+              "cantidad": 3,
+              "masacres": 3,
+              "terrorismo": null,
+              "var_anual_pct": null,
+              "fuerza_publica": null,
+              "cantidad_hace_12": 0
+            },
+            {
+              "nombre": "El Zulia",
+              "cantidad": 3,
+              "masacres": 3,
+              "terrorismo": null,
+              "var_anual_pct": null,
+              "fuerza_publica": null,
+              "cantidad_hace_12": 0
+            }
+          ],
+          "puesto_var": 24,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 7,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 7,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 7,
+                  "var_anual_pct": -57.14
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 7,
+              "var_anual_pct": -57.14
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 9,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": 200.0
+                }
+              ],
+              "valor": 9,
+              "valor_hace_12": 3,
+              "var_anual_pct": 200.0
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 10,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 9,
+                  "var_anual_pct": 11.11
+                }
+              ],
+              "valor": 10,
+              "valor_hace_12": 9,
+              "var_anual_pct": 11.11
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 12,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 10,
+                  "var_anual_pct": 20.0
+                }
+              ],
+              "valor": 12,
+              "valor_hace_12": 10,
+              "var_anual_pct": 20.0
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "sube",
+          "puesto_cantidad": 3,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 18.75,
+          "comentario_popular": "Puesto 3 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 10.17
+        },
+        {
+          "hijos": [],
+          "nombre": "Bolívar",
+          "unidad": "víctimas",
+          "cantidad": 6,
+          "masacres": 6,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 4,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 6,
+              "valor_hace_12": 3,
+              "var_anual_pct": 100.0
+            }
+          ],
+          "diferencia": 3,
+          "municipios": [
+            {
+              "nombre": "Santa Rosa del Sur",
+              "cantidad": 6,
+              "masacres": 6,
+              "terrorismo": null,
+              "var_anual_pct": null,
+              "fuerza_publica": null,
+              "cantidad_hace_12": 0
+            }
+          ],
+          "puesto_var": 1,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 6,
+                  "var_anual_pct": -50.0
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 6,
+              "var_anual_pct": -50.0
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": 100.0
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": 3,
+              "var_anual_pct": 100.0
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 10,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 6,
+                  "var_anual_pct": 66.67
+                }
+              ],
+              "valor": 10,
+              "valor_hace_12": 6,
+              "var_anual_pct": 66.67
+            }
+          ],
+          "var_anual_pct": 100.0,
+          "fuerza_publica": null,
+          "direccion_anual": "sube",
+          "puesto_cantidad": 4,
+          "cantidad_hace_12": 3,
+          "participacion_pct": 18.75,
+          "comentario_popular": "Puesto 4 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 8.47
+        },
+        {
+          "hijos": [],
+          "nombre": "Tolima",
+          "unidad": "víctimas",
+          "cantidad": 4,
+          "masacres": 4,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 4,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 4,
+          "municipios": [
+            {
+              "nombre": "Planadas",
+              "cantidad": 4,
+              "masacres": 4,
+              "terrorismo": null,
+              "var_anual_pct": null,
+              "fuerza_publica": null,
+              "cantidad_hace_12": 0
+            }
+          ],
+          "puesto_var": 31,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 10,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 10,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "sube",
+          "puesto_cantidad": 5,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 12.5,
+          "comentario_popular": "Puesto 5 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 8.47
+        },
+        {
+          "hijos": [],
+          "nombre": "Huila",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 11,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 8,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            }
+          ],
+          "diferencia": -3,
+          "municipios": [],
+          "puesto_var": 6,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 7,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 7,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 7,
+                  "var_anual_pct": -57.14
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 7,
+              "var_anual_pct": -57.14
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 12,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": 300.0
+                }
+              ],
+              "valor": 12,
+              "valor_hace_12": 3,
+              "var_anual_pct": 300.0
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 17,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 12,
+                  "var_anual_pct": 41.67
+                }
+              ],
+              "valor": 17,
+              "valor_hace_12": 12,
+              "var_anual_pct": 41.67
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 8,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 17,
+                  "var_anual_pct": -52.94
+                }
+              ],
+              "valor": 8,
+              "valor_hace_12": 17,
+              "var_anual_pct": -52.94
+            }
+          ],
+          "var_anual_pct": -100.0,
+          "fuerza_publica": null,
+          "direccion_anual": "baja",
+          "puesto_cantidad": 6,
+          "cantidad_hace_12": 3,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 6 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 6.78
+        },
+        {
+          "hijos": [],
+          "nombre": "Atlántico",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 6,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 7,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 10,
+              "valor_hace_12": 3,
+              "var_anual_pct": 233.33
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 6,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            }
+          ],
+          "diferencia": -3,
+          "municipios": [],
+          "puesto_var": 4,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 18,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 18,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 7,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 18,
+                  "var_anual_pct": -61.11
+                }
+              ],
+              "valor": 7,
+              "valor_hace_12": 18,
+              "var_anual_pct": -61.11
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 10,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 7,
+                  "var_anual_pct": 42.86
+                }
+              ],
+              "valor": 10,
+              "valor_hace_12": 7,
+              "var_anual_pct": 42.86
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 9,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 10,
+                  "var_anual_pct": -10.0
+                }
+              ],
+              "valor": 9,
+              "valor_hace_12": 10,
+              "var_anual_pct": -10.0
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 9,
+                  "var_anual_pct": -33.33
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": 9,
+              "var_anual_pct": -33.33
+            }
+          ],
+          "var_anual_pct": -100.0,
+          "fuerza_publica": null,
+          "direccion_anual": "baja",
+          "puesto_cantidad": 7,
+          "cantidad_hace_12": 3,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 7 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 5.08
+        },
+        {
+          "hijos": [],
+          "nombre": "Bogotá D.C.",
+          "unidad": "víctimas",
+          "cantidad": 3,
+          "masacres": 3,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 3,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 3,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 3,
+          "municipios": [
+            {
+              "nombre": "Bogota D.C.",
+              "cantidad": 3,
+              "masacres": 3,
+              "terrorismo": null,
+              "var_anual_pct": null,
+              "fuerza_publica": null,
+              "cantidad_hace_12": 0
+            }
+          ],
+          "puesto_var": 10,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 17,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 17,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 7,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 17,
+                  "var_anual_pct": -58.82
+                }
+              ],
+              "valor": 7,
+              "valor_hace_12": 17,
+              "var_anual_pct": -58.82
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 7,
+                  "var_anual_pct": -100.0
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 7,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": 100.0
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": 3,
+              "var_anual_pct": 100.0
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "sube",
+          "puesto_cantidad": 8,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 9.38,
+          "comentario_popular": "Puesto 8 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 5.08
+        },
+        {
+          "hijos": [],
+          "nombre": "Caquetá",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 0,
+          "municipios": [],
+          "puesto_var": 13,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 11,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 11,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 11,
+                  "var_anual_pct": -72.73
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 11,
+              "var_anual_pct": -72.73
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 5,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": 66.67
+                }
+              ],
+              "valor": 5,
+              "valor_hace_12": 3,
+              "var_anual_pct": 66.67
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 5,
+                  "var_anual_pct": -100.0
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 5,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "estable",
+          "puesto_cantidad": 9,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 9 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 5.08
+        },
+        {
+          "hijos": [],
+          "nombre": "Cauca",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 7,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 4,
+              "valor_hace_12": 3,
+              "var_anual_pct": 33.33
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 8,
+              "var_anual_pct": -62.5
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 33,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 4,
+              "var_anual_pct": -25.0
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 3,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 4,
+              "var_anual_pct": -100.0
+            }
+          ],
+          "diferencia": -4,
+          "municipios": [],
+          "puesto_var": 5,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 22,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 22,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 20,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 22,
+                  "var_anual_pct": -9.09
+                }
+              ],
+              "valor": 20,
+              "valor_hace_12": 22,
+              "var_anual_pct": -9.09
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 14,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 20,
+                  "var_anual_pct": -30.0
+                }
+              ],
+              "valor": 14,
+              "valor_hace_12": 20,
+              "var_anual_pct": -30.0
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 7,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 14,
+                  "var_anual_pct": -50.0
+                }
+              ],
+              "valor": 7,
+              "valor_hace_12": 14,
+              "var_anual_pct": -50.0
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 7,
+                  "var_anual_pct": -14.29
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": 7,
+              "var_anual_pct": -14.29
+            }
+          ],
+          "var_anual_pct": -100.0,
+          "fuerza_publica": null,
+          "direccion_anual": "baja",
+          "puesto_cantidad": 10,
+          "cantidad_hace_12": 4,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 10 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 5.08
+        },
+        {
+          "hijos": [],
+          "nombre": "Cesar",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 13,
+              "valor_hace_12": 4,
+              "var_anual_pct": 225.0
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 5,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 0,
+          "municipios": [],
+          "puesto_var": 15,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": 0.0
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 3,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 4,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": 33.33
+                }
+              ],
+              "valor": 4,
+              "valor_hace_12": 3,
+              "var_anual_pct": 33.33
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 4,
+                  "var_anual_pct": -100.0
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 4,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 5,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 5,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "estable",
+          "puesto_cantidad": 11,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 11 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 4.24
+        },
+        {
+          "hijos": [],
+          "nombre": "Arauca",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 0,
+          "municipios": [],
+          "puesto_var": 9,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": 0.0
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 3,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": 0.0
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 3,
+              "var_anual_pct": 0.0
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "estable",
+          "puesto_cantidad": 12,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 12 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 2.54
+        },
+        {
+          "hijos": [],
+          "nombre": "Cundinamarca",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 3,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 0,
+          "municipios": [],
+          "puesto_var": 18,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 6,
+                  "var_anual_pct": -50.0
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 6,
+              "var_anual_pct": -50.0
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "estable",
+          "puesto_cantidad": 13,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 13 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 2.54
+        },
+        {
+          "hijos": [],
+          "nombre": "Meta",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 4,
+              "var_anual_pct": -25.0
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 3,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 0,
+          "municipios": [],
+          "puesto_var": 22,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 4,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 4,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 4,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 4,
+                  "var_anual_pct": 0.0
+                }
+              ],
+              "valor": 4,
+              "valor_hace_12": 4,
+              "var_anual_pct": 0.0
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 4,
+                  "var_anual_pct": -100.0
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 4,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 6,
+                  "var_anual_pct": -50.0
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 6,
+              "var_anual_pct": -50.0
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "estable",
+          "puesto_cantidad": 14,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 14 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 2.54
+        },
+        {
+          "hijos": [],
+          "nombre": "Putumayo",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 5,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 0,
+          "municipios": [],
+          "puesto_var": 25,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 25,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 25,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 11,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 25,
+                  "var_anual_pct": -56.0
+                }
+              ],
+              "valor": 11,
+              "valor_hace_12": 25,
+              "var_anual_pct": -56.0
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 11,
+                  "var_anual_pct": -72.73
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 11,
+              "var_anual_pct": -72.73
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 3,
+                  "var_anual_pct": -100.0
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 3,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "estable",
+          "puesto_cantidad": 15,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 15 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 2.54
+        },
+        {
+          "hijos": [],
+          "nombre": "Santander",
+          "unidad": "víctimas",
+          "cantidad": 3,
+          "masacres": 3,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 6,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 7,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 7,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 3,
+          "municipios": [
+            {
+              "nombre": "Bucaramanga",
+              "cantidad": 3,
+              "masacres": 3,
+              "terrorismo": null,
+              "var_anual_pct": null,
+              "fuerza_publica": null,
+              "cantidad_hace_12": 0
+            }
+          ],
+          "puesto_var": 29,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 8,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 8,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 8,
+                  "var_anual_pct": -100.0
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 8,
+              "var_anual_pct": -100.0
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 6,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 6,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 7,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 6,
+                  "var_anual_pct": 16.67
+                }
+              ],
+              "valor": 7,
+              "valor_hace_12": 6,
+              "var_anual_pct": 16.67
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 7,
+                  "var_anual_pct": -57.14
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 7,
+              "var_anual_pct": -57.14
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "sube",
+          "puesto_cantidad": 16,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 9.38,
+          "comentario_popular": "Puesto 16 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 2.54
+        },
+        {
+          "hijos": [],
+          "nombre": "Vichada",
+          "unidad": "víctimas",
+          "cantidad": 0,
+          "masacres": 0,
+          "serie_12m": [
+            {
+              "mes": "Dic",
+              "anio": 2025,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ene",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Feb",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Mar",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Abr",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "May",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jun",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul",
+              "anio": 2026,
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Ago",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Sep",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Oct",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Nov",
+              "anio": 2026,
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "diferencia": 0,
+          "municipios": [],
+          "puesto_var": 33,
+          "terrorismo": null,
+          "serie_anios": [
+            {
+              "mes": "Jul–Nov 22",
+              "anio": 2022,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": null,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 23",
+              "anio": 2023,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 24",
+              "anio": 2024,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 25",
+              "anio": 2025,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 0,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 0,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            },
+            {
+              "mes": "Jul–Nov 26",
+              "anio": 2026,
+              "temas": [
+                {
+                  "valor": null,
+                  "nombre": "Afectación",
+                  "unidad": "afectados",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": null,
+                  "nombre": "Terrorismo",
+                  "unidad": "eventos",
+                  "valor_hace_12": null,
+                  "var_anual_pct": null
+                },
+                {
+                  "valor": 3,
+                  "nombre": "Masacres",
+                  "unidad": "víctimas",
+                  "valor_hace_12": 0,
+                  "var_anual_pct": null
+                }
+              ],
+              "valor": 3,
+              "valor_hace_12": 0,
+              "var_anual_pct": null
+            }
+          ],
+          "var_anual_pct": null,
+          "fuerza_publica": null,
+          "direccion_anual": "estable",
+          "puesto_cantidad": 17,
+          "cantidad_hace_12": 0,
+          "participacion_pct": 0.0,
+          "comentario_popular": "Puesto 17 de 17 departamentos con masacres en Jul–Nov 26.",
+          "participacion_ventana_pct": 2.54
+        }
+      ],
+      "ventana": {
+        "desde": "2026-07-01",
+        "hasta": "2026-11-01",
+        "meses": 5,
+        "metodo": "Participación del departamento en masacres (suma de la ventana sobre el total nacional)",
+        "etiqueta": "Jul–Nov 26"
+      },
+      "referencias": []
+    },
+    "unidad_cantidad": "víctimas"
+  },
+  "fecha_corte": "2026-12-20",
+  "generado_en": "2026-12-21T12:36:14+00:00"
+}

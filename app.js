@@ -1,18 +1,18 @@
 /* =========================================================
    Así Vamos · Estado de la Nación
    6 indicadores (todos leen sus 5 meses del JSON de detalle correspondiente). Cada card no muestra titular de veredicto (sin "Mejora/Empeora"); la línea conserva su color por tramos:
-   muestra arriba el ancla temporal (p. ej. Jul–Nov, gris suave), luego el conteo de meses (4 de 5 meses: meses que se movieron en el sentido indicado) y debajo el sentido
-   (al alza / a la baja, según la mayoría de las flechas ▲/▼) con el color del indicador (verde/rojo según bajaEsBuena),
-   y en la gráfica (barras + línea con el valor de cada mes, cada tramo en verde/rojo según su cambio frente al mes anterior) una flecha ▲/▼ bajo cada mes (frente al mes anterior). Con el interruptor DESCRIPCIÓN activo,
+   muestra arriba el ancla temporal (p. ej. Jul–Nov, gris suave) y la gráfica (barras + línea con el valor de cada mes, cada tramo en ámbar (mejora) o gris (deterioro)
+   según su cambio frente al mes anterior y bajaEsBuena) con una flecha ▲/▼ bajo cada mes. Con el interruptor DESCRIPCIÓN activo,
    cada card muestra además una frase corta y neutral con el movimiento de sus 5 meses (hoy el interruptor ya no la activa: ahora es INTERANUAL).
    INTERANUAL (los 6 indicadores): con el interruptor activo, la card cambia la tendencia por la ventana móvil de 5 meses de cada año
    (mismo mes de cada año del JSON de detalle): el último mes cargado del tema (p. ej. Nov; serie.mismo_mes del JSON, no el promedio de la ventana) en lugar de la cifra grande, barras grises por año con su valor,
-   una línea sobre las barras (como en Tendencia) donde cada tramo va en verde/rojo según si ese año subió o bajó frente al anterior
-   (mismo criterio bajaEsBuena de la card; color base si no cambió), y bajo cada año la variación vs. el mismo periodo del año anterior en verde/rojo
+   una línea sobre las barras (como en Tendencia) donde cada tramo va en ámbar/gris según si ese año subió o bajó frente al anterior
+   (mismo criterio bajaEsBuena de la card; color base si no cambió), y bajo cada año la variación vs. el mismo periodo del año anterior en ámbar/gris
    (en % o, con pp: true, en puntos porcentuales: tasas como inflación y desempleo).
    ========================================================= */
 
 const N_PUNTOS = 5;        // meses mostrados
+const COL = { ok: '#d99b26', mal: '#6b7684' };   // ámbar = mejora, gris = deterioro (igual que --ok / --mal del index)
 const RANGO_MIN = 0.10;    // la escala Y nunca muestra menos del 10 % del promedio (por indicador se puede cambiar con rangoMin; Economía usa 0.02 porque su índice es ~128 y se mueve pocos puntos)
 
 /* Por indicador:
@@ -20,7 +20,7 @@ const RANGO_MIN = 0.10;    // la escala Y nunca muestra menos del 10 % del prome
    decPend     decimales de la variación anual de la cifra grande (en % o, con pp: true, en puntos)
    unidad      (sin uso visible; se conserva por compatibilidad)
    pct         (sin uso; se conserva por compatibilidad)
-   bajaEsBuena true: que baje es mejora (verde --ok); false: que suba es mejora; sin definir: las flechas quedan sin color de mejora/deterioro
+   bajaEsBuena true: que baje es mejora (ámbar --ok); false: que suba es mejora; sin definir: las flechas quedan sin color de mejora/deterioro
    sufijo      (opcional) va pegado a los valores de la frase descriptiva (ej. ' %', ' t')
    detalle     ruta del JSON de detalle del que salen los 5 meses (los 6 indicadores lo usan)
    serie       (opcional) función que, dado el JSON de detalle, devuelve el arreglo de 12 meses; por defecto serie.doce_meses
@@ -122,8 +122,8 @@ function listo(cfg, filas) {
 
 /* ---------- Vista INTERANUAL (interruptor del header) ---------- */
 /* Barras grises (escala ajustada al min–max de la serie; base 0 solo si los valores están cerca de 0) del último mes de cada año con una línea sobre sus puntas: cada tramo toma el color de si ese año subió o bajó
-   frente al anterior (verde mejora / rojo deterioro según bajaEsBuena; color base azul oscuro si no cambió o no hay criterio). Valor sobre la barra, año debajo y,
-   más abajo, la variación vs. el mismo periodo del año anterior (var_anual_pct) en verde/rojo. Mismo lienzo (200 x 98) que la gráfica de tendencia. */
+   frente al anterior (ámbar mejora / gris deterioro según bajaEsBuena; color base azul oscuro si no cambió o no hay criterio). Valor sobre la barra, año debajo y,
+   más abajo, la variación vs. el mismo periodo del año anterior (var_anual_pct) en ámbar/gris. Lienzo de 200 x 98 (la de tendencia es más alta: 200 x 158). */
 function graficoInteranual(items, dec, bajaEsBuena, pp, rangoMin) {
   const W = 200, H = 98, yTop = 22, yBase = 70, yMes = 83, yFl = 95, bw = 24;
   const off = 5 - items.length;                       // si hay menos de 5 ventanas, quedan pegadas a la derecha (la última, abajo a la derecha)
@@ -132,7 +132,6 @@ function graficoInteranual(items, dec, bajaEsBuena, pp, rangoMin) {
   const f = n => n.toFixed(1), ult = items.length - 1;
   const barras = items.map((p, i) => `<rect class="g-bar" x="${f(cx(i) - bw / 2)}" y="${f(y(p.valor))}" width="${bw}" height="${f(yBase - y(p.valor))}" rx="1.5"/>`).join('');
   // Línea sobre las puntas de las barras: un tramo por par de años, con el color de su sentido (mismos colores de la línea de Tendencia)
-  const COL = { ok: '#2E7D67', mal: '#9E3B33' };
   const pts = items.map((p, i) => [cx(i), y(p.valor)]);
   const claseTramo = i => i === 0 ? '' : claseSentido(sentido(visto(items[i].valor, dec, true) - visto(items[i - 1].valor, dec, true), dec), bajaEsBuena);
   const tramos = pts.slice(1).map((p, k) => {
@@ -144,7 +143,8 @@ function graficoInteranual(items, dec, bajaEsBuena, pp, rangoMin) {
     const c = COL[claseTramo(i)];
     return `<circle class="g-pt${i === ult ? ' g-last' : ''}"${c ? ` style="stroke:${c}${i === ult ? ';fill:' + c : ''}"` : ''} cx="${f(p[0])}" cy="${f(p[1])}" r="${i === ult ? 4.2 : 3.2}"/>`;
   }).join('');
-  const valores = items.map((p, i) => `<text class="g-v" x="${f(cx(i))}" y="${f(y(p.valor) - 8)}">${fmt(p.valor, dec, true)}</text>`).join('');
+  const yTxt = posEtiquetas(pts, yBase);
+  const valores = items.map((p, i) => `<text class="g-v" x="${f(cx(i))}" y="${f(yTxt[i])}">${fmt(p.valor, dec, true)}</text>`).join('');
   const anios = items.map((p, i) => `<text class="g-m${i === ult ? ' g-last' : ''}" x="${f(cx(i))}" y="${yMes}">${p.anio}</text>`).join('');
   const vars = items.map((p, i) => {
     const v = pp ? p.var_anual_pp : p.var_anual_pct;   // pp: tasas (inflación, desempleo) -> puntos; el resto -> %
@@ -208,6 +208,23 @@ function escalaY(vals, yTop, yBase, rangoMin = RANGO_MIN) {
   return v => yBase - (v - base) / span * (yBase - yTop);
 }
 
+/* ---------- Etiquetas numéricas: arriba o abajo del punto según la pendiente ---------- */
+/* Un valle (punto más bajo que sus vecinos) lleva la cifra abajo; el resto, arriba. Si quedaría a la misma altura
+   que la cifra anterior, se pasa al otro lado. Nunca baja hasta la línea base. Devuelve la y de cada texto. */
+function posEtiquetas(pts, yBase) {
+  const ARRIBA = -8, ABAJO = 15, MIN_SEP = 12;
+  const ys = [];
+  pts.forEach(([, y], i) => {
+    const vec = [pts[i - 1], pts[i + 1]].filter(Boolean).map(p => p[1]);
+    const valle = y - vec.reduce((a, b) => a + b, 0) / vec.length > 1;   // en SVG, y mayor = más abajo
+    const lados = (valle ? [ABAJO, ARRIBA] : [ARRIBA, ABAJO]).map(d => y + d).filter(t => t <= yBase - 3);
+    const libre = lados.find(t => i === 0 || Math.abs(t - ys[i - 1]) >= MIN_SEP);
+    // si ningún lado queda libre, el que más se aleje de la cifra anterior
+    ys.push(libre !== undefined ? libre : lados.sort((a, b) => Math.abs(b - ys[i - 1]) - Math.abs(a - ys[i - 1]))[0]);
+  });
+  return ys;
+}
+
 /* ---------- Pendiente de los últimos meses ---------- */
 /* El valor tal como se ve en la gráfica (truncado o redondeado a 'dec'): así la pendiente respalda al 100 % lo que se lee en pantalla */
 const visto = (v, dec, redondear) => {
@@ -232,7 +249,7 @@ const claseSentido = (s, bajaEsBuena) => (s === 0 || typeof bajaEsBuena !== 'boo
 /* ---------- Gráfica: barras + línea con el valor sobre cada punto + flecha bajo cada mes ---------- */
 /* previo: valor del mes anterior al primero de la gráfica (null si no hay) para la flecha del primer mes */
 function grafico(vals, meses, dec, redondear, previo, bajaEsBuena, rangoMin) {
-  const W = 200, H = 98, yTop = 22, yBase = 70, yMes = 83, yFl = 95, bw = 24;
+  const W = 200, H = 158, yTop = 22, yBase = 130, yMes = 143, yFl = 155, bw = 24;
   const cx = i => 22 + i * 39;               // centros de las 5 barras (margen de 10 a cada lado)
 
   /* Escala común para barras y línea. Rango mínimo del 10 % del promedio (para no exagerar variaciones mínimas).
@@ -245,9 +262,8 @@ function grafico(vals, meses, dec, redondear, previo, bajaEsBuena, rangoMin) {
 
   const barras = pts.map((p, i) =>
     `<rect class="g-bar" x="${f(p[0] - bw / 2)}" y="${f(p[1])}" width="${bw}" height="${f(yBase - p[1])}" rx="1.5"/>`).join('');
-  // Cada tramo de la línea lleva el color de su cambio frente al mes anterior (verde mejora / rojo deterioro según bajaEsBuena; base si no cambió);
+  // Cada tramo de la línea lleva el color de su cambio frente al mes anterior (ámbar mejora / gris deterioro según bajaEsBuena; base si no cambió);
   // cada punto toma el color del tramo que llega a él (el primero, el de su flecha frente al mes previo) y el último va relleno. Mismo criterio que las flechas ▲/▼.
-  const COL = { ok: '#2E7D67', mal: '#9E3B33' };
   const claseMes = i => {
     const ant = i === 0 ? previo : vals[i - 1];
     return ant == null ? '' : claseSentido(sentido(visto(vals[i], dec, redondear) - visto(ant, dec, redondear), dec), bajaEsBuena);
@@ -260,8 +276,9 @@ function grafico(vals, meses, dec, redondear, previo, bajaEsBuena, rangoMin) {
     const c = COL[claseMes(i)];
     return `<circle class="g-pt${i === ult ? ' g-last' : ''}"${c ? ` style="stroke:${c}${i === ult ? ';fill:' + c : ''}"` : ''} cx="${f(p[0])}" cy="${f(p[1])}" r="${i === ult ? 4.2 : 3.2}"/>`;
   }).join('');
+  const yTxt = posEtiquetas(pts, yBase);
   const valores = pts.map((p, i) =>
-    `<text class="g-v" x="${f(p[0])}" y="${f(p[1] - 8)}">${fmt(vals[i], dec, redondear)}</text>`).join('');
+    `<text class="g-v" x="${f(p[0])}" y="${f(yTxt[i])}">${fmt(vals[i], dec, redondear)}</text>`).join('');
   const etiquetas = pts.map((p, i) =>
     `<text class="g-m${i === ult ? ' g-last' : ''}" x="${f(p[0])}" y="${yMes}">${mesCorto(meses[i])}</text>`).join('');
   // Flecha bajo cada mes: ▲ si ese mes quedó por encima del mes anterior, ▼ si por debajo (con los valores que se ven); '–' si no cambió o no hay mes anterior
@@ -288,30 +305,10 @@ function descripcion(vals, meses, dec, redondear, sufijo) {
          `${up} ${m(up)} en ascenso, ${dn} en descenso` + (eq ? `, ${eq} sin cambio` : '') + '.';
 }
 
-/* Pinta una card (Tendencia): ancla temporal (Jul–Nov), conteo de meses (4 de 5 meses) y sentido (al alza / a la baja) con el color del indicador, más la gráfica.
-   Sentido = el que tenga más meses (mismas flechas ▲/▼ de la gráfica; el primer mes se compara con 'previo'); en empate desempata último vs primer mes.
-   El conteo son los meses que se movieron en ESE sentido. Sin cambio visible: 'sin cambio' en gris y se cuentan los meses sin cambio.
-   o = { bajaEsBuena, sufijo, previo } */
+/* Pinta una card (Tendencia): ancla temporal (Jul–Nov) y gráfica. o = { bajaEsBuena, sufijo, previo, rangoMin } */
 function pintarCard(id, vals, meses, dec, redondear, o) {
   const $ = pref => document.getElementById(pref + id);
-  const n = vals.length;
-  const rango = `${mesCorto(meses[0])}–${mesCorto(meses[n - 1])}`;
-
-  const v = vals.map(x => visto(x, dec, redondear));
-  // Mismas flechas de la gráfica: cada mes frente a su mes anterior (el primero, frente a 'previo'; sin previo no cuenta)
-  let up = 0, dn = 0, eq = 0;
-  for (let i = 0; i < n; i++) {
-    const ant = i === 0 ? o.previo : v[i - 1];
-    if (ant == null) continue;
-    const s = sentido(v[i] - visto(ant, dec, redondear), dec);
-    if (s > 0) up++; else if (s < 0) dn++; else eq++;
-  }
-  // Sentido = mayoría de meses; si hay empate, desempata último vs primer mes de la ventana (0 = sin cambio)
-  const sg = up > dn ? 1 : dn > up ? -1 : sentido(v[n - 1] - v[0], dec);
-  const cuenta = sg > 0 ? up : sg < 0 ? dn : eq;
-  const conteo = `${cuenta} de ${n} meses`;
-  const txtSent = sg > 0 ? 'al alza' : sg < 0 ? 'a la baja' : 'sin cambio';
-  const clase = claseSentido(sg, o.bajaEsBuena);
+  const rango = `${mesCorto(meses[0])}–${mesCorto(meses[vals.length - 1])}`;
 
   // La gráfica colorea cada tramo según su cambio mensual (ver grafico)
   const sp = $('spark');
@@ -322,23 +319,13 @@ function pintarCard(id, vals, meses, dec, redondear, o) {
   if (ds) ds.textContent = descripcion(vals, meses, dec, redondear, o.sufijo || '');
 
   const big = $('big');
-  if (big) {
-    big.textContent = rango;   // ancla gris suave arriba de la tarjeta (.ancla)
-  }
-  const rg = $('rango');
-  if (rg) rg.textContent = conteo;
-  const st = $('sent');
-  if (st) {
-    st.textContent = txtSent;
-    st.classList.remove('ok', 'mal');
-    if (clase) st.classList.add(clase);
-  }
-  return { rango, conteo, txtSent, n };
+  if (big) big.textContent = rango;   // ancla gris suave arriba de la tarjeta (.ancla)
+  return { rango };
 }
 
 /* Texto para lectores de pantalla de una card */
 function resumenCard(r, vals, dec, redondear) {
-  return `Últimos 5 meses (${r.rango}); último valor ${fmt(vals[vals.length - 1], dec, redondear)}; ${r.conteo} ${r.txtSent}`;
+  return `Últimos 5 meses (${r.rango}); último valor ${fmt(vals[vals.length - 1], dec, redondear)}`;
 }
 
 /* ---------- Render de una tarjeta ---------- */

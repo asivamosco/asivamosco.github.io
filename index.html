@@ -10,13 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;600;700&family=Montserrat:wght@700;800&family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=90">
   <link rel="stylesheet" href="assets/css/shell.css?v=1">
-  <link rel="stylesheet" href="assets/css/background.css?v=2">
+  <link rel="stylesheet" href="assets/css/fondo.css?v=1">
 
   <style>
-    /* Colores de mejora (verde) / deterioro (rojo) del index: cifra grande y flechas bajo cada mes */
+    /* Colores de mejora (ámbar) / deterioro (gris) del index: cifra grande y flechas bajo cada mes */
     :root{
-      --ok:#2E7D67;  --ok-rgb:46,125,103;  --ok-txt:#2E7D67;
-      --mal:#9E3B33; --mal-rgb:158,59,51;  --mal-txt:#9E3B33;
+      --ok:#d99b26;  --ok-rgb:217,155,38;   --ok-txt:#d99b26;
+      --mal:#6b7684; --mal-rgb:107,118,132; --mal-txt:#6b7684;
       --naranja:#E07A1F;   /* acento del site (pestaña activa) */
     }
 
@@ -128,15 +128,9 @@
     body.app .cats .cat .tend-lbl{width:100%;text-align:center;font-size:12px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#6f8695;margin-top:8px}
     body.app .cats .cat .rango{width:100%;text-align:center;font-size:13px;font-weight:600;line-height:1.1;color:#4f6876;margin-top:3px;margin-bottom:8px;min-height:1.1em;white-space:nowrap}
 
-    /* Tarjeta en Tendencia: bloque central : ancla temporal (Jul–Nov) en gris suave arriba, luego conteo "4 de 5 meses" y sentido "al alza" con el color del indicador */
-    body.app .cats .cat .rango.conteo{font-size:clamp(20px,3.1vw,25px);font-weight:800;color:#12303d;line-height:1;margin-top:5px}
-    body.app .cats .cat .sentido{width:100%;text-align:center;font-size:clamp(18px,2.8vw,22px);font-weight:800;line-height:1.1;color:#6f8695;margin-top:3px;min-height:1.1em;white-space:nowrap}
-    body.app .cats .cat .sentido.ok{color:var(--ok-txt)}
-    body.app .cats .cat .sentido.mal{color:var(--mal-txt)}
+    /* Tarjeta en Tendencia: ancla temporal (Jul–Nov) en gris suave arriba de la gráfica */
     body.app .cats .cat .ancla{width:100%;text-align:center;font-size:11px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:#9db0bb;margin-top:8px}
     @media (max-width:600px) and (orientation:portrait){
-      body.app .cats .cat .rango.conteo{font-size:clamp(15px,4.4vw,18px);margin-top:3px}
-      body.app .cats .cat .sentido{font-size:clamp(14px,4vw,16px);margin-bottom:5px}
       body.app .cats .cat .ancla{font-size:9.5px;margin-top:5px}
     }
 
@@ -186,8 +180,15 @@
     }
 
 
+    /* Gráfica de Tendencia más alta (misma proporción que el lienzo 200 x 158 de app.js) */
+    body.app .cats .cat .spark.solo-tend{height:auto;max-height:none;aspect-ratio:200/158}
+    body.app .cats .cat .spark.solo-tend svg{display:block;width:100%;height:100%}
+
+    /* Títulos en gris oscuro estándar */
+    body.app .cats .cat .card.glass h2{color:#12303d}
+
     /* Cifra grande y flechas bajo cada mes: mismo criterio de color.
-       Verde (--ok) = va en el sentido de mejora, rojo (--mal) = va en el sentido de deterioro; sin color (.nu / sin clase) cuando el indicador no define qué es bueno (bajaEsBuena sin definir). */
+       Ámbar (--ok) = va en el sentido de mejora, gris (--mal) = va en el sentido de deterioro; sin color (.nu / sin clase) cuando el indicador no define qué es bueno (bajaEsBuena sin definir). */
     .spark .g-ar{font-size:8px;text-anchor:middle}
     .spark .g-ar.ok{fill:var(--ok-txt)}
     .spark .g-ar.mal{fill:var(--mal-txt)}
@@ -234,8 +235,6 @@
 </head>
 <body class="app">
 
-<!-- Fondo: departamentos + red de conexiones -->
-
 <div class="page">
   <header class="hd">
     <div class="hd-left">
@@ -276,8 +275,6 @@
           <div class="head"><h2>Costo de Vida</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigInflacion">–</div>
-          <div class="rango conteo solo-tend" id="rangoInflacion"></div>
-          <div class="sentido solo-tend" id="sentInflacion"></div>
           <div class="big big-int solo-inter" id="bigIntInflacion"></div>
           <div class="rango solo-inter">Último mes · var. en pp</div>
           <div class="spark solo-tend" id="sparkInflacion"></div>
@@ -290,8 +287,6 @@
           <div class="head"><h2>Desempleo</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigDesempleo">–</div>
-          <div class="rango conteo solo-tend" id="rangoDesempleo"></div>
-          <div class="sentido solo-tend" id="sentDesempleo"></div>
           <div class="big big-int solo-inter" id="bigIntDesempleo"></div>
           <div class="rango solo-inter">Último mes · var. en pp</div>
           <div class="spark solo-tend" id="sparkDesempleo"></div>
@@ -304,8 +299,6 @@
           <div class="head"><h2>Economía</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigEconomia">–</div>
-          <div class="rango conteo solo-tend" id="rangoEconomia"></div>
-          <div class="sentido solo-tend" id="sentEconomia"></div>
           <div class="big big-int solo-inter" id="bigIntEconomia"></div>
           <div class="rango solo-inter">Índice · var. anual</div>
           <div class="spark solo-tend" id="sparkEconomia"></div>
@@ -323,8 +316,6 @@
           <div class="head"><h2>Criminalidad</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigSeguridad">–</div>
-          <div class="rango conteo solo-tend" id="rangoSeguridad"></div>
-          <div class="sentido solo-tend" id="sentSeguridad"></div>
           <div class="big big-int solo-inter" id="bigIntSeguridad"></div>
           <div class="rango solo-inter">Índice · var. anual</div>
           <div class="spark solo-tend" id="sparkSeguridad"></div>
@@ -337,8 +328,6 @@
           <div class="head"><h2>Incautación Cocaína</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigNarco">–</div>
-          <div class="rango conteo solo-tend" id="rangoNarco"></div>
-          <div class="sentido solo-tend" id="sentNarco"></div>
           <div class="big big-int solo-inter" id="bigIntNarco"></div>
           <div class="rango solo-inter">Toneladas · var. anual</div>
           <div class="spark solo-tend" id="sparkNarco"></div>
@@ -351,8 +340,6 @@
           <div class="head"><h2>Terrorismo</h2><span class="go" aria-hidden="true">›</span></div>
           <div class="tend-lbl solo-inter">Interanual</div>
           <div class="ancla solo-tend" id="bigTerrorismo">–</div>
-          <div class="rango conteo solo-tend" id="rangoTerrorismo"></div>
-          <div class="sentido solo-tend" id="sentTerrorismo"></div>
           <div class="big big-int solo-inter" id="bigIntTerrorismo"></div>
           <div class="rango solo-inter">Hechos · var. anual</div>
           <div class="spark solo-tend" id="sparkTerrorismo"></div>
@@ -374,7 +361,6 @@
   </div>
 </div>
 
-<script src="assets/js/background.js?v=1"></script>
 <script>
 /* Interruptor "Interanual": apagado = Tendencia (5 meses, por defecto); encendido = cada card con datos interanuales muestra la ventana de 5 meses de cada año.
    Efecto: body.con-inter (las cards sin datos interanuales siguen en Tendencia). Teclado: Espacio / Enter (botón nativo). */
@@ -388,6 +374,6 @@
   });
 })();
 </script>
-<script src="app.js?v=27"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>
