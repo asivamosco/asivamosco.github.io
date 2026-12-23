@@ -41,7 +41,8 @@ document.addEventListener('change', e => { if (e.target.id === 'selLista') selTi
 
 // Carrusel de fichas (celular): flechas con el título de la ficha anterior y la próxima, más puntos
 const dosPaso = d => d.firstElementChild.offsetWidth + 12;
-const carFichas = c => [...c.children].filter(x => getComputedStyle(x).display !== 'none');
+const carFichas = c => [...c.children].filter(x => getComputedStyle(x).display !== 'none')
+  .sort((a, b) => a.offsetLeft - b.offsetLeft).filter((x, i, l) => !i || x.offsetLeft !== l[i - 1].offsetLeft);
 function carNav(forzar) {
   const c = $('.car'), n = $('#cnav'); if (!c || !n) return;
   const f = carFichas(c), i = Math.max(0, Math.min(f.length - 1, Math.round(c.scrollLeft / dosPaso(c))));
@@ -49,9 +50,10 @@ function carNav(forzar) {
   if (!forzar && n.dataset.k === clave) return;
   n.dataset.k = clave;
   const a = f[i - 1], b = f[i + 1];
-  n.innerHTML = `<button type="button" data-cdir="-1"${a ? '' : ' disabled'} aria-label="Anterior">${a ? '‹ ' + esc(a.dataset.lbl) : ''}</button>
+  const nom = x => document.body.dataset.avVista === 'ciu' && x.classList.contains('cs1') ? 'Gráficas' : x.dataset.lbl;
+  n.innerHTML = `<button type="button" data-cdir="-1"${a ? '' : ' disabled'} aria-label="Anterior">${a ? '‹ ' + esc(nom(a)) : ''}</button>
     <span class="cd" aria-hidden="true">${f.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</span>
-    <button type="button" data-cdir="1"${b ? '' : ' disabled'} aria-label="Siguiente">${b ? esc(b.dataset.lbl) + ' ›' : ''}</button>`;
+    <button type="button" data-cdir="1"${b ? '' : ' disabled'} aria-label="Siguiente">${b ? esc(nom(b)) + ' ›' : ''}</button>`;
 }
 document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('car')) carNav(); }, true);
 document.addEventListener('click', e => {
@@ -181,11 +183,12 @@ function init(cfg) {
       // dims[v].panelNac (opcional, con trayMes y cfg.nacNav; solo escritorio): el panel derecho trae dos botones, General (el menú de preguntas de Nacional de esta sección) | Por <sección> (la lista de siempre).
       // Elegir una pregunta muestra a la izquierda la tabla de Nacional de la sección (data-dm="nac"); elegir un ítem o un botón de la barra vuelve a las gráficas o a la ficha
       const md = !!(c.trayMes && c.panelNac && cfg.nacNav), dmb = c.trayMes ? `<button type="button" data-dm="tray" aria-pressed="${(st.dm || 'tray') === 'tray'}">${esc(c.trayMes.lbl || 'Trayectoria')}</button>${c.trayMes.sinMes ? '' : `<button type="button" data-dm="mes" aria-pressed="${st.dm === 'mes'}">${esc(typeof c.trayMes.mes === 'function' ? c.trayMes.mes(D) : c.trayMes.mes || 'Último mes procesado')}</button>`}${c.cruce ? `<button type="button" data-dm="cruce"${c.ventanaSub && c.ventana ? ' data-dmg="cruce,ven"' : ''} aria-pressed="${c.ventanaSub && c.ventana ? (st.dm === 'cruce' || st.dm === 'ven') : st.dm === 'cruce'}">${esc(c.cruce.lbl)}</button>` : ''}${c.ventana && !c.ventanaSub ? `<button type="button" data-dm="ven" aria-pressed="${st.dm === 'ven'}">${esc(nacTxt(c.ventana.lbl))}</button>` : ''}${c.lista ? `<button type="button" data-dm="lis" aria-pressed="${st.dm === 'lis'}">${esc(c.lista.lbl)}</button>` : ''}` : '';
+      const clb = md ? `<button type="button" data-cl="menu" aria-pressed="${st.cl === 'menu'}">General</button><button type="button" data-cl="lista" aria-pressed="${st.cl !== 'menu'}">${esc(tit0(c))}</button>` : '';
       $('#app').innerHTML = `
       <div class="top${c.combo ? ' cbx' : ''}${c.selDer ? ' sel-der' : ''}" id="top">
-        ${c.trayMes ? `<div class="dm-btns" role="group" aria-label="Contenido">${dmb}</div>` : ''}
+        ${md ? `<div class="dm-btns swp" role="group" aria-label="Panel">${clb}</div>` : c.trayMes ? `<div class="dm-btns" role="group" aria-label="Contenido">${dmb}</div>` : ''}
         <section class="card cl"${c.listaSimple ? ' data-simple="1"' : ''} aria-label="${esc(tit0(c))}">
-          ${md ? `<div class="cl-sw" role="group" aria-label="Panel"><button type="button" data-cl="menu" aria-pressed="${st.cl === 'menu'}">General</button><button type="button" data-cl="lista" aria-pressed="${st.cl !== 'menu'}">${esc(tit0(c))}</button></div><div class="pn npreg" role="group" aria-label="Pregunta">${panelPreg(v)}</div>` : ''}
+          ${md ? `<div class="cl-sw" role="group" aria-label="Contenido">${dmb}</div><div class="pn npreg" role="group" aria-label="Pregunta">${panelPreg(v)}</div>` : ''}
           <div class="head"><h2>${esc(tit0(c))}</h2><small class="mute">${med(c)}</small></div>
           <div class="clfoot"><small class="mute clm">${med(c)}</small>${c.medidas && cfg.medidas ? '' : `<p class="ref">${c.ref(D)}</p>`}</div>
           <div class="selW"><span class="selT" id="selT"></span><select class="selL" id="selLista" aria-label="Elegir"></select></div>
@@ -720,6 +723,7 @@ function init(cfg) {
       <button data-htab="hijos" aria-pressed="${st.htab === 'hijos'}">${lb}${nH ? ` (${nH})` : ''}</button>${hj2 ? `
       <button data-htab="mun" aria-pressed="${st.htab === 'mun'}">${lb2} (${n2})</button>` : ''}</div>` : '';
     const cuerpo = st.htab === 'mun' && hj2 ? hijosHtml(s.d, c, c.hijos2) : gr ? hijosHtml(s.d, c) : `<div class="big${h.bigCls ? ' ' + h.bigCls : ''}">${h.big}${h.unit ? `<span>${h.unit}</span>` : ''}</div>
+      ${!enE && document.documentElement.dataset.pg === 'inflacion' ? `<span class="cifra-mes">${esc(per.etiqueta)}</span>` : ''}
       <div class="vars">${h.filas}</div>${prev}
       <small class="mute src">${h.com ? esc(h.com) + '<br>' : ''}${h.extra ? h.extra + '<br>' : ''}${esc(src)}${cfg.nota ? '<br>' + cfg.nota : ''}</small>`;
     // cfg.estandar (opcional): en Nacional, botones sobre el título: Trayectoria (fila 1) y Top de cada dimensión (fila 2). Siempre hay uno activo; el resto de fichas se oculta
@@ -776,9 +780,9 @@ function init(cfg) {
     else if (c.fila) { const mxv = Math.max(...its.map(x => c.val(x) || 0), .01);
       l.innerHTML = its.map((x, i) => { const r = c.fila(x, D);
         // r.solo (opcional): fila limpia, solo el secuencial y el nombre (sin barra ni cifras)
-        if (r.solo) return `<button type="button" class="tr g lrow solo" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.nom(x))}" aria-pressed="${sel === x}">
+        if (r.solo) return `<button type="button" class="tr g lrow solo" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.tip ? c.tip(x) : c.nom(x))}" aria-pressed="${sel === x}">
           <span class="rk">${i + 1}</span><span class="nm"><span class="wrap">${esc(c.nom(x))}</span></span>${r.valTxt ? `<span class="vl"><strong>${r.valTxt}</strong></span>` : ''}</button>`;
-        return `<button type="button" class="tr g lrow" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.nom(x))}" aria-pressed="${sel === x}">
+        return `<button type="button" class="tr g lrow" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.tip ? c.tip(x) : c.nom(x))}" aria-pressed="${sel === x}">
           <span class="rk">${i + 1}</span>
           <span class="nm"><span class="wrap">${esc(c.nom(x))}</span><span class="bar"><b class="${cls(r.delta)}" style="width:${100 * (c.val(x) || 0) / mxv}%"></b></span>${r.det ? `<small class="mute">${esc(r.det)}</small>` : ''}</span>
           <span class="vl"><strong>${r.valTxt}</strong><small class="${cls(r.delta)}">${r.sub || ''}</small></span></button>`; }).join('');
@@ -786,7 +790,7 @@ function init(cfg) {
     l.innerHTML = its.map((x, i) => {
       // c.alfa (opcional): intensidad 0..1 absoluta; c.rowCls (opcional): clase extra de la fila (p. ej. para pintarla distinto según la dirección)
       const a = c.alfa ? .08 + .52 * Math.min(1, Math.max(0, c.alfa(x) || 0)) : .08 + .52 * ((c.val(x) || 0) - mn) / ((mx - mn) || 1), vr = c.vr(x), rc = c.rowCls ? c.rowCls(x) : '';
-      return `<button class="row${rc ? ' ' + rc : ''}" style="--a:${a.toFixed(2)}" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.nom(x))}" aria-pressed="${sel === x}">
+      return `<button class="row${rc ? ' ' + rc : ''}" style="--a:${a.toFixed(2)}" data-e="${todas.indexOf(x)}" data-v="${v}" title="${esc(c.tip ? c.tip(x) : c.nom(x))}" aria-pressed="${sel === x}">
         <span class="rk">${i + 1}</span>
         <span class="nm"><span>${esc(c.nom(x))}</span>${subx(c, x)}</span>
         <span class="vl"><strong>${c.valTxt(x)}</strong>${c.listaSimple ? '' : `<small class="${c.vsub ? '' : vcl(vr, G)}">${c.vsub ? c.vsub(x) : vr == null ? (typeof G.nulo === 'function' ? G.nulo(x) : G.nulo || '') : sg(vr, G.vd) + G.vs}</small>`}</span></button>`;
@@ -1336,7 +1340,7 @@ AV.init({
   g: {dec: 2, unit: ' %', vf: 'var_anual_pp', vs: ' pp', calcMM: true,
     por: {nac: {alto: 190}, div: {alto: 190}, ciu: {alto: 190}, gru: {alto: 190}, sub: {alto: 190}}},   // gráficas de Nacional más bajas (mismo alto que en celular), como en Por tema
   // Nacional: panel derecho con [Historial] · [Ciudades | Divisiones | Grupos | Subclases] · desplegable de las preguntas; a la izquierda, las gráficas (Historial) o la tabla compacta de la medida. Ciudades, Divisiones, Grupos y Subclases: listado simple
-  estandar: true, vistaDD: true,   // vistaDD: las pestañas del header pasan a un desplegable sobre el panel derecho (escritorio)
+  estandar: true,   // sin vistaDD: las pestañas quedan abiertas en la barra bajo el header (ver shell.css)
   nacNav,
   nota: 'Variaciones en pp = puntos porcentuales',
   esNac: x => /(^|_)nac(ional)?($|_)/i.test(x.tipo || '') || /^\s*(inflaci[oó]n|costo de vida)\s+nacional\b/i.test(x.titulo || ''),
@@ -1409,6 +1413,7 @@ AV.init({
     gru: {
       panelNac: true, k: 'grupos', una: 'Grupo', plural: 'Grupos', ning: 'Ningún grupo', titulo: 'Por grupo', medida: 'Inflación anual', kick: 'Inflación por grupo de gasto',
       ref: D => `Total nacional: ${fmt(D.hero.tasa_inflacion)} %`,
+      tip: x => `${nm(x.grupo)} · ${nm(x.division)}`,
       nom: x => nm(x.grupo), sub: x => nm(x.division),   // la división va como línea pequeña: el nombre del grupo solo es ambiguo
       val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
       ord: (a, b) => (a.puesto_anual == null ? 1e9 : a.puesto_anual) - (b.puesto_anual == null ? 1e9 : b.puesto_anual),
@@ -1430,6 +1435,7 @@ AV.init({
     sub: {
       panelNac: true, k: 'subclases', una: 'Subclase', plural: 'Subclases', ning: 'Ninguna subclase', titulo: 'Por subclase', medida: 'Inflación anual', kick: 'Inflación por subclase de gasto',
       ref: D => `Total nacional: ${fmt(D.hero.tasa_inflacion)} %`,
+      tip: x => nm(x.subclase),
       nom: x => corto(nm(x.subclase)), sub: x => corto(nm(x.grupo), 60),   // el grupo va como línea pequeña; el nombre completo de la subclase (a veces de más de 200 caracteres) queda en la ficha
       val: x => x.var_anual, valTxt: x => fmt(x.var_anual) + ' %', vr: x => x.var_anual_pp,
       ord: (a, b) => (a.puesto_anual == null ? 1e9 : a.puesto_anual) - (b.puesto_anual == null ? 1e9 : b.puesto_anual),
@@ -2148,6 +2154,9 @@ if (pagina) pagina();
     const margen = Math.max(0, document.documentElement.clientWidth - fin);
     const movil = matchMedia('(max-width:600px), (max-width:1024px) and (orientation:portrait)').matches;
     wrap.style.paddingRight = margen + 'px';
+    // Bordes de las tarjetas, para alinear la barra de vistas bajo el header
+    wrap.parentElement.style.setProperty('--fin', margen + 'px');
+    wrap.parentElement.style.setProperty('--ini', app.getBoundingClientRect().left + app.clientLeft + parseFloat(s.paddingLeft) + 'px');
     wrap.style.flexBasis = (movil ? 242 : 468) + margen + 'px';
   };
   // El desplegable usa los mismos márgenes que #app, para que no se salga hacia la derecha

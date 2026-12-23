@@ -680,11 +680,11 @@ body:where(.det) .ctop .t5 .nm>span:first-child{white-space:normal;overflow:visi
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns){grid-template-rows:34px auto auto;align-content:start}
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns) .car>:is(.cs1,.cs2,#hero,#heroHijos,#heroCruce,#heroVen,#heroLis){display:none!important}
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns) .car>#heroNac{display:block!important;grid-column:1;grid-row:2}
-:where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns) #heroNac .tscroll{max-height:min(560px,calc(100dvh - 270px))}
+:where([data-pg="inflacion"]) body.det .top[data-dm="nac"]:has(>.dm-btns) #heroNac .tscroll{max-height:min(560px,calc(100dvh - 318px))}
 /* En General la barra de la izquierda se oculta y la tabla sube a su lugar (fila 1) */
 :where([data-pg="inflacion"]) body.det .top[data-cl="menu"]>.dm-btns{display:none!important}
 :where([data-pg="inflacion"]) body.det .top[data-dm="nac"][data-cl="menu"]:has(>.dm-btns) .car>#heroNac{grid-row:1/3}
-:where([data-pg="inflacion"]) body.det .top[data-dm="nac"][data-cl="menu"]:has(>.dm-btns) #heroNac .tscroll{max-height:min(560px,calc(100dvh - 236px))}
+:where([data-pg="inflacion"]) body.det .top[data-dm="nac"][data-cl="menu"]:has(>.dm-btns) #heroNac .tscroll{max-height:min(560px,calc(100dvh - 284px))}
 }
 @media(max-width:600px){
 :where([data-pg="inflacion"]) body.det #heroNac{display:none!important}
@@ -719,7 +719,7 @@ body:where(.det) .ctop .t5 .nm>span:first-child{white-space:normal;overflow:visi
 :where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"],[data-dm="lis"]):has(>.dm-btns){grid-template-rows:34px auto auto;align-content:start}
 :where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"],[data-dm="lis"]):has(>.dm-btns) .car>:is(.cs1,.cs2,#hero,#heroHijos){display:none!important}
 :where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroCruce,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroVen{display:block!important;grid-column:1;grid-row:2}
-:where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"],[data-dm="lis"]):has(>.dm-btns) :is(#heroCruce,#heroVen,#heroLis) .tscroll{max-height:min(560px,calc(100dvh - 270px))}
+:where([data-pg="inflacion"]) body.det .top:is([data-dm="cruce"],[data-dm="ven"],[data-dm="lis"]):has(>.dm-btns) :is(#heroCruce,#heroVen,#heroLis) .tscroll{max-height:min(560px,calc(100dvh - 318px))}
 }
 
 /* ===== tablas.css (inflacion) ===== */
@@ -833,7 +833,11 @@ body:where(.det) .ctop .t5 .nm>span:first-child{white-space:normal;overflow:visi
 /* ===== estilos de inflacion (inflacion) ===== */
 /* Las pestañas del encabezado pasan a un desplegable sobre el panel derecho (escritorio) */
 @media(min-width:601px){
-:where([data-pg="inflacion"]) header.hd nav.hd-mid{display:none}
+/* Inflación: las pestañas de vista van siempre abiertas en una barra debajo del header (antes: desplegable del panel derecho) */
+[data-pg="inflacion"] body.det header.hd{flex-wrap:wrap;margin-bottom:0}
+[data-pg="inflacion"] body.det header.hd nav.hd-mid{position:static;order:3;flex:0 0 100%;width:100%;max-width:none;height:auto;margin:0;box-sizing:border-box;display:flex;align-self:auto;padding:12px var(--fin,var(--gx)) 0 var(--ini,var(--gx));background:var(--bg);border-radius:0;box-shadow:none;overflow:visible;pointer-events:auto}
+/* la barra ocupa 48px más de alto: se descuentan para no generar desplazamiento de más */
+:where([data-pg="inflacion"]) body.det .top.g[data-gm],:where([data-pg="inflacion"]) body.det .top:has(>.cl){min-height:clamp(412px,calc(100dvh - 262px),612px)}
 }
 
 /* ===== estilos de narcotrafico (narcotrafico) ===== */
@@ -1570,7 +1574,7 @@ body.det header.hd .hd-left{min-width:max-content}
 }
 /* Alto estándar de la tarjeta izquierda en Ciudades / Últimos 4 meses / Grupos: el mismo en las tres pestañas y para cualquier número de filas; la tabla y su nota arriba, el espacio sobrante queda abajo */
 @media(min-width:601px){
-:where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroCruce,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroVen,:where([data-pg="inflacion"]) body.det .top[data-dm="lis"]:has(>.dm-btns) .car>#heroLis{height:calc(min(560px,100dvh - 270px) + 120px);box-sizing:border-box;display:flex!important;flex-direction:column;min-height:0}
+:where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) .car>#heroCruce,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) .car>#heroVen,:where([data-pg="inflacion"]) body.det .top[data-dm="lis"]:has(>.dm-btns) .car>#heroLis{height:calc(min(560px,100dvh - 318px) + 120px);box-sizing:border-box;display:flex!important;flex-direction:column;min-height:0}
 :where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) #heroCruce .tbw,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) #heroVen .tbw,:where([data-pg="inflacion"]) body.det .top[data-dm="lis"]:has(>.dm-btns) #heroLis .tbw{flex:1 1 auto;min-height:0}
 :where([data-pg="inflacion"]) body.det .top[data-dm="cruce"]:has(>.dm-btns) #heroCruce .tscroll,:where([data-pg="inflacion"]) body.det .top[data-dm="ven"]:has(>.dm-btns) #heroVen .tscroll,:where([data-pg="inflacion"]) body.det .top[data-dm="lis"]:has(>.dm-btns) #heroLis .tscroll{flex:0 1 auto;min-height:0;max-height:none}
 }
@@ -1588,4 +1592,135 @@ body.det header.hd .hd-left{min-width:max-content}
 :where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) #hero .vars .dlink{display:inline;overflow-wrap:anywhere}
 :where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .top[data-dm="tray"]:has(>.dm-btns) #hero .vars>div:has(.dlink) b{white-space:normal;line-height:1.2}
 :where([data-pg="inflacion"]) body.det[data-av-vista="sub"] .top[data-dm="tray"]:has(>.dm-btns) #hero .vars>div:nth-child(n+10) b{white-space:normal;font-size:13px;font-weight:600;line-height:1.25}
+}
+
+/* Botones intercambiados: General | Por <sección> a la izquierda; Historial | ... en el panel derecho */
+@media(min-width:601px){
+:where([data-pg="inflacion"]) body.det .top[data-cl="menu"]>.dm-btns.swp{display:flex!important}
+:where([data-pg="inflacion"]) body.det .top[data-cl="menu"] .cl>.cl-sw{display:none}
+:where([data-pg="inflacion"]) body.det .top[data-dm="nac"][data-cl="menu"]:has(>.dm-btns.swp) .car>#heroNac{grid-row:2}
+:where([data-pg="inflacion"]) body.det .top[data-dm="nac"][data-cl="menu"]:has(>.dm-btns.swp) #heroNac .tscroll{max-height:min(560px,calc(100dvh - 318px))}
+}
+
+/* Ranking lateral de Inflación: puesto, nombre (hasta 2 líneas) y cifra principal, sin delta en pp */
+@media(min-width:601px){
+:where([data-pg="inflacion"]) body.det .cl .list>button .vl small{display:none!important}
+:where([data-pg="inflacion"]) body.det .cl .list>button .nm>span:first-child{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden!important;white-space:normal!important;font-size:13.5px!important;line-height:1.2!important;overflow-wrap:break-word}
+}
+
+/* Ranking lateral de Grupos y Subclases: sin subtítulo bajo el nombre */
+@media(min-width:601px){
+:where([data-pg="inflacion"]) body.det:is([data-av-vista="gru"],[data-av-vista="sub"]) .cl .list>button .nm>small{display:none!important}
+}
+
+/* ===== inflacion: borde y color de los menús inactivos (escritorio) ===== */
+@media(min-width:601px){
+[data-pg="inflacion"] body.det{--mn-borde:#8ea2ae;--mn-fondo:#fff;--mn-hover:#fdf0e2}
+/* General | Por ciudad, y Historial | Divisiones */
+[data-pg="inflacion"] body.det .top>.dm-btns,[data-pg="inflacion"] body.det .cl-sw{background:var(--mn-fondo);border:1px solid var(--mn-borde);box-sizing:border-box}
+[data-pg="inflacion"] body.det .top>.dm-btns button,[data-pg="inflacion"] body.det .cl-sw button{height:100%}
+[data-pg="inflacion"] body.det .top>.dm-btns button+button,[data-pg="inflacion"] body.det .cl-sw button+button{border-left:1px solid var(--mn-borde)}
+[data-pg="inflacion"] body.det .top>.dm-btns button:hover,[data-pg="inflacion"] body.det .cl-sw button:hover{background:var(--mn-hover)}
+[data-pg="inflacion"] body.det .top>.dm-btns button[aria-pressed=true],[data-pg="inflacion"] body.det .cl-sw button[aria-pressed=true]{background:#14303f;color:#fff}
+}
+
+/* ===== inflacion: lista lateral clara (escritorio) ===== */
+@media(min-width:601px){
+[data-pg="inflacion"] body.det .cl .list>.row{background:#fff;border-top:1px solid #e1e7ea;box-shadow:inset 4px 0 0 transparent}
+[data-pg="inflacion"] body.det .cl .list>.row:hover{background:#f3f5f7;filter:none}
+[data-pg="inflacion"] body.det .cl .list>.row[aria-pressed=true]{background:#fdf0e2;box-shadow:inset 4px 0 0 #e0852a}
+[data-pg="inflacion"] body.det .cl .list>.row:focus-visible{outline:2px solid #12303d;outline-offset:-2px}
+}
+
+/* ===== inflacion: menus segmentados en azules y verdes azulados (escritorio) ===== */
+@media(min-width:601px){
+[data-pg="inflacion"] body.det{--mc:#2f5d73;--mt:#fff}
+[data-pg="inflacion"] body.det:has(.vt[data-vista="gen"][aria-pressed=true]){--mc:#7fb0b9;--mt:#12303d}
+[data-pg="inflacion"] body.det:has(.vt[data-vista="ciu"][aria-pressed=true]){--mc:#44748c;--mt:#fff}
+[data-pg="inflacion"] body.det:has(.vt[data-vista="div"][aria-pressed=true]){--mc:#0f6b7a;--mt:#fff}
+[data-pg="inflacion"] body.det:has(.vt[data-vista="gru"][aria-pressed=true]){--mc:#12303d;--mt:#fff}
+[data-pg="inflacion"] body.det:has(.vt[data-vista="sub"][aria-pressed=true]){--mc:#2f5d73;--mt:#fff}
+/* Barra de vistas: botones segmentados, igual que los selectores secundarios */
+[data-pg="inflacion"] body.det header.hd nav.hd-mid{padding-top:12px}
+[data-pg="inflacion"] body.det header.hd nav.hd-mid .vt{flex:1 1 0;min-width:0;height:34px;padding:0 8px;border:0;border-radius:0;background:#526573;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;pointer-events:auto;transition:background .15s}
+[data-pg="inflacion"] body.det header.hd nav.hd-mid .vt:first-child{border-radius:6px 0 0 6px}
+[data-pg="inflacion"] body.det header.hd nav.hd-mid .vt:last-child{border-radius:0 6px 6px 0}
+[data-pg="inflacion"] body.det header.hd nav.hd-mid .vt+.vt{border-left:1px solid rgba(255,255,255,.28)}
+[data-pg="inflacion"] body.det header.hd nav.hd-mid .vt:hover{background:#43545f}
+[data-pg="inflacion"] body.det header.hd nav.hd-mid .vt[aria-pressed=true]{background:#d9822b;color:#fff;font-weight:700}
+[data-pg="inflacion"] body.det header.hd nav.hd-mid .vt:focus-visible{outline:2px solid #12303d;outline-offset:-2px}
+/* Selectores secundarios */
+[data-pg="inflacion"] body.det .top>.dm-btns,[data-pg="inflacion"] body.det .cl-sw{background:#fff;border:1px solid #526573;border-radius:6px;padding:0;gap:0;box-sizing:border-box}
+[data-pg="inflacion"] body.det .top>.dm-btns button,[data-pg="inflacion"] body.det .cl-sw button,[data-pg="inflacion"] body.det .top>.dm-btns button+button,[data-pg="inflacion"] body.det .cl-sw button+button{height:100%;border:0;border-radius:0;background:#fff;box-shadow:none;color:#526573}
+[data-pg="inflacion"] body.det .top>.dm-btns button:hover,[data-pg="inflacion"] body.det .cl-sw button:hover{background:#eef2f4}
+[data-pg="inflacion"] body.det .top>.dm-btns button[aria-pressed=true],[data-pg="inflacion"] body.det .cl-sw button[aria-pressed=true]{background:#12303d;color:#fff;font-weight:700}
+[data-pg="inflacion"] body.det .cl-sw button,[data-pg="inflacion"] body.det .cl-sw button+button{padding:0 2px;font-size:12px}
+/* borde superior de las tarjetas */
+[data-pg="inflacion"] body.det .card:not(.sube):not(.baja),[data-pg="inflacion"] body.det .pn,[data-pg="inflacion"] body.det .sxt thead th{border-top-color:#526573}
+}
+
+/* ===== inflacion: fila elegida de la lista en la gama (escritorio) ===== */
+@media(min-width:601px){
+[data-pg="inflacion"] body.det .cl .list>.row[aria-pressed=true]{background:color-mix(in srgb,#12303d 14%,#fff);box-shadow:inset 4px 0 0 #12303d}
+}
+
+/* ===== inflacion: borde superior de tarjetas mas delgado (escritorio) ===== */
+@media(min-width:601px){
+[data-pg="inflacion"] body.det .card:not(.sube):not(.baja),[data-pg="inflacion"] body.det .pn{border-top-width:3px}
+}
+
+/* ===== inflacion: paneles de graficas con altura estandar y separados (escritorio) ===== */
+@media(min-width:601px){
+[data-pg="inflacion"] body.det .top[data-dm="tray"]:has(>.dm-btns){grid-template-rows:34px max-content max-content max-content;row-gap:16px;align-content:start}
+[data-pg="inflacion"] body.det .top .car>:is(.cs1,.cs2){height:290px!important;min-height:0!important;max-height:none!important;box-sizing:border-box;align-self:start;margin:0;overflow:hidden}
+[data-pg="inflacion"] body.det .top .car>:is(.cs1,.cs2) svg{display:block;width:100%;height:auto!important;max-height:175px!important;min-height:0!important;flex:0 1 auto}
+}
+
+/* ===== inflacion: Nacional con los mismos paneles separados (escritorio) ===== */
+@media(min-width:601px){
+[data-pg="inflacion"] body.det #top.top.g.nh{grid-template-rows:290px 290px minmax(0,1fr);row-gap:16px;align-content:start;min-height:0}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.cs1{grid-row:1}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.cs2{grid-row:2}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.hero{grid-row:1/4}
+}
+
+/* ===== inflacion: preguntas de General sin recuadro interior (escritorio) ===== */
+@media(min-width:601px){
+[data-pg="inflacion"] body.det .cl>.pn.npreg{border:0;border-radius:0;padding:0;background:none;box-shadow:none}
+}
+
+/* ===== inflacion celular: Nacional en una sola pantalla (cifra + mes y las dos graficas) ===== */
+[data-pg="inflacion"] .cifra-mes{display:none}
+@media(max-width:600px){
+[data-pg="inflacion"] body.det #top.top.g.nh .cnav{display:none!important}
+[data-pg="inflacion"] body.det #top.top.g.nh .car{display:flex;flex-direction:column;align-items:stretch;gap:8px;overflow:visible;scroll-snap-type:none}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.card{flex:0 0 auto;width:100%;box-sizing:border-box;margin:0}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.hero{display:flex!important;flex-direction:row!important;flex-wrap:nowrap;align-items:baseline!important;justify-content:space-between!important;gap:10px;height:auto!important;min-height:0!important;padding:6px 14px}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.hero>:not(.big):not(.cifra-mes){display:none!important}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.hero>.big{margin:0;font-size:34px;line-height:1.1}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.hero>.cifra-mes{order:2;display:block;font-size:15px;font-weight:700;color:#526573}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>:is(.cs1,.cs2){display:flex;flex-direction:column;height:calc((100vh - 235px)/2);height:calc((100dvh - 235px)/2);min-height:190px!important;max-height:290px;padding:8px 10px;gap:2px;overflow:hidden}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>:is(.cs1,.cs2) .cgt{margin:0;font-size:15px}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>:is(.cs1,.cs2) .gch,[data-pg="inflacion"] body.det #top.top.g.nh .car>:is(.cs1,.cs2) .gf{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>:is(.cs1,.cs2) svg{display:block;width:100%;flex:1 1 0;height:0!important;min-height:0!important;max-height:none!important}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.cs1 p.ref{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-pg="inflacion"] body.det #top.top.g.nh .car>.cs2 p.ref{display:none}
+}
+
+/* ===== inflacion celular: Por ciudad: graficas juntas, ficha, divisiones (tabla) y ultimos meses ===== */
+@media(max-width:600px){
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car{--h:max(185px,calc((100dvh - 290px)/2));display:grid!important;grid-auto-flow:column;grid-auto-columns:100%;grid-template-columns:none;grid-template-rows:var(--h) var(--h) auto;gap:8px 12px;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>.card{width:100%;min-width:0;box-sizing:border-box;margin:0;scroll-snap-align:start}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>#heroHijos{display:none!important}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>:is(.cs1,.cs2){grid-column:1!important;display:flex!important;flex-direction:column;height:var(--h);padding:8px 10px;gap:2px;overflow:hidden}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>.cs1{grid-row:1!important}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>.cs2{grid-row:2!important}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>#hero{grid-column:2!important;grid-row:1/4!important}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>#heroCruce{grid-column:3!important;grid-row:1/4!important}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>#heroVen{grid-column:4!important;grid-row:1/4!important}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>:is(.cs1,.cs2) .cgt{margin:0;font-size:15px}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>:is(.cs1,.cs2) .gch,[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>:is(.cs1,.cs2) .gf{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>:is(.cs1,.cs2) svg{display:block;width:100%;flex:1 1 0;height:0!important;min-height:0!important;max-height:none!important}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>.cs1 p.ref{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-pg="inflacion"] body.det[data-av-vista="ciu"] #top.top[data-dm="tray"] .car>.cs2 p.ref{display:none}
 }
